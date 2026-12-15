@@ -153143,15 +153143,16 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "observedAt": "2026-12-15T04:50:36.290571+00:00",
-        "disposition": "The replacement e04cdb34c4 recognizes configured static Go test rules in NoGo. All 32 focused NoGo tests passed on the RBE overlay, both original repro targets passed on the equivalent standalone amendment, and the unchanged PGO query still returns the six public targets.",
-        "nextAction": "Finish the in-flight full NoGo verification before restoring the exact amendment card.",
-        "recheckCondition": "Full NoGo invocation b55bebe1-0bc3-45ec-99a0-0f43a4b2ed62 terminates.",
+        "observedAt": "2026-12-15T04:53:19.338047+00:00",
+        "disposition": "The corrected NoGo rule recognizes configured static Go tests. All 909 tests passed in the full corpus check; 887 passed on the prior wider run and the 22 repaired tests executed in the focused run. Both original repro targets passed on the standalone amendment before a whitespace-only cleanup.",
+        "nextAction": "After contributor approval, add DCO and update #18648, reply to the findings and re-request Ryan’s review.",
+        "recheckCondition": "Contributor reviews e04cdb34c4 or upstream head changes.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/e04cdb34c45f4c6443d85dffa8014cdbead3d153",
+          "https://app.buildbuddy.io/invocation/b55bebe1-0bc3-45ec-99a0-0f43a4b2ed62",
           "https://github.com/tamird/gvisor/commit/e04cdb34c4",
           "https://app.buildbuddy.io/invocation/11d80b9a-c1f0-4f84-a8f3-78c80375961c",
           "https://app.buildbuddy.io/invocation/36b7c445-9f5e-412f-8b43-056730256416",
-          "https://app.buildbuddy.io/invocation/b55bebe1-0bc3-45ec-99a0-0f43a4b2ed62",
           "https://app.buildbuddy.io/invocation/7eedbb38-1dbc-48b4-8801-add143ed0f7a",
           "https://github.com/tamird/gvisor/commit/eb3261fc58b02f0767fc0886d4d2c6e937005fbf",
           "https://app.buildbuddy.io/invocation/4a5c3c24-1004-4138-a486-b508dada662e",
@@ -153188,7 +153189,19 @@
           "at": "2026-12-15T04:36:48.592744+00:00",
           "note": "Full NoGo analysis found a benchmark wrapper regression."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "e04cdb34c45f4c6443d85dffa8014cdbead3d153",
+        "baseHead": "6049be7371cb1a19e560d6fa82ad448498562422",
+        "url": "https://github.com/tamird/gvisor/commit/e04cdb34c45f4c6443d85dffa8014cdbead3d153",
+        "title": "Amend #18648 to fix static LLVM links and NoGo",
+        "summary": "Link static benchmark image and Go race targets with musl. Analyze configured Go tests through the ordinary NoGo test path.",
+        "body": "All 909 NoGo targets passed in the full BuildBuddy invocation, reusing valid results from the full and focused runs. Both standalone reproducer targets passed. Earlier qualification verified seven static Go race links on AMD64 and ARM64 and the C/C++ benchmark image links. The existing PGO query still returns the same six public labels.",
+        "reviewCommand": "git range-diff 6049be7371^! e04cdb34c4^!",
+        "requestedAt": "2026-12-15T04:53:19.338047+00:00"
+      }
     },
     {
       "id": "pr:18649",
