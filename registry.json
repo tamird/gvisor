@@ -8906,13 +8906,15 @@
         },
         "ownedRootDocker": {
           "sourceHead": "a7e278b805",
-          "disposition": "The native AMD64 Docker 28 / systemd cgroup-v2 Bazel root suite passed without the builder image. TestSystemdCgroupJoinTwice now restores its starting cgroup, which fixes the subsequent Docker posture failure. Both Docker posture cases and the two cgroup cases pass. The managed cgroupfs result still has two failures, and cgroup v1 needs a qualified worker.",
+          "disposition": "The native AMD64 Docker 28 / systemd cgroup-v2 Bazel root suite passed without the builder image. TestSystemdCgroupJoinTwice now restores its starting cgroup, which fixes the subsequent Docker posture failure. Both Docker posture cases and the two cgroup cases pass. The managed cgroupfs result still has two failures. Main Buildkite has separate cgroup-v1 unit, container/KVM and Docker integration jobs. Those three gates need an equivalent Bazel worker before retiring the existing queue.",
           "nextAction": "The reviewed standalone amendment 113ad59035 is on the fork. Run 49474860818 validates the final hierarchy-selection change. Keep the existing gate and find a cgroup-v1 worker.",
           "recheckCondition": "Terminal result of run 49474860818 or availability of a reusable worker with the missing cgroup support.",
           "evidence": [
             "https://github.com/tamird/gvisor/actions/runs/49473398997",
             "https://github.com/tamird/gvisor/commit/113ad59035",
             "https://github.com/tamird/gvisor/actions/runs/49474860818",
+            "https://github.com/gvisor/gvisor/blob/c23905f15/.buildkite/pipeline.yaml#L361",
+            "https://buildkite.com/gvisor/pipeline/builds/57258",
             "https://github.com/tamird/gvisor/actions/runs/49470664426",
             "https://github.com/tamird/gvisor/actions/runs/49471799054",
             "https://github.com/tamird/gvisor/actions/runs/49471707937",
