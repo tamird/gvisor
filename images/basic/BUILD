@@ -1,13 +1,7 @@
 load("@rules_img//img:image.bzl", "image_manifest")
 load("@rules_img//img:layer.bzl", "file_metadata", "image_layer")
-<<<<<<< HEAD
-load("//images:img.bzl", "image_outputs")
-load("//tools:arch.bzl", "arch_genrule")
-||||||| parent of cd4d9ab233 (Build C and C++ with the declared LLVM toolchains)
-load("//images:img.bzl", "image_outputs")
-=======
 load("//images:img.bzl", "image_outputs", "static_image_binary")
->>>>>>> cd4d9ab233 (Build C and C++ with the declared LLVM toolchains)
+load("//tools:arch.bzl", "arch_genrule")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -44,7 +38,6 @@ image_outputs(
     image_name = "basic/busybox",
 )
 
-<<<<<<< HEAD
 # The ACL commands resolve the test's named user and group through these files.
 image_layer(
     name = "libacl_accounts",
@@ -77,14 +70,11 @@ arch_genrule(
     template = "libacl_%s.tar",
 )
 
-||||||| parent of cd4d9ab233 (Build C and C++ with the declared LLVM toolchains)
-=======
 static_image_binary(
     name = "fsstress_static",
     binary = "@ltp//:fsstress",
 )
 
->>>>>>> cd4d9ab233 (Build C and C++ with the declared LLVM toolchains)
 image_layer(
     name = "fsstress_layer",
     srcs = {
