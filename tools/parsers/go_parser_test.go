@@ -23,9 +23,9 @@ import (
 
 func TestParseLine(t *testing.T) {
 	testCases := []struct {
+		want    *bigquery.Benchmark
 		name    string
 		data    string
-		want    *bigquery.Benchmark
 		wantErr bool
 	}{
 		{
