@@ -186,6 +186,41 @@
   ],
   "nodes": [
     {
+      "id": "branch:inotify-mask-create-libc",
+      "head": "d2d390048daa407b1c8b456fbf8582919552adf4",
+      "url": "https://github.com/tamird/gvisor/commit/d2d390048",
+      "title": "Define IN_MASK_CREATE for older libc headers",
+      "summary": "Restore C++ lint on master by defining the missing ABI value in the inotify tests.",
+      "updatedAt": "2026-12-15T12:05:32.619Z",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "proposal/inotify-mask-create-libc",
+      "group": "bazel",
+      "status": "Contributor review requested",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "d2d390048daa407b1c8b456fbf8582919552adf4",
+        "url": "https://github.com/tamird/gvisor/commit/d2d390048",
+        "title": "Define IN_MASK_CREATE for older libc headers",
+        "summary": "Restore C++ lint on master by defining the missing ABI value in the inotify tests.",
+        "requestedAt": "2026-12-15T12:05:32.619Z",
+        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+        "body": "AMD64 Bazel build, targeted clang-tidy and independent review passed. The full legacy-worker lint lane was not rerun."
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "d2d390048daa407b1c8b456fbf8582919552adf4",
+        "observedAt": "2026-12-15T12:05:32.619Z",
+        "disposition": "AMD64 Bazel build, targeted clang-tidy and independent review passed. The full legacy-worker lint lane was not rerun.",
+        "nextAction": "Open standalone PR after approval.",
+        "recheckCondition": "Contributor decision.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/361173e4-581f-4ab1-a33c-7927a3d179f9"
+        ]
+      }
+    },
+    {
       "id": "branch:bazel-rbe-diagnostics",
       "type": "branch",
       "repo": "tamird/gvisor",
@@ -74468,12 +74503,12 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/buildkite-native-packages",
-      "head": "81c40a1d00a13e8893f9991c8ee56883dc0485dd",
+      "head": "cf985b65d46481c0d19d73cee9f38fdbea8f52a5",
       "title": "Build pkg and runsc without the builder image",
-      "url": "https://github.com/tamird/gvisor/commit/81c40a1d0",
+      "url": "https://github.com/tamird/gvisor/commit/cf985b65d",
       "group": "bazel",
       "status": "Qualified on both architectures; LLVM prerequisite open",
-      "updatedAt": "2026-12-15T11:53:43.984Z",
+      "updatedAt": "2026-12-15T12:00:31.036Z",
       "summary": "Reuse the existing Buildkite job routes and target filters with the pinned native Bazelisk hook. Compile-only jobs avoid image startup and the unused output-path query.",
       "evidence": [
         {
@@ -74552,36 +74587,39 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "81c40a1d00a13e8893f9991c8ee56883dc0485dd",
-        "observedAt": "2026-12-15T11:53:43.984Z",
+        "sourceHead": "cf985b65d46481c0d19d73cee9f38fdbea8f52a5",
+        "observedAt": "2026-12-15T12:00:31.036Z",
         "disposition": "Each architecture built 1,497 pkg targets and 338 filtered runsc targets, with the expected ELF ISA. Pipeline schema and independent review passed. The ARM64 run used an AMD64 coordinator with ARM64-preferred remote execution. Qualification used the declared LLVM overlay and the musl mirror backport, which recovered upstream download timeouts. Both jobs forward whitespace-delimited agent flags.",
         "nextAction": "After contributor approval and #18648 landing, recheck the compiler inputs and open the compile-lane PR.",
         "recheckCondition": "Contributor decision or #18648 merges.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/ad239739-e202-44cd-a600-6206d0000695",
+          "https://app.buildbuddy.io/invocation/00dc9224-bcc3-461b-9bbb-2af091cbb6a0",
           "https://github.com/gvisor/gvisor/pull/18648",
           "https://github.com/gvisor/gvisor/pull/18676",
           "https://app.buildbuddy.io/invocation/c3b01322-a99d-4232-9c92-41293f371981",
           "https://app.buildbuddy.io/invocation/e65cae44-02cb-43c2-a720-24da56b0ccc6"
-        ]
+        ],
+        "singleInvocation": "Bazel 9.3.3 does not support --target_query. Two commands preserve the runsc-only tag filter without a generated shell inventory."
       },
       "refinement": {
         "before": {
-          "head": "d30816db365b44801393af8fe721795897ab5a65"
+          "head": "81c40a1d00a13e8893f9991c8ee56883dc0485dd"
         },
         "after": {
-          "head": "81c40a1d00a13e8893f9991c8ee56883dc0485dd"
+          "head": "cf985b65d46481c0d19d73cee9f38fdbea8f52a5"
         }
       },
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "81c40a1d00a13e8893f9991c8ee56883dc0485dd",
+        "head": "cf985b65d46481c0d19d73cee9f38fdbea8f52a5",
         "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
-        "url": "https://github.com/tamird/gvisor/commit/81c40a1d0",
+        "url": "https://github.com/tamird/gvisor/commit/cf985b65d",
         "title": "Build pkg and runsc without the builder image",
         "summary": "Reuse the existing Buildkite job routes and target filters with the pinned native Bazelisk hook. Compile-only jobs avoid image startup and the unused output-path query.",
-        "body": "Each architecture built 1,497 pkg targets and 338 filtered runsc targets, with the expected ELF ISA. Pipeline schema and independent review passed. The ARM64 run used an AMD64 coordinator with ARM64-preferred remote execution. Qualification used the declared LLVM overlay and the musl mirror backport, which recovered upstream download timeouts. Both jobs forward whitespace-delimited agent flags.",
-        "requestedAt": "2026-12-15T11:53:43.984Z"
+        "body": "Each architecture built 1,497 pkg targets and 338 filtered runsc targets, with the expected ELF ISA. Pipeline schema and independent review passed. The ARM64 run used an AMD64 coordinator with ARM64-preferred remote execution. Qualification used the declared LLVM overlay and the musl mirror backport, which recovered upstream download timeouts. Both jobs forward whitespace-delimited agent flags. Final flags use minimal downloads. A matched cached probe left runsc remote. Top-level downloads materialized 13,299,872 bytes without recompiling.",
+        "requestedAt": "2026-12-15T12:00:31.036Z"
       }
     },
     {
@@ -142671,16 +142709,16 @@
       "url": "https://github.com/google/gvisor/pull/18050",
       "ref": "review/actions-bazel-cache-go-worktree",
       "head": "9464e8027b35de110d3734d6127f954d1c60a30e",
-      "status": "Patch-equivalent rebase; fresh CI running",
-      "summary": "First Pass failed in the chained KVM checkpoint test on the old head. The same container suite passed on master. Range-diff verifies an unchanged cache patch.",
-      "updatedAt": "2026-12-15T11:40:12.860Z",
+      "status": "First Pass blocked by master C++ lint failure",
+      "summary": "Fresh First Pass failed only C++ lint on missing IN_MASK_CREATE, the same finding verified on both master architectures. The previous chained KVM checkpoint failure did not recur.",
+      "updatedAt": "2026-12-15T12:04:16.029Z",
       "followup": {
         "owner": "root",
         "sourceHead": "9464e8027b35de110d3734d6127f954d1c60a30e",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "First Pass failed in the chained KVM checkpoint test on the old head. The same container suite passed on master. Range-diff verifies an unchanged cache patch.",
-        "nextAction": "Follow fresh CI and the existing review requests.",
-        "recheckCondition": "CI outcome or reviewer feedback.",
+        "disposition": "Fresh First Pass failed only C++ lint on missing IN_MASK_CREATE, the same finding verified on both master architectures. The previous chained KVM checkpoint failure did not recur.",
+        "nextAction": "Follow the inotify portability fix, then refresh the cache PR checks after it lands.",
+        "recheckCondition": "The test build fix lands or review feedback arrives.",
         "curatedAt": "2026-12-05T15:57:31.289653+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
@@ -142799,6 +142837,8 @@
           "status": "Answered publicly in comment 7260997637; reply obligation retired."
         },
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/5893#01a2798f-69fc-48ff-885e-bd63c05fd657",
+          "https://github.com/tamird/gvisor/commit/d2d390048",
           "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7733608006",
           "https://buildkite.com/gvisor/pipeline/builds/57261#01a27906-ea92-4842-a5df-d1ff1edc8a78",
           "https://github.com/google/gvisor/pull/18050#issuecomment-7246125520",
@@ -142841,7 +142881,7 @@
           "nextAction": "Follow substantive native review and actual CI/admission changes. The cross-PR cache question is answered; no duplicate reply, source amendment or cache-write expansion is needed.",
           "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f"
         },
-        "observedAt": "2026-12-15T11:40:12.860Z",
+        "observedAt": "2026-12-15T12:04:16.029Z",
         "actionableComment": {
           "kind": "comment",
           "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
