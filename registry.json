@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:49:40.164377+00:00",
+    "updatedAt": "2026-12-15T23:52:08.277913+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -91828,11 +91828,11 @@
       "group": "bazel",
       "repo": "google/gvisor",
       "ref": "review/syscall-test-native-setup",
-      "head": "5734a9e0fece38bcc47c9fd41257c1d592a68b24",
+      "head": "d3001ecb82071e86ed7fc3bf029c101f389b313e",
       "url": "https://github.com/google/gvisor/pull/17049",
       "title": "Start syscall tests without Bash",
-      "status": "Launcher cleanup ready for review",
-      "updatedAt": "2026-12-15T23:37:40.450228+00:00",
+      "status": "Launcher cleanup published; land before #18680",
+      "updatedAt": "2026-12-15T23:52:08.277913+00:00",
       "summary": "Published the syscall runner argument diagnostic and replied to the reviewer.",
       "evidence": [
         {
@@ -91903,30 +91903,34 @@
           "outcome": "published",
           "at": "2026-12-15T10:56:39.086Z",
           "note": "Verified public head 5734a9e0f on #17049."
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "6fad8811df3d3769c5cc4e39b320c5824fd7cbd4",
+          "baseHead": "5734a9e0fece38bcc47c9fd41257c1d592a68b24",
+          "url": "https://github.com/tamird/gvisor/commit/6fad8811d",
+          "title": "Amend #17049 to remove unused launcher interfaces",
+          "summary": "Remove the unused data and runner parameters and standalone atime mode.",
+          "body": "Native uname, stat_times and symlink passed with the cleanup delta on the existing LLVM overlay. The syscall-test path still prepares host atime. Independent review found no blockers.",
+          "outcome": "posted",
+          "at": "2026-12-15T23:52:08.277913+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/17049#issuecomment-7753811627"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "5734a9e0fece38bcc47c9fd41257c1d592a68b24",
+        "sourceHead": "d3001ecb82071e86ed7fc3bf029c101f389b313e",
         "observedAt": "2026-12-15T10:56:39.086Z",
-        "disposition": "Native uname, stat_times and symlink ran and passed with the cleanup delta on the existing LLVM overlay. Independent review verified the retained atime path and the removed callers.",
-        "nextAction": "Review 6fad8811df for publication.",
-        "recheckCondition": "Tamir’s review.",
+        "disposition": "Published the approved launcher cleanup after restoring the ten preexisting keyword-argument comma styles. The three native tests passed before the punctuation-only correction.",
+        "nextAction": "Follow Ryan’s re-review and exact-head CI. Then adapt #18680 after this lands.",
+        "recheckCondition": "New review, terminal required check or merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17049#discussion_r4938444231",
           "https://github.com/gvisor/gvisor/pull/17049#discussion_r4938444241",
           "https://app.buildbuddy.io/invocation/434d8f72-0b90-457d-a774-dcf108657aa3"
-        ]
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "6fad8811df3d3769c5cc4e39b320c5824fd7cbd4",
-        "baseHead": "5734a9e0fece38bcc47c9fd41257c1d592a68b24",
-        "url": "https://github.com/tamird/gvisor/commit/6fad8811d",
-        "title": "Amend #17049 to remove unused launcher interfaces",
-        "summary": "Remove the unused data and runner parameters and standalone atime mode.",
-        "body": "Native uname, stat_times and symlink passed with the cleanup delta on the existing LLVM overlay. The syscall-test path still prepares host atime. Independent review found no blockers."
+        ],
+        "publicationNotice": "https://github.com/gvisor/gvisor/pull/17049#issuecomment-7753811627"
       }
     },
     {
@@ -153891,19 +153895,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18648,
-      "head": "99cf9b971b93254a656f8f331a5276f7554bde1b",
+      "head": "884667b42c7e820a0121de05486ea9c02cf00a9a",
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Dependency-policy amendment ready for review",
-      "updatedAt": "2026-12-15T23:41:29.965681+00:00",
+      "status": "Dependency-policy amendment published",
+      "updatedAt": "2026-12-15T23:52:08.277913+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "99cf9b971b93254a656f8f331a5276f7554bde1b",
+        "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
         "observedAt": "2026-12-15T23:02:30.626600+00:00",
         "disposition": "Both policy tests passed on the amendment, and an injected sandbox edge failed with the expected diagnostic. The public description matches the current head. The AMD64 LLVM overlay built all 7,416 wildcard and explicit coverage targets after excluding network plugins. The separate AMD64 TLDK plugin build passed on pinned Ubuntu OCI workers after the default image failed to provide GLIBC_2.27 for declared GNU Make. Both are build-only results. ARM64 is running separately.",
-        "nextAction": "Review 884667b42c for publication.",
-        "recheckCondition": "Tamir’s review.",
+        "nextAction": "Follow Ryan’s re-review and exact-head CI.",
+        "recheckCondition": "New review or terminal required check.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648#discussion_r4938453683",
           "https://app.buildbuddy.io/invocation/c34165ba-e034-4c26-9990-29e366a39caf",
@@ -153935,7 +153939,8 @@
             "https://buildkite.com/gvisor/first-pass/builds/6064#01a27bba-9db4-423a-86d3-969cbc2e1670",
             "https://buildkite.com/gvisor/first-pass/builds/6064#01a27bba-9db4-4897-a8f7-2a4800494b0c"
           ]
-        }
+        },
+        "publicationNotice": "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7753811625"
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
       "settledReviews": [
@@ -154022,18 +154027,21 @@
           "outcome": "posted",
           "at": "2026-12-15T22:02:29.031542+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18648#discussion_r4937504224"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "884667b42c7e820a0121de05486ea9c02cf00a9a",
+          "baseHead": "99cf9b971b93254a656f8f331a5276f7554bde1b",
+          "url": "https://github.com/tamird/gvisor/commit/884667b42",
+          "title": "Amend #18648 to check direct dependencies of static binaries",
+          "summary": "Carry direct edges through go_cross_binary.",
+          "body": "Both existing policy tests passed. The forbidden sandbox edge was rejected under gvisor_sentry-race. Independent review found no blockers.",
+          "outcome": "posted",
+          "at": "2026-12-15T23:52:08.277913+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18648#issuecomment-7753811625"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "884667b42c7e820a0121de05486ea9c02cf00a9a",
-        "baseHead": "99cf9b971b93254a656f8f331a5276f7554bde1b",
-        "url": "https://github.com/tamird/gvisor/commit/884667b42",
-        "title": "Amend #18648 to check direct dependencies of static binaries",
-        "summary": "Carry direct edges through go_cross_binary.",
-        "body": "Both existing policy tests passed. The forbidden sandbox edge was rejected under gvisor_sentry-race. Independent review found no blockers."
-      }
+      ]
     },
     {
       "id": "pr:18649",
