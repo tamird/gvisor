@@ -5935,9 +5935,9 @@
         "owner": "root",
         "sourceHead": "0cba97076a190364b6d941135b167263f01f74ba",
         "providerHead": "04df6c244952232769db6b4123555354f9873e9b",
-        "observedAt": "2026-11-20T16:20:16.754185+00:00",
-        "disposition": "Native GitHub reports 0cba97076 OPEN/MERGEABLE/APPROVED; the tracker’s stricter effective review remains REVIEW_REQUIRED. Carzh owns re-import coordination and explicitly requests no author code action. Imports #17222 and #17590 are closed, neither merged. The earlier removal request is implemented/resolved. Historical First Pass 1863 compiler/build deadlines do not establish a Python-release source failure.",
-        "nextAction": "Await Carzh’s new import head and inspect its exact-head CI. Do not rerun or alter source solely for historical 1863. If the same cap recurs, the CI owner needs per-action BEP plus memory/cache telemetry.",
+        "observedAt": "2026-12-15T00:44:12.541661+00:00",
+        "disposition": "First Pass 1863 timed out in Nogo, cgroup-v2 unit tests, and the AMD64 build. None identified a failing Python release target. Carzh owns re-import and requested no author changes.",
+        "nextAction": "Follow Carzh’s existing import handoff.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16766#issuecomment-6840823106",
           "https://github.com/google/gvisor/pull/16766",
@@ -5945,9 +5945,10 @@
           "https://github.com/google/gvisor/pull/16766#discussion_r4470803575",
           "https://github.com/google/gvisor/pull/17222",
           "https://github.com/google/gvisor/pull/16766#issuecomment-6807082318",
-          "https://github.com/gvisor/gvisor/pull/17590"
+          "https://github.com/gvisor/gvisor/pull/17590",
+          "https://buildkite.com/gvisor/first-pass/builds/1863"
         ],
-        "recheckCondition": "A new Carzh re-import head or exact-head recurrence with attributable compiler/cache/memory evidence.",
+        "recheckCondition": "Import reopens or a new exact-head failure identifies a Python release problem.",
         "curatedAt": "2026-11-26T05:18:26.909421+00:00",
         "priorImportNextAction": "Await the re-import and internal approval. DCO import coordination: Root coordinates #17590 at 7d4bf516f07f. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
         "closedExportReconciliation": {
@@ -80892,9 +80893,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "00a9ebfda0bb97d3f39ac4d7c3e32e347f67e313",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Exact #16803 00a9ebfda0 retains approval/fvoznika request and passed Do/DCO, but First Pass 4052 is terminal FAILURE. Three cgroup-v2 failed records include systrap checkpoint exit 128, shard 8 TestMultiContainerGoferKilled and KVM checkpoint exit 128/unreachable. Cause/source attribution remains unestablished; no new source fix or rerun inferred.",
-        "nextAction": "Root follows the existing checkpoint/test-failure investigation or substantive new source/review evidence on exact 00a. Preserve approval/request and source scopes; no manual rerun, source-cause inference or duplicate outreach.",
+        "observedAt": "2026-12-15T00:44:12.541661+00:00",
+        "disposition": "GitHub confirmed a conflict in the race smoke-test PR. Fork 908d21fa8 applies the unchanged patch intent without restoring master’s deleted plugin flag. Current-base smoke is exercising the real Make caller on a hosted Linux driver with the LLVM and RBE overlay.",
+        "nextAction": "Root publishes the equivalent rebase after the smoke passes, then verifies new upstream checks.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16803",
           "https://github.com/tamird/gvisor/commit/c58f36d4e",
@@ -80933,10 +80934,12 @@
           "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995b-40dd-920a-5dc8a04aa6d0",
           "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995b-4ee0-8ef6-0456bbf123eb",
           "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995b-449f-8cdf-a318c830eff7",
-          "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995c-4948-8238-c9039b9a7f0e"
+          "https://buildkite.com/gvisor/first-pass/builds/1494#01a1ead4-995c-4948-8238-c9039b9a7f0e",
+          "https://github.com/tamird/gvisor/commit/908d21fa8",
+          "https://app.buildbuddy.io/invocation/739d2d42-b842-43db-b4b4-3b03348125eb"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Substantive failure/provider/source evidence or actual new review/check event.",
+        "recheckCondition": "Terminal race smoke result or new source change.",
         "historicalRecoveryDispositions": [
           {
             "head": "d6deb3c8b96837af609b38a557590162bbbd979e",
@@ -128088,9 +128091,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "f4395a599bfba392f7b72616dc858175d4bc7a20",
-        "observedAt": "2026-12-09T11:09:08.005Z",
-        "disposition": "The public PR remains conflicted at 7e805e9c40. A one-commit rebase is fork-published at f4395a599b; it moves the newly landed Hey Gazelle override into the same root-only extension as the existing overrides. Downstream seqnum, root Hey, and coverage SDK builds passed; final Buildifier passed. The old First Pass failed because NoGo timed out. The substantive Hey integration awaits Tamir’s review before a public amendment.",
-        "nextAction": "Follow exact-head CI and human review; address new findings.",
+        "observedAt": "2026-12-15T00:44:12.541661+00:00",
+        "disposition": "First Pass 4707 failed at Pipeline upload. The provider exposes no log for the upload, so source attribution is unresolved. GitHub currently reports mergeable.",
+        "nextAction": "Root checks for a new pipeline upload or evidence from the CI owner. Continue the existing reviewer request.",
         "evidence": [
           "https://github.com/google/gvisor/actions/runs/43255602501/job/131312847172",
           "https://github.com/google/gvisor/actions/runs/43464921297/job/132021376018",
@@ -128106,10 +128109,12 @@
           "https://app.buildbuddy.io/invocation/f944b70d-756e-4b50-b2d8-bdaa3cb858e8",
           "https://app.buildbuddy.io/invocation/654bf340-0b30-4f4c-b7fc-67094369a7dc",
           "https://app.buildbuddy.io/invocation/86e832ad-4650-4657-b0d6-38f0d041e336",
-          "https://github.com/gvisor/gvisor/pull/17555#issuecomment-7529945757"
+          "https://github.com/gvisor/gvisor/pull/17555#issuecomment-7529945757",
+          "https://buildkite.com/gvisor/first-pass/builds/4707",
+          "https://buildkite.com/gvisor/first-pass/builds/4707#01a25a7c-0df2-42a5-afed-67b055ef3f96"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New CI result, review, or mergeability change.",
+        "recheckCondition": "New upload results, available upload log or source changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
