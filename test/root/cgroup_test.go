@@ -867,9 +867,10 @@ func TestSystemdCgroupJoinTwice(t *testing.T) {
 	if err != nil {
 		t.Fatalf("cgroup.NewFromPath: %v", err)
 	}
-	// On cgroup v2, Join returns scope cleanup rather than the move back.
+	// On cgroup v2, the systemd Join callback cleans up the scope.
 	// Restore the test process before Docker removes the scope it joined.
-	if cgroup.IsOnlyV2() {
+	unified := cgroup.IsOnlyV2()
+	if unified {
 		original, err := pidCgroupPath(os.Getpid(), "" /* controller */)
 		if err != nil {
 			t.Fatalf("Finding the test process cgroup: %v", err)
@@ -885,7 +886,7 @@ func TestSystemdCgroupJoinTwice(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Join(): got error rejoining cgroup: %v", err)
 	}
-	if !cgroup.IsOnlyV2() {
+	if !unified {
 		defer restore()
 	}
 }
