@@ -912,21 +912,29 @@ website-deploy: website-push ## Deploy a new version of the website.
 ##
 ## Webhook helpers.
 ##
-##   The webhook is built locally.
-##     WEBHOOK_IMAGE - The name of the container image.
+##   Use a fresh tag for each deployment. Push it before generating the manifest:
+##     image=gcr.io/gvisor-presubmit/webhook:v1
+##     make webhook-push WEBHOOK_IMAGE="$image" &&
+##       make webhook-update WEBHOOK_IMAGE="$image"
 ##
 WEBHOOK_IMAGE := gcr.io/gvisor-presubmit/webhook
 
-webhook-build: ## Build the webhookimage locally.
-	@$(call run,//webhook:image,$(WEBHOOK_IMAGE))
+webhook-build: ## Build the webhook image locally.
+	@$(call build_paths,--//webhook:image_name=$(WEBHOOK_IMAGE) //webhook:image_archive,docker load --input "$$0")
 .PHONY: webhook-build
 
 webhook-push: webhook-build ## Push a new image.
 	@docker push $(WEBHOOK_IMAGE)
-.PHONY: website-push
+.PHONY: webhook-push
 
+# Kubernetes rolls out the new image when the pod template changes.
 webhook-update: test/kubernetes/gvisor-injection-admission-webhook.yaml.in
-	@WEBHOOK=$(WEBHOOK_IMAGE):$$($(call run,//webhook:image,$(WEBHOOK_IMAGE)) | cut -d':' -f2) && \
+	@WEBHOOK="$(WEBHOOK_IMAGE)"; \
+	case "$${WEBHOOK##*/}" in \
+	  *:|*:latest|*@*) echo 'Set WEBHOOK_IMAGE to an image with a unique version tag.' >&2; exit 1 ;; \
+	  *:*) ;; \
+	  *) echo 'Set WEBHOOK_IMAGE to an image with a unique version tag.' >&2; exit 1 ;; \
+	esac; \
 	INIT=$(call remote_image,certs):$(call tag,certs) && \
 	cat $< | sed -e "s|%WEBHOOK%|$${WEBHOOK}|g" | sed -e "s|%INIT%|$${INIT}|g" > test/kubernetes/gvisor-injection-admission-webhook.yaml
 .PHONY: webhook-update
