@@ -82586,13 +82586,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/native-buildkite-unit",
-      "head": "599ae3fcdd9b3e84c37354609cc7f8fbc6f62d41",
+      "head": "5612368efd74420ec03ae912a243104030330b91",
       "title": "Run Buildkite unit tests without the Docker builder",
-      "url": "https://github.com/tamird/gvisor/commit/599ae3fcdd9b3e84c37354609cc7f8fbc6f62d41",
+      "url": "https://github.com/tamird/gvisor/commit/5612368efd74420ec03ae912a243104030330b91",
       "group": "analysis",
       "status": "Native unit qualification",
-      "updatedAt": "2026-12-15T02:00:31.796258+00:00",
-      "summary": "The new fork candidate runs four Buildkite unit jobs directly with Bazel. It preserves the unit-test profile, lockdep, cache arguments and event logging. AMD64 lockdep analysis selected 379 tests using the verified musl mirror; execution remains open.",
+      "updatedAt": "2026-12-15T02:02:30.811081+00:00",
+      "summary": "Fork 5612368efd runs the four unit jobs directly with Bazel and retains worker cgroup mode in the shared test cache key.",
       "evidence": [
         {
           "label": "Native Make proposal: the existing four jobs and their cache/cgroup options",
@@ -82713,16 +82713,17 @@
       ],
       "inactive": true,
       "followup": {
-        "sourceHead": "599ae3fcdd9b3e84c37354609cc7f8fbc6f62d41",
-        "observedAt": "2026-12-15T02:00:31.796258+00:00",
+        "sourceHead": "5612368efd74420ec03ae912a243104030330b91",
+        "observedAt": "2026-12-15T02:02:30.811081+00:00",
         "owner": "root",
-        "disposition": "The new fork candidate runs four Buildkite unit jobs directly with Bazel. It preserves the unit-test profile, lockdep, cache arguments and event logging. AMD64 lockdep analysis selected 379 tests using the verified musl mirror; execution remains open.",
-        "nextAction": "Root compares native execution on the existing AMD64 and ARM64 profiles, then checks landed prerequisites before review.",
-        "recheckCondition": "Native runtime results or prerequisite landing.",
+        "disposition": "Fork 5612368efd runs the four unit jobs directly with Bazel and retains worker cgroup mode in the shared test cache key.",
+        "nextAction": "Root qualifies the corrected direct commands. The earlier runs omitted the cgroup cache input and were stopped.",
+        "recheckCondition": "Corrected execution results or LLVM landing.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/599ae3fcdd9b3e84c37354609cc7f8fbc6f62d41",
-          "https://app.buildbuddy.io/invocation/6f21c8f7-76c1-4d1b-9254-76a6044f98aa",
-          "https://github.com/hermeticbuild/hermetic-llvm/pull/1036"
+          "https://github.com/tamird/gvisor/commit/5612368efd74420ec03ae912a243104030330b91",
+          "https://github.com/gvisor/gvisor/pull/18659#pullrequestreview-6342953524",
+          "https://app.buildbuddy.io/invocation/042647d4-a4fd-4784-95d7-f3079d643495",
+          "https://app.buildbuddy.io/invocation/2cc31ef9-82b4-431e-bfce-5c1f5125f223"
         ]
       }
     },
@@ -153187,24 +153188,25 @@
       "url": "https://github.com/google/gvisor/pull/18659",
       "head": "b79fa51968f10669a864f053930e212b507e54f4",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-15T01:53:12.955347+00:00",
+      "status": "closed",
+      "updatedAt": "2026-12-15T02:02:30.811081+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b79fa51968f10669a864f053930e212b507e54f4",
-        "observedAt": "2026-12-15T01:53:12.955347+00:00",
-        "disposition": "First Pass 5775 passed. Fabian and Ryan have outstanding native review requests.",
-        "nextAction": "Follow native review.",
-        "recheckCondition": "Substantive feedback or a maintainer approval.",
+        "observedAt": "2026-12-15T02:02:30.811081+00:00",
+        "disposition": "Ryan closed the removal because CGROUPV2 keeps shared-cache test results distinct by host cgroup mode. Tests can observe the mode through sysfs independently of the variable.",
+        "nextAction": "Preserve the cache input in native unit-test migration.",
+        "recheckCondition": "A replacement cache input is available.",
         "nativeReviewRequests": [
           "fvoznika",
           "relkochta"
         ],
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/5775"
-        ]
+          "https://github.com/gvisor/gvisor/pull/18659#pullrequestreview-6342953524"
+        ],
+        "stage": "closed"
       },
-      "summary": "First Pass 5775 passed. Fabian and Ryan have outstanding native review requests."
+      "summary": "Ryan closed the removal because CGROUPV2 keeps shared-cache test results distinct by host cgroup mode. Tests can observe the mode through sysfs independently of the variable."
     },
     {
       "id": "branch:bazel-runsc-do-smoke",
@@ -153328,12 +153330,6 @@
     }
   ],
   "edges": [
-    {
-      "from": "branch:buildkite-native-unit-tests",
-      "to": "pr:18659",
-      "type": "depends_on",
-      "reason": "The native command omits the unused CGROUPV2 input."
-    },
     {
       "from": "branch:buildkite-native-unit-tests",
       "to": "pr:18648",
