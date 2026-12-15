@@ -82716,12 +82716,14 @@
       "inactive": true,
       "followup": {
         "sourceHead": "5612368efd74420ec03ae912a243104030330b91",
-        "observedAt": "2026-12-15T02:14:26.975754+00:00",
+        "observedAt": "2026-12-15T02:22:51.895283+00:00",
         "owner": "root",
-        "disposition": "Fork 5612368efd runs the four unit jobs directly with Bazel and retains worker cgroup mode in the shared test cache key. In a same-worker true → false → true probe, Bazel executed the test for each value and reused the original true result on return. ARM64 RBE ran all 379 tests: 373 passed and six failed. The failures require network namespaces, writable cgroups, or declared NVIDIA test inputs. The managed Linux ARM64 workflow pool has no executor for the native Buildkite-equivalent run.",
-        "nextAction": "Root collects the live AMD64 lockdep terminal result, then checks the established worker capability and offline NVIDIA changes against the six ARM64 failures.",
-        "recheckCondition": "AMD64 reaches terminal status or an ARM64 worker prerequisite changes.",
+        "disposition": "Native AMD64 ran all 379 unit targets: 377 passed, with runsc/gofer/net and runsc/sandbox failing. ARM64 capability and offline NVIDIA overlay recovered five of six failures. The remaining sandbox failure reports unexpected default routes in three fixtures.",
+        "nextAction": "Check whether the existing route-fixture repair reaches the same Firecracker runner and investigate the AMD64 netgofer and FD-parking diagnostics before proposing publication.",
+        "recheckCondition": "A verified worker configuration or source change addresses the exact failures.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/4783150a-276a-4fd1-8034-1140300fce8c",
+          "https://app.buildbuddy.io/invocation/8c3ef02f-846a-40d1-a42d-d876f3c1b553",
           "https://github.com/tamird/gvisor/commit/5612368efd74420ec03ae912a243104030330b91",
           "https://github.com/gvisor/gvisor/pull/18659#pullrequestreview-6342953524",
           "https://app.buildbuddy.io/invocation/042647d4-a4fd-4784-95d7-f3079d643495",
@@ -153174,15 +153176,17 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e1da5c07098d526fd4456a47df72ccafbff440ac",
-        "observedAt": "2026-12-15T02:21:20.128002+00:00",
-        "disposition": "Ryan found that the VS Code Bazel extension also uses the Buildifier binary in the image.",
-        "nextAction": "Configure the extension to invoke the Bazel-built tool and exercise actual BUILD formatting in the devcontainer.",
-        "recheckCondition": "Formatting evidence for the revised integration.",
+        "observedAt": "2026-12-15T02:22:51.895283+00:00",
+        "disposition": "Fork amendment e33b4721c7 configures VS Code to run the pinned Buildifier via Bazel. Released extension v0.15.2 supports this invocation, and its command formatted BUILD input on macOS.",
+        "nextAction": "Exercise Format Document inside the Linux devcontainer before source review. Docker is unavailable on the local host.",
+        "recheckCondition": "Linux devcontainer validation completes.",
         "nativeReviewRequests": [
           "manninglucas",
           "relkochta"
         ],
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/e33b4721c7",
+          "https://github.com/bazel-contrib/vscode-bazel/blob/v0.15.2/src/buildifier/buildifier.ts#L150",
           "https://github.com/gvisor/gvisor/pull/18658#discussion_r4923186577",
           "https://buildkite.com/gvisor/first-pass/builds/5776"
         ]
