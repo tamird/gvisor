@@ -196,17 +196,28 @@
       "url": "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-15T01:22:42.339828+00:00",
-      "summary": "Published gRPC 1.86.1 metadata and addressed both review findings. The presubmit matrix now uses Debian 13 and covers Bazel 8 and 9. Release has no uploaded source archive; prior gRPC entries use the tag archive.",
+      "updatedAt": "2026-12-15T01:24:54.782560+00:00",
+      "summary": "Both review findings are resolved. BCR presubmit 47775 failed before tests because gRPC 1.86.1 supplies a tag archive and no uploaded release archive; the archive hash and presubmit matrix passed validation.",
       "followup": {
         "owner": "root",
         "sourceHead": "b7488565ef5b7658dfbc81bafe75c06bbeba178b",
-        "observedAt": "2026-12-15T01:22:42.339828+00:00",
-        "nextAction": "Follow BCR presubmit and maintainer review. Native bot notified the module maintainers.",
-        "recheckCondition": "Native review, terminal checks, or public registry version becomes available.",
+        "observedAt": "2026-12-15T01:24:54.782560+00:00",
+        "nextAction": "Root awaits exact authorization for the documented unstable_url exception comment.",
+        "recheckCondition": "Authorization, a release archive from upstream, or a maintainer-provided exception.",
         "evidence": [
-          "https://github.com/bazelbuild/bazel-central-registry/pull/12380#pullrequestreview-6342677997"
-        ]
+          "https://github.com/bazelbuild/bazel-central-registry/pull/12380#pullrequestreview-6342677997",
+          "https://buildkite.com/bazel/bcr-presubmit/builds/47775#01a2774a-4821-49c7-8438-db07832fb6f3"
+        ],
+        "disposition": "Both review findings are resolved. BCR presubmit 47775 failed before tests because gRPC 1.86.1 supplies a tag archive and no uploaded release archive; the archive hash and presubmit matrix passed validation."
+      },
+      "contributorReview": {
+        "kind": "reply",
+        "status": "pending",
+        "head": "b7488565ef5b7658dfbc81bafe75c06bbeba178b",
+        "url": "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
+        "title": "Allow the documented BCR archive URL exception for gRPC 1.86.1",
+        "summary": "BCR presubmit is blocked on the tag-archive URL. The release has no uploaded source archive, and the checksum passed. BCR used this exact exception on gRPC 1.86.0.",
+        "body": "@bazel-io skip_check unstable_url"
       }
     },
     {
