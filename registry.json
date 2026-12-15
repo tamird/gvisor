@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:58:12.130881+00:00",
+    "updatedAt": "2026-12-15T23:59:49.064211+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154953,27 +154953,28 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "qualification/build-everything-without-builder-image",
-      "head": "d1d2fd76f258ab7831c5cdf54652403537b485a7",
-      "url": "https://github.com/tamird/gvisor/commit/d1d2fd76f",
+      "head": "1e458f58772fde195fd2d76a482031cc24592c51",
+      "url": "https://github.com/tamird/gvisor/commit/1e458f587",
       "group": "bazel",
       "title": "Run the continuous full build without the builder image",
-      "status": "AMD64 target set passed; CI caller under review",
+      "status": "Caller reviewed; needs native coverage, LLVM, and NoGo inputs",
       "summary": "Fold the manual AMD64 coverage targets into the continuous full build with one native Bazel invocation.",
       "followup": {
         "owner": "root",
-        "sourceHead": "d1d2fd76f258ab7831c5cdf54652403537b485a7",
+        "sourceHead": "1e458f58772fde195fd2d76a482031cc24592c51",
         "observedAt": "2026-12-15T23:49:39.605Z",
-        "disposition": "The AMD64 wildcard plus four manual targets passed. All four coverage binaries also passed in the ARM64 wildcard build, but ARM64 RSEQ got an x86 assembler on the AMD64 driver. Existing #16597 is under focused qualification with related non-RSEQ failures. The continuous Buildkite caller proposal is AMD64.",
-        "nextAction": "Review the caller and advance once #18648 and #16507 land.",
-        "recheckCondition": "Caller review, prerequisite landing, or ARM64 build result.",
+        "disposition": "Independent review verified job selection, native Bazel setup, and presubmit coverage parity. The passing 7,416-target AMD64 build also carried the legacy NoGo SDK objdump patch, since the wildcard selects NoGo. Public Buildkite’s 55-minute budget is unverified.",
+        "nextAction": "Verify the full target set on the intended landing stack once #18648, #16507, and the legacy SDK objdump dependency are available. Then queue approval.",
+        "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/bd2b7f27-b2a1-49b7-942d-3bb960dfe277",
           "https://app.buildbuddy.io/invocation/23bf537e-0d8d-448e-a7af-0a418d7b4524",
           "https://github.com/gvisor/gvisor/pull/18648",
-          "https://github.com/gvisor/gvisor/pull/16507"
+          "https://github.com/gvisor/gvisor/pull/16507",
+          "https://github.com/tamird/gvisor/commit/16bc04058",
+          "https://github.com/gvisor/gvisor/commit/1d7583fc6"
         ]
       },
-      "updatedAt": "2026-12-15T23:58:12.130881+00:00"
+      "updatedAt": "2026-12-15T23:59:49.064211+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
