@@ -80896,9 +80896,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "908d21fa88b07543576319932c213edd4cc33910",
-        "observedAt": "2026-12-15T01:00:59.987237+00:00",
+        "observedAt": "2026-12-15T01:05:24.820424+00:00",
         "disposition": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
-        "nextAction": "Root checks required CI on 908d21fa88 when it completes.",
+        "nextAction": "Root checks required CI on 908d21fa88 when it completes. Lucas and Fabian have native review requests.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16803#issuecomment-7719385754",
           "https://app.buildbuddy.io/invocation/9f9ecee4-3711-4917-9a17-776a8b9a1ce6",
@@ -116288,10 +116288,10 @@
       "title": "Select the unit tests with a Bazel configuration",
       "url": "https://github.com/google/gvisor/pull/17281",
       "group": "bazel",
-      "status": "open",
+      "status": "merged",
       "head": "f8678a79fe8b009165f4aa61c9b286ea42ba847b",
-      "updatedAt": "2026-12-08T05:36:19.472Z",
-      "summary": "First Pass and the full pipeline pass. GitHub shows two approvals, but the project gate counts one qualifying approval and requires two. Etienne’s new request is verified.",
+      "updatedAt": "2026-12-15T01:05:24.820424+00:00",
+      "summary": "The public CI unit-test lane now selects tests with a Bazel configuration.",
       "evidence": [
         {
           "label": "Signed single-commit amendment 7622671f0",
@@ -116350,28 +116350,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "f8678a79fe8b009165f4aa61c9b286ea42ba847b",
-        "observedAt": "2026-12-08T05:36:19.472Z",
-        "disposition": "First Pass and the full pipeline pass. GitHub shows two approvals, but the project gate counts one qualifying approval and requires two. Etienne’s new request is verified.",
-        "nextAction": "Follow the maintainer gate and release-pipeline review.",
+        "observedAt": "2026-12-15T01:05:24.820424+00:00",
+        "disposition": "The public CI unit-test lane now selects tests with a Bazel configuration.",
+        "nextAction": "No remaining source or CI action.",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/42809893341/artifacts/13760489108",
-          "https://github.com/google/gvisor/pull/17281",
-          "https://github.com/gvisor/gvisor/pull/17281",
-          "https://github.com/tamird/gvisor/commit/7622671f00d19417484fc6538c7a825b48dc496f",
-          "https://github.com/tamird/gvisor/commit/7758ec2f0c7370473b1fc8e6453dc6c4779a6bb9",
-          "https://buildkite.com/gvisor/first-pass/builds/1574",
-          "https://buildkite.com/gvisor/first-pass/builds/1574#01a1eae0-9442-4441-8e6e-ee485f76fe39",
-          "https://github.com/gvisor/gvisor/pull/17281#issuecomment-7046533307",
-          "https://buildkite.com/gvisor/first-pass/builds/2118#01a1fa0f-39d3-427a-8ca8-d3e98564016c",
-          "https://buildkite.com/gvisor/first-pass/builds/2118",
-          "https://buildkite.com/gvisor/first-pass/builds/3448",
-          "https://buildkite.com/gvisor/pipeline/builds/56209",
-          "https://github.com/tamird/gvisor/commit/f8678a79fe8b009165f4aa61c9b286ea42ba847b",
-          "https://buildkite.com/gvisor/first-pass/builds/3776",
-          "https://buildkite.com/gvisor/pipeline/builds/56355"
+          "https://github.com/gvisor/gvisor/commit/79731bdde"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New native maintainer review, CI or import state.",
+        "recheckCondition": "A concrete regression in the landed CI lane.",
         "curatedAt": "2026-12-03T15:46:03.204916+00:00",
         "attentionDispositions": [
           {
@@ -116396,7 +116382,8 @@
             }
           }
         ],
-        "candidateHead": "f8678a79fe8b009165f4aa61c9b286ea42ba847b"
+        "candidateHead": "f8678a79fe8b009165f4aa61c9b286ea42ba847b",
+        "stage": "merged"
       },
       "number": 17281,
       "refinement": {
@@ -150334,9 +150321,9 @@
       "title": "Build only the archive installed by source CI",
       "url": "https://github.com/google/gvisor/pull/18188",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-08T19:26:56.024310+00:00",
-      "summary": "Ryan and Zach approved. Applicable checks passed.",
+      "status": "merged",
+      "updatedAt": "2026-12-15T01:05:24.820424+00:00",
+      "summary": "Source CI now builds only the archive it installs.",
       "evidence": [
         {
           "label": "Verified native archive-only PR",
@@ -150367,14 +150354,14 @@
         },
         "qualificationRun": 47223386899,
         "qualificationScope": "Clean AMD64 actual Docker Make copy/canonical hook extraction and installed runtime identity; no ARM, statistical wall-time or quota-savings claim.",
-        "nextAction": "Follow native landing; source delivery is complete.",
-        "recheckCondition": "Native review, required check, import or landing changes.",
-        "observedAt": "2026-12-08T19:26:56.024310+00:00",
-        "disposition": "Ryan and Zach approved. Applicable checks passed.",
+        "nextAction": "No remaining source or CI action.",
+        "recheckCondition": "A concrete regression in the landed CI lane.",
+        "observedAt": "2026-12-15T01:05:24.820424+00:00",
+        "disposition": "Source CI now builds only the archive it installs.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18188",
-          "https://github.com/gvisor/gvisor/commit/a504c5e42b"
-        ]
+          "https://github.com/gvisor/gvisor/commit/7e9f3f1ac"
+        ],
+        "stage": "merged"
       },
       "ref": "ci/source-runtime-bzip2-only-20261203"
     },
