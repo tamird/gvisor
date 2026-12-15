@@ -186,6 +186,44 @@
   ],
   "nodes": [
     {
+      "id": "branch:llvm-musl-archive-mirrors",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/llvm-musl-archive-mirrors",
+      "head": "7442ce55a54db531491648c3270aef22e7d14e93",
+      "title": "Backport the hermetic LLVM musl archive mirrors",
+      "url": "https://github.com/tamird/gvisor/commit/7442ce55a54db531491648c3270aef22e7d14e93",
+      "group": "bazel",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-15T04:22:03.203061+00:00",
+      "summary": "The musl source host timed out during a cold ARM64 race build. Carry the merged LLVM mirror fix while gVisor pins 0.8.27.",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "7442ce55a54db531491648c3270aef22e7d14e93",
+        "baseHead": "c23905f1536b8b0787edecad6f7a60d2b0d5ee00",
+        "url": "https://github.com/tamird/gvisor/commit/7442ce55a54db531491648c3270aef22e7d14e93",
+        "title": "Backport the hermetic LLVM musl archive mirrors",
+        "summary": "The musl source host timed out during a cold ARM64 race build. Carry the merged LLVM mirror fix while gVisor pins 0.8.27.",
+        "body": "The two fallback URLs match the existing SHA-256 pin. The standalone musl headers build passed on current master. The ARM64 race smoke passed with the same patch in the fork integration.",
+        "requestedAt": "2026-12-15T04:22:03.203061+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "7442ce55a54db531491648c3270aef22e7d14e93",
+        "observedAt": "2026-12-15T04:22:03.203061+00:00",
+        "disposition": "The exact backport matches the merged LLVM supplier patch. Both fallback archives were verified against the original pin. LLVM 0.8.27 remains the latest Bazel module release.",
+        "nextAction": "Open the standalone PR with DCO after review, or upgrade LLVM if a module release includes the fix first.",
+        "recheckCondition": "Contributor review or a new LLVM module release.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/78708be4-a3aa-460f-a66a-25a0e94a3601",
+          "https://app.buildbuddy.io/invocation/ca99ed82-c54d-4083-9009-45101b510d87",
+          "https://app.buildbuddy.io/invocation/1b3ba9d3-4a84-40df-90e4-5322925bbb65",
+          "https://github.com/hermeticbuild/hermetic-llvm/commit/c2688aeec"
+        ]
+      }
+    },
+    {
       "id": "pr:bazelbuild/bazel-central-registry:12380",
       "type": "pr",
       "repo": "bazelbuild/bazel-central-registry",
