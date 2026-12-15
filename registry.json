@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:24:24.196065+00:00",
+    "updatedAt": "2026-12-15T18:24:59.112656+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -590,19 +590,26 @@
       "group": "bazel",
       "status": "Configured syscall qualification running",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T18:19:01.654027+00:00",
+      "updatedAt": "2026-12-15T18:24:59.112656+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
         "disposition": "The prototype preserved all 1,206 syscall test labels. The current-master fork candidate 9e9cbb07d carries the same discovery design with pinned Buildifier formatting fixes. Its source-identical runner overlay is be39a6bcc.",
-        "nextAction": "Consume both formatting and focused systrap results. Preserve the existing unit lane while qualifying the syscall replacement.",
+        "nextAction": "Consume focused configured syscall qualification. Keep the full unit lane in place until its affected targets can be selected without duplicating unrelated tests.",
         "recheckCondition": "Terminal runner qualification receipt for be39a6bcc.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/80b1fd24-8a29-4707-8212-db9604ab767f",
           "https://github.com/tamird/gvisor/commit/9e9cbb07d"
-        ]
+        ],
+        "unitSelection": {
+          "sourceHead": "be39a6bcc13e267d17a411e3d68a58f91d40d08a",
+          "unitTestLabels": 379,
+          "possibleLockingDependents": 197,
+          "scope": "Unconfigured query includes dependencies in inactive select branches.",
+          "evidence": "https://app.buildbuddy.io/invocation/33329359-b1fd-4ef8-a1d7-b79c95ade414"
+        }
       }
     },
     {
