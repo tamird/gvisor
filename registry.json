@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:39:18.728027+00:00",
+    "updatedAt": "2026-12-15T22:42:40.045424+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145030,12 +145030,12 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "5002f3d3941871807babdb2bfb82d957764a242f",
+      "head": "03a4ec38d8b7dada6f59a662a3dd2f25f8a81805",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/0b40431f7f...5002f3d3941871807babdb2bfb82d957764a242f",
+      "url": "https://github.com/tamird/gvisor/compare/0b40431f7f...03a4ec38d8b7dada6f59a662a3dd2f25f8a81805",
       "status": "Full NoGo corpus passed on declared LLVM",
-      "updatedAt": "2026-12-15T22:33:34.897419+00:00",
-      "summary": "All 906 NoGo tests passed (830 executed) at ce21dc7d6a with the declared LLVM overlay and bounded Bazel loading concurrency.",
+      "updatedAt": "2026-12-15T22:42:40.045424+00:00",
+      "summary": "The 906-test NoGo corpus passed on LLVM overlay ce21dc7d6a. The two subsequent parser fixes were verified separately and folded into the relevant modernizer commits.",
       "links": [
         {
           "label": "Standalone native NoGo migration",
@@ -145502,13 +145502,15 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "5002f3d3941871807babdb2bfb82d957764a242f",
+        "sourceHead": "03a4ec38d8b7dada6f59a662a3dd2f25f8a81805",
         "curatedAt": "2026-12-06T21:24:03.088Z",
         "stage": "Current-base analyzer qualification",
         "nextAction": "Keep the analyzer stack reviewable while the standalone native NoGo migration and rules_go prerequisites progress. Field-alignment fixes continue separately.",
         "recheckCondition": "Standalone NoGo migration decision or rules_go prerequisite changes.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/748b9cbe-1987-4e4e-af9d-7b601fe1e8e2"
+          "https://github.com/tamird/gvisor/compare/0b40431f7f...03a4ec38d8b7dada6f59a662a3dd2f25f8a81805",
+          "https://app.buildbuddy.io/invocation/748b9cbe-1987-4e4e-af9d-7b601fe1e8e2",
+          "https://app.buildbuddy.io/invocation/db06fb54-cd1b-42ea-a06f-73708f78dda9"
         ],
         "investigation": "investigation:repository-lint",
         "sourceBase": "004add9051faca9c751bd0bd57757536e65738d6",
@@ -146688,7 +146690,7 @@
           "disposition": "Both benchmark-tool NoGo targets pass with transitive state diagnostics excluded. State migration remains open."
         }
       },
-      "ref": "review/x-tools-current-fixes"
+      "ref": "review/x-tools-parser-fixes"
     },
     {
       "id": "branch:checklocks-buildkite-coordinator",
