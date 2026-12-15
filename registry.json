@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:26:31.342285+00:00",
+    "updatedAt": "2026-12-15T19:33:06.223984+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -81763,8 +81763,8 @@
       "title": "Exercise the race-instrumented Sentry in the smoke test",
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "status": "Contributor review pending",
+      "updatedAt": "2026-12-15T19:33:06.223984+00:00",
       "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
       "evidence": [
         {
@@ -81874,8 +81874,8 @@
         "owner": "root",
         "sourceHead": "908d21fa88b07543576319932c213edd4cc33910",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
-        "disposition": "Exact head 908d21fa88 passed First Pass 5823. The race smoke job built //:release-race, started the sandbox and exited successfully. Lucas and Fabian are requested.",
-        "nextAction": "Follow the existing native review requests.",
+        "disposition": "The reviewer found that overriding RELEASE_TARGET did not trigger staging. The revised guard forwards the selected release to syscall tests. Both Make dry runs and independent review passed.",
+        "nextAction": "Review d3d5d2b95 before the PR amendment.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5823#01a27737-772a-402e-8ac5-a5c374d94308",
           "https://github.com/gvisor/gvisor/pull/16803#issuecomment-7719385754",
@@ -81883,7 +81883,7 @@
           "https://app.buildbuddy.io/invocation/0030dffc-17d4-4afb-be5e-3606968c5533"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Reviewer response or PR lands.",
+        "recheckCondition": "Exact amendment approval or native feedback.",
         "historicalRecoveryDispositions": [
           {
             "head": "d6deb3c8b96837af609b38a557590162bbbd979e",
@@ -82176,6 +82176,18 @@
         "result": "equivalent",
         "method": "reviewed-context-only",
         "verifiedAt": "2026-12-07T21:11:24.203+00:00"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "d3d5d2b95e71779c506042bda210a406f30de27d",
+        "baseHead": "908d21fa88b07543576319932c213edd4cc33910",
+        "url": "https://github.com/tamird/gvisor/commit/d3d5d2b95",
+        "reviewCommand": "git range-diff 908d21fa8^! d3d5d2b95^!",
+        "requestedAt": "2026-12-15T19:33:05.754Z",
+        "title": "Amend #16803 to stage the selected release",
+        "summary": "Include RELEASE_TARGET in the syscall staging guard.",
+        "body": "Make dry runs confirmed the default uses Bazel runfiles and RELEASE_TARGET=//:release-race stages the selected binary and sidecars. Independent review found no issues. The existing race smoke implementation is unchanged."
       }
     },
     {
@@ -118763,8 +118775,8 @@
       "title": "Count each waiter once during futex requeue",
       "url": "https://github.com/google/gvisor/pull/17305",
       "group": "runtime",
-      "status": "Rebased after shared CI fix",
-      "updatedAt": "2026-12-15T17:39:59.773454+00:00",
+      "status": "Two exact-head approvals; main CI pending",
+      "updatedAt": "2026-12-15T19:33:06.223984+00:00",
       "summary": "GitHub rebased the unchanged patch to pick up the #18681 inotify C++ lint fix.",
       "evidence": [
         {
@@ -118824,25 +118836,15 @@
         "owner": "root",
         "sourceHead": "f0c0c8e676ac13acd6afe9aac5491220ae11e83c",
         "observedAt": "2026-12-15T16:40:18.234721+00:00",
-        "disposition": "Patch identity, DCO and reviewer notice verified after the native rebase to a02c29514. #18681 inotify C++ lint fix addresses the previous shared failure.",
-        "nextAction": "Verify the new required check outcomes and address new reviewer feedback.",
+        "disposition": "Lucas and Ryan approved the current head. Auto-merge is already enabled. Buildkite main is pending.",
+        "nextAction": "Follow the main pipeline and confirm merge once required checks complete.",
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/5879",
-          "https://github.com/tamird/gvisor/commit/eda671d92",
-          "https://github.com/google/gvisor/pull/17305#discussion_r4527058068",
-          "https://github.com/google/gvisor/pull/17305#discussion_r4527058628",
-          "https://github.com/tamird/gvisor/actions/runs/42840829395/artifacts/13776082308",
-          "https://github.com/google/gvisor/pull/17305",
-          "https://github.com/gvisor/gvisor/pull/17305",
-          "https://github.com/tamird/gvisor/commit/8da3e1807d1674c69a0d75811e0ee56c3e74cbbe",
-          "https://github.com/tamird/gvisor/commit/b0e88411895eb181c0a3cfd1e68a29fd24d2fda1",
-          "https://buildkite.com/gvisor/first-pass/builds/1588",
-          "https://buildkite.com/gvisor/first-pass/builds/1588#01a1eae1-b4ee-4f1b-abf3-f9117d8d6521",
-          "https://app.buildbuddy.io/invocation/436cffa5-d348-4291-96af-e5d84aa3e060",
-          "https://github.com/gvisor/gvisor/pull/17305#issuecomment-7729725375"
+          "https://github.com/gvisor/gvisor/pull/17305#pullrequestreview-6358422401",
+          "https://github.com/gvisor/gvisor/pull/17305#pullrequestreview-6358541761",
+          "https://buildkite.com/gvisor/pipeline/builds/57349"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Required check completion or substantive review feedback.",
+        "recheckCondition": "Buildkite main build 57349 completes or PR state changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -118973,7 +118975,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      }
+      },
+      "reviewDecision": "APPROVED"
     },
     {
       "id": "branch:public-ci-bcr-mirror",
@@ -152125,8 +152128,8 @@
       "title": "Configure the TLDK Sentry dependency check in Bazel",
       "url": "https://github.com/google/gvisor/pull/18261",
       "summary": "Approved amendment published. Both dependency checks passed on AMD64 and ARM64. GitHub reports mergeable and Lucas and Zachary remain requested.",
-      "status": "Canonical TLDK flag amendment awaiting review",
-      "updatedAt": "2026-12-14T19:31:24.433873+00:00",
+      "status": "Shared TLDK transition in qualification",
+      "updatedAt": "2026-12-15T19:33:06.223984+00:00",
       "links": [
         {
           "label": "gVisor #18261",
@@ -152156,12 +152159,12 @@
       "followup": {
         "owner": "root",
         "sourceHead": "fbbb8463965957e02554b1b98d268006be50ef98",
-        "nextAction": "Follow native CI and reviewer feedback.",
-        "recheckCondition": "Changed checks, review feedback or landing.",
+        "nextAction": "Consume the three dependency checks and Buildifier, then review the exact amendment.",
+        "recheckCondition": "Terminal BuildBuddy receipt for 45fc18eb0.",
         "curatedAt": "2026-12-06T23:07:17.955Z",
         "stage": "Published",
         "observedAt": "2026-12-14T19:31:24.433873+00:00",
-        "disposition": "Approved amendment published. Both dependency checks passed on AMD64 and ARM64. GitHub reports mergeable and Lucas and Zachary remain requested.",
+        "disposition": "Ryan requested reuse of the configuration landed in #18631. Fork 45fc18eb0 shares the transition and renames the disallowed-prefix list to match its attribute.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/fbbb8463965957e02554b1b98d268006be50ef98",
           "https://app.buildbuddy.io/invocation/f29942a9-a698-4e81-9472-3ec4766671d3",
@@ -154610,22 +154613,21 @@
       "number": 475,
       "url": "https://github.com/bazel-contrib/rules_ruby/pull/475",
       "group": "rbe",
-      "status": "open",
+      "status": "Build-tool quoting amendment in qualification",
       "title": "feat: declare native bundle build tools",
       "head": "a34e31d193efea55d7baeed3881501d83b065898",
       "summary": "Declare executable inputs to Bundler's install action with paths resolved in the launcher.",
       "followup": {
         "owner": "root",
         "sourceHead": "a34e31d193efea55d7baeed3881501d83b065898",
-        "disposition": "Published approved fork source and verified the native PR head. GitHub denied requestReviewsByLogin for TrapsterDK because the account lacks permission.",
-        "nextAction": "Follow upstream CI and maintainer feedback from the PR notification.",
-        "recheckCondition": "New upstream CI result or review.",
+        "disposition": "CodeRabbit identified build-tool label quoting and the Windows PATH assignment. Fork d6e6ec50 serializes labels with repr and quotes Windows environment assignments.",
+        "nextAction": "Verify the Windows bundle fixture and independent review before requesting the amendment decision.",
+        "recheckCondition": "Exact Windows run 49628409665 completes.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/dac0223e-6dea-4c5e-99bc-2db610615240",
-          "https://github.com/tamird/rules_ruby/actions/runs/49613023034"
+          "https://github.com/tamird/rules_ruby/actions/runs/49628409665"
         ]
       },
-      "updatedAt": "2026-12-15T18:58:09.087705+00:00"
+      "updatedAt": "2026-12-15T19:33:06.223984+00:00"
     },
     {
       "id": "pr:18682",
