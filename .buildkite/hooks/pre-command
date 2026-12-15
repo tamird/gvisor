@@ -216,6 +216,9 @@ if [[ "${DOCKER_BUILD:-}" == false ]]; then
   fi
   export CGROUPV2
 
+  # Syscall tests use the host kernel release in the test cache key.
+  export HOST_KERNEL="${HOST_KERNEL-$(uname -r)}"
+
   BUILDKITE_BAZEL_DIRECTORY="$(mktemp -d)"
   if ! install_bazelisk "$BUILDKITE_BAZEL_DIRECTORY"; then
     rm -f -- "$BUILDKITE_BAZEL_DIRECTORY"/{bazel,bazelisk}
