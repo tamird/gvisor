@@ -1,5 +1,5 @@
 load("@rules_python//python:py_library.bzl", "py_library")
-load("@rules_python//python:py_test.bzl", "py_test")
+load("//tools/bazeldefs:defs.bzl", "py_test_with_lockdep")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -21,7 +21,7 @@ exports_files(
     visibility = ["//:__subpackages__"],
 )
 
-py_test(
+py_test_with_lockdep(
     name = "sandbox_py_test",
     srcs = ["tests/sandbox_test.py"],
     data = ["//:release"],

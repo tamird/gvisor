@@ -1,6 +1,6 @@
 load("//external/tools/plugin-stack:defs.bzl", "plugin_build")
 load("//tools:defs.bzl", "go_binary", "go_cov", "go_test")
-load("//tools:deps.bzl", "deps_test")
+load("//tools:deps.bzl", "deps_test_with_lockdep")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -95,7 +95,7 @@ go_binary(
     ],
 )
 
-deps_test(
+deps_test_with_lockdep(
     name = "runsc_deps_test",
     allowed = [
         # Sentry packages that runsc also uses. Keep them small.

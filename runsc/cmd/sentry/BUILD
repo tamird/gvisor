@@ -1,5 +1,5 @@
 load("//tools:defs.bzl", "go_binary", "go_cov")
-load("//tools:deps.bzl", "deps_test")
+load("//tools:deps.bzl", "deps_test_with_lockdep")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -104,7 +104,7 @@ go_binary(
     ],
 )
 
-deps_test(
+deps_test_with_lockdep(
     name = "gvisor_sentry_deps_test",
     # The sentry binaries contain the sentry, and nothing else.
     # Keep this tight.

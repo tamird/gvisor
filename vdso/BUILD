@@ -3,9 +3,9 @@
 #   normal system VDSO (time, gettimeofday, clock_gettimeofday) but which uses
 #   timekeeping parameters managed by the sandbox kernel.
 
-load("@rules_python//python:py_test.bzl", "py_test")
 load("//tools:arch.bzl", "select_arch")
 load("//tools:defs.bzl", "cc_binary", "cc_readelf")
+load("//tools/bazeldefs:defs.bzl", "py_test_with_lockdep")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -79,7 +79,7 @@ alias(
     visibility = ["//:sandbox"],
 )
 
-py_test(
+py_test_with_lockdep(
     name = "vdso_test",
     srcs = ["check_vdso.py"],
     args = [

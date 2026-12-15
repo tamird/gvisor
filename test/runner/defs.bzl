@@ -1,7 +1,7 @@
 """Defines a rule for syscall test targets."""
 
-load("@with_cfg.bzl//:with_cfg.bzl", "with_cfg")
 load("//tools:defs.bzl", "default_platform", "platform_capabilities", "platforms", "save_restore_platforms")
+load("//tools:lockdep.bzl", "with_lockdep")
 
 # Maps platform names to a GVISOR_PLATFORM_SUPPORT environment variable consumed by platform_util.cc
 _platform_support_env_vars = {
@@ -77,10 +77,7 @@ _runner_test = rule(
 
 # with_cfg calls the generated internal rule by name.
 # buildifier: disable=unused-variable
-_lockdep_runner_test, _lockdep_runner_test_internal = with_cfg(_runner_test).set(
-    Label("//tools:enable_lockdep"),
-    True,
-).build()
+_lockdep_runner_test, _lockdep_runner_test_internal = with_lockdep(_runner_test).build()
 
 def _syscall_test(
         test,

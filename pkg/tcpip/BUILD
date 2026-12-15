@@ -1,5 +1,5 @@
 load("//tools:defs.bzl", "go_library", "go_test")
-load("//tools:deps.bzl", "deps_test")
+load("//tools:deps.bzl", "deps_test_with_lockdep")
 load("//tools/go_generics:defs.bzl", "go_template_instance")
 
 package(
@@ -56,7 +56,7 @@ go_library(
     ],
 )
 
-deps_test(
+deps_test_with_lockdep(
     name = "netstack_deps_test",
     # NOTE: Try not to let allowed or allowed_prefixes to grow large.
     #

@@ -8,6 +8,8 @@ load("@bazel_skylib//rules:expand_template.bzl", _expand_template = "expand_temp
 load("@bazel_skylib//rules/directory:providers.bzl", "DirectoryInfo")
 load("@com_google_protobuf//bazel:proto_library.bzl", _proto_library = "proto_library")
 load("@rules_cc//cc/common:cc_info.bzl", "CcInfo")
+load("@rules_python//python:py_test.bzl", "py_test")
+load("//tools:lockdep.bzl", "lockdep_test_pair", "with_lockdep")
 
 COPY_FILE_TOOLCHAINS = _COPY_FILE_TOOLCHAINS
 copy_file_action = _copy_file_action
@@ -20,6 +22,17 @@ expand_template = _expand_template
 more_shards = 4
 most_shards = 8
 version = "//tools/bazeldefs:version"
+
+_lockdep_build_test, _lockdep_build_test_transition = with_lockdep(build_test).build()
+_lockdep_py_test, _lockdep_py_test_transition = with_lockdep(py_test).build()
+
+def build_test_with_lockdep(name, **kwargs):
+    """Builds the declared targets in both configurations."""
+    lockdep_test_pair(build_test, _lockdep_build_test, name, **kwargs)
+
+def py_test_with_lockdep(name, **kwargs):
+    """Exercises Python callers against ordinary and lockdep runfiles."""
+    lockdep_test_pair(py_test, _lockdep_py_test, name, **kwargs)
 
 def short_path(path):
     return path

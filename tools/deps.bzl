@@ -1,5 +1,7 @@
 """Rules for dependency checking."""
 
+load("//tools:lockdep.bzl", "lockdep_test_pair", "with_lockdep")
+
 # DepsInfo provides a list of dependencies found when building a target.
 DepsInfo = provider(
     "lists dependencies encountered while building",
@@ -187,3 +189,9 @@ deps_test = rule(
     },
     test = True,
 )
+
+_lockdep_deps_test = with_lockdep(deps_test).build()[0]
+
+def deps_test_with_lockdep(name, **kwargs):
+    """Checks the dependency policy in both configurations."""
+    lockdep_test_pair(deps_test, _lockdep_deps_test, name, **kwargs)

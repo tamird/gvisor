@@ -366,8 +366,8 @@ steps:
       queue: "cgroupv1"
   - <<: *common
     <<: *source_test
-    label: ":lock: Unit tests (lockdep, AMD64)"
-    command: make BAZEL_OPTIONS=--config=lockdep unit-tests
+    label: ":test_tube: Unit tests (AMD64)"
+    command: make unit-tests
     agents:
       arch: "amd64"
       queue: "default"
