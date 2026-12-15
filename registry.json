@@ -153530,21 +153530,23 @@
       "title": "Declare the website renderer toolchain",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
-      "status": "open",
-      "updatedAt": "2026-12-15T11:50:57.303Z",
+      "status": "Archive revision ready for source review",
+      "updatedAt": "2026-12-15T13:25:15.274276+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
-        "observedAt": "2026-12-15T11:03:23.010Z",
-        "disposition": "The final archive, HTMLProofer, Chicago date and HTTP revalidation passed.",
-        "nextAction": "Validate the directory inputs and Ruby archive writer through the full website render and HTTP revalidation before requesting review.",
-        "recheckCondition": "Terminal native archive qualification or upstream review.",
+        "observedAt": "2026-12-15T13:25:15.274276+00:00",
+        "disposition": "The candidate consumes declared directories and writes the serving archive with RubyGems. HTMLProofer passed on 85 files. The packaged server returned the declared Last-Modified and HTTP 304 on BuildBuddy's coordinator.",
+        "nextAction": "Review the proposed amendment. Separately trace the missing libsass.so on a remote execution worker.",
+        "recheckCondition": "Contributor decision, upstream review, or a verified libsass runfiles fix.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/96563e73-ab6a-42a1-96bf-bd153e2e8a75",
           "https://app.buildbuddy.io/invocation/9d95b421-c0a2-4286-9703-0748d24ab26b",
           "https://github.com/bazel-contrib/rules_ruby/issues/63",
           "https://github.com/gvisor/gvisor/pull/18665#discussion_r4925909715",
-          "https://app.buildbuddy.io/invocation/340d9567-7a85-430a-96cc-d3aca6746368"
+          "https://app.buildbuddy.io/invocation/340d9567-7a85-430a-96cc-d3aca6746368",
+          "https://app.buildbuddy.io/invocation/3300af1e-5905-4d96-bd0d-211e29e58812",
+          "https://app.buildbuddy.io/invocation/dbda4d47-0e6c-4795-b13f-060edc60a12f"
         ]
       },
       "settledReviews": [
@@ -153589,7 +153591,19 @@
           "settledAt": "2026-12-15T13:16:04.624885+00:00",
           "note": "Tamir requested removing subprocess tar. Validate the replacement before requesting review."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "b325c9d38d0da9b7f9b2a75c290a1b97c4f0245e",
+        "baseHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
+        "url": "https://github.com/tamird/gvisor/commit/b325c9d38",
+        "title": "Amend #18665 to remove tar subprocesses",
+        "summary": "Pass directories into the website renderer and have RubyGems write its serving archive.",
+        "body": "HTMLProofer passed on 85 files. The archive retained numeric root ownership and the declared publication time, and the packaged server returned HTTP 304. The renderer ran on the BuildBuddy coordinator because remote execution could not load libsass.so. Independent review passed. https://app.buildbuddy.io/invocation/3300af1e-5905-4d96-bd0d-211e29e58812",
+        "reviewCommand": "git range-diff 4b7be8ecf^! b325c9d38^!",
+        "requestedAt": "2026-12-15T13:25:15.274276+00:00"
+      }
     },
     {
       "id": "pr:18648",
@@ -153606,9 +153620,9 @@
         "owner": "root",
         "sourceHead": "2f15e25b528d9863043c14549d0655772f8b7439",
         "observedAt": "2026-12-15T13:02:10.856813+00:00",
-        "disposition": "Both GitHub architecture checks and lint passed. First Pass 5894 timed out in NoGo and cgroupv2 unit tests. The state suite passed uncached on the exact LLVM head and parent on the same BuildBuddy worker (8.1s and 8.0s).",
-        "nextAction": "Collect the exact-head BuildBuddy NoGo result. A direct First Pass retry needs a Buildkite write credential or an authorized maintainer; none is available in this session.",
-        "recheckCondition": "BuildBuddy NoGo completion, a new First Pass result, or new reviewer feedback.",
+        "disposition": "Both GitHub architecture checks and lint passed. First Pass 5894 timed out in NoGo and cgroupv2 unit tests. The state suite passed uncached on the exact LLVM head and parent on the same BuildBuddy worker (8.1s and 8.0s). The exact-head BuildBuddy NoGo build also timed out, after analyzing 905 targets and processing over 26,000 actions.",
+        "nextAction": "Retain the matched state test and NoGo timeout. Pursue a same-head First Pass retry when a maintainer can retry the timed-out jobs, or a qualified fix for the NoGo scheduling bottleneck.",
+        "recheckCondition": "New exact-head First Pass result, NoGo scheduling evidence, or new reviewer feedback.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7733829656",
           "https://app.buildbuddy.io/invocation/adc6b226-5d22-4c82-98de-a5c330f6b0d4",
