@@ -470,6 +470,7 @@ def syscall_test(
         perf = False,
         kvm_use_cpu_nums = False,
         in_sandbox_cgroup = "v1",
+        native_rbe_test_properties = {},
         **kwargs):
     """syscall_test is a macro that will create targets for all platforms.
 
@@ -498,6 +499,7 @@ def syscall_test(
       perf: test is a benchmark.
       kvm_use_cpu_nums: use cpu numbers in kvm platform.
       in_sandbox_cgroup: cgroup version to use inside the sandbox.
+      native_rbe_test_properties: Execution property overrides for the native test.
       **kwargs: Additional test arguments; requires_atime enables host atime updates.
         add_host_random binds the host random device at /dev/random.
     """
@@ -515,6 +517,10 @@ def syscall_test(
         tags.append("perf")
 
     if allow_native:
+        native_kwargs = dict(
+            kwargs,
+            rbe_test_properties = kwargs.get("rbe_test_properties", {}) | native_rbe_test_properties,
+        )
         _syscall_test(
             test = test,
             platform = "native",
@@ -530,7 +536,7 @@ def syscall_test(
             one_sandbox = one_sandbox,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs,
+            **native_kwargs,
         )
 
     syscall_test_variants(

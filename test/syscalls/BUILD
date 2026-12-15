@@ -626,6 +626,8 @@ syscall_test(
     add_overlay = True,
     # PipeFdCount opens descriptors past 66000.
     args = ["--host-nofile=131072"],
+    # A larger Firecracker guest has a higher system-wide file limit.
+    native_rbe_test_properties = {"test.EstimatedMemory": "2GB"},
     shard_count = more_shards,
     test = "//test/syscalls/linux:pipe_test",
 )
