@@ -1,7 +1,7 @@
 """Nogo rules."""
 
 load("//tools:arch.bzl", "ARCHITECTURES", "arch_transition")
-load("//tools/bazeldefs:go.bzl", "go_binary_archive", "go_context", "go_embed_libraries", "go_has_source", "go_importpath", "go_rule", "go_source_files", "nogo_extra_proto_deps")
+load("//tools/bazeldefs:go.bzl", "go_binary_archive", "go_configured_target", "go_context", "go_embed_libraries", "go_has_source", "go_importpath", "go_rule", "go_source_files", "nogo_extra_proto_deps")
 
 NogoConfigInfo = provider(
     "information about a nogo configuration",
@@ -268,7 +268,8 @@ def _nogo_aspect_impl(target, ctx):
     # we should not introduce new go_tool_library dependencies unless strictly
     # necessary.
     is_binary = ctx.rule.kind in ("go_binary", "go_non_executable_binary")
-    analyze_sources = is_binary or ctx.rule.kind in ("go_library", "go_tool_library", "go_test")
+    is_test = ctx.rule.kind in ("go_test", "_static_go_test")
+    analyze_sources = is_binary or is_test or ctx.rule.kind in ("go_library", "go_tool_library")
     if analyze_sources:
         srcs = ctx.rule.files.srcs
         deps = ctx.rule.attr.deps
@@ -281,7 +282,8 @@ def _nogo_aspect_impl(target, ctx):
         srcs = []
         deps = ctx.rule.attr.deps
     else:
-        return [NogoInfo()]
+        child = go_configured_target(ctx.rule)
+        return [child[NogoInfo] if child and NogoInfo in child else NogoInfo()]
 
     # Match the compiler's source order: objectpath identifies named methods
     # by their source-order index, which compiler exports preserve.
@@ -320,7 +322,7 @@ def _nogo_aspect_impl(target, ctx):
         objfiles = (archive.file, archive.export_file)
         binaries = list(objfiles)
     else:
-        importpath = "test" if ctx.rule.kind == "go_test" else go_importpath(target)
+        importpath = "test" if is_test else go_importpath(target)
         binaries = target.files.to_list()
         compilation_outputs = binaries
         if hasattr(target.output_groups, "compilation_outputs"):
@@ -384,6 +386,7 @@ nogo_aspect = go_rule(
         "deps",
         "library",
         "embed",
+        "exports",
     ],
     attrs = {
         "_nogo": attr.label(
@@ -494,7 +497,7 @@ def nogo_test(name, args = [], **kwargs):
     _nogo_test(
         name = name,
         args = nogo_test_args(args),
-        **kwargs
+        **kwargs,
     )
 
 def _nogo_aspect_tricorder_impl(target, _ctx):

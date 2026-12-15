@@ -24,6 +24,8 @@ go_binary(
         "xattr.go",
         "zombies.go",
     ],
+    # Keep the path used by the syscall and container tests across Go transitions.
+    out = "test_app",
     static = True,
     visibility = [
         "//runsc/container:__pkg__",
