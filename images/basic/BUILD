@@ -69,6 +69,12 @@ image_outputs(
     image_name = "basic/fsstress",
 )
 
+alias(
+    name = "fsstress_test_archive",
+    actual = ":fsstress_archive",
+    visibility = ["//test/fsstress:__pkg__"],
+)
+
 # Load the original config, including Docker's health check, without an OCI
 # manifest conversion.
 alias(

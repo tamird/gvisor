@@ -588,11 +588,6 @@ packetdrill-tests: load-packetdrill $(RUNTIME_BIN)
 	@$(call test_runtime,$(RUNTIME),//test/packetdrill:all_tests)
 .PHONY: packetdrill-tests
 
-fsstress-test: load-basic $(RUNTIME_BIN)
-	@$(call install_runtime,$(RUNTIME))
-	@$(call test_runtime,$(RUNTIME),//test/fsstress:fsstress_test)
-.PHONY: fsstress-test
-
 # Helper to install containerd.
 # $(1) is the containerd version.
 install_containerd = \
