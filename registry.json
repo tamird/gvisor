@@ -68928,13 +68928,13 @@
       "id": "branch:staged-release-tag",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "research/release-version-single-label",
-      "head": "8b4856bbd7f5e8daf209246b2fe211a4df36327f",
+      "ref": "qualification/declared-release-label",
+      "head": "0cde7083c4cfe9bf16681e974d4f7e5e41aff272",
       "title": "Build source exports without a Git version stamp",
-      "url": "https://github.com/tamird/gvisor/commit/8b4856bbd",
+      "url": "https://github.com/tamird/gvisor/commit/0cde7083c",
       "group": "rbe",
-      "status": "Design revision requested",
-      "summary": "Rework version stamping for the Bazel-owned release build. The previous proposal adds Make orchestration and normalizes legacy stamp placeholders in runtime code.",
+      "status": "Revised design in fork qualification",
+      "summary": "The revised draft uses the existing dual-architecture release target and adds no Makefile changes. The release caller passes one label and the runtime only maps an empty label to the development version.",
       "updatedAt": "2026-12-14T23:56:24.487525+00:00",
       "evidence": [
         {
@@ -69058,10 +69058,10 @@
       },
       "followup": {
         "owner": "approved_rebase_queue / root",
-        "sourceHead": "8b4856bbd7f5e8daf209246b2fe211a4df36327f",
+        "sourceHead": "0cde7083c4cfe9bf16681e974d4f7e5e41aff272",
         "observedAt": "2026-11-11T19:23:26+00:00",
-        "disposition": "Tamir requested redesign. The empty label is a real development-build case. The 0.0.0 and VERSION_MISSING branches accommodate explicitly supplied legacy placeholder strings in a new binary.",
-        "nextAction": "Root will audit release artifact callers and design a single declared Bazel release identity shared by binaries and packages. Keep checkpoint identity requirements explicit and separate from the release entry point.",
+        "disposition": "The revised draft uses the existing dual-architecture release target and adds no Makefile changes. The release caller passes one label and the runtime only maps an empty label to the development version.",
+        "nextAction": "Root verifies the declared Debian version producer, then both architecture packages and checkpoint compatibility before source review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8b4856bbd",
           "https://github.com/tamird/gvisor/actions/runs/43078670798/artifacts/13883378238",
@@ -69088,7 +69088,8 @@
           "https://github.com/tamird/gvisor/actions/runs/44899707256",
           "https://github.com/tamird/gvisor/actions/runs/44899708892",
           "https://github.com/tamird/gvisor/actions/runs/44899710690",
-          "https://github.com/tamird/gvisor/commit/981be6635cb0fd3e0c06977379ab182a12544320"
+          "https://github.com/tamird/gvisor/commit/981be6635cb0fd3e0c06977379ab182a12544320",
+          "https://github.com/tamird/gvisor/commit/0cde7083c"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -69102,7 +69103,7 @@
           "owner": "root"
         },
         "technicalOwner": "approved_rebase_queue",
-        "recheckCondition": "Current-base native package graph and checkpoint identity contract verified.",
+        "recheckCondition": "Terminal package-version preflight or build/review blocker.",
         "curatedAt": "2026-11-21T11:39:23.196920+00:00"
       }
     },
