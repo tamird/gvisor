@@ -21,6 +21,7 @@ filegroup(
 image_layer(
     name = "webhook_layer",
     srcs = {"/webhook": ":webhook"},
+    include_runfiles = False,
 )
 
 image_manifest(
