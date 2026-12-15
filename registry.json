@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:32:51.149546+00:00",
+    "updatedAt": "2026-12-15T18:41:25.262304+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -588,20 +588,22 @@
       "title": "Exercise both lockdep modes in one Bazel invocation",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Verify ordinary CI excludes lockdep builds",
+      "status": "Syscall migration ready for review",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T18:32:51.149546+00:00",
+      "updatedAt": "2026-12-15T18:41:25.262304+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Both systrap modes passed. Pinned Buildifier formatting was fixed. Independent review identified that Bazel applies test and build tag filters separately; fork candidate 0bc4c9b26f now also excludes lockdep builds from the ordinary syscall configs.",
-        "nextAction": "Prove configured target selection with the ordinary Bazel command before requesting review of the syscall migration. Keep the existing full unit lane.",
-        "recheckCondition": "Configured ordinary-versus-lockdep selection receipt.",
+        "disposition": "Configured ordinary and dedicated selection checks passed on source-equivalent LLVM overlay 028de1817. The separate unit inventory found 197 possible locking dependents among 379 labels.",
+        "nextAction": "After approval, publish the syscall migration on #18680. Migrate the full unit lane separately without duplicating unaffected tests.",
+        "recheckCondition": "Contributor decision or native PR state change.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/80b1fd24-8a29-4707-8212-db9604ab767f",
+          "https://app.buildbuddy.io/invocation/cdb568e5-3635-4493-a7f5-4dbcacd4aaa2",
           "https://app.buildbuddy.io/invocation/5f42ef4c-3050-4ef5-923a-2f16b5494d16",
-          "https://github.com/tamird/gvisor/commit/0bc4c9b26"
+          "https://app.buildbuddy.io/invocation/4b828f66-fd5f-4843-b5ae-8dfb0ed6543f"
         ],
         "unitSelection": {
           "sourceHead": "be39a6bcc13e267d17a411e3d68a58f91d40d08a",
@@ -610,6 +612,18 @@
           "scope": "Unconfigured query includes dependencies in inactive select branches.",
           "evidence": "https://app.buildbuddy.io/invocation/33329359-b1fd-4ef8-a1d7-b79c95ade414"
         }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "0bc4c9b26fac22960e6d322f9c979473b87bd42b",
+        "baseHead": "69d151d2f83a6808b210aee4657928544016c73a",
+        "url": "https://github.com/tamird/gvisor/commit/0bc4c9b26",
+        "title": "Amend #18680 to declare the lockdep syscall lane in Bazel",
+        "summary": "Replace Buildkite’s syscall lockdep flags with a discoverable Bazel suite and retain the ordinary lane’s build and test scope.",
+        "body": "The prototype matched all 1,206 labels in the old syscall selection. On the current revision, configured rtnetlink analysis found zero lockdep targets in the ordinary lane and 12 in the dedicated suite. Both systrap uname modes passed and pinned Buildifier is clean. The existing full unit lane remains in place.",
+        "reviewCommand": "git range-diff 69d151d2f^! 0bc4c9b26^!",
+        "requestedAt": "2026-12-15T18:41:24Z"
       }
     },
     {
@@ -153244,19 +153258,20 @@
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
       "status": "Typed routes and interfaces in qualification",
-      "updatedAt": "2026-12-15T18:32:51.149546+00:00",
+      "updatedAt": "2026-12-15T18:41:25.262304+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Consume the typed-inet qualification and review any compatibility or performance implications of the changed route and interface paths before requesting approval.",
-        "recheckCondition": "Terminal BuildBuddy receipt for 576757ee08.",
+        "nextAction": "Consume revised functional and Goimports results, then complete review of the host-dump preservation.",
+        "recheckCondition": "Terminal BuildBuddy result for d2870ee41.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/dbe398643",
-          "https://github.com/tamird/gvisor/commit/576757ee0"
+          "https://github.com/tamird/gvisor/commit/2e147aa0d",
+          "https://app.buildbuddy.io/invocation/eb4fc570-6823-462c-8046-8928ab18276c",
+          "https://app.buildbuddy.io/invocation/84633c49-f55a-4938-92c6-6452ad6f1219"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "Fork candidate dbe3986437 replaces the old byte-slice route matcher with netip.Prefix.Contains. The audit also moved route gateway/source and interface addresses to netip, with bytes at the netlink, ioctl and proc boundaries.",
+        "disposition": "Five Go suites and two systrap syscall suites passed on dbe398643. Review found a conditional compatibility gap for host-backed non-IP netlink records. Revised fork source 2e147aa0d preserves their opaque attributes and has a focused regression test.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
       },
       "evidence": [
