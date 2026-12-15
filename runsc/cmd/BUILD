@@ -5,6 +5,37 @@ package(
     licenses = ["notice"],
 )
 
+[
+    go_test(
+        name = name,
+        size = "small",
+        srcs = ["do_smoke_test.go"],
+        data = [
+            "//:" + release,
+            "//test/cmd/test_app",
+        ],
+        env = {"GVISOR_SMOKE_RELEASE": release} | extra_env,
+        # The rootless smoke needs a worker that supports nested user namespaces.
+        exec_properties = {
+            "test.dockerUser": "nobody",
+            "test.workload-isolation-type": "firecracker",
+        } | ({"test.EstimatedMemory": "4GB"} if release == "release-race" else {}),
+        tags = ["no-sandbox"],
+        deps = ["//pkg/test/testutil"],
+    )
+    for name, release, extra_env in [
+        ("do_smoke_test", "release", {}),
+        (
+            "do_race_smoke_test",
+            "release-race",
+            {
+                "GLIBC_TUNABLES": "glibc.pthread.rseq=0",
+                "GORACE": "halt_on_error=1",
+            },
+        ),
+    ]
+]
+
 go_library(
     name = "cmd",
     srcs = [
