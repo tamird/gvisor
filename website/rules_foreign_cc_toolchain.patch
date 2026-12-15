@@ -1,3 +1,4 @@
+diff --git a/foreign_cc/BUILD.bazel b/foreign_cc/BUILD.bazel
 --- a/foreign_cc/BUILD.bazel
 +++ b/foreign_cc/BUILD.bazel
 @@ -200,7 +200,10 @@
@@ -12,6 +13,7 @@
  )
  
  bzl_library(
+diff --git a/foreign_cc/private/cc_toolchain_util.bzl b/foreign_cc/private/cc_toolchain_util.bzl
 --- a/foreign_cc/private/cc_toolchain_util.bzl
 +++ b/foreign_cc/private/cc_toolchain_util.bzl
 @@ -265,19 +265,56 @@
@@ -148,6 +150,7 @@
      )
  
  def _convert_flags(compiler, flags):
+diff --git a/foreign_cc/utils.bzl b/foreign_cc/utils.bzl
 --- a/foreign_cc/utils.bzl
 +++ b/foreign_cc/utils.bzl
 @@ -1,6 +1,14 @@
