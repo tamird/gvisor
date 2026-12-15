@@ -186,6 +186,44 @@
   ],
   "nodes": [
     {
+      "id": "branch:bazel-ubuntu-trusty-image",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/bazel-ubuntu-trusty-image",
+      "head": "0121d714ec3dadd2c379241ad166ba9900192938",
+      "title": "Build the Ubuntu test image with Bazel",
+      "url": "https://github.com/tamird/gvisor/commit/0121d714ec3dadd2c379241ad166ba9900192938",
+      "group": "bazel",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-15T05:00:35.488649+00:00",
+      "summary": "Replace the one-line ubuntu:trusty Dockerfile with a pinned Bazel image and preserve the basic_ubuntu Make target.",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "0121d714ec3dadd2c379241ad166ba9900192938",
+        "baseHead": "c23905f1536b8b0787edecad6f7a60d2b0d5ee00",
+        "url": "https://github.com/tamird/gvisor/commit/0121d714ec3dadd2c379241ad166ba9900192938",
+        "title": "Build the Ubuntu test image with Bazel",
+        "summary": "Replace the one-line ubuntu:trusty Dockerfile with a pinned Bazel image and preserve the basic_ubuntu Make target.",
+        "body": "Both architecture archives built, retain the original root filesystem layers and provide the same local tag. The AMD64 archive loaded and ran /bin/true on the isolated BuildBuddy Docker worker without network. The existing Make image targets retain their archive loading path.",
+        "requestedAt": "2026-12-15T05:00:35.488649+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "0121d714ec3dadd2c379241ad166ba9900192938",
+        "observedAt": "2026-12-15T05:00:35.488649+00:00",
+        "disposition": "Verified AMD64 and ARM64 archives against Ubuntu's pinned source manifests. Actual AMD64 Docker load and execution passed. The worker preflight supplies Docker cgroupfs v2 but no registered runsc runtime or systemd; that remains a separate root-suite dependency.",
+        "nextAction": "Open the standalone PR with DCO after contributor review. Reuse the archive with the existing Bazel Alpine archive for the root suite.",
+        "recheckCondition": "Contributor review or a substantive dependency change.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/55dd7357-81ba-49c7-b492-10f488bae73f",
+          "https://app.buildbuddy.io/invocation/d224a1de-6b77-4fe8-80aa-84c08cf23f6f",
+          "https://app.buildbuddy.io/invocation/ba8c37b3-45ac-461e-97b7-08847c563970",
+          "https://app.buildbuddy.io/invocation/7e3f3298-dfbb-4609-ad62-764459dd5a0e"
+        ]
+      }
+    },
+    {
       "id": "branch:llvm-musl-archive-mirrors",
       "type": "branch",
       "repo": "tamird/gvisor",
