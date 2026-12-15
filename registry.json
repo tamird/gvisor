@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:02:31.171254+00:00",
+    "updatedAt": "2026-12-15T23:07:56.622796+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -69794,13 +69794,13 @@
       "id": "branch:nogo-sandbox-actions",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "qualification/nogo-sdk-objdump-065",
-      "head": "18eaa7b83bb96ddc532dfecaf194fd5dcdd6e769",
+      "ref": "qualification/legacy-nogo-declared-objdump",
+      "head": "16bc040585586db6a49cb8a42ce976e525d022a6",
       "title": "Sandbox Nogo package and standard-library analysis",
-      "url": "https://github.com/tamird/gvisor/commit/18eaa7b83bb96ddc532dfecaf194fd5dcdd6e769",
+      "url": "https://github.com/tamird/gvisor/commit/16bc04058",
       "group": "rbe",
-      "status": "Agent work",
-      "updatedAt": "2026-12-08T22:04:22.849582+00:00",
+      "status": "Remote fixtures passed; rules_go #4772 is open",
+      "updatedAt": "2026-12-15T23:07:56.622796+00:00",
       "summary": "The direct SDK objdump patch now applies to rules_go 0.65.0 and current NoGo Args. BuildBuddy built the tool and passed stack_nogo and checkescape_test. Race-mode NoGo qualification continues on the existing LLVM overlay with its selector fix. Upstream rules_go #4772 is still open.",
       "evidence": [
         {
@@ -69870,32 +69870,27 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "18eaa7b83bb96ddc532dfecaf194fd5dcdd6e769",
+        "sourceHead": "16bc040585586db6a49cb8a42ce976e525d022a6",
         "observedAt": "2026-12-08T22:04:22.849582+00:00",
-        "disposition": "The direct SDK objdump patch now applies to rules_go 0.65.0 and current NoGo Args. BuildBuddy built the tool and passed stack_nogo and checkescape_test. Race-mode NoGo qualification continues on the existing LLVM overlay with its selector fix. Upstream rules_go #4772 is still open.",
-        "nextAction": "Collect the ongoing race-mode NoGo result, then complete source review and decide how to adopt #4772.",
+        "disposition": "Built the SDK objdump as a declared tool. Both existing Checkescape fixtures passed with package and standard-library analysis forced to remote execution on LLVM overlay e627eba2f. The legacy Tricorder adapter and registrations remain.",
+        "nextAction": "After rules_go #4772 is available in gVisor, revisit the fork-only pin and review the small consumer patch.",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/41166982711/artifacts/13029633072",
-          "https://github.com/tamird/gvisor/actions/runs/41165748432/artifacts/13028867522",
-          "https://github.com/bazel-contrib/rules_go/issues/4535",
-          "https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6602869919",
-          "https://github.com/tamird/gvisor/actions/runs/41968655477/artifacts/13388882421",
-          "https://github.com/tamird/gvisor/actions/runs/41968778680/artifacts/13388757467",
-          "https://tamird.github.io/gvisor/#investigation%3Ascratch-build-actions"
+          "https://github.com/bazel-contrib/rules_go/pull/4772",
+          "https://github.com/tamird/gvisor/commit/16bc04058",
+          "https://app.buildbuddy.io/invocation/4584c6fb-98a2-4ad3-aab8-a169a1e3fb62"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
-          "ref": "research/nogo-execution-sdk-objdump",
-          "head": "4b4839487e5f8dc712ffbd6ae112f6d001a58f51",
-          "observedAt": "2026-11-17T19:58:26.702061+00:00",
+          "ref": "qualification/legacy-nogo-declared-objdump",
+          "head": "16bc040585586db6a49cb8a42ce976e525d022a6",
           "state": "present",
           "canonicalPRs": [],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
+          "owner": "root",
+          "nextAction": "Wait for the SDK tool rule to become available.",
+          "recheckCondition": "rules_go #4772 lands."
         },
         "technicalOwner": "Build analysis",
-        "recheckCondition": "Race-mode test completion or a rules_go #4772 review/landing."
+        "recheckCondition": "rules_go #4772 lands or its API changes."
       },
       "refinement": {
         "before": {
@@ -154778,14 +154773,15 @@
         "nextAction": "Verify Tricorder feed retirement or native findings ingestion with the internal consumer before removing aspect registrations.",
         "recheckCondition": "Verified Tricorder integration or confirmed retirement of the feed.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/4996537f-006a-4ccc-8312-4e40f4acffc1",
-          "https://github.com/gvisor/gvisor/pull/18258"
+          "https://github.com/gvisor/gvisor/commit/a0c167447",
+          "https://github.com/gvisor/gvisor/commit/5a25e47ce",
+          "https://app.buildbuddy.io/invocation/12a7310f-5761-4588-9bdc-438d51eee3c8"
         ],
         "sourceHead": "f701ae2de69fc5a83524f3a24ddfc9ace7d33dc9",
         "curatedAt": "2026-12-15T22:39:18.350939+00:00",
-        "disposition": "The first candidate removes seven registrations from the current tricorder output. The README records the external package, dual-architecture validation, and Tricorder migration decisions."
+        "disposition": "A controlled stdmethods finding reached the public tricorder output on both AMD64 and ARM64 before the cutover and neither after it. Both variants built. Internal ingestion is unverified."
       },
-      "updatedAt": "2026-12-15T22:55:46.313076+00:00"
+      "updatedAt": "2026-12-15T23:07:56.622796+00:00"
     },
     {
       "id": "branch:rules-go-nogo-package-archive",
