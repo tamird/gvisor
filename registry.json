@@ -153562,7 +153562,7 @@
         "sourceHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
         "observedAt": "2026-12-15T13:25:15.274276+00:00",
         "disposition": "The candidate consumes declared directories and writes the serving archive with RubyGems. HTMLProofer passed on 85 files. The packaged server returned the declared Last-Modified and HTTP 304 on BuildBuddy's coordinator.",
-        "nextAction": "Review the no-tar archive amendment. The separate libcurl candidate now enables rendering on the pinned remote worker, with BundleInstall still on the coordinator.",
+        "nextAction": "Review the no-tar archive amendment. The separate libcurl patch has its own review card.",
         "recheckCondition": "Contributor decision, upstream review, or a verified libsass runfiles fix.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/96563e73-ab6a-42a1-96bf-bd153e2e8a75",
@@ -153572,20 +153572,7 @@
           "https://app.buildbuddy.io/invocation/340d9567-7a85-430a-96cc-d3aca6746368",
           "https://app.buildbuddy.io/invocation/3300af1e-5905-4d96-bd0d-211e29e58812",
           "https://app.buildbuddy.io/invocation/dbda4d47-0e6c-4795-b13f-060edc60a12f"
-        ],
-        "declaredLibcurl": {
-          "owner": "root",
-          "sourceHead": "1468d6f0447c0738fae9d56b1307124476e63371",
-          "disposition": "The pinned Ubuntu remote worker rendered all 85 pages with declared libcurl. ARM64 target analysis selects Bazel's AMD64 execution configuration for the renderer and its libcurl directory. The generated curl entry passed license verification. BundleInstall still runs on the hosted coordinator.",
-          "nextAction": "Keep the libcurl follow-up separate from the archive amendment. Resume supplier work for the native gem compiler and runtime.",
-          "recheckCondition": "Archive amendment decision or a declared native-gem compiler path.",
-          "evidence": [
-            "https://github.com/tamird/gvisor/commit/1468d6f04",
-            "https://app.buildbuddy.io/invocation/0d64f515-3c3f-42f7-8035-c726540f3551",
-            "https://app.buildbuddy.io/invocation/2df4d76e-f2e7-4750-8a59-4b1a8ba2b89f",
-            "https://app.buildbuddy.io/invocation/3872cc38-4fac-4640-8801-8679a8521251"
-          ]
-        }
+        ]
       },
       "settledReviews": [
         {
@@ -153641,6 +153628,44 @@
         "body": "HTMLProofer passed on 85 files. The archive retained numeric root ownership and the declared publication time, and the packaged server returned HTTP 304. The renderer ran on the BuildBuddy coordinator because remote execution could not load libsass.so. Independent review passed. https://app.buildbuddy.io/invocation/3300af1e-5905-4d96-bd0d-211e29e58812",
         "reviewCommand": "git range-diff 4b7be8ecf^! b325c9d38^!",
         "requestedAt": "2026-12-15T13:25:15.274276+00:00"
+      }
+    },
+    {
+      "id": "branch:website-declared-libcurl",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "proposal/website-declared-libcurl",
+      "title": "Declare libcurl for the website renderer",
+      "url": "https://github.com/tamird/gvisor/commit/1468d6f04",
+      "group": "rbe",
+      "status": "Ready for source review",
+      "summary": "Declare the shared libcurl that HTMLProofer loads through Ethon. Bazel builds it for the renderer’s execution platform.",
+      "head": "1468d6f0447c0738fae9d56b1307124476e63371",
+      "updatedAt": "2026-12-15T14:30:30.994958+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "1468d6f0447c0738fae9d56b1307124476e63371",
+        "disposition": "The pinned Ubuntu remote worker rendered all 85 pages with declared libcurl. ARM64 target analysis selects Bazel's AMD64 execution configuration for the renderer and its libcurl directory. The generated curl entry passed license verification. BundleInstall still runs on the hosted coordinator.",
+        "nextAction": "Review the standalone libcurl patch. After the archive change lands, replay it on master and reuse the applicable results.",
+        "recheckCondition": "Contributor decision or #18665 lands.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/1468d6f04",
+          "https://app.buildbuddy.io/invocation/0d64f515-3c3f-42f7-8035-c726540f3551",
+          "https://app.buildbuddy.io/invocation/2df4d76e-f2e7-4750-8a59-4b1a8ba2b89f",
+          "https://app.buildbuddy.io/invocation/3872cc38-4fac-4640-8801-8679a8521251"
+        ],
+        "observedAt": "2026-12-15T14:30:30.994958+00:00"
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "1468d6f0447c0738fae9d56b1307124476e63371",
+        "baseHead": "b325c9d38d0da9b7f9b2a75c290a1b97c4f0245e",
+        "url": "https://github.com/tamird/gvisor/commit/1468d6f04",
+        "title": "Review declared libcurl for the website renderer",
+        "summary": "HTMLProofer loads libcurl even when external-link checks are disabled. This supplies the library in the renderer’s execution configuration.",
+        "body": "The renderer and HTMLProofer passed on 85 files on the pinned remote worker. ARM64-target analysis verified that the Ruby renderer and libcurl use the same AMD64 execution configuration. License verification passed. BundleInstall ran on the coordinator. https://app.buildbuddy.io/invocation/0d64f515-3c3f-42f7-8035-c726540f3551",
+        "requestedAt": "2026-12-15T14:30:30.994958+00:00"
       }
     },
     {
