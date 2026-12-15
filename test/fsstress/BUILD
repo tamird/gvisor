@@ -1,4 +1,4 @@
-load("//tools:defs.bzl", "go_library", "go_test")
+load("//tools:defs.bzl", "go_library", "go_test", "requires_cap_sys_admin")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -11,14 +11,18 @@ go_test(
     srcs = [
         "fsstress_test.go",
     ],
+    data = [
+        "//:release",
+        "//images/basic:fsstress_test_archive",
+    ],
     embed = [":fsstress"],
-    # Requires docker and runsc to be configured before the test runs.
-    local = True,
-    tags = ["manual"],
+    exec_properties = requires_cap_sys_admin(),
+    tags = ["no-sandbox"],
     deps = [
-        "//pkg/test/dockerutil",
         "//pkg/test/testutil",
-        "@com_github_docker_docker//api/types/mount:go_default_library",
+        "//sandboxexec/sandbox",
+        "@com_github_containerd_containerd_v2//pkg/archive:go_default_library",
+        "@com_github_containerd_containerd_v2//pkg/archive/compression:go_default_library",
     ],
 )
 
