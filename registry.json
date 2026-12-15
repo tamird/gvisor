@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:40:18.488830+00:00",
+    "updatedAt": "2026-12-15T16:41:23.958593+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -233,19 +233,19 @@
       "url": "https://github.com/gvisor/gvisor/pull/18681",
       "title": "Define IN_MASK_CREATE for older libc headers",
       "summary": "Restore C++ lint on master by defining the missing ABI value in the inotify tests.",
-      "updatedAt": "2026-12-15T13:11:12.785304+00:00",
+      "updatedAt": "2026-12-15T16:41:23.958593+00:00",
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/inotify-mask-create-libc",
       "group": "bazel",
-      "status": "Published as #18681",
+      "status": "Merged as #18681",
       "followup": {
         "owner": "root",
         "sourceHead": "db0b1a02d7ba722baf36509c93a2264f3bce0475",
         "observedAt": "2026-12-15T14:20:44.837226+00:00",
-        "disposition": "First Pass passed on db0b1a02d. Ayush Ranjan approved that head. Native requests for Ryan El Kochta and Etienne Perot are outstanding.",
-        "nextAction": "Follow GitHub PR #18681 and retire the related lint failure when the fix lands.",
-        "recheckCondition": "Native checks, review, or merge on #18681.",
+        "disposition": "#18681 merged as e54ea04350 with the same code patch. Retired the unused fork branch and local ref.",
+        "nextAction": "No further action on this change.",
+        "recheckCondition": "A regression in the merged fix.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/361173e4-581f-4ab1-a33c-7927a3d179f9",
           "https://github.com/gvisor/gvisor/pull/18681"
