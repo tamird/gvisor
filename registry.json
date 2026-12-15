@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:33:06.223984+00:00",
+    "updatedAt": "2026-12-15T19:33:38.599818+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153215,21 +153215,22 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Rtnetlink representation revision in qualification",
-      "updatedAt": "2026-12-15T19:24:13.945443+00:00",
+      "status": "Contributor review pending",
+      "updatedAt": "2026-12-15T19:33:38.599818+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Consume focused qualification on e4db3414e, then independently review and publish the exact decision card.",
-        "recheckCondition": "Terminal netip qualification receipt.",
+        "nextAction": "Review 72754cdce for the PR amendment.",
+        "recheckCondition": "Exact amendment approval or native feedback.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/be01d18d-c280-4c9a-a97f-64fa6e03344a",
-          "https://app.buildbuddy.io/invocation/c5dcaf5b-8447-4f4f-9915-11dec87cba24",
-          "https://app.buildbuddy.io/invocation/21e35123-0131-42da-8329-b3ae8efc28cc"
+          "https://app.buildbuddy.io/invocation/feee1ce6-5e5d-48e3-afa3-4831fed312aa",
+          "https://app.buildbuddy.io/invocation/26ccc026-79a5-4d18-81a1-7b610b812487",
+          "https://app.buildbuddy.io/invocation/94243998-f91d-40f0-b5db-7c8abbffa953",
+          "https://app.buildbuddy.io/invocation/0370601f-63e7-4848-87de-260733313009"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "12945bad51 keeps family and prefix lengths in the rtnetlink header and preserves raw attributes for every family. Longest-prefix lookup uses netip. Removed superseded amendment ask.",
+        "disposition": "72754cdce keeps the inet structures as rtnetlink wire records and derives IP lookup family from the decoded address. Focused Go, systrap, plugin compile and formatting passed across the final two source overlays; independent review found no issues.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
       },
       "evidence": [
@@ -153260,7 +153261,19 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "72754cdcefa40e67a9fb628df389c80da63da918",
+        "baseHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
+        "url": "https://github.com/tamird/gvisor/commit/72754cdce",
+        "reviewCommand": "git range-diff 51791a067^! 72754cdce^!",
+        "requestedAt": "2026-12-15T19:33:38.121Z",
+        "title": "Amend #18343 to finish the netip conversion",
+        "summary": "Keep host rtnetlink records in wire form and use typed IPs for lookup.",
+        "body": "The header defines the family; address attributes may be absent or contain non-IP bytes. The IP lookup derives family once from the decoded address and uses netip.Prefix.Contains. Focused Go and systrap route checks and Goimports pass. Earlier unaffected wire-record checks and the plugin build passed. Independent review found no issues."
+      }
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
