@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:50:22.739307+00:00",
+    "updatedAt": "2026-12-15T22:53:40.580401+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154809,9 +154809,11 @@
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4825",
           "https://app.buildbuddy.io/invocation/acc55188-df25-41c7-b0f5-eac2f0ae1288",
-          "https://app.buildbuddy.io/invocation/2a1a6733-3202-47d4-9cd7-b9fca850bdaf"
+          "https://github.com/tamird/gvisor/commit/3ede5dbe4",
+          "https://app.buildbuddy.io/invocation/3f78eb75-fd3e-4358-b5fb-117e21e37564"
         ],
-        "approvedHead": "2f75cf9443a0471d6d4e0858e5ecb52272243357"
+        "approvedHead": "2f75cf9443a0471d6d4e0858e5ecb52272243357",
+        "disposition": "The supplier fixture validates archive access and source-only diagnostics. The real gVisor Checkescape tagged fixture and unit test passed on AMD64 with declared SDK objdump and the compiled archive. External validation scope and stdlib coverage remain open."
       },
       "links": [
         {
@@ -154827,7 +154829,7 @@
           "url": "https://github.com/bazel-contrib/rules_go/pull/4772"
         }
       ],
-      "updatedAt": "2026-12-15T22:50:22.739307+00:00"
+      "updatedAt": "2026-12-15T22:53:40.580401+00:00"
     }
   ],
   "edges": [
