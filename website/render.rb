@@ -21,6 +21,24 @@ require "tmpdir"
 require "zlib"
 require_relative "html_checks"
 
+# Bazel's local sandbox presents declared files as symlinks. Materialize
+# them when staging the site so the archive contains files, not build paths.
+def copy_inputs(source, destination)
+  Dir.glob("**/*", File::FNM_DOTMATCH, base: source).each do |path|
+    next if path == "."
+
+    input = File.join(source, path)
+    output = File.join(destination, path)
+    if File.file?(input)
+      FileUtils.copy_file(input, output)
+    elsif File.directory?(input) && !File.symlink?(input)
+      FileUtils.mkdir_p(output)
+    else
+      raise "Unexpected website input: #{input}"
+    end
+  end
+end
+
 output, node, zones, time_file, server, static_files, *source_dirs =
   ARGV.map { |path| File.expand_path(path) }
 ENV["PATH"] = File.dirname(File.realpath(node))
@@ -40,7 +58,7 @@ Dir.mktmpdir do |tmp|
   destination = File.join(root, "_site")
   FileUtils.mkdir_p(source)
   FileUtils.mkdir_p(destination)
-  source_dirs.each { |dir| FileUtils.cp_r(File.join(dir, "."), source) }
+  source_dirs.each { |dir| copy_inputs(dir, source) }
 
   css = File.join(source, "_sass", "syntax.css")
   File.open(css, "w") do |file|
@@ -53,7 +71,7 @@ Dir.mktmpdir do |tmp|
   config = Jekyll.configuration("source" => source, "destination" => destination, "future" => true, "time" => publication_time)
   Dir.chdir(work) { Jekyll::Site.new(config).process }
 
-  FileUtils.cp_r(File.join(static_files, "."), destination)
+  copy_inputs(static_files, destination)
   check_html(destination)
   FileUtils.install(server, File.join(root, "server"), mode: 0o755)
 
