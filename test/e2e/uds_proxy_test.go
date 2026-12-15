@@ -217,7 +217,7 @@ func setupExternalUDSProxyEnv(ctx context.Context, t *testing.T) *externalUDSPro
 		container:   d,
 		proxyStack:  proxyStack,
 		containerIP: containerIP,
-		targetAddr:  netip.AddrFrom4([4]byte{198, 51, 100, 1}),
+		targetAddr:  netip.MustParseAddr(externalUDSTargetIP),
 	}
 }
 
@@ -334,7 +334,7 @@ func TestExternalUDSProxyOutbound(t *testing.T) {
 		if res.remoteAddr.Addr().Unmap() != env.containerIP {
 			t.Errorf("external UDS proxy saw source IP %v, want container IP %v", res.remoteAddr, env.containerIP)
 		}
-		if res.localAddr.Addr().Unmap() != netip.MustParseAddr("198.51.100.1") || res.localAddr.Port() != externalUDSTargetPort {
+		if res.localAddr.Addr().Unmap() != env.targetAddr || res.localAddr.Port() != externalUDSTargetPort {
 			t.Errorf("external UDS proxy saw destination %v, want %s:%d", res.localAddr, externalUDSTargetIP, externalUDSTargetPort)
 		}
 	case <-time.After(externalUDSWait):
