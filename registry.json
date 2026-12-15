@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:21:33.198672+00:00",
+    "updatedAt": "2026-12-15T20:22:41.130430+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -85064,8 +85064,8 @@
       "title": "Share packet capture across runsc network interfaces",
       "url": "https://github.com/google/gvisor/pull/16828",
       "group": "runtime",
-      "status": "Netip conflict resolution in qualification",
-      "updatedAt": "2026-12-15T20:08:25.704129+00:00",
+      "status": "Contributor review pending",
+      "updatedAt": "2026-12-15T20:22:41.130430+00:00",
       "summary": "The published rebase preserves master’s proxy-only externally routed loopback and keeps outbound packet capture configured on each link. Systrap captures contained one RAW header per file and 5 or 10 records across the one- and two-veth controls, with a matching ping and reply on every tested interface. Both master loopback-option tests passed. Hardware XDP behavior was source-reviewed.",
       "evidence": [
         {
@@ -85174,14 +85174,16 @@
         "owner": "root",
         "sourceHead": "f3610635c821eb19eb9fea76452edbc0f974bc57",
         "observedAt": "2026-12-14T01:09:34.205603+00:00",
-        "disposition": "Fork revision 39ba3a8a2 addresses the review finding that SetNetworkArgs skipped a capture descriptor after every link. It now shares the receiver’s payload partition. Nine sandbox routing and loopback cases passed on the prior candidate with a test-only fixture overlay; RXE was unavailable. The retired default-route change was diagnostic only.",
-        "nextAction": "Finish focused boot qualification and verify preconfiguration on a later interface with multiple channels before presenting the amendment.",
+        "disposition": "The amended source uses the same descriptor partition when preconfiguring sockets and when creating endpoints. Boot passed. On Firecracker both two-channel capture workloads passed, with one header and matching echoes per interface. The sandbox fixture run passed nine cases with one RXE skip. Independent re-review found no blocker.",
+        "nextAction": "Review the exact amendment 39ba3a8a2.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/39ba3a8a2",
+          "https://app.buildbuddy.io/invocation/3d2375cb-d5e4-4888-b937-c890bc4fa79d",
+          "https://app.buildbuddy.io/invocation/2b1126a0-c333-441d-9a93-84d754e30bf5",
           "https://app.buildbuddy.io/invocation/3732c1e8-b3d1-402e-896e-5245d9f76e34"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Terminal BuildBuddy receipt for 9c032d00a and review of the preconfiguration delta.",
+        "recheckCondition": "Exact source approval or new native feedback.",
         "attentionDispositions": []
       },
       "dcoAmendment": {
@@ -85205,6 +85207,18 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "39ba3a8a25f41d3084a764766ed2119a41756255",
+        "baseHead": "f3610635c821eb19eb9fea76452edbc0f974bc57",
+        "url": "https://github.com/tamird/gvisor/commit/39ba3a8a2",
+        "reviewCommand": "git range-diff f3610635c^! 39ba3a8a2^!",
+        "requestedAt": "2026-12-15T20:22:40+00:00",
+        "title": "Amend #16828 to share descriptor parsing and rebase on netip",
+        "summary": "Use the same file layout before socket preconfiguration and link creation.",
+        "body": "With two channels per interface, the one- and two-interface captures each had one header, with 4 and 8 records and a matching echo on every interface. The boot tests and independent review passed. The sandbox fixture run skipped RXE on this worker."
       }
     },
     {
