@@ -8863,7 +8863,7 @@
         "owner": "root",
         "nextAction": "Retain the working invocation. Migrate the next existing suite into the owning Bazel declarations while preserving worker capability requirements; do not ship the proof overlay as a PR.",
         "recheckCondition": "Toolchain #18648 or typed lockdep #18664 lands, or another maintained lane is ready for integration.",
-        "observedAt": "2026-12-15T04:28:24.689104+00:00",
+        "observedAt": "2026-12-15T05:12:45.122777+00:00",
         "lockdepBuildSetting": {
           "sourceHead": "543602031b52bb1a3c4e48a1acec12f9a3dfc3ba",
           "qualificationHead": "006f55cb0e3085d85c713015712050d13c90ce41",
@@ -8892,6 +8892,16 @@
             "https://github.com/tamird/gvisor/blob/faadc5f971/tools/bazeldefs/README.md#mixed-ci-qualification",
             "https://app.buildbuddy.io/invocation/62ebe1cc-ae6f-4770-86c1-d672db8d6e03",
             "https://app.buildbuddy.io/invocation/60c7b12d-4e58-4448-899c-b6a32f8bd741"
+          ]
+        },
+        "ownedRootDocker": {
+          "sourceHead": "ba325625828dbc11e658ca7df732280d409198b4",
+          "disposition": "An owned daemon in an AMD64 BuildBuddy Firecracker VM registered the declared runsc release, loaded the pinned Alpine and Ubuntu archives, ran both through runsc, then stopped and released its network namespace. The successful probe uses cgroupfs v2. Systemd coverage needs a separate fixture.",
+          "nextAction": "Collect the existing full root_test run on the same worker and preserve failures and skips. Keep the current Make root lane until both cgroup manager contracts are covered.",
+          "recheckCondition": "Full root suite on fe33e2fade terminates.",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/aa1728fd-8e69-4af7-ac00-ff7f0b2fc2a9",
+            "https://github.com/tamird/gvisor/commit/fe33e2fade"
           ]
         }
       },
