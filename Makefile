@@ -623,7 +623,7 @@ kubernetes-smoke-test: ## Runs the Kubernetes hello test in a KIND cluster.
 ##
 ## Targets to run benchmarks. See //test/benchmarks for details.
 ## You can list all available benchmarks using:
-##   $ bazel query 'attr("tags", ".*gvisor_benchmark.*", //test/benchmarks/...)'
+##   $ bazel query 'filter(":[^/]+_test$", attr(tags, gvisor_benchmark, //test/benchmarks/...))'
 ##
 ## Common arguments:
 ##   BENCHMARKS_PROJECT   - BigQuery project to which to send data.
@@ -809,7 +809,7 @@ benchmark-refresh-pgo: load-benchmarks $(RUNTIME_BIN) ## Refresh profiles of all
 			mkdir -p "$(REPO_DIR)/runsc/profiles/data/$${PGO_RUNTIME_KEY}_$${PLATFORM}"; \
 			PLATFORM_TMPDIR="$$(mktemp --tmpdir=/tmp --directory "pgo_$${PGO_RUNTIME_KEY}_$${PLATFORM}.XXXXXXXX")"; \
 			export PLATFORM_TMPDIR; \
-			for PGO_BENCHMARK_TARGET in $$( $(call query,'attr(tags, gvisor_pgo_benchmark, //test/benchmarks/...)') | sed 's~^//~~'); do \
+			for PGO_BENCHMARK_TARGET in $$( $(call query,'filter(":[^/]+_test$$", attr(tags, gvisor_pgo_benchmark, //test/benchmarks/...))') | sed 's~^//~~'); do \
 				PGO_BENCHMARK_BASENAME="$$(echo "$${PGO_BENCHMARK_TARGET}" | cut -d: -f2 | sed 's/_test$$//')"; \
 				export PGO_BENCHMARK_BASENAME; \
 				PGO_PROFILE_OLD_COMMIT_HASH="$(REPO_DIR)/runsc/profiles/data/$${PGO_RUNTIME_KEY}_$${PLATFORM}/$${PGO_BENCHMARK_BASENAME}.pgo.pkg_commithash"; \
