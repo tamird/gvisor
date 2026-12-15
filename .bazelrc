@@ -42,6 +42,10 @@ build --features=system_include_paths --host_features=system_include_paths
 # Display the current git revision in the info block.
 build --stamp --workspace_status_command tools/workspace_status.sh
 
+# Release metadata comes from the configured label rather than workspace status.
+build:declared_release --nostamp --workspace_status_command=
+build:declared_release --//tools/bazeldefs:declared_release=true
+
 build:race --@io_bazel_rules_go//go/config:race --@io_bazel_rules_go//go/config:pure=false
 test:race --@io_bazel_rules_go//go/config:race --@io_bazel_rules_go//go/config:pure=false
 

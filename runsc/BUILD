@@ -1,6 +1,7 @@
 load("//external/tools/plugin-stack:defs.bzl", "plugin_build")
 load("//tools:defs.bzl", "go_binary", "go_cov", "go_test")
 load("//tools:deps.bzl", "deps_test")
+load("//tools:release_version.bzl", "RELEASE_VERSION_TOOLCHAINS", "RELEASE_VERSION_X_DEFS")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -22,11 +23,12 @@ go_binary(
     noasan = True,
     pure = True,
     tags = ["staging"],
+    toolchains = RELEASE_VERSION_TOOLCHAINS,
     # Do NOT add new visibility entries here.
     # Users should depend on the gVisor release fileset,
     # not on this target directly.
     visibility = ["//:__subpackages__"],
-    x_defs = {"gvisor.dev/gvisor/runsc/version.version": "{STABLE_VERSION}"},
+    x_defs = RELEASE_VERSION_X_DEFS,
     deps = [
         "//runsc/cli/maincli",
         "//runsc/coretagprime",
@@ -52,10 +54,11 @@ go_binary(
     pure = False,
     static = True,
     tags = ["network_plugins"],
+    toolchains = RELEASE_VERSION_TOOLCHAINS,
     visibility = [
         "//visibility:public",
     ],
-    x_defs = {"gvisor.dev/gvisor/runsc/version.version": "{STABLE_VERSION}"},
+    x_defs = RELEASE_VERSION_X_DEFS,
     deps = [
         "//pkg/sentry/socket/plugin/cgo",
         "//runsc/cli/maincli",
@@ -84,10 +87,11 @@ go_binary(
     gotags = ["lockdep"],
     race = "on",
     static = True,
+    toolchains = RELEASE_VERSION_TOOLCHAINS,
     visibility = [
         "//visibility:public",
     ],
-    x_defs = {"gvisor.dev/gvisor/runsc/version.version": "{STABLE_VERSION}"},
+    x_defs = RELEASE_VERSION_X_DEFS,
     deps = [
         "//runsc/cli/maincli",
         "//runsc/coretagprime",

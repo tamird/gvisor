@@ -1,5 +1,6 @@
 load("//tools:defs.bzl", "go_binary", "go_cov")
 load("//tools:deps.bzl", "deps_test")
+load("//tools:release_version.bzl", "RELEASE_VERSION_TOOLCHAINS", "RELEASE_VERSION_X_DEFS")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -20,8 +21,9 @@ go_binary(
     srcs = ["sentry_main.go"],
     noasan = True,
     pure = True,
+    toolchains = RELEASE_VERSION_TOOLCHAINS,
     visibility = ["//visibility:public"],
-    x_defs = {"gvisor.dev/gvisor/runsc/version.version": "{STABLE_VERSION}"},
+    x_defs = RELEASE_VERSION_X_DEFS,
     deps = [
         "//runsc/cli/sentrycli",
         "//runsc/gvisorbinaries",
@@ -35,11 +37,12 @@ go_binary(
     noasan = True,
     race = "on",
     static = True,
+    toolchains = RELEASE_VERSION_TOOLCHAINS,
     visibility = [
         "//:__pkg__",
         "//debian:__pkg__",
     ],
-    x_defs = {"gvisor.dev/gvisor/runsc/version.version": "{STABLE_VERSION}"},
+    x_defs = RELEASE_VERSION_X_DEFS,
     deps = [
         "//runsc/cli/sentrycli",
         "//runsc/gvisorbinaries",
@@ -92,8 +95,9 @@ go_binary(
     pure = False,
     static = True,
     tags = ["network_plugins"],
+    toolchains = RELEASE_VERSION_TOOLCHAINS,
     visibility = ["//visibility:public"],
-    x_defs = {"gvisor.dev/gvisor/runsc/version.version": "{STABLE_VERSION}"},
+    x_defs = RELEASE_VERSION_X_DEFS,
     deps = [
         "//pkg/sentry/socket/plugin/stack",
         "//runsc/cli",
