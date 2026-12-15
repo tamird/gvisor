@@ -1,5 +1,6 @@
 """Defines a rule for syscall test targets."""
 
+load("@with_cfg.bzl", "with_cfg")
 load("//tools:defs.bzl", "default_platform", "platform_capabilities", "platforms", "save_restore_platforms")
 
 # Maps platform names to a GVISOR_PLATFORM_SUPPORT environment variable consumed by platform_util.cc
@@ -73,6 +74,10 @@ _runner_test = rule(
     test = True,
     implementation = _runner_test_impl,
 )
+
+# with_cfg calls the generated internal rule by name.
+# buildifier: disable=unused-variable
+_lockdep_runner_test, _lockdep_runner_test_internal = with_cfg(_runner_test).set(Label("//tools:enable_lockdep"), True).build()
 
 def _syscall_test(
         test,
@@ -213,16 +218,22 @@ def _syscall_test(
     if platform == "ptrace":
         runner_args.append("--trace")
 
-    # Call the rule above.
-    _runner_test(
-        name = name,
+    attrs = dict(
         test = test,
         # Native always uses a host directory; FUSE variants use guest tmpfs.
         requires_atime = requires_atime and (platform == "native" or not use_tmpfs),
         runner_args = runner_args,
-        tags = tags,
-        **kwargs
+        **kwargs,
     )
+    _runner_test(name = name, tags = tags, **attrs)
+
+    # Retain the existing AMD64 lockdep lane's exclusions.
+    if not any([tag in tags for tag in ["allsave", "manual", "nogotsan", "runsc_slimvm"]]):
+        _lockdep_runner_test(
+            name = name + "_lockdep",
+            tags = tags + ["lockdep"],
+            **attrs,
+        )
 
 def all_platforms():
     """All platforms returns a list of all platforms."""
@@ -314,7 +325,7 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
 
     if add_overlay:
@@ -340,7 +351,7 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
 
     # Connected host sockets do not survive restore, so the save tests are
@@ -368,7 +379,7 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
     if not use_tmpfs:
         # Also test shared gofer access.
@@ -394,7 +405,7 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
     if add_fusefs:
         _syscall_test(
@@ -418,7 +429,7 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
 
 def syscall_test(
@@ -506,7 +517,7 @@ def syscall_test(
             one_sandbox = one_sandbox,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
 
     syscall_test_variants(
@@ -534,7 +545,7 @@ def syscall_test(
         nftables = nftables,
         kvm_use_cpu_nums = kvm_use_cpu_nums,
         in_sandbox_cgroup = in_sandbox_cgroup,
-        **kwargs
+        **kwargs,
     )
 
     # Add save and save_resume variants to all other variants generated above.
@@ -570,7 +581,7 @@ def syscall_test(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )
 
         # Add save resume variant to all other variants generated above.
@@ -599,5 +610,5 @@ def syscall_test(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
-            **kwargs
+            **kwargs,
         )

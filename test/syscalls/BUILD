@@ -1506,3 +1506,9 @@ syscall_test(
     save = False,
     test = "//test/syscalls/linux:posix_acl_test",
 )
+
+test_suite(
+    name = "lockdep",
+    tags = ["lockdep"],
+    visibility = ["//test:__pkg__"],
+)
