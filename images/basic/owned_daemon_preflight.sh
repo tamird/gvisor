@@ -21,12 +21,12 @@ trap cleanup EXIT
 
 export GVISOR_SIDECAR_BINARIES_DIR="$PWD/release/gvisor-bin"
 export DOCKER_HOST="unix://$daemon_dir/docker.sock"
-printf '{"runtimes":{"runsc":{"path":"%s","runtimeArgs":["--shared-root=%s"]}},"default-runtime":"runsc"}\n' \
+printf '{"runtimes":{"runsc":{"path":"%s","runtimeArgs":["--shared-root=%s"]}},"default-runtime":"runsc","exec-opts":["native.cgroupdriver=cgroupfs"]}\n' \
     "$PWD/release/runsc" "$daemon_dir" > "$daemon_dir/daemon.json"
 dockerd --config-file "$daemon_dir/daemon.json" --host "$DOCKER_HOST" \
     --pidfile "$daemon_dir/docker.pid" --data-root "$daemon_dir/data" \
     --exec-root "$daemon_dir/exec" --storage-driver=vfs \
-    --bridge=none --iptables=false --ip6tables=false \
+    --iptables=false --ip6tables=false \
     > "$TEST_UNDECLARED_OUTPUTS_DIR/dockerd.log" 2>&1 &
 daemon_pid=$!
 for ((i=0; i<60; i++)); do
