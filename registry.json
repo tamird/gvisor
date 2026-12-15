@@ -8958,6 +8958,20 @@
             "https://github.com/gvisor/gvisor/blob/c23905f15/.buildkite/pipeline.yaml#L160"
           ]
         },
+        "rseqFixtureCompile": {
+          "owner": "root",
+          "sourceHead": "c352ad71d4e6cd0ec163e6f7a46f956e819ac09e",
+          "disposition": "The full build exposed undeclared asm/signal.h in the RSEQ genrule. The existing #16597 cc_binary patch supplies the headers, but LLVM 0.8.27 then tries to link unavailable static pthread/dl archives. Carrying the existing #909 freestanding linker fix on the fork produced fresh successful links on AMD64 and ARM64.",
+          "nextAction": "Follow the two existing upstream PRs. Reuse this fork overlay for the full workspace rerun once the current keep-going build has finished reporting independent failures.",
+          "recheckCondition": "Current full build finishes, or gVisor #16597 or hermetic-llvm #909 changes.",
+          "evidence": [
+            "https://github.com/gvisor/gvisor/pull/16597",
+            "https://github.com/hermeticbuild/hermetic-llvm/pull/909",
+            "https://app.buildbuddy.io/invocation/253c12ce-0f4d-484f-91e5-8c2b80849b31",
+            "https://app.buildbuddy.io/invocation/6b8ce712-3805-4ed6-bd63-b3900d80f514",
+            "https://app.buildbuddy.io/invocation/f5a2acaf-c68d-4cc8-9a3a-4ead4e7b8f60"
+          ]
+        },
         "checkpointCorpus": {
           "owner": "root",
           "disposition": "The current compatibility target reads an ambient corpus through FSCHECKPOINT_CORPUS_DIR. The generator names fscheckpoint-compat-testing as its publication branch, but GitHub advertises no such branch. The guessed Buildkite pipeline endpoint returns 403 and does not establish that a corpus exists.",
