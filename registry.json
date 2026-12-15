@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:56:08.737472+00:00",
+    "updatedAt": "2026-12-15T23:58:12.130881+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -54706,7 +54706,7 @@
           "url": "https://github.com/tamird/gvisor/commit/fb7bb85ae"
         }
       ],
-      "updatedAt": "2026-12-14T22:15:04.708547+00:00",
+      "updatedAt": "2026-12-15T23:58:12.130881+00:00",
       "status": "open",
       "summary": "Public checks are green and GitHub reports mergeable. Ayush joined the existing Fabricio and Konstantin review requests.",
       "refinement": {
@@ -54721,9 +54721,10 @@
         "owner": "root",
         "sourceHead": "ab4e01f37f25ca2c64fc3654a1fffbd683bf66da",
         "observedAt": "2026-12-14T22:10:52.779179+00:00",
-        "disposition": "The fork composition with #18332 passed licensecheck, NoGo and the NVIDIA updater. The native catalog audit verified 262 entries. The current-base fixture needed the new repoRefs argument.",
+        "disposition": "Fresh #18689 qualification shows direct bazel run still reaches make mod and attempts Docker unless DOCKER_BUILD=false. #16589 removes this nested Make path. The existing follow-up removes the CI Make caller after #16589.",
         "nextAction": "Follow maintainer review. The native dependency-license follow-up df45bb6b29 removes the Make target and its caller. The exact Linux BuildBuddy command verified all 226 catalog entries and independent review cleared it. Once #16589 lands, reconcile the overlapping #18332 module-query path, rebase the follow-up, and verify the hosted workflow.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/39b1f53f-1063-4656-8429-7c752a71aed4",
           "https://github.com/tamird/gvisor/commit/8cf81d364",
           "https://github.com/tamird/gvisor/actions/runs/42009758023/artifacts/13405339592",
           "https://github.com/google/gvisor/commit/8cf81d364",
@@ -55531,7 +55532,7 @@
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-07T04:56:36.185Z",
+      "updatedAt": "2026-12-15T23:58:12.130881+00:00",
       "summary": "The published RSEQ helper disables implicit C++ runtime linkage. GNU linked the static helpers for AMD64 and ARM64, and the amended source passed all 14 AMD64 native cases. The earlier LLVM build linked both helpers with the hermetic-llvm #909 backport. With unmodified BCR LLVM 0.8.24, both fresh links failed to find dl and pthread before either syscall test started.\n\nApplying only the #909 backport to that release, with the published gVisor BUILD file unchanged, produced both static helpers on AMD64 LLVM workers. The ARM64 helper was cross-linked. Each linked ELF matched the digest of the helper used by its native syscall test. All 14 AMD64 and 13 ARM64 RSEQ cases passed with zero skips. Bazel exited zero. The reporting step missed the compact TestRunner rows, so this run did not verify the per-test worker image.\n\nOn export #17474, clang-tidy parsed both AMD64 assembly files as C. Skipping assembly exposed nine missing-header diagnostics in rseq.cc. With the lint filter, a direct integer header and Linux UAPI error constants, clang-tidy passed the C++ source. Removing the integer header brought back four diagnostics. The stock and revised static AMD64 binaries had byte-identical .text and .rodata sections and each passed registration, duplicate registration and unregistration.",
       "evidence": [
         {
@@ -55619,9 +55620,10 @@
         "owner": "root",
         "sourceHead": "4d4abb4ea65fb009a837a3e29efb07d75810d694",
         "observedAt": "2026-12-07T04:56:36.185Z",
-        "disposition": "Exact-head First Pass 4187 passed. Both failed attempts passed on retry.",
-        "nextAction": "Follow existing maintainer review and import.",
+        "disposition": "The full ARM64 LLVM build confirms the current rseq genrule uses an x86 assembler for ARM64 input on an AMD64 driver. The PR replaces that genrule with a configured C++ fixture. Focused cross-build qualification is running on e7003911c5.",
+        "nextAction": "Verify the focused fixture and failed dependent targets. Ryan, Ayush and the existing reviewers are requested.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/bd2b7f27-b2a1-49b7-942d-3bb960dfe277",
           "https://github.com/google/gvisor/pull/16597",
           "https://github.com/tamird/gvisor/commit/e46a1e757",
           "https://github.com/tamird/gvisor/actions/runs/43037553668/artifacts/13864580728",
@@ -55656,7 +55658,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/4187#01a24eb2-cc41-42b3-ac32-27f8eeb8b537"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Maintainer review, import, remaining required check, or source change.",
+        "recheckCondition": "Terminal ARM64 qualification, review or merge.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -154961,16 +154963,17 @@
         "owner": "root",
         "sourceHead": "d1d2fd76f258ab7831c5cdf54652403537b485a7",
         "observedAt": "2026-12-15T23:49:39.605Z",
-        "disposition": "BuildBuddy completed all 7,416 targets on the same compiler and coverage inputs. YAML validation confirmed explicit manual targets and standalone AMD64 presubmit coverage. Native Buildkite execution is unverified.",
+        "disposition": "The AMD64 wildcard plus four manual targets passed. All four coverage binaries also passed in the ARM64 wildcard build, but ARM64 RSEQ got an x86 assembler on the AMD64 driver. Existing #16597 is under focused qualification with related non-RSEQ failures. The continuous Buildkite caller proposal is AMD64.",
         "nextAction": "Review the caller and advance once #18648 and #16507 land.",
         "recheckCondition": "Caller review, prerequisite landing, or ARM64 build result.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/bd2b7f27-b2a1-49b7-942d-3bb960dfe277",
           "https://app.buildbuddy.io/invocation/23bf537e-0d8d-448e-a7af-0a418d7b4524",
           "https://github.com/gvisor/gvisor/pull/18648",
           "https://github.com/gvisor/gvisor/pull/16507"
         ]
       },
-      "updatedAt": "2026-12-15T23:49:40.164377+00:00"
+      "updatedAt": "2026-12-15T23:58:12.130881+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
