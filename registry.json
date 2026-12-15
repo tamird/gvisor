@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:24:51.839676+00:00",
+    "updatedAt": "2026-12-15T23:36:32.898227+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -91836,8 +91836,8 @@
       "head": "5734a9e0fece38bcc47c9fd41257c1d592a68b24",
       "url": "https://github.com/google/gvisor/pull/17049",
       "title": "Start syscall tests without Bash",
-      "status": "Approved and First Pass green; land before #18680",
-      "updatedAt": "2026-12-15T22:25:01.335702+00:00",
+      "status": "Launcher cleanup prepared; runtime check running",
+      "updatedAt": "2026-12-15T23:36:32.898227+00:00",
       "summary": "Published the syscall runner argument diagnostic and replied to the reviewer.",
       "evidence": [
         {
@@ -91914,13 +91914,13 @@
         "owner": "root",
         "sourceHead": "5734a9e0fece38bcc47c9fd41257c1d592a68b24",
         "observedAt": "2026-12-15T10:56:39.086Z",
-        "disposition": "Native approval, First Pass and DCO are current. Lucas, Ryan, nybidari and kerumeto are already requested. #18680 waits for this Bash-free launcher.",
-        "nextAction": "Follow maintainer landing, then adapt #18680 to the landed runner.",
-        "recheckCondition": "Native merge, CI, or review change.",
+        "disposition": "Fork amendment 6fad8811df removes both unused launcher parameters and the standalone atime mode. Independent review verified that the syscall-test atime path still has its callers.",
+        "nextAction": "Verify native uname, stat_times and symlink before requesting amendment review.",
+        "recheckCondition": "Terminal BuildBuddy qualification.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17049",
-          "https://github.com/gvisor/gvisor/pull/17049#discussion_r4881654034",
-          "https://app.buildbuddy.io/invocation/b031c6c2-f45a-4973-8828-a106b56d2c99"
+          "https://github.com/gvisor/gvisor/pull/17049#discussion_r4938444231",
+          "https://github.com/gvisor/gvisor/pull/17049#discussion_r4938444241",
+          "https://github.com/tamird/gvisor/commit/6fad8811df"
         ]
       }
     },
@@ -153890,18 +153890,19 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "First Pass timed out in NoGo and cgroup-v2 unit jobs",
-      "updatedAt": "2026-12-15T23:02:31.171254+00:00",
+      "status": "Dependency-policy amendment ready for review",
+      "updatedAt": "2026-12-15T23:36:32.898227+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "99cf9b971b93254a656f8f331a5276f7554bde1b",
         "observedAt": "2026-12-15T23:02:30.626600+00:00",
-        "disposition": "Both First Pass jobs hit the job deadline while compiling C++ dependencies. Neither terminal log identifies a test failure. The PR body now matches the current commit message.",
-        "nextAction": "Check whether the existing workers can reuse LLVM compile outputs across jobs before spending quota on a repeat. Follow current maintainer review.",
-        "recheckCondition": "A qualified same-head retry path, a change in worker caching, or maintainer feedback.",
+        "disposition": "Both policy tests passed. An injected sandbox edge failed with the expected diagnostic. The public title and description match the current head.",
+        "nextAction": "Review 884667b42c for publication.",
+        "recheckCondition": "Tamir’s review.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/163ae3920",
-          "https://app.buildbuddy.io/invocation/b11e7c02-046c-4af8-86a4-a00e5e597fbc"
+          "https://github.com/gvisor/gvisor/pull/18648#discussion_r4938453683",
+          "https://app.buildbuddy.io/invocation/c34165ba-e034-4c26-9990-29e366a39caf",
+          "https://app.buildbuddy.io/invocation/05d9bfe7-b63d-4d0b-8710-c9d9ae0e1e45"
         ],
         "firstPass": {
           "head": "2f15e25b528d9863043c14549d0655772f8b7439",
@@ -154015,7 +154016,17 @@
           "at": "2026-12-15T22:02:29.031542+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18648#discussion_r4937504224"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "884667b42c7e820a0121de05486ea9c02cf00a9a",
+        "baseHead": "99cf9b971b93254a656f8f331a5276f7554bde1b",
+        "url": "https://github.com/tamird/gvisor/commit/884667b42",
+        "title": "Amend #18648 to check direct dependencies of static binaries",
+        "summary": "Carry direct edges through go_cross_binary.",
+        "body": "Both existing policy tests passed. The forbidden sandbox edge was rejected under gvisor_sentry-race. Independent review found no blockers."
+      }
     },
     {
       "id": "pr:18649",
