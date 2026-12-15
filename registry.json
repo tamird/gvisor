@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T11:33:31.867Z",
+    "updatedAt": "2026-12-15T15:42:13.589309+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -72541,9 +72541,9 @@
       "title": "Collect Buildkite test logs without starting the builder",
       "url": "https://github.com/tamird/gvisor/compare/aa767e4c4...096e5e98d",
       "group": "release",
-      "status": "Published",
+      "status": "Merged as #16813",
       "summary": "Delivered in #16813.",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-15T15:42:13.589309+00:00",
       "evidence": [
         {
           "label": "Native AMD64. Five cold Docker calls became zero. Eleven log uploads and annotations matched across failed and retried tests.",
@@ -72590,9 +72590,14 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Reconcile delivered branch with terminal PR; preserve branch history and approval.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "nextAction": "Track any follow-up on #16813.",
+        "recheckCondition": "A new follow-up is filed.",
+        "disposition": "GitHub confirms that #16813 merged with the exact branch head. The old fork ref is absent.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/16813"
+        ]
+      },
+      "inactive": true
     },
     {
       "id": "pr:16862",
@@ -146657,15 +146662,15 @@
       "title": "Annotate Buildkite coordinator locks",
       "url": "https://github.com/tamird/gvisor/commit/165e66fa79d232bdc07b2b4ca3d451bf2ab961b5",
       "group": "bazel",
-      "status": "Delivered as #18228",
-      "updatedAt": "2026-12-05T03:24:39.589094+00:00",
+      "status": "Merged as #18228",
+      "updatedAt": "2026-12-15T15:42:13.589309+00:00",
       "summary": "Approved source delivered as #18228 at signed/DCO 165e66fa79, one commit on master with exact approved tree/parent. Initial native MERGEABLE/REVIEW_REQUIRED, DCO SUCCESS; GHA/First Pass pending or running. Native PR owns future lifecycle; prior qualification and hardware/compiler limits retain their exact source scope.",
       "followup": {
         "owner": "root",
         "sourceHead": "165e66fa79d232bdc07b2b4ca3d451bf2ab961b5",
         "curatedAt": "2026-12-05T03:24:39.589094+00:00",
-        "nextAction": "Follow #18228 exact published source through native CI/review. Opening/DCO approval is fulfilled; no duplicate question, source push, outreach, build or merge.",
-        "recheckCondition": "Actual native CI or substantive reviewer/source change.",
+        "nextAction": "Track any follow-up on #18228.",
+        "recheckCondition": "A new follow-up is filed.",
         "qualification": {
           "binaryAndNoGo": "https://github.com/tamird/gvisor/actions/runs/47463787428",
           "source": "https://github.com/tamird/gvisor/actions/runs/47463789376",
@@ -146848,7 +146853,7 @@
           "provenance": "approved_delivery_batch terminal receipt; initial exact native observation, no duplicate poll"
         },
         "stage": "Delivered; native PR owns lifecycle",
-        "disposition": "Approved source delivered as #18228 at signed/DCO 165e66fa79, one commit on master with exact approved tree/parent. Initial native MERGEABLE/REVIEW_REQUIRED, DCO SUCCESS; GHA/First Pass pending or running. Native PR owns future lifecycle; prior qualification and hardware/compiler limits retain their exact source scope.",
+        "disposition": "GitHub confirms that #18228 merged with the exact branch head.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18228"
         ],
@@ -147135,7 +147140,8 @@
           "label": "Published native PR #18228",
           "url": "https://github.com/gvisor/gvisor/pull/18228"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "pr:18228",
