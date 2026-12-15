@@ -136124,20 +136124,22 @@
       "repo": "google/gvisor",
       "number": 17861,
       "group": "analysis",
-      "head": "4890f04451242192df203a4e5cdceb4d4f568b1a",
+      "head": "6dd125dd95a7a4be242a343a1ab01e546630bdf4",
       "title": "Declare unit test capability requirements",
       "url": "https://github.com/google/gvisor/pull/17861",
       "status": "open",
-      "updatedAt": "2026-12-05T19:18:28.999513+00:00",
+      "updatedAt": "2026-12-15T02:23:39.331441+00:00",
       "summary": "Patch-unchanged #17861 rebase922e91ec00 is delivered with DCO retained, notice verified and native MERGEABLE. Existing Trantoji request remains. Milan #17832 CHANGES_REQUESTED is still the independent policy blocker; no architecture agreement, source expansion or merge inferred.",
       "followup": {
         "owner": "approved_rebase_queue",
-        "sourceHead": "4890f04451242192df203a4e5cdceb4d4f568b1a",
-        "mergeable": "CONFLICTING",
-        "disposition": "GitHub reports a tools/defs.bzl conflict. Fork rebase 6dd125dd95 onto 70dcb6f482 preserves every added and removed line across all eight files. Milan’s changes request remains open on the RBE policy.",
-        "nextAction": "Keep the public branch held pending agreement in #17832.",
-        "recheckCondition": "Agreement in #17832 or new upstream review direction.",
+        "sourceHead": "6dd125dd95a7a4be242a343a1ab01e546630bdf4",
+        "mergeable": "MERGEABLE",
+        "disposition": "Tamir greenlit proceeding with #17832. The patch-equivalent rebase is published and GitHub reports mergeable. Milan’s changes request remains recorded, with Milan and trantoji already requested.",
+        "nextAction": "Follow exact-head CI and Milan’s review after the rebase notice.",
+        "recheckCondition": "Exact-head CI completes or a reviewer responds.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/17861#issuecomment-7721051880",
+          "https://github.com/gvisor/gvisor/issues/17832",
           "https://github.com/tamird/gvisor/commit/6dd125dd95",
           "https://github.com/gvisor/gvisor/pull/17861",
           "https://buildkite.com/gvisor/first-pass/builds/2301#01a20034-61d8-4402-8dfe-b2c59fb8e7a3",
@@ -136175,7 +136177,7 @@
             }
           }
         ],
-        "observedAt": "2026-12-15T02:21:20.128002+00:00",
+        "observedAt": "2026-12-15T02:23:39.331441+00:00",
         "curatedAt": "2026-12-05T19:18:28.999513+00:00",
         "candidate": {
           "head": "6707b53611b69dfd664366174a41c5d10636e649",
@@ -136221,11 +136223,6 @@
           "trantoji"
         ],
         "duplicateReapprovalOutreach": "Native requests already exist; no repeat sender",
-        "currentConflictAssessment": {
-          "head": "922e91ec00d70fd8d61cfd63f851569311c78b0f",
-          "state": "Resolved by patch-unchanged rebase; native MERGEABLE",
-          "policy": "Milan #17832 CHANGES_REQUESTED remains; rebase does not settle architecture policy"
-        },
         "architectureHold": {
           "reviewer": "milantracy",
           "quote": "i think we need to agree on https://github.com/gvisor/gvisor/issues/17832 before we take any action on that, otherwise, it has little value",
@@ -136264,12 +136261,6 @@
             "recordedAt": "2026-12-05T18:24:10.983Z"
           },
           "owner": "root"
-        },
-        "sourceAheadOfSnapshot": {
-          "sourceHead": "922e91ec00d70fd8d61cfd63f851569311c78b0f",
-          "retainedProviderHead": "6707b53611b69dfd664366174a41c5d10636e649",
-          "nativeVerifiedAt": "2026-12-05T18:24:10.983Z",
-          "scope": "Curated source/native read ahead of unchanged canonical snapshot observations"
         },
         "latestNativeCheckMilestone": {
           "head": "922e91ec00d70fd8d61cfd63f851569311c78b0f",
