@@ -40,7 +40,7 @@ func assertFreezeCreditState(t *testing.T, step, name string, node *cgroup, want
 	}
 }
 
-// runFreezeThawCycle exercises applyFreezeCreditDeltaLocked against a
+// runFreezeThawCycle exercises applyFreezeCreditToOwnerLocked against a
 // W -> A -> B tree the same way a real freeze/thaw of that hierarchy would,
 // asserting nrChildrenWithCredits and frozenLocked() at each step. It's the
 // core of TestFreezeCreditAccountingAccountsForGrandchildren, extracted so
@@ -53,19 +53,19 @@ func runFreezeThawCycle(t *testing.T, ctx context.Context, cycle string, w, a, b
 	t.Helper()
 
 	// B's task gets its credit first (mirrors b_pid entering B).
-	applyFreezeCreditDeltaLocked(ctx, kernel.FreezeCreditIssue, b, false)
+	applyFreezeCreditToOwnerLocked(ctx, kernel.FreezeCreditIssue, b, false)
 	assertFreezeCreditState(t, cycle+": after B issue", "b", b, 0, false)
 	assertFreezeCreditState(t, cycle+": after B issue", "a", a, 1, false)
 	assertFreezeCreditState(t, cycle+": after B issue", "w", w, 1, false)
 
 	// A's own task also gets a credit (mirrors a_pid entering A). A's own
 	// nrFreezeCredits (not asserted directly here, but exercised via
-	// applyFreezeCreditDeltaLocked) crosses 0->1, which -- absent the
+	// applyFreezeCreditToOwnerLocked) crosses 0->1, which -- absent the
 	// nrChildrenWithCredits guard in propagateHasCreditsLocked -- would
 	// wrongly walk up and bump w.nrChildrenWithCredits to 2, even though
 	// w's aggregate hasFreezeCredits() didn't actually newly change (B's
 	// credit already made it true). w must stay at exactly 1.
-	applyFreezeCreditDeltaLocked(ctx, kernel.FreezeCreditIssue, a, false)
+	applyFreezeCreditToOwnerLocked(ctx, kernel.FreezeCreditIssue, a, false)
 	assertFreezeCreditState(t, cycle+": after A issue", "a", a, 1, false)
 	assertFreezeCreditState(t, cycle+": after A issue", "w", w, 1, false)
 
@@ -74,12 +74,12 @@ func runFreezeThawCycle(t *testing.T, ctx context.Context, cycle string, w, a, b
 	// because of its own (now-resolved) credit; the original bug's
 	// ancestor walk only checked the latter, wrongly propagating
 	// "settled" past A and up to W here.
-	applyFreezeCreditDeltaLocked(ctx, kernel.FreezeCreditRetract, a, false)
+	applyFreezeCreditToOwnerLocked(ctx, kernel.FreezeCreditRetract, a, false)
 	assertFreezeCreditState(t, cycle+": after A retract (B still owes)", "a", a, 1, false)
 	assertFreezeCreditState(t, cycle+": after A retract (B still owes)", "w", w, 1, false)
 
 	// B's task also parks: only now should the whole tree settle.
-	applyFreezeCreditDeltaLocked(ctx, kernel.FreezeCreditRetract, b, false)
+	applyFreezeCreditToOwnerLocked(ctx, kernel.FreezeCreditRetract, b, false)
 	assertFreezeCreditState(t, cycle+": after B retract", "b", b, 0, true)
 	assertFreezeCreditState(t, cycle+": after B retract", "a", a, 0, true)
 	assertFreezeCreditState(t, cycle+": after B retract", "w", w, 0, true)
@@ -92,7 +92,7 @@ func runFreezeThawCycle(t *testing.T, ctx context.Context, cycle string, w, a, b
 // the grandchild settled too, the ancestor's counter went permanently
 // negative.
 //
-// This calls applyFreezeCreditDeltaLocked directly against a bare
+// This calls applyFreezeCreditToOwnerLocked directly against a bare
 // three-node *cgroup tree (no VFS, no *kernel.Task, no scheduling) to
 // prove the invariant deterministically -- a syscall-level test can't
 // reliably force this ordering (see cgroup2.cc's
