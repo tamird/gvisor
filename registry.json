@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:21:04.854000+00:00",
+    "updatedAt": "2026-12-15T18:22:02.746788+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153748,18 +153748,20 @@
       "url": "https://github.com/tamird/rules_ruby/commit/a34e31d19",
       "title": "Declare native tools for bundle installation",
       "group": "rbe",
-      "status": "Supplier revision in qualification",
+      "status": "Supplier revision ready for review",
       "summary": "Pass native bundle tools as Bazel executable artifacts and resolve their directories in the install launcher.",
-      "updatedAt": "2026-12-15T18:19:01.654027+00:00",
+      "updatedAt": "2026-12-15T18:22:02.746788+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "cd88457aef25f2104e228d8d564d5c77d1a1b458",
         "observedAt": "2026-12-15T15:06:09.867201+00:00",
-        "disposition": "Revised the patch after comparing the dsymutil precedent in hermeticbuild/rules_rust#162. The new launcher derives tool paths from Bazel's action arguments.",
-        "nextAction": "Review terminal results from the actual gVisor native-gem action on Linux and the existing Windows bundle fixture.",
-        "recheckCondition": "Terminal Linux BuildBuddy and Windows run 49613023034 receipts.",
+        "disposition": "The Linux native build and Windows bundle fixture both passed. The Windows fixture changes only CI and example input files relative to the fork candidate.",
+        "nextAction": "Open the supplier PR after contributor approval.",
+        "recheckCondition": "Contributor decision on a34e31d19.",
         "evidence": [
           "https://github.com/hermeticbuild/rules_rust/pull/162",
+          "https://app.buildbuddy.io/invocation/1bd4966b-541a-427e-851e-add1f2a5c5bb",
+          "https://app.buildbuddy.io/invocation/dac0223e-6dea-4c5e-99bc-2db610615240",
           "https://github.com/tamird/rules_ruby/actions/runs/49613023034"
         ],
         "upstreamIntegration": {
@@ -153767,6 +153769,16 @@
           "result": "The proposed sandbox-path reproducibility fix merges cleanly with declared native tools. It still uses a separate compiler probe and does not declare or stage the native build tools. Check the combined native bundle after the fix lands.",
           "evidence": "https://github.com/bazel-contrib/rules_ruby/pull/463"
         }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "a34e31d193efea55d7baeed3881501d83b065898",
+        "url": "https://github.com/tamird/rules_ruby/commit/a34e31d19",
+        "title": "Declare native bundle build tools in rules_ruby",
+        "summary": "Pass executable artifacts as action arguments, following the dsymutil precedent. The installer resolves their directories before extensions change directories.",
+        "body": "The real gVisor website bundle passed on Linux RBE, and the Windows bundle and runtime launcher fixture passed. Bazel showed the declared cc, c++, and make action arguments. Buildifier formatting passed; its location-variable warnings already occur on the parent.",
+        "requestedAt": "2026-12-15T18:22:02Z"
       }
     },
     {
