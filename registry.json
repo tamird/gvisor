@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:38:14.715777+00:00",
+    "updatedAt": "2026-12-15T19:39:19.730518+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154643,21 +154643,33 @@
       "number": 475,
       "url": "https://github.com/bazel-contrib/rules_ruby/pull/475",
       "group": "rbe",
-      "status": "Build-tool quoting amendment in qualification",
+      "status": "Contributor review pending",
       "title": "feat: declare native bundle build tools",
       "head": "a34e31d193efea55d7baeed3881501d83b065898",
       "summary": "Declare executable inputs to Bundler's install action with paths resolved in the launcher.",
       "followup": {
         "owner": "root",
         "sourceHead": "a34e31d193efea55d7baeed3881501d83b065898",
-        "disposition": "CodeRabbit identified build-tool label quoting and the Windows PATH assignment. Fork d6e6ec50 serializes labels with repr and quotes Windows environment assignments.",
-        "nextAction": "Verify the Windows bundle fixture and independent review before requesting the amendment decision.",
-        "recheckCondition": "Exact Windows run 49628409665 completes.",
+        "disposition": "Windows built the bundle, passed the launcher test, and verified the quoted PATH in the generated install script.",
+        "nextAction": "Review d6e6ec50b for the upstream amendment.",
+        "recheckCondition": "Exact amendment approval or native feedback.",
         "evidence": [
           "https://github.com/tamird/rules_ruby/actions/runs/49628409665"
         ]
       },
-      "updatedAt": "2026-12-15T19:33:06.223984+00:00"
+      "updatedAt": "2026-12-15T19:39:19.730518+00:00",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "d6e6ec50b4acc7a6e412626f7aac802639fe3637",
+        "baseHead": "a34e31d193efea55d7baeed3881501d83b065898",
+        "url": "https://github.com/tamird/rules_ruby/commit/d6e6ec50b",
+        "reviewCommand": "git range-diff a34e31d19^! d6e6ec50b^!",
+        "requestedAt": "2026-12-15T19:39:19.324Z",
+        "title": "Amend rules_ruby #475 to quote generated tool inputs",
+        "summary": "Serialize build-tool labels and quote Windows environment assignments.",
+        "body": "The Windows fixture built the bundle, passed its launcher test, and verified the generated PATH assignment. The POSIX environment assignment text is unchanged."
+      }
     },
     {
       "id": "pr:18682",
