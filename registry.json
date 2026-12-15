@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:33:38.599818+00:00",
+    "updatedAt": "2026-12-15T19:34:44.138632+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -152128,8 +152128,8 @@
       "title": "Configure the TLDK Sentry dependency check in Bazel",
       "url": "https://github.com/google/gvisor/pull/18261",
       "summary": "Approved amendment published. Both dependency checks passed on AMD64 and ARM64. GitHub reports mergeable and Lucas and Zachary remain requested.",
-      "status": "Shared TLDK transition in qualification",
-      "updatedAt": "2026-12-15T19:33:06.223984+00:00",
+      "status": "Contributor review pending",
+      "updatedAt": "2026-12-15T19:34:44.138632+00:00",
       "links": [
         {
           "label": "gVisor #18261",
@@ -152159,16 +152159,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "fbbb8463965957e02554b1b98d268006be50ef98",
-        "nextAction": "Consume the three dependency checks and Buildifier, then review the exact amendment.",
-        "recheckCondition": "Terminal BuildBuddy receipt for 45fc18eb0.",
+        "nextAction": "Review e6140f243 for the PR amendment.",
+        "recheckCondition": "Exact amendment approval or new native review.",
         "curatedAt": "2026-12-06T23:07:17.955Z",
         "stage": "Published",
         "observedAt": "2026-12-14T19:31:24.433873+00:00",
-        "disposition": "Ryan requested reuse of the configuration landed in #18631. Fork 45fc18eb0 shares the transition and renames the disallowed-prefix list to match its attribute.",
+        "disposition": "The plugin build and dependency test share TLDK and cgo settings; release optimization and stripping settings stay on the build. All three Linux AMD64 dependency checks and pinned formatting passed. Independent review found no blockers; the final revision updates only the module docstring after testing.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/fbbb8463965957e02554b1b98d268006be50ef98",
-          "https://app.buildbuddy.io/invocation/f29942a9-a698-4e81-9472-3ec4766671d3",
-          "https://github.com/gvisor/gvisor/pull/18261#issuecomment-7711234382"
+          "https://app.buildbuddy.io/invocation/5297bc9a-b97a-4cfe-8cbe-dc1e25432cef",
+          "https://app.buildbuddy.io/invocation/a42ba834-04ce-4b3b-ac5c-54ecd36ace16"
         ],
         "mergeable": "MERGEABLE"
       },
@@ -152194,7 +152193,19 @@
           "at": "2026-12-14T19:31:24.433873+00:00",
           "note": "Delivered on native #18261 at the exact approved and signed head."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "e6140f243234748ef5dd424e06ee138d4e79d092",
+        "baseHead": "fbbb8463965957e02554b1b98d268006be50ef98",
+        "url": "https://github.com/tamird/gvisor/commit/e6140f243",
+        "reviewCommand": "git range-diff fbbb846396^! e6140f243^!",
+        "requestedAt": "2026-12-15T19:34:43.682Z",
+        "title": "Amend #18261 to share the TLDK configuration",
+        "summary": "Reuse the landed plugin settings and rename the forbidden-prefix list to match its attribute.",
+        "body": "Both Sentry dependency tests and the runsc dependency test passed on AMD64, as did pinned Buildifier and independent review. The final amendment updates the module docstring after qualification."
+      }
     },
     {
       "id": "branch:sandboxsetup-overlay-fixture",
