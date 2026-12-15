@@ -297,7 +297,7 @@ HOST_KERNEL ?= $(shell uname -r)
 # To run multiple specific syscall tests:
 #   make syscall-tests TARGETS="//test/syscalls:signalfd_test_runsc_systrap_shared //test/syscalls:link_test_runsc_systrap_shared"
 # To run a single syscall test with the lockdep lock-order checker:
-#   make syscall-tests TARGETS=//test/syscalls:signalfd_test_runsc_systrap_shared BAZEL_OPTIONS=--config=lockdep OPTIONS=--nocache_test_results
+#   make syscall-tests TARGETS=//test/syscalls:signalfd_test_runsc_systrap_shared_lockdep OPTIONS=--nocache_test_results
 # To run a single syscall test with the Go race detector in runsc and the Sentry:
 #   make syscall-tests TARGETS=//test/syscalls:signalfd_test_runsc_systrap_shared BAZEL_OPTIONS=--config=race OPTIONS=--nocache_test_results
 # To also stop the Sentry at the first race it finds:

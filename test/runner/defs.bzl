@@ -1,5 +1,6 @@
 """Defines a rule for syscall test targets."""
 
+load("@with_cfg.bzl//:with_cfg.bzl", "with_cfg")
 load("//tools:defs.bzl", "default_platform", "platform_capabilities", "platforms", "save_restore_platforms")
 
 # Maps platform names to a GVISOR_PLATFORM_SUPPORT environment variable consumed by platform_util.cc
@@ -73,6 +74,13 @@ _runner_test = rule(
     test = True,
     implementation = _runner_test_impl,
 )
+
+# with_cfg calls the generated internal rule by name.
+# buildifier: disable=unused-variable
+_lockdep_runner_test, _lockdep_runner_test_internal = with_cfg(_runner_test).set(
+    Label("//tools:enable_lockdep"),
+    True,
+).build()
 
 def _syscall_test(
         test,
@@ -213,16 +221,19 @@ def _syscall_test(
     if platform == "ptrace":
         runner_args.append("--trace")
 
-    # Call the rule above.
-    _runner_test(
-        name = name,
+    attrs = dict(
         test = test,
         # Native always uses a host directory; FUSE variants use guest tmpfs.
         requires_atime = requires_atime and (platform == "native" or not use_tmpfs),
         runner_args = runner_args,
-        tags = tags,
         **kwargs
     )
+    _runner_test(name = name, tags = tags, **attrs)
+
+    # Native tests use the host kernel. Benchmarks measure the uninstrumented
+    # runtime.
+    if platform != "native" and "perf" not in tags:
+        _lockdep_runner_test(name = name + "_lockdep", tags = tags, **attrs)
 
 def all_platforms():
     """All platforms returns a list of all platforms."""
