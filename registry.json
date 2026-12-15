@@ -9095,15 +9095,19 @@
         "fsstress": {
           "owner": "root",
           "source": "c71abcc92d238cbf51521da6325507830c77c6c7",
-          "qualificationSource": "f53460772bb20075a8be65d272d36fd76f476549",
-          "disposition": "All three native Bazel fsstress cases passed on AMD64 and ARM64 with the LLVM overlay. The elevated Bazel run passed with explicit staged runtime and sidecar paths. The standalone fork commit is based on public master and removes the Make/Docker gate. Its stock toolchain and Buildkite release storage intake have not been qualified.",
-          "nextAction": "Qualify the standalone candidate with the declared LLVM prerequisite and run source review before asking for upstream publication.",
-          "recheckCondition": "LLVM PR #18648 changes or lands, or standalone qualification produces an exact source result.",
+          "qualificationSource": "2da36ec0e11d38c8bfa03f17833027c7548fb692",
+          "disposition": "The Bazel fsstress target needs the shared worker capability helper from #17861. The narrow overlay carries #17861, #18648 and the existing RBE configuration. AMD64 fsstress and NoGo passed, ARM64 is running. The earlier staged-runtime command passed with all three cases.",
+          "nextAction": "Collect the ARM64 result from the live BuildBuddy run, then complete source review. Rebase the fork proposal onto the worker helper when #17861 lands.",
+          "recheckCondition": "BuildBuddy batch finishes or #17861 or #18648 changes.",
           "evidence": [
             "https://github.com/tamird/gvisor/commit/c71abcc92d",
             "https://app.buildbuddy.io/invocation/22b9f66b-ece7-4f39-8747-e0b427fd797e",
             "https://app.buildbuddy.io/invocation/8e0f9143-3137-4099-ac54-3ba94b5e7d2f",
-            "https://app.buildbuddy.io/invocation/a354c8a2-a1c0-40ab-9573-31d8e45ab95d"
+            "https://app.buildbuddy.io/invocation/a354c8a2-a1c0-40ab-9573-31d8e45ab95d",
+            "https://github.com/gvisor/gvisor/pull/17861",
+            "https://github.com/gvisor/gvisor/pull/18648",
+            "https://app.buildbuddy.io/invocation/d9517dea-f74f-4424-94a9-4a75e6d99548",
+            "https://app.buildbuddy.io/invocation/f1ee596e-b00b-4ea9-a199-ba14baccad01"
           ]
         }
       },
