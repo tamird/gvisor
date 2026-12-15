@@ -114,6 +114,22 @@ go_test(
 )
 
 go_test(
+    name = "runsc_do_race_test",
+    srcs = ["runsc_do_test.go"],
+    args = ["-release-dir=release-race"],
+    data = ["//:release-race"],
+    env = {"GORACE": "halt_on_error=1"},
+    exec_properties = requires_cap_sys_admin(),
+    nogo = False,  # The ordinary smoke test analyzes the same sources.
+    pure = True,
+    tags = [
+        "manual",
+        "no-sandbox",
+    ],
+    deps = ["//pkg/test/testutil"],
+)
+
+go_test(
     name = "portforward_test",
     srcs = ["portforward_test.go"],
     local = True,

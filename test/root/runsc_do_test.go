@@ -15,25 +15,35 @@
 package root
 
 import (
+	"bytes"
 	"flag"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"syscall"
 	"testing"
 
 	"gvisor.dev/gvisor/pkg/test/testutil"
 )
 
-var runtimeBin = flag.String("runtime-bin", "", "path to a staged runsc binary")
+var (
+	runtimeBin = flag.String("runtime-bin", "", "path to a staged runsc binary")
+	releaseDir = flag.String("release-dir", "release", "runfiles directory for the release fileset")
+)
 
 func TestRunscDo(t *testing.T) {
 	if os.Geteuid() != 0 {
 		t.Fatal("runsc do smoke test requires a root test worker")
 	}
 	runsc := *runtimeBin
+	sidecars := os.Getenv("GVISOR_SIDECAR_BINARIES_DIR")
 	if runsc == "" {
 		var err error
-		runsc, err = testutil.FindRunsc()
+		runsc, err = testutil.FindFile(filepath.Join(*releaseDir, "runsc"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		sidecars, err = testutil.FindFile(filepath.Join(*releaseDir, "gvisor-bin"))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -43,6 +53,7 @@ func TestRunscDo(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	gorace, checkRaces := os.LookupEnv("GORACE")
 	for _, tc := range []struct {
 		name  string
 		flags []string
@@ -63,7 +74,12 @@ func TestRunscDo(t *testing.T) {
 					t.Error(err)
 				}
 			})
-			args := append([]string{"--root=" + dir}, tc.flags...)
+			args := []string{"--root=" + dir}
+			if checkRaces {
+				// Keep the Sentry's stderr because it clears its inherited environment.
+				args = append(args, "--debug")
+			}
+			args = append(args, tc.flags...)
 			// Run the test binary as a static no-op workload inside the
 			// sandbox. The test filter prevents recursive test execution.
 			args = append(args, "do", "-cwd", "/", workload, "-test.run=^$")
@@ -71,7 +87,10 @@ func TestRunscDo(t *testing.T) {
 			cmd.Env = []string{
 				"HOME=" + dir,
 				"TMPDIR=" + dir,
-				"GVISOR_SIDECAR_BINARIES_DIR=" + os.Getenv("GVISOR_SIDECAR_BINARIES_DIR"),
+				"GVISOR_SIDECAR_BINARIES_DIR=" + sidecars,
+			}
+			if checkRaces {
+				cmd.Env = append(cmd.Env, "GORACE="+gorace)
 			}
 			if len(tc.flags) != 0 {
 				// Under sudo, use the caller that can access the checkout.
@@ -92,8 +111,12 @@ func TestRunscDo(t *testing.T) {
 					Credential: &syscall.Credential{Uid: uint32(uid), Gid: uint32(gid)},
 				}
 			}
-			if out, err := cmd.CombinedOutput(); err != nil {
+			out, err := cmd.CombinedOutput()
+			if err != nil {
 				t.Fatalf("runsc %v: %v\n%s", args, err, out)
+			}
+			if checkRaces && bytes.Contains(out, []byte("WARNING: DATA RACE")) {
+				t.Fatalf("race detected in runsc %v:\n%s", args, out)
 			}
 		})
 	}
