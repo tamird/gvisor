@@ -153501,9 +153501,9 @@
         "owner": "root",
         "sourceHead": "f98f849a420bf3a7b0cdc39a7e7b6e61a8a57d26",
         "observedAt": "2026-12-15T02:36:17.338279+00:00",
-        "disposition": "The approved amendment is published. The released VS Code extension’s exact formatter command succeeds on both macOS and Linux. The managed Linux runner has a Docker CLI but no running daemon, so actual devcontainer Format Document remains unverified.",
-        "nextAction": "Follow First Pass 5846 and Ryan’s review. Exercise Format Document when a Docker-backed devcontainer is available.",
-        "recheckCondition": "First Pass 5846 completes, Ryan replies, or a devcontainer host is available.",
+        "disposition": "First Pass 5846 passed on the amended head. The released extension’s exact formatter command also passed on macOS and Linux. The interactive devcontainer command still needs a Docker-backed editor host.",
+        "nextAction": "Follow Lucas and Ryan’s existing requests. Exercise Format Document when a Docker-backed editor host is available.",
+        "recheckCondition": "A new maintainer review, head change, or an available Docker-backed editor host.",
         "nativeReviewRequests": [
           "manninglucas",
           "relkochta"
@@ -153514,10 +153514,11 @@
           "https://github.com/tamird/gvisor/commit/e33b4721c7",
           "https://github.com/bazel-contrib/vscode-bazel/blob/v0.15.2/src/buildifier/buildifier.ts#L150",
           "https://github.com/gvisor/gvisor/pull/18658#discussion_r4923186577",
-          "https://buildkite.com/gvisor/first-pass/builds/5776"
+          "https://buildkite.com/gvisor/first-pass/builds/5776",
+          "https://buildkite.com/gvisor/first-pass/builds/5846"
         ]
       },
-      "summary": "First Pass 5776 passed. Lucas and Ryan have outstanding native review requests."
+      "summary": "First Pass 5846 passed at f98f849a42 after the VS Code setting was added. Lucas and Ryan have outstanding native review requests."
     },
     {
       "id": "pr:18659",
