@@ -16,7 +16,6 @@ package netstack_test
 
 import (
 	"fmt"
-	"net"
 	"net/netip"
 	"slices"
 	"testing"
@@ -190,31 +189,31 @@ func TestRouteTableDumpOrder(t *testing.T) {
 	s := &netstack.Stack{
 		Stack: stack.New(stack.Options{}),
 	}
-	v4Gateway := netip.MustParseAddr("10.88.0.1")
+	v4Gateway := netip.AddrFrom4([4]byte{10, 88, 0, 1})
 	v6Gateway := netip.MustParseAddr("2001:db8:0:1::1")
 	for _, rt := range []struct {
-		cidr    string
+		prefix  netip.Prefix
 		nic     tcpip.NICID
 		gateway netip.Addr
 	}{
-		{"0.0.0.0/0", 1, v4Gateway},
-		{"::/0", 1, v6Gateway},
-		{"192.168.0.0/16", 1, netip.Addr{}},
-		{"10.0.0.0/8", 1, v4Gateway},
-		{"fe80::/64", 1, netip.Addr{}},
-		{"2001:db8::/32", 1, v6Gateway},
-		{"10.0.0.0/24", 1, v4Gateway},
-		{"10.0.0.0/24", 2, v4Gateway},
-		{"127.0.0.0/8", 3, netip.Addr{}},
-		{"2001:db8:1::/48", 1, v6Gateway},
-		{"::1/128", 3, netip.Addr{}},
-		{"169.254.1.1/32", 1, netip.Addr{}},
-		{"2001:db8:1:2::/64", 1, v6Gateway},
-		{"10.1.0.0/16", 1, v4Gateway},
-		{"2001:db8:0:1::/64", 1, netip.Addr{}},
+		{netip.PrefixFrom(netip.IPv4Unspecified(), 0), 1, v4Gateway},
+		{netip.MustParsePrefix("::/0"), 1, v6Gateway},
+		{netip.PrefixFrom(netip.AddrFrom4([4]byte{192, 168, 0, 0}), 16), 1, netip.Addr{}},
+		{netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 0}), 8), 1, v4Gateway},
+		{netip.MustParsePrefix("fe80::/64"), 1, netip.Addr{}},
+		{netip.MustParsePrefix("2001:db8::/32"), 1, v6Gateway},
+		{netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 0}), 24), 1, v4Gateway},
+		{netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 0}), 24), 2, v4Gateway},
+		{netip.PrefixFrom(netip.AddrFrom4([4]byte{127, 0, 0, 0}), 8), 3, netip.Addr{}},
+		{netip.MustParsePrefix("2001:db8:1::/48"), 1, v6Gateway},
+		{netip.MustParsePrefix("::1/128"), 3, netip.Addr{}},
+		{netip.PrefixFrom(netip.AddrFrom4([4]byte{169, 254, 1, 1}), 32), 1, netip.Addr{}},
+		{netip.MustParsePrefix("2001:db8:1:2::/64"), 1, v6Gateway},
+		{netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 1, 0, 0}), 16), 1, v4Gateway},
+		{netip.MustParsePrefix("2001:db8:0:1::/64"), 1, netip.Addr{}},
 	} {
 		s.Stack.AddRoute(tcpip.Route{
-			Destination: netip.MustParsePrefix(rt.cidr),
+			Destination: rt.prefix,
 			Gateway:     rt.gateway,
 			NIC:         rt.nic,
 		})
@@ -222,7 +221,11 @@ func TestRouteTableDumpOrder(t *testing.T) {
 
 	var got []string
 	for _, rt := range s.RouteTable() {
-		got = append(got, fmt.Sprintf("%s/%d nic%d", net.IP(rt.DstAddr), rt.DstLen, rt.OutputInterface))
+		addr, ok := netip.AddrFromSlice(rt.DstAddr)
+		if !ok {
+			t.Fatalf("Invalid route destination: %v", rt.DstAddr)
+		}
+		got = append(got, fmt.Sprintf("%s/%d nic%d", addr.Unmap(), rt.DstLen, rt.OutputInterface))
 	}
 	want := []string{
 		// IPv4 by ascending destination, longer prefixes first for equal

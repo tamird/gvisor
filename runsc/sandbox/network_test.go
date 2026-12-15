@@ -40,16 +40,16 @@ func ipv4LoopbackPrefix(last byte) netip.Prefix {
 }
 
 func TestPrefixFromIPNetMappedAddress(t *testing.T) {
-	ip := net.IPv4(192, 0, 2, 1)
+	ip := netip.AddrFrom4([4]byte{192, 0, 2, 1}).As16()
 	t.Run("IPv4", func(t *testing.T) {
-		got, err := prefixFromIPNet(&net.IPNet{IP: ip, Mask: net.CIDRMask(24, 32)})
+		got, err := prefixFromIPNet(&net.IPNet{IP: ip[:], Mask: net.CIDRMask(24, 32)})
 		want := netip.PrefixFrom(netip.AddrFrom4([4]byte{192, 0, 2, 1}), 24)
 		if err != nil || got != want {
 			t.Fatalf("prefixFromIPNet = (%v, %v), want (%v, nil)", got, err, want)
 		}
 	})
 	t.Run("IPv6", func(t *testing.T) {
-		if got, err := prefixFromIPNet(&net.IPNet{IP: ip, Mask: net.CIDRMask(96, 128)}); err == nil {
+		if got, err := prefixFromIPNet(&net.IPNet{IP: ip[:], Mask: net.CIDRMask(96, 128)}); err == nil {
 			t.Fatalf("prefixFromIPNet = (%v, nil), want an error for an IPv6 mapped prefix", got)
 		}
 	})
@@ -196,7 +196,7 @@ func createVethPair(t *testing.T, name string) netlink.Link {
 	return link
 }
 
-func setupVethInterface(t *testing.T, name, ip string, prefixLen, addrBits int) netlink.Link {
+func setupVethInterface(t *testing.T, name string, prefix netip.Prefix) netlink.Link {
 	t.Helper()
 
 	setupTestNamespace(t)
@@ -206,12 +206,7 @@ func setupVethInterface(t *testing.T, name, ip string, prefixLen, addrBits int) 
 		t.Fatalf("Failed to bring up interface: %v", err)
 	}
 
-	addr := &netlink.Addr{
-		IPNet: &net.IPNet{
-			IP:   net.ParseIP(ip),
-			Mask: net.CIDRMask(prefixLen, addrBits),
-		},
-	}
+	addr := &netlink.Addr{IPNet: prefixIPNet(prefix)}
 	if err := netlink.AddrAdd(link, addr); err != nil {
 		t.Fatalf("Failed to add address: %v", err)
 	}
@@ -219,15 +214,15 @@ func setupVethInterface(t *testing.T, name, ip string, prefixLen, addrBits int) 
 	return link
 }
 
-func addRoute(t *testing.T, dst *net.IPNet, gw net.IP) {
+func addRoute(t *testing.T, dst netip.Prefix, gw netip.Addr) {
 	t.Helper()
-	route := &netlink.Route{Dst: dst, Gw: gw}
+	route := &netlink.Route{Dst: prefixIPNet(dst.Masked()), Gw: gw.AsSlice()}
 	if err := netlink.RouteAdd(route); err != nil {
 		t.Fatalf("Failed to add route (dst=%v, gw=%v): %v", dst, gw, err)
 	}
 }
 
-func addNeighbor(t *testing.T, link netlink.Link, ip net.IP, hwAddr string) {
+func addNeighbor(t *testing.T, link netlink.Link, ip netip.Addr, hwAddr string) {
 	t.Helper()
 	hw, err := net.ParseMAC(hwAddr)
 	if err != nil {
@@ -235,7 +230,7 @@ func addNeighbor(t *testing.T, link netlink.Link, ip net.IP, hwAddr string) {
 	}
 	neigh := &netlink.Neigh{
 		LinkIndex:    link.Attrs().Index,
-		IP:           ip,
+		IP:           ip.AsSlice(),
 		HardwareAddr: hw,
 		State:        netlink.NUD_PERMANENT,
 	}
@@ -244,13 +239,11 @@ func addNeighbor(t *testing.T, link netlink.Link, ip net.IP, hwAddr string) {
 	}
 }
 
-func parseCIDR(t *testing.T, cidr string) *net.IPNet {
-	t.Helper()
-	_, ipNet, err := net.ParseCIDR(cidr)
-	if err != nil {
-		t.Fatalf("Failed to parse CIDR %s: %v", cidr, err)
+func prefixIPNet(prefix netip.Prefix) *net.IPNet {
+	if !prefix.IsValid() {
+		return nil
 	}
-	return ipNet
+	return &net.IPNet{IP: prefix.Addr().AsSlice(), Mask: net.CIDRMask(prefix.Bits(), prefix.Addr().BitLen())}
 }
 
 func setupLoopback(t *testing.T) {
@@ -263,7 +256,7 @@ func setupLoopback(t *testing.T) {
 		t.Fatalf("Failed to bring up lo: %v", err)
 	}
 	err = netlink.AddrAdd(loLink, &netlink.Addr{
-		IPNet: &net.IPNet{IP: net.ParseIP("127.0.0.1"), Mask: net.CIDRMask(8, 32)},
+		IPNet: prefixIPNet(netip.PrefixFrom(netip.AddrFrom4([4]byte{127, 0, 0, 1}), 8)),
 	})
 	if err != nil && err != unix.EEXIST {
 		t.Fatalf("Failed to add address to lo: %v", err)
@@ -302,7 +295,7 @@ func TestCollectLinksAndRoutes_Multicast(t *testing.T) {
 		{name: "enabled", multicast: true},
 	} {
 		t.Run(test.name, func(t *testing.T) {
-			veth := setupVethInterface(t, "testveth0", "10.0.0.1", 24, 32)
+			veth := setupVethInterface(t, "testveth0", netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 1}), 24))
 			setupLoopback(t)
 			lo, err := netlink.LinkByName("lo")
 			if err != nil {
@@ -350,11 +343,11 @@ func TestCollectLinksAndRoutes_Multicast(t *testing.T) {
 
 func TestCollectLinksAndRoutes_SingleInterface(t *testing.T) {
 	requireRoot(t)
-	link := setupVethInterface(t, "testveth0", "10.0.0.1", 24, 32)
+	link := setupVethInterface(t, "testveth0", netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 1}), 24))
 	setupLoopback(t)
-	addRoute(t, nil, net.ParseIP("10.0.0.254"))
-	addRoute(t, parseCIDR(t, "192.168.1.0/24"), net.ParseIP("10.0.0.2"))
-	addNeighbor(t, link, net.ParseIP("10.0.0.2"), "00:11:22:33:44:55")
+	addRoute(t, netip.Prefix{}, netip.AddrFrom4([4]byte{10, 0, 0, 254}))
+	addRoute(t, netip.PrefixFrom(netip.AddrFrom4([4]byte{192, 168, 1, 0}), 24), netip.AddrFrom4([4]byte{10, 0, 0, 2}))
+	addNeighbor(t, link, netip.AddrFrom4([4]byte{10, 0, 0, 2}), "00:11:22:33:44:55")
 
 	conf := &config.Config{
 		XDP: config.XDP{Mode: config.XDPModeOff},
@@ -467,8 +460,8 @@ func TestCollectLinksAndRoutes_RDMAExclusion(t *testing.T) {
 
 	// Add default routes through rdmatest0 to check that excluding
 	// the interface also excludes its default routes.
-	for _, gateway := range []string{"198.51.100.254", "2001:db8:2::ffff"} {
-		addRoute(t, nil, net.ParseIP(gateway))
+	for _, gateway := range []netip.Addr{netip.AddrFrom4([4]byte{198, 51, 100, 254}), netip.MustParseAddr("2001:db8:2::ffff")} {
+		addRoute(t, netip.Prefix{}, gateway)
 	}
 	conf := &config.Config{XDP: config.XDP{Mode: config.XDPModeOff}}
 
@@ -546,17 +539,17 @@ func TestCollectLinksAndRoutes_MultipleInterfaces(t *testing.T) {
 		t.Fatalf("Failed to bring up interface: %v", err)
 	}
 	if err := netlink.AddrAdd(veth0Link, &netlink.Addr{
-		IPNet: &net.IPNet{IP: net.ParseIP("10.0.0.1"), Mask: net.CIDRMask(24, 32)},
+		IPNet: prefixIPNet(netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 1}), 24)),
 	}); err != nil {
 		t.Fatalf("Failed to add address: %v", err)
 	}
 	if err := netlink.AddrAdd(veth1Link, &netlink.Addr{
-		IPNet: &net.IPNet{IP: net.ParseIP("192.168.1.1"), Mask: net.CIDRMask(24, 32)},
+		IPNet: prefixIPNet(netip.PrefixFrom(netip.AddrFrom4([4]byte{192, 168, 1, 1}), 24)),
 	}); err != nil {
 		t.Fatalf("Failed to add address: %v", err)
 	}
 
-	addRoute(t, nil, net.ParseIP("10.0.0.254"))
+	addRoute(t, netip.Prefix{}, netip.AddrFrom4([4]byte{10, 0, 0, 254}))
 
 	conf := &config.Config{
 		XDP: config.XDP{Mode: config.XDPModeOff},
@@ -629,18 +622,18 @@ func TestCollectLinksAndRoutes_IPv6Disabled(t *testing.T) {
 		t.Fatalf("Failed to bring up interface: %v", err)
 	}
 	if err := netlink.AddrAdd(veth0Link, &netlink.Addr{
-		IPNet: &net.IPNet{IP: net.ParseIP("10.0.0.1"), Mask: net.CIDRMask(24, 32)},
+		IPNet: prefixIPNet(netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 1}), 24)),
 	}); err != nil {
 		t.Fatalf("Failed to add address: %v", err)
 	}
 	if err := netlink.AddrAdd(veth0Link, &netlink.Addr{
-		IPNet: &net.IPNet{IP: net.ParseIP("2001:db8::1"), Mask: net.CIDRMask(64, 128)},
+		IPNet: prefixIPNet(netip.PrefixFrom(netip.MustParseAddr("2001:db8::1"), 64)),
 	}); err != nil {
 		t.Fatalf("Failed to add address: %v", err)
 	}
 
-	addRoute(t, nil, net.ParseIP("10.0.0.254"))
-	addRoute(t, nil, net.ParseIP("2001:db8::ffff"))
+	addRoute(t, netip.Prefix{}, netip.AddrFrom4([4]byte{10, 0, 0, 254}))
+	addRoute(t, netip.Prefix{}, netip.MustParseAddr("2001:db8::ffff"))
 
 	conf := &config.Config{
 		XDP: config.XDP{Mode: config.XDPModeOff},
@@ -728,7 +721,7 @@ func TestCollectLinksAndRoutes_NoUsableAddresses(t *testing.T) {
 		t.Fatalf("Failed to bring up interface: %v", err)
 	}
 	if err := netlink.AddrAdd(veth0Link, &netlink.Addr{
-		IPNet: &net.IPNet{IP: net.ParseIP("2001:db8::1"), Mask: net.CIDRMask(64, 128)},
+		IPNet: prefixIPNet(netip.PrefixFrom(netip.MustParseAddr("2001:db8::1"), 64)),
 	}); err != nil {
 		t.Fatalf("Failed to add address: %v", err)
 	}
@@ -761,7 +754,7 @@ func TestCollectLinksAndRoutes_LoopbackExtraRoutes(t *testing.T) {
 		t.Fatalf("Failed to bring up interface: %v", err)
 	}
 	if err := netlink.AddrAdd(vethLink, &netlink.Addr{
-		IPNet: &net.IPNet{IP: net.ParseIP("10.0.0.1"), Mask: net.CIDRMask(24, 32)},
+		IPNet: prefixIPNet(netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 1}), 24)),
 	}); err != nil {
 		t.Fatalf("Failed to add address: %v", err)
 	}
@@ -773,7 +766,7 @@ func TestCollectLinksAndRoutes_LoopbackExtraRoutes(t *testing.T) {
 		t.Fatalf("Failed to get lo link: %v", err)
 	}
 	if err := netlink.RouteAdd(&netlink.Route{
-		Dst:       parseCIDR(t, "10.88.0.0/16"),
+		Dst:       prefixIPNet(netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 88, 0, 0}), 16)),
 		LinkIndex: loLink.Attrs().Index,
 	}); err != nil {
 		t.Fatalf("Failed to add route to lo: %v", err)
@@ -1188,14 +1181,8 @@ func TestLoopbackLinkNetgoferProxyLoopback(t *testing.T) {
 		t.Fatalf("net.InterfaceByName(\"lo\") failed: %v", err)
 	}
 	addrs := []net.Addr{
-		&net.IPNet{
-			IP:   net.ParseIP("127.0.0.1"),
-			Mask: net.CIDRMask(8, 32),
-		},
-		&net.IPNet{
-			IP:   net.IPv6loopback,
-			Mask: net.CIDRMask(128, 128),
-		},
+		prefixIPNet(netip.PrefixFrom(netip.AddrFrom4([4]byte{127, 0, 0, 1}), 8)),
+		prefixIPNet(netip.PrefixFrom(netip.IPv6Loopback(), 128)),
 	}
 
 	baseLink, err := loopbackLink(&config.Config{Netgofer: config.NetgoferModeProxy}, *loIface, addrs, false)
