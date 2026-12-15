@@ -37407,9 +37407,9 @@
       "title": "Declare the file-capability test image",
       "url": "https://github.com/tamird/gvisor/commit/c684613a66293f371d06e1437f3f4a57c96ed112",
       "group": "bazel",
-      "status": "AMD64 integration passed; upstream prerequisites pending",
+      "status": "AMD64 archives built; runtime qualification blocked",
       "updatedAt": "2026-11-26T06:25:44.630702+00:00",
-      "summary": "The approved standalone source was c684613a6. The combined fork integration c6c378bfa uses the declared shared APT base. Both AMD64 archives built on BuildBuddy, and license verification passed for all 465 catalog entries. Independent review and the APT, helper-base and LLVM prerequisites remain open.",
+      "summary": "Both AMD64 archives built and loaded under runsc on BuildBuddy. Three focused integration cases failed on setuid behavior. The sudo archive records root-owned mode 4755, and the test also fails on a setuid file it creates at runtime. The APT, helper-base and LLVM prerequisites remain open.",
       "links": [
         {
           "label": "Passing image and runtime qualification",
@@ -37434,6 +37434,14 @@
         {
           "label": "Shared GNU prerequisite",
           "url": "https://github.com/tamird/gvisor/commit/87e9a842f2c13a1b71ec7d18aad6564c9d758f66"
+        },
+        {
+          "label": "Focused runtime results on the pinned overlay",
+          "url": "https://app.buildbuddy.io/invocation/0f9abf38-a841-4511-bc46-58d600c3227f"
+        },
+        {
+          "label": "Archive metadata verification",
+          "url": "https://app.buildbuddy.io/invocation/ed83c6a1-14dc-48ca-8b54-606f39655a7a"
         }
       ],
       "followup": {
@@ -37441,7 +37449,7 @@
         "sourceHead": "c684613a66293f371d06e1437f3f4a57c96ed112",
         "observedAt": "2026-10-22T10:37:37.771699+00:00",
         "disposition": "Existing accepted source and fork publication are complete at c684613a66. Resource/output acceptance does not need repeating. Upstream opening still requires APT enumeration (#15146 and its source-review gate) and the missing actual shared APT base; #16871 supplies pure-Go helpers, not helper_base. Existing approval, runtime/license evidence and independent holds remain scoped.",
-        "nextAction": "Retain the existing source approval and completed resource-layout/output acceptance. Do not repeat resource relocation, independent acceptance or fork publication. Upstream opening still waits for the APT enumeration topic f45d2da255 (itself held for #15146 landing and source review), and integration/landing of the image’s actual shared APT base and still-needed GNU support. #16051 and #16374 are merged. #16871 is a different pure-Go helper successor and does not supply //images:helper_base. Reassess the GNU override against current hermetic LLVM during the first active consumer integration; do not publish an unused historical producer or transfer old qualification to changed inputs.",
+        "nextAction": "Compare the existing setuid cases on a supported Docker/runsc worker using the same Bazel-built AMD64 archives.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c684613a66293f371d06e1437f3f4a57c96ed112"
         ],
@@ -37457,7 +37465,7 @@
           "owner": "root"
         },
         "technicalOwner": "work_map_current",
-        "recheckCondition": "The named APT/shared-base or supplier/#17168 prerequisite advances, or actual source/publication evidence changes. Preserve exact-source approvals and independent holds.",
+        "recheckCondition": "A supported Docker worker is available, or an upstream prerequisite lands.",
         "resourceLayoutCompletion": {
           "state": "Complete and public",
           "source": "c684613a66293f371d06e1437f3f4a57c96ed112",
@@ -37677,9 +37685,9 @@
       "title": "Assemble the sudo test image from pinned packages",
       "url": "https://github.com/tamird/gvisor/commit/18bc62e2b65a531265d3505c2e6b45805e09ece4",
       "group": "bazel",
-      "status": "AMD64 integration passed; upstream prerequisites pending",
+      "status": "AMD64 archives built; runtime qualification blocked",
       "updatedAt": "2026-11-26T06:25:44.630702+00:00",
-      "summary": "The approved standalone source was 18bc62e2b. The combined fork integration c6c378bfa uses the declared shared APT base. Both AMD64 archives built on BuildBuddy, and license verification passed for all 465 catalog entries. Independent review and the APT, helper-base and LLVM prerequisites remain open.",
+      "summary": "Both AMD64 archives built and loaded under runsc on BuildBuddy. Three focused integration cases failed on setuid behavior. The sudo archive records root-owned mode 4755, and the test also fails on a setuid file it creates at runtime. The APT, helper-base and LLVM prerequisites remain open.",
       "links": [
         {
           "label": "Reviewed declared image",
@@ -37740,6 +37748,14 @@
         {
           "label": "Published resource-layout refinement",
           "url": "https://github.com/tamird/gvisor/commit/18bc62e2b65a531265d3505c2e6b45805e09ece4"
+        },
+        {
+          "label": "Focused runtime results on the pinned overlay",
+          "url": "https://app.buildbuddy.io/invocation/0f9abf38-a841-4511-bc46-58d600c3227f"
+        },
+        {
+          "label": "Archive metadata verification",
+          "url": "https://app.buildbuddy.io/invocation/ed83c6a1-14dc-48ca-8b54-606f39655a7a"
         }
       ],
       "refinement": {
@@ -37755,7 +37771,7 @@
         "sourceHead": "18bc62e2b65a531265d3505c2e6b45805e09ece4",
         "observedAt": "2026-10-23T01:53:03.128488+00:00",
         "disposition": "Existing accepted source and fork publication are complete at 18bc62e2b6. Resource/output acceptance does not need repeating. Upstream opening still requires APT enumeration (#15146 and its source-review gate) and the missing actual shared APT base; #16871 supplies pure-Go helpers, not helper_base. Existing approval, runtime/license evidence and independent holds remain scoped.",
-        "nextAction": "Retain the existing source approval and completed resource-layout/output acceptance. Do not repeat resource relocation, independent acceptance or fork publication. Upstream opening still waits for the APT enumeration topic f45d2da255 (itself held for #15146 landing and source review), and integration/landing of the image’s actual shared APT base and still-needed GNU support. #16051 and #16374 are merged. #16871 is a different pure-Go helper successor and does not supply //images:helper_base. Reassess the GNU override against current hermetic LLVM during the first active consumer integration; do not publish an unused historical producer or transfer old qualification to changed inputs.",
+        "nextAction": "Compare the existing setuid cases on a supported Docker/runsc worker using the same Bazel-built AMD64 archives.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/5b957f3600186aa5eb9606c3ede4ee96a2726a11",
           "https://github.com/tamird/gvisor/commit/18bc62e2b65a531265d3505c2e6b45805e09ece4"
@@ -37772,7 +37788,7 @@
           "owner": "root"
         },
         "technicalOwner": "work_map_current",
-        "recheckCondition": "The named APT/shared-base or supplier/#17168 prerequisite advances, or actual source/publication evidence changes. Preserve exact-source approvals and independent holds.",
+        "recheckCondition": "A supported Docker worker is available, or an upstream prerequisite lands.",
         "resourceLayoutCompletion": {
           "state": "Complete and public",
           "source": "18bc62e2b65a531265d3505c2e6b45805e09ece4",
