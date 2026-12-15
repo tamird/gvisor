@@ -94510,11 +94510,12 @@
       "followup": {
         "sourceHead": "c02a41fed60887d1308f63f51b35f3054c519751",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source c02a41fed60887d1308f63f51b35f3054c519751; observed 2026-11-17T19:29:29.454062+00:00): build 1535 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
-        "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "nextAction": "Reconcile the handshake patch with the landed hasher removal and verify compiler, Checklocks and affected handshake behavior before requesting source review.",
+        "mergeable": "CONFLICTING",
+        "observedAt": "2026-12-15T02:55:16.777937+00:00",
+        "recheckCondition": "The reconciled candidate and validation are available.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/17195",
           "https://github.com/gvisor/gvisor/pull/17109",
           "https://github.com/tamird/gvisor/commit/065bb7a8de487c05a87db399dad9dbef03c172a9",
           "https://github.com/tamird/gvisor/commit/c02a41fed60887d1308f63f51b35f3054c519751",
@@ -94543,7 +94544,8 @@
               ]
             }
           }
-        ]
+        ],
+        "disposition": "The accept.go conflict overlaps merged #17195, which removed the shared SYN-cookie hasher and its lock. The old PR carries an annotation against that deleted lock."
       },
       "dcoAmendment": {
         "oldHead": "065bb7a8de487c05a87db399dad9dbef03c172a9",
@@ -98580,7 +98582,7 @@
       "repo": "google/gvisor",
       "number": 16875,
       "ref": "research/ipv6-multicast-socket-options",
-      "head": "8c328048584a0fc04e1e317de5fbb10c91650b09",
+      "head": "2bd08337e90fff79074e655ea957065a5892946b",
       "title": "Implement IPv6 multicast hop and loopback options",
       "url": "https://github.com/google/gvisor/pull/16875",
       "group": "runtime",
@@ -98661,11 +98663,12 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "8c328048584a0fc04e1e317de5fbb10c91650b09",
-        "observedAt": "2026-12-08T10:06:56.363Z",
-        "disposition": "First Pass 4422 found old address APIs in a Go test and a missing direct errno include. The fork amendment fixes both. Exact-head Go tests and NoGo passed, and native Linux passed the filtered multicast cases using the identical C++ source file with hermetic LLVM. Independent review found no blockers.",
-        "nextAction": "Test-only amendment delivered and DCO passed. Follow fresh First Pass and existing reviewers.",
+        "sourceHead": "2bd08337e90fff79074e655ea957065a5892946b",
+        "observedAt": "2026-12-15T02:55:16.777937+00:00",
+        "disposition": "Published a patch-equivalent rebase preserving upstream membership slice initialization. GitHub reports mergeable and the rebase notice is public.",
+        "nextAction": "Follow exact-head First Pass and the existing Lucas and carzh review requests.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/16875#issuecomment-7721682533",
           "https://github.com/google/gvisor/pull/16875",
           "https://github.com/tamird/gvisor/commit/0a70689c3",
           "https://github.com/tamird/gvisor/actions/runs/42309240103/artifacts/13546953613",
@@ -98680,7 +98683,7 @@
           "https://app.buildbuddy.io/invocation/d32e3242-7586-4194-9ca9-8293d456a5eb"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
+        "recheckCondition": "CI or review changes.",
         "latestContributorDecision": {
           "outcome": "approved",
           "head": "e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
@@ -98689,7 +98692,7 @@
           "publishedHead": "8c328048584a0fc04e1e317de5fbb10c91650b09"
         }
       },
-      "updatedAt": "2026-12-08T13:30:27.752Z",
+      "updatedAt": "2026-12-15T02:55:16.777937+00:00",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
@@ -153051,13 +153054,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "observedAt": "2026-12-15T02:36:17.327576+00:00",
+        "observedAt": "2026-12-15T02:55:16.777937+00:00",
         "disposition": "All GitHub checks passed. First Pass 5834 remains red: AMD64 syscall shard 0 timed out during GitHub checkout and cgroupv2 unit timed out during gRPC compilation. The other three interrupted shards passed on retry.",
-        "nextAction": "A Buildkite operator can retry the timed-out AMD64 checkout on the same head. This session has no Buildkite write credential. Use the running RBE unit evidence to assess the independent cgroupv2 compile timeout.",
-        "recheckCondition": "Buildkite operator retries the job, or the full RBE unit invocations terminate.",
+        "nextAction": "The GitHub re-trigger workflow only creates the separate post-approval Pipeline and cannot retry First Pass. The two First Pass 5834 timeouts need a Buildkite operator or an upstream CI change. Full fork RBE unit and NoGo qualification passed; they do not validate the Buildkite bootstrap.",
+        "recheckCondition": "A same-head First Pass retry, new upstream CI source, or maintainer response.",
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a85a-47ff-adb6-ca6d273d3898",
           "https://buildkite.com/gvisor/first-pass/builds/5834",
+          "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a85a-47ff-adb6-ca6d273d3898",
           "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7719945708",
           "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a857-47af-a14b-2c35ab0ab07f"
         ],
