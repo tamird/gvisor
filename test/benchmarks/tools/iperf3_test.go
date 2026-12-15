@@ -50,10 +50,10 @@ const sampleIperf3JSON = `{
 func TestIperf3Bandwidth(t *testing.T) {
 	for _, tc := range []struct {
 		name          string
-		iperf         Iperf3
 		data          string
-		want          float64
 		wantErrSubstr string
+		iperf         Iperf3
+		want          float64
 	}{
 		{
 			name:  "reverse_uses_sum_received",
@@ -175,10 +175,10 @@ func TestIperf3Report(t *testing.T) {
 func TestIperf3MakeCmd(t *testing.T) {
 	for _, tc := range []struct {
 		name  string
-		iperf Iperf3
 		host  string
-		port  int
 		want  []string
+		iperf Iperf3
+		port  int
 	}{
 		{
 			name:  "ipv4_default",
