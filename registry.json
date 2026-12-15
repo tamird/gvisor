@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:35:54.275800+00:00",
+    "updatedAt": "2026-12-15T22:38:47.945363+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154765,23 +154765,23 @@
       "id": "branch:nogo-first-native-cutover",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/nogo-first-cutover",
-      "head": "28c176113882ccf1691e4f9dfbc70bb161492055",
-      "url": "https://github.com/tamird/gvisor/commit/28c176113",
+      "ref": "review/nogo-decommission-readme",
+      "head": "cf4e955a2d150cf841954a211270dce4929d1230",
+      "url": "https://github.com/tamird/gvisor/commit/cf4e955a2",
       "group": "analysis",
       "title": "Move Go source checks to rules_go NoGo",
-      "status": "User-guide revision ready for review; waits for #18258",
+      "status": "Decommissioning rationale ready for review; waits for #18258",
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "28c176113882ccf1691e4f9dfbc70bb161492055",
+        "head": "cf4e955a2d150cf841954a211270dce4929d1230",
         "baseHead": "2470140f552fc1b0875cc38d1b43da6047b20626",
-        "url": "https://github.com/tamird/gvisor/commit/28c176113",
-        "reviewCommand": "git range-diff 5ce0a058e^! 28c176113^!",
-        "requestedAt": "2026-12-15T22:17:58.340Z",
+        "url": "https://github.com/tamird/gvisor/commit/cf4e955a2",
+        "requestedAt": "2026-12-15T22:38:47.538430+00:00",
+        "reviewCommand": "git range-diff 28c176113^! cf4e955a2^!",
         "title": "Review the first native NoGo migration",
-        "summary": "The README leads with how to run checks and suppress a source diagnostic, then links the rules_go prerequisites.",
-        "body": "Documentation-only follow-up to the 36-target qualified revision. Independent review verified the commands, links, and distinctions between assembly inputs, SDK archives, external scope, and compiled package objects."
+        "summary": "The README preserves the aspect’s rationale and explains what replaces each reason for keeping it.",
+        "body": "README-only follow-up to the qualified source. The text cites the upstream inputs and describes the outstanding Tricorder output verification."
       },
       "followup": {
         "owner": "root",
@@ -154792,9 +154792,10 @@
           "https://app.buildbuddy.io/invocation/4996537f-006a-4ccc-8312-4e40f4acffc1",
           "https://github.com/gvisor/gvisor/pull/18258"
         ],
-        "sourceHead": "28c176113882ccf1691e4f9dfbc70bb161492055"
+        "sourceHead": "cf4e955a2d150cf841954a211270dce4929d1230",
+        "curatedAt": "2026-12-15T22:38:47.538430+00:00"
       },
-      "updatedAt": "2026-12-15T22:17:58.861331+00:00"
+      "updatedAt": "2026-12-15T22:38:47.945363+00:00"
     },
     {
       "id": "branch:rules-go-nogo-package-archive",
