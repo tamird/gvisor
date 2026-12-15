@@ -82609,13 +82609,13 @@
       "id": "branch:buildkite-native-unit-tests",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/native-buildkite-unit",
-      "head": "5612368efd74420ec03ae912a243104030330b91",
-      "title": "Run Buildkite unit tests without the Docker builder",
-      "url": "https://github.com/tamird/gvisor/commit/5612368efd74420ec03ae912a243104030330b91",
+      "ref": "proposal/buildkite-native-nogo",
+      "head": "c936166a5ee903937fcb2729054bd20cf211de79",
+      "title": "Run Buildkite unit and NoGo jobs directly with Bazel",
+      "url": "https://github.com/tamird/gvisor/compare/6049be737...c936166a5",
       "group": "analysis",
-      "status": "Native unit qualification",
-      "updatedAt": "2026-12-15T02:14:26.975754+00:00",
+      "status": "Ready for source review; LLVM prerequisite pending",
+      "updatedAt": "2026-12-15T03:00:55.257873+00:00",
       "summary": "Fork 5612368efd runs the four unit jobs directly with Bazel and retains worker cgroup mode in the shared test cache key.",
       "evidence": [
         {
@@ -82736,13 +82736,14 @@
         }
       ],
       "followup": {
-        "sourceHead": "5612368efd74420ec03ae912a243104030330b91",
-        "observedAt": "2026-12-15T02:53:07.408861+00:00",
+        "sourceHead": "c936166a5ee903937fcb2729054bd20cf211de79",
+        "observedAt": "2026-12-15T03:00:55.257873+00:00",
         "owner": "root",
-        "disposition": "Full combined remote unit suites passed all 380 targets on Linux AMD64 lockdep and ARM64. The direct NoGo overlay 02d9dc1c8d passed 907 targets with shared RBE and caching. Publication still requires the LLVM and native Buildkite prerequisites.",
-        "nextAction": "Follow the LLVM prerequisite and prepare qualified unit and NoGo migration review in dependency order.",
-        "recheckCondition": "The LLVM prerequisite, the native Buildkite evidence, or the migration review changes.",
+        "disposition": "Run Buildkite unit and NoGo jobs directly through Bazel after the declared LLVM toolchain lands. The combined qualification passed all 380 unit targets on AMD64 lockdep and ARM64, and all 907 NoGo targets. The unit action cache distinguishes host cgroup modes. Independent review confirmed the existing worker routing, cache options and event output. Buildkite native worker bootstrap, cgroup v1/v2 and cleanup remain for public CI.",
+        "nextAction": "Review the complete two-commit range. Publish after source approval and the LLVM prerequisite, then verify native Buildkite jobs.",
+        "recheckCondition": "Tamir decides, LLVM lands, or native CI changes.",
         "evidence": [
+          "https://github.com/tamird/gvisor/compare/6049be7371cb1a19e560d6fa82ad448498562422...c936166a5ee903937fcb2729054bd20cf211de79",
           "https://app.buildbuddy.io/invocation/944e166a-4078-48c7-bfee-65551345b6f2",
           "https://github.com/tamird/gvisor/commit/c936166a5e",
           "https://app.buildbuddy.io/invocation/554e56c8-6c9f-44b0-8838-24813f3d7c1f",
@@ -82762,6 +82763,17 @@
           "https://github.com/gvisor/gvisor/pull/17861",
           "https://github.com/gvisor/gvisor/pull/18332"
         ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "c936166a5ee903937fcb2729054bd20cf211de79",
+        "baseHead": "6049be7371cb1a19e560d6fa82ad448498562422",
+        "url": "https://github.com/tamird/gvisor/compare/6049be737...c936166a5",
+        "title": "Review direct Bazel unit and NoGo jobs",
+        "summary": "Run Buildkite unit and NoGo jobs directly through Bazel after the declared LLVM toolchain lands.",
+        "body": "The combined qualification passed all 380 unit targets on AMD64 lockdep and ARM64, and all 907 NoGo targets. The unit action cache distinguishes host cgroup modes. Independent review confirmed the existing worker routing, cache options and event output. Buildkite native worker bootstrap, cgroup v1/v2 and cleanup remain for public CI.",
+        "requestedAt": "2026-12-15T03:00:55.257873+00:00"
       }
     },
     {
@@ -83258,10 +83270,11 @@
       "followup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
-        "observedAt": "2026-12-15T02:58:09.605728+00:00",
-        "disposition": "Ayush and Ryan approved the current head. The PR description now includes the synthetic compatibility explanation. Fork amendment 6560d4d278 fixes the ioctl comment and uses the existing FUSE-device requirement directly in the poll test.",
-        "nextAction": "Collect the existing Linux test-binary qualification through session 12424. Then surface the exact source amendment with the native FUSE execution result or device limitation.",
+        "observedAt": "2026-12-15T03:00:55.257873+00:00",
+        "disposition": "Fix the ioctl comment and use the same direct /dev/fuse open as the existing ioctl test. The compatibility tag is already on the PR. Both binaries built with the declared LLVM overlay, which carries the identical patch, and PollBeforeMount plus FIOASYNCHandlesFuseFD passed on native Linux. Independent review found no blocking issues.",
+        "nextAction": "Tamir to review the exact amendment. On approval, publish and reply to both threads.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/84993f42-05a9-4ddf-bfaf-baddb24c2218",
           "https://github.com/tamird/gvisor/commit/6560d4d278",
           "https://github.com/gvisor/gvisor/pull/16818#discussion_r4923456979",
           "https://github.com/gvisor/gvisor/pull/16818#discussion_r4923456985",
@@ -83312,7 +83325,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-465b-9835-dd216788573d",
           "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-4d53-96fe-6f1f046a2257"
         ],
-        "recheckCondition": "Exact fork qualification completes or the public head changes.",
+        "recheckCondition": "Tamir decides or the public head changes.",
         "mergeable": "MERGEABLE",
         "curatedAt": "2026-12-04T16:04:18.856931+00:00",
         "currentConflictAssessment": {
@@ -83826,7 +83839,19 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted."
       },
-      "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes."
+      "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "6560d4d278474e2fcaea07892daed81a44400c46",
+        "baseHead": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
+        "url": "https://github.com/tamird/gvisor/commit/6560d4d278474e2fcaea07892daed81a44400c46",
+        "title": "Amend #16818 to address Ryan’s FUSE test comments",
+        "summary": "Fix the ioctl comment and use the same direct /dev/fuse open as the existing ioctl test. The compatibility tag is already on the PR.",
+        "body": "Both binaries built with the declared LLVM overlay, which carries the identical patch, and PollBeforeMount plus FIOASYNCHandlesFuseFD passed on native Linux. Independent review found no blocking issues.",
+        "reviewCommand": "git range-diff 6120840dd6^! 6560d4d278^!",
+        "requestedAt": "2026-12-15T03:00:55.257873+00:00"
+      }
     },
     {
       "id": "pr:16823",
