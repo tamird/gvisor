@@ -3511,8 +3511,7 @@ func TestRejectedCallClosesFDParkingSocket(t *testing.T) {
 			return l.ctrl.manager.StartRoot(&args, nil)
 		},
 		"Restore": func(socket *os.File) error {
-			opts := sentryapi.RestoreOpts{HaveFDParkingSocket: true}
-			opts.Files = []*os.File{socket}
+			opts := sentryapi.RestoreOpts{HaveFDParkingSocket: true, Files: []*os.File{socket}}
 			return l.ctrl.manager.Restore(&opts, nil)
 		},
 	} {
