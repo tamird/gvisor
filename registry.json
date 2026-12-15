@@ -82717,12 +82717,14 @@
       "inactive": true,
       "followup": {
         "sourceHead": "5612368efd74420ec03ae912a243104030330b91",
-        "observedAt": "2026-12-15T02:31:36.039894+00:00",
+        "observedAt": "2026-12-15T02:34:17.524129+00:00",
         "owner": "root",
-        "disposition": "Fresh AMD64 remote reruns of netgofer and sandbox both passed on c28676085b. All previously red targets now have passing focused reruns, including ARM64. A full AMD64 lockdep unit run is in flight on the combined source.",
-        "nextAction": "Collect the existing full AMD64 remote lockdep invocation using retained session 37072, then assess the public Buildkite native-worker gaps.",
-        "recheckCondition": "The full remote lockdep run terminates, or public First Pass provides new evidence.",
+        "disposition": "Previously failing targets passed focused remote reruns. Exact c28676085b now has full AMD64 lockdep and ARM64 unit-suite invocations with shared remote cache and remote test placement.",
+        "nextAction": "Consume the existing native completion streams, AMD64 session 37072 and ARM64 session 56623. Assess any failing target against its selected worker and test log.",
+        "recheckCondition": "Either complete unit-suite invocation terminates.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/554e56c8-6c9f-44b0-8838-24813f3d7c1f",
+          "https://app.buildbuddy.io/invocation/f079d58b-357b-4f14-90b3-76d2bf360196",
           "https://app.buildbuddy.io/invocation/11bf16e9-3054-4459-afe6-ce81c814ef73",
           "https://github.com/tamird/gvisor/commit/c28676085b",
           "https://app.buildbuddy.io/invocation/b70172bc-385f-4144-a902-4b0c31a06b0a",
