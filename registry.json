@@ -37578,18 +37578,19 @@
       "url": "https://github.com/google/gvisor/pull/16254",
       "group": "bazel",
       "status": "open",
-      "summary": "Protobuf 37.0 is released without the stage-1 upb backport. Fork candidate 5435ecb4d carries the fix, updates gRPC to 1.86.1 and drops the redundant root Envoy pin. PacketImpact compiled and all 227 entries passed the license audit using the pinned preview registry.",
+      "summary": "Tamir approved the exact Protobuf 37.0 and gRPC 1.86.1 amendment. The sign-off-only successor is on the fork. Public BCR still returns 404 for gRPC 1.86.1.",
       "followup": {
         "owner": "root",
         "sourceHead": "e794622247027309e4f983d2e9426c5d944159ae",
-        "observedAt": "2026-12-15T01:22:42.339828+00:00",
-        "disposition": "Protobuf 37.0 is released without the stage-1 upb backport. Fork candidate 5435ecb4d carries the fix, updates gRPC to 1.86.1 and drops the redundant root Envoy pin. PacketImpact compiled and all 227 entries passed the license audit using the pinned preview registry.",
-        "nextAction": "Root verifies gRPC 1.86.1 resolves from public BCR after #12380 lands, then brings the exact amendment to source review.",
+        "observedAt": "2026-12-15T01:39:49.201242+00:00",
+        "disposition": "Tamir approved the exact Protobuf 37.0 and gRPC 1.86.1 amendment. The sign-off-only successor is on the fork. Public BCR still returns 404 for gRPC 1.86.1.",
+        "nextAction": "Root verifies the public BCR source and checksum after #12380 lands, then publishes the approved amendment.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/5435ecb4d2d8c8d739bac274221c0a636e276649",
           "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
           "https://app.buildbuddy.io/invocation/bad80cb4-63a0-4036-9f31-5c81ba22b6e2",
-          "https://app.buildbuddy.io/invocation/8f21a7d6-43f5-420e-99a2-d922a8d1b76b"
+          "https://app.buildbuddy.io/invocation/8f21a7d6-43f5-420e-99a2-d922a8d1b76b",
+          "https://github.com/tamird/gvisor/commit/1d9b7d0d03fc58fc985965dae64e27d563314fca"
         ],
         "attentionDispositions": [
           {
@@ -37707,7 +37708,7 @@
           }
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "BCR publication or substantive supplier review.",
+        "recheckCondition": "Public BCR gRPC 1.86.1 source becomes available.",
         "curatedAt": "2026-11-26T01:47:16.498762+00:00",
         "stableReleaseObservation": {
           "version": "v36.2",
@@ -37716,9 +37717,9 @@
           "curatedAt": "2026-11-26T01:47:16.498762+00:00",
           "requestedStable": "37"
         },
-        "candidateHead": "5435ecb4d2d8c8d739bac274221c0a636e276649"
+        "candidateHead": "1d9b7d0d03fc58fc985965dae64e27d563314fca"
       },
-      "updatedAt": "2026-12-15T01:22:42.339828+00:00",
+      "updatedAt": "2026-12-15T01:39:49.201242+00:00",
       "refinement": {
         "before": {
           "head": "6c330bf066b45334570a16b293a135fc167951b2",
@@ -37789,7 +37790,21 @@
             "evidence": "https://api.github.com/repos/google/gvisor/issues/events/35719004528"
           }
         }
-      }
+      },
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "outcome": "approved",
+          "head": "5435ecb4d2d8c8d739bac274221c0a636e276649",
+          "baseHead": "e794622247027309e4f983d2e9426c5d944159ae",
+          "url": "https://github.com/tamird/gvisor/commit/5435ecb4d2d8c8d739bac274221c0a636e276649",
+          "title": "Update #16254 to Protobuf 37.0 and gRPC 1.86.1",
+          "approvedAt": "2026-12-15T01:39:49.201242+00:00",
+          "approvalSource": "Tamir LGTM for #16254, including DCO.",
+          "note": "The fork delivery commit changes only the DCO trailer."
+        }
+      ]
     },
     {
       "id": "pr:16234",
