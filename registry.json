@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T21:18:43.316858+00:00",
+    "updatedAt": "2026-12-15T21:22:01.794906+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -85841,8 +85841,8 @@
       "title": "Use Bazel to clear Gazelle repository environments",
       "url": "https://github.com/google/gvisor/pull/16834",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-15T01:51:34.600248+00:00",
+      "status": "Environment patch stacked on Gazelle 0.55.0 for qualification",
+      "updatedAt": "2026-12-15T21:22:01.794906+00:00",
       "summary": "First Pass and main passed. Trantoji approved. Milan now has a native review request alongside Etienne, Ayush and Ryan.",
       "evidence": [
         {
@@ -85891,15 +85891,16 @@
       "followup": {
         "sourceHead": "9a381a96ea1f06b9bcbe3cbdf7726a55a0feaba3",
         "owner": "root",
-        "nextAction": "Follow the outstanding maintainer review.",
+        "nextAction": "Verify the combined cgroups module graph, then review the #16834 amendment. Keep #18689 independent and land it first.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-15T01:51:34.600248+00:00",
-        "recheckCondition": "Second approval or substantive review feedback.",
+        "recheckCondition": "Terminal stacked Gazelle qualification or #18689 landing.",
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/5147",
-          "https://buildkite.com/gvisor/pipeline/builds/57086"
+          "https://github.com/tamird/gvisor/compare/94faa75dc...b88eb481e",
+          "https://github.com/gvisor/gvisor/pull/16834#discussion_r4936538691",
+          "https://github.com/gvisor/gvisor/pull/18689"
         ],
-        "disposition": "First Pass and main passed. Trantoji approved. Milan now has a native review request alongside Etienne, Ayush and Ryan.",
+        "disposition": "Ryan identified the second host command in Gazelle 0.51.3. #18689 upgrades past its removal. The fork stack regenerates the environment patch with context against that release and cites its upstream removal condition.",
         "curatedAt": "2026-12-03T15:49:37.252732+00:00",
         "attentionDispositions": [
           {
@@ -153879,19 +153880,18 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Shared musl platform mapping in qualification",
-      "updatedAt": "2026-12-15T21:12:25.283883+00:00",
+      "status": "Shared musl mapping ready for amendment review",
+      "updatedAt": "2026-12-15T21:22:01.794906+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
         "observedAt": "2026-12-15T14:03:59.552904+00:00",
-        "disposition": "f9dbcbb73 implements Tamir’s requested shared architecture mapping across Go binaries, Go tests and static image payloads and explains syscallbench’s static link.",
-        "nextAction": "Consume the targeted build and format results before replacing the amendment card.",
-        "recheckCondition": "Terminal shared LLVM musl mapping validation.",
+        "disposition": "The shared mapping is qualified on both architectures, including a representative consumer of each form. The public rules_go wrapper still avoids the private export.",
+        "nextAction": "Tamir reviews the exact amendment. After approval, publish and update the reviewer thread.",
+        "recheckCondition": "Tamir’s decision on 163ae3920.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/f9dbcbb73",
-          "https://app.buildbuddy.io/invocation/dba1e426-7f38-4aa4-90b4-f00cfcd2ad98",
-          "https://app.buildbuddy.io/invocation/b411b971-caff-4dff-9837-665f11106be6"
+          "https://github.com/tamird/gvisor/commit/163ae3920",
+          "https://app.buildbuddy.io/invocation/b11e7c02-046c-4af8-86a4-a00e5e597fbc"
         ],
         "firstPass": {
           "head": "2f15e25b528d9863043c14549d0655772f8b7439",
@@ -153981,7 +153981,19 @@
           "at": "2026-12-15T19:38:14.715777+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18648#discussion_r4935598761"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "163ae39203701903e8e1ae1d14fbce6813c81d67",
+        "baseHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
+        "url": "https://github.com/tamird/gvisor/commit/163ae3920",
+        "title": "Amend #18648 to share the musl platform selection",
+        "summary": "Select the musl platform from the same mapping for Go binaries, Go tests and static image payloads.",
+        "body": "Removed the architecture comment and explained why syscallbench links statically. Buildifier and representative static Go binaries, Go tests and C image payload builds passed on AMD64 and ARM64. The previous wrapper run verified Moby runfiles on both architectures.",
+        "requestedAt": "2026-12-15T21:19:21.640Z",
+        "reviewCommand": "git range-diff 79006329f^! 163ae3920^!"
+      }
     },
     {
       "id": "pr:18649",
