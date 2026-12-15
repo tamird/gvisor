@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:07:07.122188+00:00",
+    "updatedAt": "2026-12-15T18:08:31.785583+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -590,18 +590,18 @@
       "group": "bazel",
       "status": "Revise Buildkite lockdep coverage",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T18:07:07.122188+00:00",
+      "updatedAt": "2026-12-15T18:08:31.785583+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Tamir requested replacing the Buildkite special cases. The manual smoke amendment is withdrawn. Native #18680 remains at 69d151d2f.",
-        "nextAction": "Find a shared Bazel variant that preserves the existing unit and syscall selections and ordinary discovery without manual smoke targets.",
-        "recheckCondition": "A configured target inventory matches the existing lockdep lanes and the replacement passes qualification.",
+        "disposition": "The manual smoke amendment is withdrawn. Verified the existing full-syscall prototype on the fork: it replaces the Buildkite config flags with a named suite but still hides targets with manual tags and enumerates five standalone binaries. It can supply the coverage baseline for the replacement.",
+        "nextAction": "Reuse the existing full-syscall prototype and compare exact old/new configured selections. Replace wildcard avoidance and the fixed standalone binary list with Bazel-owned selection, and preserve the full AMD64 unit lane.",
+        "recheckCondition": "Configured selections match the existing lanes and the replacement passes qualification.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17980",
-          "https://github.com/gvisor/gvisor/pull/18680"
+          "https://github.com/tamird/gvisor/commit/9ed481755"
         ]
       }
     },
