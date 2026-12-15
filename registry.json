@@ -112822,8 +112822,8 @@
       "title": "Load the Go environment when analyzing a runner",
       "url": "https://github.com/tamird/bazel-gazelle/commit/82ccd8794",
       "group": "bazel",
-      "status": "Published as #2510",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Merged as Gazelle #2510",
+      "updatedAt": "2026-12-15T14:42:15.443394+00:00",
       "summary": "Loading def.bzl evaluated the generated Go environment before a WORKSPACE query could return //:gazelle. The query succeeds when the runner resolves the Go environment during analysis. The Bzlmod and WORKSPACE runner scripts stayed byte-identical, including target-specific environment overrides.",
       "evidence": [
         {
@@ -112846,12 +112846,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "82ccd87940c2e791d315e82c48a3b5e7704aa24a",
-        "observedAt": "2026-11-08T17:35:43Z",
-        "disposition": "The approved one-commit change is published at bazel-contrib/bazel-gazelle#2510.",
-        "nextAction": "Follow upstream review and checks.",
+        "observedAt": "2026-12-15T14:42:15.443394+00:00",
+        "disposition": "Gazelle #2510 merged as 0594368f30 and is in v1.0.0-beta.2. gVisor’s v0.51.3 pin still loads go_env.bzl at file scope. #17555 owns the separate root-only override fix for Go consumers.",
+        "nextAction": "Reuse the published Gazelle fix when gVisor adopts a compatible release containing it.",
         "evidence": [
           "https://github.com/tamird/bazel-gazelle/commit/82ccd8794",
-          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510"
+          "https://github.com/bazel-contrib/bazel-gazelle/pull/2510",
+          "https://github.com/bazel-contrib/bazel-gazelle/commit/0594368f30"
         ],
         "branchRefObservation": {
           "repo": "tamird/bazel-gazelle",
@@ -112872,7 +112873,7 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "The gVisor Gazelle pin changes to a release containing 0594368f30."
       },
       "links": [
         {
@@ -112894,7 +112895,8 @@
           "outcome": "approved",
           "postedURL": "https://github.com/bazel-contrib/bazel-gazelle/pull/2510"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:state-index-object-ranges",
