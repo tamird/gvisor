@@ -187,39 +187,45 @@
   "nodes": [
     {
       "id": "branch:readv-truncation-buffer",
-      "head": "8832acee1a0e779b61cc1abde3bfc6f37fc4e016",
-      "url": "https://github.com/tamird/gvisor/commit/8832acee1",
+      "head": "df66db9b02bcca91580ae6507038acc481340559",
+      "url": "https://github.com/gvisor/gvisor/pull/18682",
       "title": "Reduce memory use in the readv truncation test",
       "summary": "Reuse a 4 MiB prefix buffer while retaining the maximum requested byte count and the tail-boundary assertions.",
-      "updatedAt": "2026-12-15T12:17:22.827Z",
+      "updatedAt": "2026-12-15T13:16:04.624885+00:00",
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/readv-bounded-truncation",
       "group": "bazel",
-      "status": "Contributor review requested",
+      "status": "Published as #18682",
       "followup": {
         "owner": "root",
-        "sourceHead": "8832acee1a0e779b61cc1abde3bfc6f37fc4e016",
-        "observedAt": "2026-12-15T12:17:22.827Z",
+        "sourceHead": "df66db9b02bcca91580ae6507038acc481340559",
+        "observedAt": "2026-12-15T13:16:04.624885+00:00",
         "disposition": "All six unfiltered readv targets passed fresh: native Linux, ptrace and systrap directfs, FUSE, overlay and shared. 192 passed with zero skips. Independent review verified the maximum request length and tail coverage. This covers the targets previously left without results; the historical stream failure cause remains undetermined.",
-        "nextAction": "Open a standalone test-only PR after contributor approval.",
-        "recheckCondition": "Contributor decision.",
+        "nextAction": "Follow native CI and reviewer feedback on #18682.",
+        "recheckCondition": "Native checks, review, or merge on #18682.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/e44e49cf-919d-44e7-823f-7f3a8a2271e7",
           "https://app.buildbuddy.io/invocation/a6844d35-72ce-4d70-ae8e-9d802209dcc7"
         ]
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "8832acee1a0e779b61cc1abde3bfc6f37fc4e016",
-        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
-        "url": "https://github.com/tamird/gvisor/commit/8832acee1",
-        "title": "Reduce memory use in the readv truncation test",
-        "summary": "Reuse a 4 MiB prefix buffer while retaining the maximum requested byte count and the tail-boundary assertions.",
-        "body": "All six unfiltered readv targets passed fresh: native Linux, ptrace and systrap directfs, FUSE, overlay and shared. 192 passed with zero skips. Independent review verified the maximum request length and tail coverage. This covers the targets previously left without results; the historical stream failure cause remains undetermined.",
-        "requestedAt": "2026-12-15T12:17:22.827Z"
-      }
+      "inactive": true,
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "pending",
+          "head": "8832acee1a0e779b61cc1abde3bfc6f37fc4e016",
+          "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+          "url": "https://github.com/tamird/gvisor/commit/8832acee1",
+          "title": "Reduce memory use in the readv truncation test",
+          "summary": "Reuse a 4 MiB prefix buffer while retaining the maximum requested byte count and the tail-boundary assertions.",
+          "body": "All six unfiltered readv targets passed fresh: native Linux, ptrace and systrap directfs, FUSE, overlay and shared. 192 passed with zero skips. Independent review verified the maximum request length and tail coverage. This covers the targets previously left without results; the historical stream failure cause remains undetermined.",
+          "requestedAt": "2026-12-15T12:17:22.827Z",
+          "outcome": "approved",
+          "settledAt": "2026-12-15T13:16:04.624885+00:00",
+          "note": "Published as #18682. The DCO amendment preserved the qualified source tree."
+        }
+      ]
     },
     {
       "id": "branch:inotify-mask-create-libc",
@@ -153531,8 +153537,8 @@
         "sourceHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
         "observedAt": "2026-12-15T11:03:23.010Z",
         "disposition": "The final archive, HTMLProofer, Chicago date and HTTP revalidation passed.",
-        "nextAction": "After contributor approval, update #18665 and reply to the reviewer.",
-        "recheckCondition": "Contributor decision or upstream head change.",
+        "nextAction": "Validate the directory inputs and Ruby archive writer through the full website render and HTTP revalidation before requesting review.",
+        "recheckCondition": "Terminal native archive qualification or upstream review.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/96563e73-ab6a-42a1-96bf-bd153e2e8a75",
           "https://app.buildbuddy.io/invocation/9d95b421-c0a2-4286-9703-0748d24ab26b",
@@ -153540,18 +153546,6 @@
           "https://github.com/gvisor/gvisor/pull/18665#discussion_r4925909715",
           "https://app.buildbuddy.io/invocation/340d9567-7a85-430a-96cc-d3aca6746368"
         ]
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "57d9e0644ae1488426ea9fff3821ec15131d587e",
-        "baseHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
-        "url": "https://github.com/tamird/gvisor/commit/57d9e0644",
-        "title": "Amend #18665 to declare the website renderer and archive inputs",
-        "summary": "Explain the declared BSD tar dependency and the direct argument-vector invocation.",
-        "body": "BSD tar extracts the source tarballs and Go SDK timezone ZIP and writes the serving archive with fixed ownership and no gzip timestamp. Bazel supplies the executable. This revision changes the BUILD comment and commit message, so the prior serving and HTML verification applies.",
-        "reviewCommand": "git range-diff 4b7be8ecf^! 57d9e0644^!",
-        "requestedAt": "2026-12-15T11:50:57.303Z"
       },
       "settledReviews": [
         {
@@ -153579,6 +153573,21 @@
           "outcome": "superseded",
           "at": "2026-12-15T11:50:57.303Z",
           "note": "Revised to explain the design."
+        },
+        {
+          "kind": "amendment",
+          "status": "pending",
+          "head": "57d9e0644ae1488426ea9fff3821ec15131d587e",
+          "baseHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
+          "url": "https://github.com/tamird/gvisor/commit/57d9e0644",
+          "title": "Amend #18665 to declare the website renderer and archive inputs",
+          "summary": "Explain the declared BSD tar dependency and the direct argument-vector invocation.",
+          "body": "BSD tar extracts the source tarballs and Go SDK timezone ZIP and writes the serving archive with fixed ownership and no gzip timestamp. Bazel supplies the executable. This revision changes the BUILD comment and commit message, so the prior serving and HTML verification applies.",
+          "reviewCommand": "git range-diff 4b7be8ecf^! 57d9e0644^!",
+          "requestedAt": "2026-12-15T11:50:57.303Z",
+          "outcome": "superseded",
+          "settledAt": "2026-12-15T13:16:04.624885+00:00",
+          "note": "Tamir requested removing subprocess tar. Validate the replacement before requesting review."
         }
       ]
     },
