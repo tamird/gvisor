@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:00:13.880242+00:00",
+    "updatedAt": "2026-12-15T20:01:10.410020+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -68070,14 +68070,14 @@
       "group": "bazel",
       "status": "Published in #18665",
       "url": "https://github.com/tamird/gvisor/compare/1be6fd509...dcba62994",
-      "updatedAt": "2026-12-14T23:54:15.280408+00:00",
+      "updatedAt": "2026-12-15T20:01:10.410020+00:00",
       "summary": "Approved renderer published after #18044 merged. Both site and serving archives built on BuildBuddy with the #18648 LLVM patch applied.",
       "followup": {
         "owner": "root",
         "sourceHead": "dcba6299493f61c86d04b413abdda955d425e44f",
         "observedAt": "2026-12-15T08:08:25.119274+00:00",
-        "disposition": "GitHub #18665 has a finding on the serving archive's modification times. The tested amendment declares the publication time for archive assembly and requires an explicit offset.",
-        "nextAction": "Follow the contributor review on #18665.",
+        "disposition": "Published. Follow the canonical PR #18665.",
+        "nextAction": "Follow the canonical PR record.",
         "evidence": [
           {
             "label": "Buildkite release with local registry authentication and a simulated Cloud Run deployment",
@@ -68114,7 +68114,7 @@
           "owner": "root"
         },
         "technicalOwner": "actions_bazel_cache",
-        "recheckCondition": "Contributor decision or native review changes.",
+        "recheckCondition": "Canonical PR state changes.",
         "curatedAt": "2026-11-27T16:01:57.617996+00:00",
         "compilerAssessment": {
           "websiteSource": "a5265547f8c17b32b19021c4d8f9100c1012c2aa",
@@ -68416,7 +68416,8 @@
           "note": "Tamir approved including checker/parser migration in the existing workstream; no upstream source publication grant.",
           "recordedAt": "2026-11-27T12:43:45.159584+00:00"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:tun-setiff-copyout",
@@ -154525,9 +154526,9 @@
         "owner": "root",
         "sourceHead": "eda671d92848a6ffc06747f89104270401fa3605",
         "observedAt": "2026-12-15T16:53:25.717585+00:00",
-        "disposition": "#18686 supersedes the standalone master repair. Its passt change is the base of the expanded #18343 candidate.",
-        "nextAction": "Follow #18686 and rebase affected approved auto-merge PRs after it lands.",
-        "recheckCondition": "Native #18686 merge or closure.",
+        "disposition": "#18686 merged as a02c29514. #18343’s pending candidate has that merge as its parent, and the native sweep found no conflicting Tamir PR with auto-merge enabled.",
+        "nextAction": "Follow the canonical PR record.",
+        "recheckCondition": "Canonical PR state changes.",
         "mergeValidation": {
           "currentPolicy": "The master ruleset does not require status checks to match the latest base. #18311's Do checks ran before passt landed and its later Buildkite pipeline checked the old PR head. Master Do caught the combined failure.",
           "owner": "gVisor CI maintainers",
@@ -154547,7 +154548,7 @@
           "https://github.com/gvisor/gvisor/actions/runs/49583734189"
         ]
       },
-      "updatedAt": "2026-12-15T16:53:25.950640+00:00",
+      "updatedAt": "2026-12-15T20:01:10.410020+00:00",
       "settledReviews": [
         {
           "title": "Open the passt build repair",
@@ -154562,7 +154563,8 @@
           "settledAt": "2026-12-15T16:53:25.717585+00:00",
           "note": "The user directed the remaining migration to stack on #18686."
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:gazelle-055-cgroups",
@@ -154576,17 +154578,18 @@
       "status": "Published as #18689",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow #18689.",
-        "recheckCondition": "Exact contributor decision or overlapping upstream dependency change.",
+        "nextAction": "Follow the canonical PR record.",
+        "recheckCondition": "Canonical PR state changes.",
         "sourceHead": "04be2b048b5a38b114f0fd4733ee7d427285a043",
         "evidence": [
           "https://app.buildbuddy.io/invocation/a352605e-454c-405e-b374-971542837f12",
           "https://app.buildbuddy.io/invocation/e8ac5e7b-79d5-47dc-a533-6672230856e7",
           "https://app.buildbuddy.io/invocation/94dd5358-fedf-489f-b8b7-34e127ad9aba",
           "https://github.com/bazel-contrib/bazel-gazelle/commit/45c5eebc1"
-        ]
+        ],
+        "disposition": "Published. Follow the canonical PR #18689."
       },
-      "updatedAt": "2026-12-15T18:01:19.318562+00:00",
+      "updatedAt": "2026-12-15T20:01:10.410020+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -154602,7 +154605,8 @@
           "at": "2026-12-15T18:01:19.318562+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18689"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "pr:18689",
