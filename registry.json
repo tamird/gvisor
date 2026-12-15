@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:44:43.734933+00:00",
+    "updatedAt": "2026-12-15T16:53:25.950640+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153210,18 +153210,21 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "open",
-      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "status": "Expanded net.IP removal in qualification",
+      "updatedAt": "2026-12-15T16:53:25.950640+00:00",
       "summary": "Approved amendment published at 51791a067b with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Follow exact-head CI and human review; address new findings.",
-        "recheckCondition": "New CI result, review, or mergeability change.",
+        "nextAction": "Finish compile and functional qualification; rebase the candidate after #18686 lands, then request review of the amendment.",
+        "recheckCondition": "#18686 merge or terminal qualification receipt.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18686",
+          "https://github.com/tamird/gvisor/commit/b610a4d20",
           "https://app.buildbuddy.io/invocation/15c076d2-3f43-4837-9ff8-429ee950c4ac"
         ],
-        "observedAt": "2026-12-09T11:09:08.005Z"
+        "observedAt": "2026-12-15T16:53:25.717585+00:00",
+        "disposition": "The fork stack retains the netfilter migration and removes the remaining net.IP uses, including the passt test conversions."
       },
       "evidence": [
         {
@@ -154463,15 +154466,15 @@
       "url": "https://github.com/tamird/gvisor/commit/eda671d92",
       "title": "Update passt network configuration to netip",
       "group": "bazel",
-      "status": "Ready for source review",
+      "status": "Superseded by #18686",
       "summary": "Restore the runsc build after the passt and netip changes landed together.",
       "followup": {
         "owner": "root",
         "sourceHead": "eda671d92848a6ffc06747f89104270401fa3605",
-        "observedAt": "2026-12-15T16:37:15Z",
-        "disposition": "Exact-source NoGo passed. Declared LLVM restored the runsc link and test build. The three focused passt tests ran and passed against identical passt files. The broader sandbox suite failed on network namespace permissions. Independent review found no blockers.",
-        "nextAction": "After source approval, add DCO and open the gVisor PR. Follow native review, then restore the affected First Pass checks when the fix lands.",
-        "recheckCondition": "Contributor decision, competing upstream fix, or change to the affected files on master.",
+        "observedAt": "2026-12-15T16:53:25.717585+00:00",
+        "disposition": "#18686 supersedes the standalone master repair. Its passt change is the base of the expanded #18343 candidate.",
+        "nextAction": "Follow #18686 and rebase affected approved auto-merge PRs after it lands.",
+        "recheckCondition": "Native #18686 merge or closure.",
         "mergeValidation": {
           "currentPolicy": "The master ruleset does not require status checks to match the latest base. #18311's Do checks ran before passt landed and its later Buildkite pipeline checked the old PR head. Master Do caught the combined failure.",
           "owner": "gVisor CI maintainers",
@@ -154483,23 +154486,30 @@
           ]
         },
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18686",
+          "https://github.com/tamird/gvisor/commit/b610a4d20",
           "https://app.buildbuddy.io/invocation/98880015-10b6-4c66-9107-b12d5f5a5623",
           "https://app.buildbuddy.io/invocation/f28507ea-7ca4-4cf6-a6d8-9dee5e0e01a5",
           "https://app.buildbuddy.io/invocation/40d96f51-b066-4572-b279-71c51e48822c",
           "https://github.com/gvisor/gvisor/actions/runs/49583734189"
         ]
       },
-      "contributorReview": {
-        "title": "Open the passt build repair",
-        "summary": "Use the netip Sentry API while preserving the passt arguments, addresses and routes.",
-        "body": "Exact-source NoGo passed. The LLVM overlay built runsc, and the existing passt argument, MAC and route tests passed with identical passt files. The broader sandbox suite reported network namespace permission errors. Independent review found no blockers. https://app.buildbuddy.io/invocation/40d96f51-b066-4572-b279-71c51e48822c",
-        "kind": "proposal",
-        "status": "pending",
-        "head": "eda671d92848a6ffc06747f89104270401fa3605",
-        "url": "https://github.com/tamird/gvisor/commit/eda671d92",
-        "requestedAt": "2026-12-15T16:38:22.451767+00:00"
-      },
-      "updatedAt": "2026-12-15T16:38:22.451767+00:00"
+      "updatedAt": "2026-12-15T16:53:25.950640+00:00",
+      "settledReviews": [
+        {
+          "title": "Open the passt build repair",
+          "summary": "Use the netip Sentry API while preserving the passt arguments, addresses and routes.",
+          "body": "Exact-source NoGo passed. The LLVM overlay built runsc, and the existing passt argument, MAC and route tests passed with identical passt files. The broader sandbox suite reported network namespace permission errors. Independent review found no blockers. https://app.buildbuddy.io/invocation/40d96f51-b066-4572-b279-71c51e48822c",
+          "kind": "proposal",
+          "status": "pending",
+          "head": "eda671d92848a6ffc06747f89104270401fa3605",
+          "url": "https://github.com/tamird/gvisor/commit/eda671d92",
+          "requestedAt": "2026-12-15T16:38:22.451767+00:00",
+          "outcome": "superseded",
+          "settledAt": "2026-12-15T16:53:25.717585+00:00",
+          "note": "The user directed the remaining migration to stack on #18686."
+        }
+      ]
     }
   ],
   "edges": [
