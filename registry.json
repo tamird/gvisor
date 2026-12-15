@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:31:44.061102+00:00",
+    "updatedAt": "2026-12-15T20:34:59.949528+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -564,7 +564,7 @@
       "group": "bazel",
       "status": "Contributor review pending",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T20:21:33.198672+00:00",
+      "updatedAt": "2026-12-15T20:34:59.949528+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
@@ -604,10 +604,14 @@
         },
         "unitQualification": {
           "candidate": "176685c6bea85f98ca2c76ee8927502c2500d666",
-          "overlay": "651dcc6616e84250771b3d7f0aff7976178da642",
-          "result": "Eleven paired or ordinary targets passed. The lockdep root build hit a provider PubSub execution-stream error in protobuf compilation. Both Python variants reached their tests and failed on the same read-only cgroup mount.",
-          "evidence": "https://app.buildbuddy.io/invocation/6a2e79bd-5719-494c-a247-df8b95d2a30b",
-          "nextAction": "Consume the exact root retry and the separate Python capability-worker run before widening unit coverage."
+          "result": "All 14 representative ordinary and lockdep targets passed across the initial run and focused recovery. Python required Firecracker and reported one skip in each mode. ARM64 lockdep Go and Python admission passed with an AMD64 Bazel driver and native ARM64 action placement.",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/6a2e79bd-5719-494c-a247-df8b95d2a30b",
+            "https://app.buildbuddy.io/invocation/a40dceba-8776-4b63-9db1-5574c3c81013",
+            "https://app.buildbuddy.io/invocation/ece85cf2-351d-480b-a1e7-a1dd1fae8a1b",
+            "https://app.buildbuddy.io/invocation/cbc43840-d50c-4f6f-a47c-5e72d85914ed"
+          ],
+          "nextAction": "Consume the full AMD64 and ARM64 cgroup-v2 unit runs. Locate an admitted worker for cgroup-v1 before migration."
         }
       },
       "contributorReview": {
@@ -793,17 +797,17 @@
       "title": "Update rules_go for native NoGo",
       "url": "https://github.com/google/gvisor/pull/18258",
       "group": "rbe",
-      "status": "Open; CI and reviews pending",
+      "status": "CI green; maintainer review pending",
       "head": "16549867ed77588e862acfadc0acb1892f8b8492",
-      "updatedAt": "2026-12-14T11:29:51.034295Z",
+      "updatedAt": "2026-12-15T20:34:59.949528+00:00",
       "summary": "Approved rules_go 0.66.0 amendment published with DCO. Rebase request answered; Trantoji and Parth requested. Required checks are running.",
       "followup": {
         "owner": "root",
         "sourceHead": "16549867ed77588e862acfadc0acb1892f8b8492",
         "observedAt": "2026-12-14T11:29:51.034295Z",
-        "disposition": "Approved rules_go 0.66.0 amendment published with DCO. Rebase request answered; Trantoji and Parth requested. Required checks are running.",
-        "nextAction": "Follow exact-head First Pass and reviewer response.",
-        "recheckCondition": "Checks finish or review arrives.",
+        "disposition": "The rules_go 0.66.0 upgrade is mergeable and its current-head checks are green. Native requests are confirmed for Milan, Trantoji and Parth.",
+        "nextAction": "Follow native review. The fork NoGo cutover already uses this source as a prerequisite.",
+        "recheckCondition": "Reviewer response, required-check change, or merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18258",
           "https://github.com/gvisor/gvisor/pull/18258#issuecomment-7697157729"
