@@ -84,7 +84,7 @@ _static_go_test, _static_go_test_transition = with_cfg(_go_test).set(
     _STATIC_GO_PLATFORMS,
 ).build()
 
-def go_binary(name, static = False, pure = None, x_defs = None, **kwargs):
+def go_binary(name, static = False, pure = None, x_defs = None, coverage = False, **kwargs):
     """Build a go binary.
 
     Args:
@@ -92,6 +92,7 @@ def go_binary(name, static = False, pure = None, x_defs = None, **kwargs):
         static: build a static binary.
         pure: disable cgo if True, require cgo if False, or use the default.
         x_defs: additional definitions.
+        coverage: instrument the binary and its dependencies for coverage.
         **kwargs: rest of the arguments are passed to _go_binary.
     """
     if "noasan" in kwargs:
@@ -114,7 +115,10 @@ def go_binary(name, static = False, pure = None, x_defs = None, **kwargs):
         "//tools:lockdep": ["lockdep"],
         "//conditions:default": [],
     })
-    binary_rule = _static_go_binary if static and pure != True else _go_binary
+    if coverage:
+        binary_rule = _static_go_cov_binary if static and pure != True else _go_cov_binary
+    else:
+        binary_rule = _static_go_binary if static and pure != True else _go_binary
     binary_rule(
         name = name,
         x_defs = x_defs,
@@ -129,8 +133,8 @@ def go_configured_target(rule):
         child = child[0]
     return child if type(child) == "Target" else None
 
-go_cov, _go_cov_transition = with_cfg(
-    go_binary,
+_go_cov_builder = with_cfg(
+    _go_binary,
     executable = True,
     extra_providers = [GoLibrary, GoArchive],
 ).set("collect_code_coverage", True).set(
@@ -148,7 +152,16 @@ go_cov, _go_cov_transition = with_cfg(
     # that loop sends each block's atomic counter update through the race
     # detector and can add tens of seconds to sandbox startup.
     "^//,-//pkg/(sentry/platform|ring0|coverage|sleep|sync|syncevent|bpf)",
+)
+
+_go_cov_binary, _go_cov_binary_transition = _go_cov_builder.build()
+_static_go_cov_binary, _static_go_cov_binary_transition = _go_cov_builder.clone().set(
+    "platforms",
+    _STATIC_GO_PLATFORMS,
 ).build()
+
+def go_cov(name, **kwargs):
+    go_binary(name = name, coverage = True, **kwargs)
 
 def go_importpath(target):
     """Returns the importpath for the target."""
