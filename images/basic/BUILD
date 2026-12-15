@@ -220,3 +220,22 @@ image_outputs(
     image = ":tomcat",
     image_name = "basic/tomcat",
 )
+
+sh_test(
+    name = "owned_daemon_preflight",
+    srcs = ["owned_daemon_preflight.sh"],
+    args = [
+        "$(rootpath :alpine_archive)",
+        "$(rootpath :ubuntu_archive)",
+    ],
+    data = [
+        ":alpine_archive",
+        ":ubuntu_archive",
+        "//:release",
+    ],
+    exec_properties = requires_cap_sys_admin() | {
+        "test.container-image": "",
+        "test.network": "off",
+    },
+    tags = ["manual"],
+)
