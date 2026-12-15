@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:15:12.107654+00:00",
+    "updatedAt": "2026-12-15T20:21:33.198672+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -563,7 +563,7 @@
       "group": "bazel",
       "status": "Contributor review pending",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T20:00:13.880242+00:00",
+      "updatedAt": "2026-12-15T20:21:33.198672+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
@@ -600,6 +600,13 @@
           ],
           "scope": "Configured AMD64 graph with explicit non-tool dependency edges. This inventory records graph reachability, not executed coverage or equivalence to the lockdep unit lane.",
           "evidence": "https://app.buildbuddy.io/invocation/c5d5ec79-f73a-4b6a-880d-636ca3e0326f"
+        },
+        "unitQualification": {
+          "candidate": "176685c6bea85f98ca2c76ee8927502c2500d666",
+          "overlay": "651dcc6616e84250771b3d7f0aff7976178da642",
+          "result": "Eleven paired or ordinary targets passed. The lockdep root build hit a provider PubSub execution-stream error in protobuf compilation. Both Python variants reached their tests and failed on the same read-only cgroup mount.",
+          "evidence": "https://app.buildbuddy.io/invocation/6a2e79bd-5719-494c-a247-df8b95d2a30b",
+          "nextAction": "Consume the exact root retry and the separate Python capability-worker run before widening unit coverage."
         }
       },
       "contributorReview": {
@@ -136699,8 +136706,8 @@
       "title": "Declare unit test capability requirements",
       "url": "https://github.com/google/gvisor/pull/17861",
       "status": "open",
-      "updatedAt": "2026-12-15T02:23:39.331441+00:00",
-      "summary": "Patch-unchanged #17861 rebase922e91ec00 is delivered with DCO retained, notice verified and native MERGEABLE. Existing Trantoji request remains. Milan #17832 CHANGES_REQUESTED is still the independent policy blocker; no architecture agreement, source expansion or merge inferred.",
+      "updatedAt": "2026-12-15T20:21:33.198672+00:00",
+      "summary": "Current head 6dd125dd95 is mergeable and has green public checks. Milan’s worker-policy review remains open, with Milan and Trantoji already requested.",
       "followup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "6dd125dd95a7a4be242a343a1ab01e546630bdf4",
