@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T21:45:08.083833+00:00",
+    "updatedAt": "2026-12-15T21:50:48.204020+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -58117,7 +58117,7 @@
       "title": "Build the Go branch archive without the builder image",
       "url": "https://github.com/tamird/gvisor/commit/b8f989fe3",
       "group": "release",
-      "updatedAt": "2026-12-15T11:33:31.867Z",
+      "updatedAt": "2026-12-15T21:50:48.204020+00:00",
       "summary": "Use the landed Bazel Go archive, stage it with Git, and opt all six Buildkite callers into native Bazelisk with their existing cache flags.",
       "evidence": [
         {
@@ -58161,6 +58161,10 @@
           "rowCheckedAt": "2026-12-04T15:32:37.894936+00:00",
           "url": "https://github.com/gvisor/gvisor/pull/15106",
           "commitURL": "https://github.com/gvisor/gvisor/commit/b695d7e43b17e78bfd8de6acfa664cfe809553ac"
+        },
+        "currentIntegration": {
+          "url": "https://github.com/tamird/gvisor/commit/b5b1881f80",
+          "disposition": "Verified patch-equivalent to the approved exporter. The current integration runs an archive build and integrity check independently of the AMD64 unit result."
         }
       },
       "refinement": {
@@ -83608,7 +83612,7 @@
       "url": "https://github.com/tamird/gvisor/commit/d9f20819d",
       "group": "analysis",
       "status": "Ready for source review; LLVM prerequisite pending",
-      "updatedAt": "2026-12-15T21:23:11.562626+00:00",
+      "updatedAt": "2026-12-15T21:50:48.204020+00:00",
       "summary": "Remove the builder image from these CI jobs using the existing native Bazel launcher. This removes image bootstrap and tests the host execution path without changing unrelated Make callers.",
       "evidence": [
         {
@@ -83734,13 +83738,18 @@
         "owner": "root",
         "disposition": "The public-go_cross_binary integration built the Go export and passed 373 of 379 unit targets. The six affected targets all ran and passed separately after carrying the declared NVIDIA archives, capability routing and explicit default-route fix.",
         "nextAction": "Review the existing unit proposal. Land the LLVM and worker/source prerequisites, then verify the complete integrated lane without re-running unaffected experiments.",
-        "recheckCondition": "Proposal decision or a prerequisite landing.",
+        "recheckCondition": "Terminal cgroup-v2 qualification on either architecture, LLVM #18648 landing, or review of the existing unit patch.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/584c1acf-c06a-4791-a052-a6eb5d366c3b",
           "https://app.buildbuddy.io/invocation/726148d1-947c-4882-8766-373159732e77",
           "https://app.buildbuddy.io/invocation/89fecd51-2057-4cff-9638-7c6280919cba",
           "https://github.com/tamird/gvisor/commit/b21570fb1"
-        ]
+        ],
+        "currentIntegration": {
+          "url": "https://github.com/tamird/gvisor/commit/b5b1881f80",
+          "rootFix": "https://github.com/gvisor/gvisor/commit/50be13593",
+          "disposition": "The unchanged unit patch is stacked on the current LLVM candidate and landed systemd test cleanup. Full ordinary cgroup-v2 units are in flight on AMD64 and ARM64. Earlier targeted runs remain evidence for the individual worker prerequisites."
+        }
       },
       "settledReviews": [
         {
@@ -145031,7 +145040,7 @@
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/0b40431f7f...15abeed9db9a94a0f9baa1e96ccfc51ae6e8357b",
       "status": "Focused AMD64 NoGo qualification in progress",
-      "updatedAt": "2026-12-15T21:43:19.510831+00:00",
+      "updatedAt": "2026-12-15T21:50:48.204020+00:00",
       "summary": "The corrected corpus timed out on the previous fork revision. The current stack folds the reported source fixes into their owning commits. Field alignment has a separate partial inventory of 542 architecture-specific findings across 167 files.",
       "links": [
         {
@@ -146680,6 +146689,11 @@
           "status": "Merged",
           "commit": "https://github.com/gvisor/gvisor/commit/41ba75c22",
           "pr": "https://github.com/gvisor/gvisor/pull/18255"
+        },
+        "fieldAlignmentBenchmarkTools": {
+          "source": "https://github.com/tamird/gvisor/commit/17a953fcd6",
+          "evidence": "https://app.buildbuddy.io/invocation/8c74256e-c1f6-4789-814f-d210b61bb88c",
+          "disposition": "Both benchmark-tool NoGo targets pass with transitive state diagnostics excluded. State migration remains open."
         }
       },
       "ref": "review/x-tools-current-fixes"
