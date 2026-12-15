@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:53:40.580401+00:00",
+    "updatedAt": "2026-12-15T22:55:46.313076+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145032,8 +145032,8 @@
       "head": "03a4ec38d8b7dada6f59a662a3dd2f25f8a81805",
       "title": "x/tools analyzer audit and native NoGo migration",
       "url": "https://github.com/tamird/gvisor/compare/0b40431f7f...03a4ec38d8b7dada6f59a662a3dd2f25f8a81805",
-      "status": "Full NoGo corpus passed on declared LLVM",
-      "updatedAt": "2026-12-15T22:42:40.045424+00:00",
+      "status": "Qualified on LLVM; first cutover held on Tricorder",
+      "updatedAt": "2026-12-15T22:55:46.313076+00:00",
       "summary": "The 906-test NoGo corpus passed on LLVM overlay ce21dc7d6a. The two subsequent parser fixes were verified separately and folded into the relevant modernizer commits.",
       "links": [
         {
@@ -145504,8 +145504,8 @@
         "sourceHead": "03a4ec38d8b7dada6f59a662a3dd2f25f8a81805",
         "curatedAt": "2026-12-06T21:24:03.088Z",
         "stage": "Current-base analyzer qualification",
-        "nextAction": "Keep the analyzer stack reviewable while the standalone native NoGo migration and rules_go prerequisites progress. Field-alignment fixes continue separately.",
-        "recheckCondition": "Standalone NoGo migration decision or rules_go prerequisite changes.",
+        "nextAction": "Verify Tricorder feed retirement or native findings ingestion with the internal consumer before removing aspect registrations.",
+        "recheckCondition": "First native NoGo cutover clears its Tricorder gate.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/0b40431f7f...03a4ec38d8b7dada6f59a662a3dd2f25f8a81805",
           "https://app.buildbuddy.io/invocation/748b9cbe-1987-4e4e-af9d-7b601fe1e8e2",
@@ -154758,36 +154758,25 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/nogo-decommission-readme",
-      "head": "f0c2fb2e639ccf16ee6458d788304f9a4f4608c7",
-      "url": "https://github.com/tamird/gvisor/commit/f0c2fb2e6",
+      "head": "f701ae2de69fc5a83524f3a24ddfc9ace7d33dc9",
+      "url": "https://github.com/tamird/gvisor/commit/f701ae2de",
       "group": "analysis",
       "title": "Move Go source checks to rules_go NoGo",
-      "status": "Decommissioning rationale ready for review; waits for #18258",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "f0c2fb2e639ccf16ee6458d788304f9a4f4608c7",
-        "baseHead": "2470140f552fc1b0875cc38d1b43da6047b20626",
-        "url": "https://github.com/tamird/gvisor/commit/f0c2fb2e6",
-        "requestedAt": "2026-12-15T22:39:18.350939+00:00",
-        "reviewCommand": "git range-diff 28c176113^! f0c2fb2e6^!",
-        "title": "Review the first native NoGo migration",
-        "summary": "The README preserves the aspect’s rationale and explains what replaces each reason for keeping it.",
-        "body": "README-only follow-up to the qualified source. The text cites the upstream inputs and describes the outstanding Tricorder output verification."
-      },
+      "status": "Held before first cutover: Tricorder feed compatibility",
       "followup": {
         "owner": "root",
-        "stage": "Publication review",
-        "nextAction": "Review this revision. Publish the approved migration after #18258 lands.",
-        "recheckCondition": "Source approval or #18258 lands.",
+        "stage": "Internal consumer verification",
+        "nextAction": "Verify Tricorder feed retirement or native findings ingestion with the internal consumer before removing aspect registrations.",
+        "recheckCondition": "Verified Tricorder integration or confirmed retirement of the feed.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/4996537f-006a-4ccc-8312-4e40f4acffc1",
           "https://github.com/gvisor/gvisor/pull/18258"
         ],
-        "sourceHead": "f0c2fb2e639ccf16ee6458d788304f9a4f4608c7",
-        "curatedAt": "2026-12-15T22:39:18.350939+00:00"
+        "sourceHead": "f701ae2de69fc5a83524f3a24ddfc9ace7d33dc9",
+        "curatedAt": "2026-12-15T22:39:18.350939+00:00",
+        "disposition": "The first candidate removes seven registrations from the current tricorder output. The README records the external package, dual-architecture validation, and Tricorder migration decisions."
       },
-      "updatedAt": "2026-12-15T22:39:18.728027+00:00"
+      "updatedAt": "2026-12-15T22:55:46.313076+00:00"
     },
     {
       "id": "branch:rules-go-nogo-package-archive",
