@@ -2,6 +2,7 @@
 
 load("@with_cfg.bzl", "with_cfg")
 load("//tools:defs.bzl", "default_platform", "platform_capabilities", "platforms", "save_restore_platforms", "syscall_test_exec_properties")
+load("//tools/bazeldefs:test_architectures.bzl", "test_architecture_rules", "test_architecture_variants")
 
 # Maps platform names to a GVISOR_PLATFORM_SUPPORT environment variable consumed by platform_util.cc
 _platform_support_env_vars = {
@@ -77,6 +78,10 @@ _runner_test = rule(
 
 _lockdep_runner_test, _lockdep_runner_test_internal = with_cfg(_runner_test).set(Label("//tools:enable_lockdep"), True).build()
 
+_RUNNER_ARCHITECTURE_TESTS = test_architecture_rules(_runner_test)
+syscall_amd64_test = _RUNNER_ARCHITECTURE_TESTS["amd64"]
+syscall_arm64_test = _RUNNER_ARCHITECTURE_TESTS["arm64"]
+
 def _syscall_test(
         test,
         platform,
@@ -107,6 +112,7 @@ def _syscall_test(
         lockdep = False,
         rbe_test_properties = {},
         hostnet_rbe_test_properties = {},
+        architectures = [],
         **kwargs):
     limit_ephemeral_ports = limit_ephemeral_ports and (network == "host" or platform == "native")
     if limit_ephemeral_ports:
@@ -226,17 +232,18 @@ def _syscall_test(
         rbe_test_properties = rbe_test_properties | hostnet_rbe_test_properties
     kwargs.setdefault("exec_properties", syscall_test_exec_properties(platform, rbe_test_properties))
 
-    # Call the rule above.
-    runner_test = _lockdep_runner_test if lockdep else _runner_test
-    runner_test(
-        name = name,
+    attributes = dict(
+        kwargs,
         test = test,
         # Native always uses a host directory; FUSE variants use guest tmpfs.
         requires_atime = requires_atime and (platform == "native" or not use_tmpfs),
         runner_args = runner_args,
         tags = tags,
-        **kwargs,
     )
+    runner_test = _lockdep_runner_test if lockdep else _runner_test
+    runner_test(name = name, **attributes)
+    if platform in ("ptrace", "systrap") and not (save or save_resume or lockdep):
+        test_architecture_variants(name, architectures, _RUNNER_ARCHITECTURE_TESTS, attributes)
 
 def lockdep_syscall_test(test):
     """Run the lockdep preflight with the default shared-filesystem runner."""
@@ -314,6 +321,7 @@ def syscall_test_variants(
       in_sandbox_cgroup: cgroup version to use inside the sandbox.
       **kwargs: Additional test arguments; requires_atime enables host atime updates.
         add_host_random binds the host random device at /dev/random.
+        architectures selects additional native CPU variants for ordinary ptrace and systrap tests.
     """
     for platform, platform_tags in all_platforms():
         # Add directfs to the default platform variant.

@@ -624,6 +624,10 @@ syscall_test(
 syscall_test(
     size = "large",
     add_overlay = True,
+    architectures = [
+        "amd64",
+        "arm64",
+    ],
     # PipeFdCount opens descriptors past 66000.
     args = ["--host-nofile=131072"],
     # A larger Firecracker guest has a higher system-wide file limit.
@@ -650,6 +654,10 @@ syscall_test(
 )
 
 syscall_test(
+    architectures = [
+        "amd64",
+        "arm64",
+    ],
     test = "//test/syscalls/linux:prctl_test",
 )
 
@@ -1066,6 +1074,10 @@ syscall_test(
 syscall_test(
     size = "medium",
     add_hostinet = True,
+    architectures = [
+        "amd64",
+        "arm64",
+    ],
     # The host-network tests hold a socket open for each ephemeral port.
     args = ["--host-nofile=131072"],
     hostnet_rbe_test_properties = {"test.EstimatedMemory": "2GB"},
@@ -1073,6 +1085,19 @@ syscall_test(
     # Takes too long under gotsan to run.
     tags = ["nogotsan"],
     test = "//test/syscalls/linux:socket_ipv4_udp_unbound_loopback_nogotsan_test",
+)
+
+test_suite(
+    name = "syscall_smoke_all_architectures",
+    tags = ["manual"],
+    tests = [
+        ":pipe_test_runsc_ptrace_amd64",
+        ":pipe_test_runsc_ptrace_arm64",
+        ":prctl_test_runsc_systrap_shared_amd64",
+        ":prctl_test_runsc_systrap_shared_arm64",
+        ":socket_ipv4_udp_unbound_loopback_nogotsan_test_runsc_systrap_hostnet_amd64",
+        ":socket_ipv4_udp_unbound_loopback_nogotsan_test_runsc_systrap_hostnet_arm64",
+    ],
 )
 
 syscall_test(

@@ -67,6 +67,7 @@ bb remote --os=linux --arch=amd64 test --config=rbe --keep_going \
   //pkg/atomicbitops:atomicbitops_test_all_architectures \
   //pkg/sync/locking:locking_test_matrix \
   //test/syscalls:uname_lockdep_matrix \
+  //test/syscalls:syscall_smoke_all_architectures \
   //test/root:runsc_do_test \
   //test/root:runsc_do_race_test
 ```
