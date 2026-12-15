@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:53:41.436072+00:00",
+    "updatedAt": "2026-12-15T18:58:09.087705+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -53697,7 +53697,7 @@
           "url": "https://github.com/tamird/gvisor/commit/0b5c76cc56d222a30a61b6d73845c4a397a8c613"
         }
       ],
-      "updatedAt": "2026-12-14T22:04:31.932974+00:00",
+      "updatedAt": "2026-12-15T18:58:09.087705+00:00",
       "status": "Amended and awaiting review",
       "summary": "Published the approved source. DCO passed and native GitHub review requests were verified.",
       "refinement": {
@@ -53714,7 +53714,7 @@
         "sourceHead": "ca8e349131aff8f5de7d4707c49aba51450482bc",
         "observedAt": "2026-12-14T22:04:31.932974+00:00",
         "disposition": "Published the approved source. DCO passed and native GitHub review requests were verified.",
-        "nextAction": "Follow public CI and maintainer review.",
+        "nextAction": "Follow the existing second-review requests and exact-head checks.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42209485090/artifacts/13498582036",
           "https://github.com/google/gvisor/pull/16587",
@@ -53739,7 +53739,7 @@
           "https://github.com/gvisor/gvisor/pull/16587#discussion_r4920919254"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Public head, review or required check changes.",
+        "recheckCondition": "Maintainer review, required CI, or head change.",
         "curatedAt": "2026-12-03T15:49:37.252732+00:00",
         "priorImportNextAction": "Follow the checks, maintainer review and import for the published revision. DCO import coordination: Root coordinates #17678 at 8569dbe2475f. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
         "closedExportReconciliation": {
@@ -53953,7 +53953,9 @@
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
-        ]
+        ],
+        "approvalObservation": "Ryan approved the exact current head. Existing second-review requests: Etienne.",
+        "currentApprovalUrl": "https://github.com/gvisor/gvisor/pull/16587#pullrequestreview-6357704445"
       },
       "dcoCoordination": {
         "owner": "root",
@@ -84110,7 +84112,7 @@
       "url": "https://github.com/google/gvisor/pull/16818",
       "group": "runtime",
       "status": "Published; public CI and review pending",
-      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "updatedAt": "2026-12-15T18:58:09.087705+00:00",
       "summary": "Published the FUSE test review fixes and replied to Ryan.",
       "evidence": [
         {
@@ -84231,8 +84233,8 @@
         "sourceHead": "cb700733006c774d08c639930b878b5774ae2b55",
         "observedAt": "2026-12-15T10:56:39.086Z",
         "disposition": "Verified publication and native review requests on #16818.",
-        "nextAction": "Follow public CI and review.",
-        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "nextAction": "Follow the existing second-review requests and exact-head checks.",
+        "recheckCondition": "Maintainer review, required CI, or head change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16818",
           "https://app.buildbuddy.io/invocation/84993f42-05a9-4ddf-bfaf-baddb24c2218",
@@ -84285,7 +84287,9 @@
           "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-47a8-858f-6d638fb62ae6",
           "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-465b-9835-dd216788573d",
           "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-4d53-96fe-6f1f046a2257"
-        ]
+        ],
+        "approvalObservation": "Ryan approved the exact current head. Existing second-review requests: Lucas, Xin and Kerumeto.",
+        "currentApprovalUrl": "https://github.com/gvisor/gvisor/pull/16818#pullrequestreview-6357724421"
       },
       "dcoAmendment": {
         "oldHead": "037c883bda925d55948e055af0dff72c311b49c2",
@@ -91262,8 +91266,8 @@
       "head": "88fb12dd078fc5fa5d78c8c4cfd572d862563a10",
       "url": "https://github.com/google/gvisor/pull/17046",
       "title": "Check locking for TCP timeout options and close timers",
-      "status": "Rebased with approvals preserved; CI pending",
-      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-15T18:58:09.087705+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "evidence": [
         {
@@ -91310,45 +91314,12 @@
       "followup": {
         "sourceHead": "88fb12dd078fc5fa5d78c8c4cfd572d862563a10",
         "owner": "root",
-        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
+        "nextAction": "Complete.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-15T17:35:40.596Z",
-        "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
+        "recheckCondition": "Independent dependent work only.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17046#issuecomment-7742456095",
-          "https://buildkite.com/gvisor/first-pass/builds/5948",
-          "https://github.com/gvisor/gvisor/pull/17046",
-          "https://github.com/tamird/gvisor/commit/f6e341d0b9ad32e924c88e863c00258982fc221e",
-          "https://github.com/tamird/gvisor/commit/ff70bb3ca122e9a4aa0f94b7b2979d0a0607cc0f",
-          "https://buildkite.com/gvisor/first-pass/builds/1525",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e6a-4734-84c1-b64415f83de9",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e6b-4c60-997c-72f47ec1e5ac",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e6b-412a-9a79-c3df3edd6723",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e6c-4fa0-97b0-07b923af479e",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e6d-4538-80a0-b81e7cb594a6",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e6e-4b74-8e25-cad5eb2b6136",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e6f-4e76-8f28-0e6f5f7445a2",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e6f-4719-b6f4-0fd087cad697",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e6f-450b-a61b-9eb349853d37",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e6f-466e-ae9b-38c44f9788b5",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e70-4e36-a7b7-648521237584",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e70-48fb-b367-5891b38e7ef3",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e70-4e26-8c9f-db13deaa2530",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e70-4979-b096-7f41ae8c156f",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e71-45b3-bcf3-1c34083003a4",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e71-414d-88ed-60c156a57cbf",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e72-4942-8d38-6ad2a4140719",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e72-4cc3-a300-c2165189a6e3",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e72-441d-b6f1-342b7d374133",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e72-4a03-a9d0-4ed9fe27b593",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e72-4dbd-85ca-c7b1c190b888",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e72-454c-93cd-57d416a739de",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e72-4e52-ae71-3fa41b818d69",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e73-4346-8325-4b51fd10f0dd",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e73-4553-80aa-440a90b5ad96",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e73-41f4-8adf-15ed7dbce02f",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e74-4a67-973e-2a7c1ba33404",
-          "https://buildkite.com/gvisor/first-pass/builds/1525#01a1ead8-4e74-4ca2-82a0-57bb3a05d5d9"
+          "https://github.com/gvisor/gvisor/commit/0093fcc69"
         ],
         "attentionDispositions": [
           {
@@ -91402,7 +91373,7 @@
         ],
         "stage": "First Pass passed after the equivalent rebase. Main pipeline was pending.",
         "curatedAt": "2026-12-08T22:04:22.849582+00:00",
-        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
+        "disposition": "Verified native merge 0093fcc69.",
         "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/17046#issuecomment-7743987430"
       },
       "dcoAmendment": {
@@ -91427,7 +91398,8 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "reviewDecision": "APPROVED"
+      "reviewDecision": "APPROVED",
+      "inactive": true
     },
     {
       "id": "pr:17047",
@@ -112739,7 +112711,7 @@
       "url": "https://github.com/google/gvisor/pull/17239",
       "status": "Amended and awaiting review",
       "group": "runtime",
-      "updatedAt": "2026-12-14T22:04:31.932974+00:00",
+      "updatedAt": "2026-12-15T18:58:09.087705+00:00",
       "summary": "Published the approved source. DCO passed and native GitHub review requests were verified.",
       "evidence": [
         {
@@ -112789,7 +112761,7 @@
         "sourceHead": "ca569e38ba94771c9de20d8fd7b8666c6215d452",
         "observedAt": "2026-12-14T22:04:31.932974+00:00",
         "disposition": "Published the approved source. DCO passed and native GitHub review requests were verified.",
-        "nextAction": "Follow public CI and maintainer review.",
+        "nextAction": "Follow the existing second-review requests and exact-head checks.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17239",
           "https://github.com/tamird/gvisor/commit/5b9d447ba",
@@ -112804,7 +112776,7 @@
           "https://github.com/gvisor/gvisor/pull/17239#discussion_r4920919272"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Public head, review or required check changes.",
+        "recheckCondition": "Maintainer review, required CI, or head change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -112832,7 +112804,9 @@
           "fvoznika",
           "manninglucas",
           "relkochta"
-        ]
+        ],
+        "approvalObservation": "Ryan approved the exact current head. Existing second-review requests: Fabian, Lucas and Ayush.",
+        "currentApprovalUrl": "https://github.com/gvisor/gvisor/pull/17239#pullrequestreview-6357645059"
       },
       "dcoAmendment": {
         "oldHead": "5b9d447ba1bbfd67e6db860d585239167d1bc9f9",
@@ -117202,7 +117176,7 @@
       "url": "https://github.com/google/gvisor/pull/17284",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-15T01:51:34.600248+00:00",
+      "updatedAt": "2026-12-15T18:58:09.087705+00:00",
       "summary": "First Pass and main passed. Ryan approved; Etienne and Ayush have native review requests.",
       "evidence": [
         {
@@ -117272,13 +117246,13 @@
         "sourceHead": "97d85dae4ab0b25bd4d3dc27c114715bfd640dce",
         "observedAt": "2026-12-15T01:51:34.600248+00:00",
         "disposition": "First Pass and main passed. Ryan approved; Etienne and Ayush have native review requests.",
-        "nextAction": "Follow the outstanding maintainer review.",
+        "nextAction": "Follow the existing second-review requests and exact-head checks.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/4507",
           "https://buildkite.com/gvisor/pipeline/builds/56789"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Second approval or substantive review feedback.",
+        "recheckCondition": "Maintainer review, required CI, or head change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -117311,7 +117285,9 @@
         "stage": "Ryan approved the dependency-test amendment, and GitHub lists Etienne for the second review.",
         "nativeReviewRequests": [
           "EtiennePerot"
-        ]
+        ],
+        "approvalObservation": "Ryan approved the exact current head. Existing second-review requests: Etienne and Ayush.",
+        "currentApprovalUrl": "https://github.com/gvisor/gvisor/pull/17284#pullrequestreview-6357637441"
       },
       "reviewDecision": "APPROVED"
     },
@@ -153723,16 +153699,16 @@
       "url": "https://github.com/tamird/rules_ruby/commit/a34e31d19",
       "title": "Declare native tools for bundle installation",
       "group": "rbe",
-      "status": "Supplier revision ready for review",
+      "status": "Published as bazel-contrib/rules_ruby#475",
       "summary": "Pass native bundle tools as Bazel executable artifacts and resolve their directories in the install launcher.",
-      "updatedAt": "2026-12-15T18:22:02.746788+00:00",
+      "updatedAt": "2026-12-15T18:58:09.087705+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "cd88457aef25f2104e228d8d564d5c77d1a1b458",
         "observedAt": "2026-12-15T15:06:09.867201+00:00",
-        "disposition": "The Linux native build and Windows bundle fixture both passed. The Windows fixture changes only CI and example input files relative to the fork candidate.",
-        "nextAction": "Open the supplier PR after contributor approval.",
-        "recheckCondition": "Contributor decision on a34e31d19.",
+        "disposition": "Verified #475 at a34e31d19.",
+        "nextAction": "Follow the canonical supplier PR.",
+        "recheckCondition": "Supplier review or landing.",
         "evidence": [
           "https://github.com/hermeticbuild/rules_rust/pull/162",
           "https://app.buildbuddy.io/invocation/1bd4966b-541a-427e-851e-add1f2a5c5bb",
@@ -153745,16 +153721,22 @@
           "evidence": "https://github.com/bazel-contrib/rules_ruby/pull/463"
         }
       },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "a34e31d193efea55d7baeed3881501d83b065898",
-        "url": "https://github.com/tamird/rules_ruby/commit/a34e31d19",
-        "title": "Declare native bundle build tools in rules_ruby",
-        "summary": "Pass executable artifacts as action arguments, following the dsymutil precedent. The installer resolves their directories before extensions change directories.",
-        "body": "The real gVisor website bundle passed on Linux RBE, and the Windows bundle and runtime launcher fixture passed. Bazel showed the declared cc, c++, and make action arguments. Buildifier formatting passed; its location-variable warnings already occur on the parent.",
-        "requestedAt": "2026-12-15T18:22:02Z"
-      }
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "a34e31d193efea55d7baeed3881501d83b065898",
+          "url": "https://github.com/tamird/rules_ruby/commit/a34e31d19",
+          "title": "Declare native bundle build tools in rules_ruby",
+          "summary": "Pass executable artifacts as action arguments, following the dsymutil precedent. The installer resolves their directories before extensions change directories.",
+          "body": "The real gVisor website bundle passed on Linux RBE, and the Windows bundle and runtime launcher fixture passed. Bazel showed the declared cc, c++, and make action arguments. Buildifier formatting passed; its location-variable warnings already occur on the parent.",
+          "requestedAt": "2026-12-15T18:22:02Z",
+          "outcome": "posted",
+          "at": "2026-12-15T18:58:09.087705+00:00",
+          "postedURL": "https://github.com/bazel-contrib/rules_ruby/pull/475"
+        }
+      ],
+      "inactive": true
     },
     {
       "id": "branch:foreign-cc-external-toolchain-flags",
@@ -154151,14 +154133,14 @@
       "head": "f98f849a420bf3a7b0cdc39a7e7b6e61a8a57d26",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-15T02:24:47.177375+00:00",
+      "updatedAt": "2026-12-15T18:58:09.087705+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "f98f849a420bf3a7b0cdc39a7e7b6e61a8a57d26",
         "observedAt": "2026-12-15T02:36:17.338279+00:00",
         "disposition": "First Pass 5846 passed on the amended head. The released extension’s exact formatter command also passed on macOS and Linux. The interactive devcontainer command still needs a Docker-backed editor host.",
-        "nextAction": "Follow Lucas and Ryan’s existing requests. Exercise Format Document when a Docker-backed editor host is available.",
-        "recheckCondition": "A new maintainer review, head change, or an available Docker-backed editor host.",
+        "nextAction": "Follow the existing second-review requests and exact-head checks.",
+        "recheckCondition": "Maintainer review, required CI, or head change.",
         "nativeReviewRequests": [
           "manninglucas",
           "relkochta"
@@ -154171,7 +154153,9 @@
           "https://github.com/gvisor/gvisor/pull/18658#discussion_r4923186577",
           "https://buildkite.com/gvisor/first-pass/builds/5776",
           "https://buildkite.com/gvisor/first-pass/builds/5846"
-        ]
+        ],
+        "approvalObservation": "Ryan approved the exact current head. Existing second-review requests: Lucas.",
+        "currentApprovalUrl": "https://github.com/gvisor/gvisor/pull/18658#pullrequestreview-6357693998"
       },
       "summary": "First Pass 5846 passed at f98f849a42 after the VS Code setting was added. Lucas and Ryan have outstanding native review requests."
     },
@@ -154609,6 +154593,54 @@
         ]
       },
       "updatedAt": "2026-12-15T18:48:59.018094+00:00"
+    },
+    {
+      "id": "pr:bazel-contrib/rules_ruby:475",
+      "type": "pr",
+      "repo": "bazel-contrib/rules_ruby",
+      "number": 475,
+      "url": "https://github.com/bazel-contrib/rules_ruby/pull/475",
+      "group": "rbe",
+      "status": "open",
+      "title": "feat: declare native bundle build tools",
+      "head": "a34e31d193efea55d7baeed3881501d83b065898",
+      "summary": "Declare executable inputs to Bundler's install action with paths resolved in the launcher.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "a34e31d193efea55d7baeed3881501d83b065898",
+        "disposition": "Published approved fork source and verified the native PR head. GitHub denied requestReviewsByLogin for TrapsterDK because the account lacks permission.",
+        "nextAction": "Follow upstream CI and maintainer feedback from the PR notification.",
+        "recheckCondition": "New upstream CI result or review.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/dac0223e-6dea-4c5e-99bc-2db610615240",
+          "https://github.com/tamird/rules_ruby/actions/runs/49613023034"
+        ]
+      },
+      "updatedAt": "2026-12-15T18:58:09.087705+00:00"
+    },
+    {
+      "id": "pr:18682",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18682,
+      "url": "https://github.com/google/gvisor/pull/18682",
+      "group": "bazel",
+      "status": "Reviewer revision in qualification",
+      "title": "Bound memory in the readv truncation test",
+      "head": "df66db9b02bcca91580ae6507038acc481340559",
+      "summary": "Reuse the shared GenerateIovecs helper in the existing bounded-memory test.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "df66db9b02bcca91580ae6507038acc481340559",
+        "disposition": "Ryan requested GenerateIovecs. Fork revision cb27d7060 adopts it while preserving both tail assertions.",
+        "nextAction": "Consume native and systrap tests on 5fc6e162a and review the amendment before publishing.",
+        "recheckCondition": "Terminal BuildBuddy receipt or new native review.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18682#discussion_r4934978986",
+          "https://github.com/tamird/gvisor/commit/cb27d7060"
+        ]
+      },
+      "updatedAt": "2026-12-15T18:58:09.087705+00:00"
     }
   ],
   "edges": [
