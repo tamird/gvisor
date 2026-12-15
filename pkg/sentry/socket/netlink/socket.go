@@ -20,6 +20,7 @@ import (
 	"io"
 	"math"
 	"math/bits"
+	"net/netip"
 	"strconv"
 	"time"
 
@@ -483,7 +484,7 @@ func (s *Socket) HandleRouteEvent(ctx context.Context, rt inet.Route, added bool
 	}
 	origin := inet.NetlinkOriginFromContext(ctx)
 	ms := nlmsg.NewMessageSet(origin.PortID, origin.Seq)
-	routeProtocol.AddRouteMessage(ms, typ, nlFlags, rt, nil /* prefSrc */)
+	routeProtocol.AddRouteMessage(ms, typ, nlFlags, rt, netip.Addr{} /* prefSrc */)
 	s.SendResponse(ctx, ms)
 }
 

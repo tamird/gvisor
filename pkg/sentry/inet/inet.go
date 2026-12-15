@@ -16,6 +16,8 @@
 package inet
 
 import (
+	"net/netip"
+
 	"gvisor.dev/gvisor/pkg/abi/linux"
 	"gvisor.dev/gvisor/pkg/context"
 	"gvisor.dev/gvisor/pkg/sentry/socket/netlink/nlmsg"
@@ -202,8 +204,8 @@ type InterfaceAddr struct {
 	// Flags is the address flags.
 	Flags uint8
 
-	// Addr is the actual address.
-	Addr []byte
+	// Addr is the IP address.
+	Addr netip.Addr
 }
 
 // TCPBufferSize contains settings controlling TCP buffer sizing.
@@ -254,16 +256,16 @@ type Route struct {
 	Flags uint32
 
 	// DstAddr is the route destination address (RTA_DST).
-	DstAddr []byte
+	DstAddr netip.Addr
 
 	// SrcAddr is the route source address (RTA_SRC).
-	SrcAddr []byte
+	SrcAddr netip.Addr
 
 	// OutputInterface is the output interface index (RTA_OIF).
 	OutputInterface int32
 
 	// GatewayAddr is the route gateway address (RTA_GATEWAY).
-	GatewayAddr []byte
+	GatewayAddr netip.Addr
 }
 
 // Below SNMP metrics are from Linux/usr/include/linux/snmp.h.

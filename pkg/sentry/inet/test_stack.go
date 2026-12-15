@@ -15,7 +15,6 @@
 package inet
 
 import (
-	"bytes"
 	"fmt"
 	"maps"
 	"slices"
@@ -105,7 +104,7 @@ func (s *TestStack) RemoveInterfaceAddr(ctx context.Context, idx int32, addr Int
 
 	var filteredAddrs []InterfaceAddr
 	for _, interfaceAddr := range interfaceAddrs {
-		if !bytes.Equal(interfaceAddr.Addr, addr.Addr) {
+		if interfaceAddr.Addr != addr.Addr {
 			filteredAddrs = append(filteredAddrs, addr)
 		}
 	}

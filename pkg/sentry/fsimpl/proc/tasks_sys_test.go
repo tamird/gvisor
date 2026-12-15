@@ -16,6 +16,7 @@ package proc
 
 import (
 	"bytes"
+	"net/netip"
 	"reflect"
 	"slices"
 	"strings"
@@ -52,7 +53,7 @@ func TestIfinet6(t *testing.T) {
 		{
 			Family:    linux.AF_INET6,
 			PrefixLen: 128,
-			Addr:      []byte("\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f"),
+			Addr:      netip.MustParseAddr("1:203:405:607:809:a0b:c0d:e0f"),
 		},
 	}
 	s.InterfacesMap[2] = inet.Interface{Name: "eth1"}
@@ -60,7 +61,7 @@ func TestIfinet6(t *testing.T) {
 		{
 			Family:    linux.AF_INET6,
 			PrefixLen: 128,
-			Addr:      []byte("\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f"),
+			Addr:      netip.MustParseAddr("1011:1213:1415:1617:1819:1a1b:1c1d:1e1f"),
 		},
 	}
 	want := map[string]struct{}{
