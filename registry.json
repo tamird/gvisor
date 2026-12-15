@@ -153704,8 +153704,11 @@
           "supplierHead": "cd88457aef25f2104e228d8d564d5c77d1a1b458",
           "disposition": "The full AMD64 website experiment built //website:files with pinned Ubuntu RBE and local fallback disabled. It reused the remote native bundle and ran the renderer, which passed HTMLProofer on 85 files. The experiment also carried #18648, declared LLVM, Make, libffi and native runtime inputs, and used a fixed publication timestamp.",
           "archiveSHA256": "9fb6d81611454e6ec2edebcc3483406b476dc941e41f84d7a166a1507431719b",
-          "nextAction": "Reduce the experimental compiler glue to reviewable supplier and consumer changes. Retain the tested flags and artifact inputs, then verify the actual review candidates.",
+          "pinnedHead": "1be831ca371abf34f32de59bc06a6b042e97b4d5",
+          "pinnedResult": "The checked-in experiment built the same archive with a standard Bazel invocation, local fallback disabled, 2777 remote actions and 336 remote cache hits. HTMLProofer passed all 85 files.",
+          "nextAction": "Replace private compiler-flag extraction with a supported interface before proposing the consumer change. Reuse the pinned build as the qualification baseline.",
           "evidence": [
+            "https://app.buildbuddy.io/invocation/8bcddc17-fe11-4aa9-93c1-450d9a75be7c",
             "https://app.buildbuddy.io/invocation/4adcaf40-c7b8-4561-94b0-aa9420d5f1b5",
             "https://app.buildbuddy.io/invocation/102d627a-28a5-4c1f-942c-28e741814f86"
           ]
