@@ -116,7 +116,6 @@ analyzers:
   fieldalignment:
     internal:
       exclude:
-        - ".*" # Temporary: migrate fieldalignment.
         # CPU offsets, including self at zero, are fixed by hardware entry assembly.
         - '^pkg/ring0/defs\.go:63:10$'
         # CPUArchState offsets are fixed by entry_amd64.s.
@@ -153,7 +152,6 @@ analyzers:
         - '^pkg/sentry/pgalloc/save_restore\.go:(651|1343|1448):[0-9]+$'
     generated:
       exclude:
-        - ".*" # Temporary: migrate fieldalignment.
         # Shard padding separates mutation and lookup data into cache lines.
         - '^bazel-out/[^/]+/bin/pkg/(sync/locking/atomicptrmap_(ancestors|goroutine)_unsafe|sentry/state/stateipc/(destination|source)file_atomicptrmap_unsafe|sync/atomicptrmap/test_atomicptrmap(_sharded)?_unsafe)\.go:(85|87):[0-9]+$'
         - '^bazel-out/[^/]+/bin/pkg/sentry/state/stateipc/(destination|source)file_atomicptrmap_unsafe\.go:79:[0-9]+$'
