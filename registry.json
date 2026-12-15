@@ -8825,7 +8825,7 @@
         "owner": "root",
         "nextAction": "Retain the working invocation. Migrate the next existing suite into the owning Bazel declarations while preserving worker capability requirements; do not ship the proof overlay as a PR.",
         "recheckCondition": "Toolchain #18648 or typed lockdep #18664 lands, or another maintained lane is ready for integration.",
-        "observedAt": "2026-12-15T04:18:37.939627+00:00",
+        "observedAt": "2026-12-15T04:28:24.689104+00:00",
         "lockdepBuildSetting": {
           "sourceHead": "543602031b52bb1a3c4e48a1acec12f9a3dfc3ba",
           "qualificationHead": "006f55cb0e3085d85c713015712050d13c90ce41",
@@ -8848,13 +8848,12 @@
         ],
         "disposition": "Fork integration 27216c871d opted into existing native architecture rules and the typed lockdep runner transition. A single BuildBuddy Bazel test invocation passed eight targets: Go and C++ on AMD64 and ARM64, two systrap uname lockdep modes, the default locking test and NoGo. Six executed and two were cached. This is focused mixed-matrix proof.",
         "mixedGates": {
-          "sourceHead": "ba848d1187",
-          "command": "bazel test --config=rbe --keep_going --build_tag_filters= --aspects=//tools/clang_tidy:clang_tidy.bzl%clang_tidy --output_groups=+clang_tidy --test_output=errors //test/syscalls/linux:fuse_test //test/util:posix_error_test_all_architectures //pkg/atomicbitops:atomicbitops_test_all_architectures //test/root:runsc_do_test //test/root:runsc_do_race_test //:governance-check",
-          "disposition": "The FUSE ClangTidy action was confirmed by aquery. Combined build and nine tests passed. Both smoke tests executed; seven tests were cached. Governance covers the existing generated-file checks. The separate source-header migration and full CI inventory remain pending.",
+          "sourceHead": "11155fbeaf2ed7eaac276f63793a61a9114d76c5",
+          "disposition": "The full tracked source-header test passed with the two governance checks. The mixed BuildBuddy invocation then passed 14 tests, including both lockdep configurations, both smoke variants and dual-architecture Go and C++ tests. Five executed and nine were cached. The repository inventory still requires Git at resolution time. Remaining CI suites and specialized hardware stay open.",
           "evidence": [
-            "https://github.com/tamird/gvisor/commit/ba848d1187",
-            "https://app.buildbuddy.io/invocation/a918f941-c354-4bc7-952d-43ef6f9f9df8",
-            "https://app.buildbuddy.io/invocation/52e9f8d6-6e83-498a-a82c-b11d3953a06c"
+            "https://github.com/tamird/gvisor/blob/faadc5f971/tools/bazeldefs/README.md#mixed-ci-qualification",
+            "https://app.buildbuddy.io/invocation/62ebe1cc-ae6f-4770-86c1-d672db8d6e03",
+            "https://app.buildbuddy.io/invocation/60c7b12d-4e58-4448-899c-b6a32f8bd741"
           ]
         }
       },
