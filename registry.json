@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:52:42.785927+00:00",
+    "updatedAt": "2026-12-15T20:54:48.057556+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153225,20 +153225,21 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Route lookup qualified; UDS fixture revised",
-      "updatedAt": "2026-12-15T20:52:42.785927+00:00",
+      "status": "Amendment ready for Tamir’s review",
+      "updatedAt": "2026-12-15T20:54:48.057556+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Validate the changed UDS fixture and present the range against 72754cdce.",
-        "recheckCondition": "Focused UDS test build.",
+        "nextAction": "Tamir reviews the exact fork amendment against 72754cdce.",
+        "recheckCondition": "Tamir’s decision on 9d06f45c4.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/9d06f45c4",
-          "https://app.buildbuddy.io/invocation/030d41e5-2fdc-4489-95b3-43fe1b1da1b3"
+          "https://app.buildbuddy.io/invocation/030d41e5-2fdc-4489-95b3-43fe1b1da1b3",
+          "https://app.buildbuddy.io/invocation/1427dde7-5f80-4d88-a66d-54142c107fbf"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "All 22 affected targets passed before independent review. 9d06f45c4 keeps the tested route logic and makes the outbound UDS test use one expected IP.",
+        "disposition": "Route and address qualification passed. The last edit only deduplicates the expected UDS fixture address; the changed test target builds.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
       },
       "evidence": [
@@ -153269,7 +153270,19 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "9d06f45c4763ac8917064d339115a59d95e1cdff",
+        "baseHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
+        "url": "https://github.com/tamird/gvisor/commit/9d06f45c4",
+        "title": "Amend #18343 to preserve the destination family through route lookup",
+        "summary": "Use the rtnetlink family to decode the destination, preserve mapped IPv6, and encode the reply at the boundary.",
+        "body": "The commit documents when to parse text, use fixed-width constructors, and check AddrFromSlice. Review found no blocking issue in the route parser. All 22 affected route, TCP/IP, state, egress and NoGo targets passed. The revised outbound UDS test builds; it was not run.",
+        "requestedAt": "2026-12-15T20:54:47.341Z",
+        "reviewCommand": "git range-diff 72754cdce^! 9d06f45c4^!"
+      }
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
