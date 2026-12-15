@@ -186,6 +186,41 @@
   ],
   "nodes": [
     {
+      "id": "branch:root-restore-systemd-scope",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/root-restore-systemd-scope",
+      "head": "113ad590359fa49fe78703d347bd1c2702f18d22",
+      "title": "Restore the root test process after rejoining a systemd scope",
+      "url": "https://github.com/tamird/gvisor/commit/113ad590359fa49fe78703d347bd1c2702f18d22",
+      "group": "bazel",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-15T06:10:31.090285+00:00",
+      "summary": "Restore the test process to its original cgroup before Docker removes the scope. This prevents the next posture test from failing.",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "113ad590359fa49fe78703d347bd1c2702f18d22",
+        "baseHead": "c23905f1536b8b0787edecad6f7a60d2b0d5ee00",
+        "url": "https://github.com/tamird/gvisor/commit/113ad590359fa49fe78703d347bd1c2702f18d22",
+        "title": "Restore the root test process after rejoining a systemd scope",
+        "summary": "Restore the test process to its original cgroup before Docker removes the scope. This prevents the next posture test from failing.",
+        "requestedAt": "2026-12-15T06:10:31.090285+00:00",
+        "body": "The full native AMD64 systemd/cgroup-v2 Bazel root suite passed, including both Docker posture tests and the rejoin case. The tested patch matches the proposal, apart from the existing license-header normalization in the edited file. Four independent reviewers cleared the cleanup. The cgroup-v1 case skipped."
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "113ad590359fa49fe78703d347bd1c2702f18d22",
+        "observedAt": "2026-12-15T06:10:31.090285+00:00",
+        "disposition": "Verified the standalone patch against the passing integrated systemd run.",
+        "nextAction": "Open the standalone PR with DCO after contributor review.",
+        "recheckCondition": "Contributor review or a substantive base change.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/49474860818"
+        ]
+      }
+    },
+    {
       "id": "branch:bazel-ubuntu-trusty-image",
       "type": "branch",
       "repo": "tamird/gvisor",
@@ -8907,8 +8942,8 @@
         "ownedRootDocker": {
           "sourceHead": "a7e278b805",
           "disposition": "The native AMD64 Docker 28 / systemd cgroup-v2 Bazel root suite passed without the builder image. TestSystemdCgroupJoinTwice now restores its starting cgroup, which fixes the subsequent Docker posture failure. Both Docker posture cases and the two cgroup cases pass. The managed cgroupfs result still has two failures. Main Buildkite has separate cgroup-v1 unit, container/KVM and Docker integration jobs. Those three gates need an equivalent Bazel worker before retiring the existing queue.",
-          "nextAction": "The reviewed standalone amendment 113ad59035 is on the fork. Run 49474860818 validates the final hierarchy-selection change. Keep the existing gate and find a cgroup-v1 worker.",
-          "recheckCondition": "Terminal result of run 49474860818 or availability of a reusable worker with the missing cgroup support.",
+          "nextAction": "The final hierarchy-selection revision passed the native systemd root suite. The standalone cleanup is on the contributor review queue. Keep the existing gate while qualifying a reusable worker.",
+          "recheckCondition": "Standalone cleanup delivery or availability of a reusable worker with the missing cgroup support.",
           "evidence": [
             "https://github.com/tamird/gvisor/actions/runs/49473398997",
             "https://github.com/tamird/gvisor/commit/113ad59035",
