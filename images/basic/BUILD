@@ -1,6 +1,8 @@
 load("@rules_img//img:image.bzl", "image_manifest")
 load("@rules_img//img:layer.bzl", "file_metadata", "image_layer")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("//images:img.bzl", "image_outputs", "static_image_binary")
+load("//tools:defs.bzl", "requires_cap_sys_admin")
 
 package(
     default_applicable_licenses = ["//:license"],
