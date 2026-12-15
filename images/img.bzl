@@ -1,10 +1,22 @@
 """Test image archives and contexts for the Make image targets."""
 
+load("@bazel_lib//lib:transitions.bzl", "platform_transition_filegroup")
 load("@rules_img//img:image.bzl", "image_manifest")
 load("@rules_img//img:layer.bzl", "file_metadata", "image_layer")
 load("@rules_img//img:load.bzl", "image_load")
 load("@rules_pkg//pkg:mappings.bzl", "pkg_files")
-load("//tools:defs.bzl", "pkg_tar")
+load("//tools:defs.bzl", "pkg_tar", "select_arch")
+
+def static_image_binary(name, binary):
+    """Build an image payload with the LLVM sysroot that provides static libc."""
+    platform_transition_filegroup(
+        name = name,
+        srcs = [binary],
+        target_platform = select_arch(
+            amd64 = str(Label("@llvm//platforms:linux_x86_64_musl")),
+            arm64 = str(Label("@llvm//platforms:linux_aarch64_musl")),
+        ),
+    )
 
 def image_outputs(name, image, image_name):
     """Exposes a Docker-save archive and Make's content-addressed context.
@@ -57,7 +69,7 @@ def executable_image(name, image_name, executables, **kwargs):
         layers = [":" + name + "_layer"],
         tags = ["manual"],
         target_compatible_with = ["@platforms//os:linux"],
-        **kwargs
+        **kwargs,
     )
     image_outputs(
         name = name,
