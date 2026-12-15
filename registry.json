@@ -88685,15 +88685,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c8ce8a03f8b9718609894924f7f90268751144e2",
-        "observedAt": "2026-12-15T02:21:20.128002+00:00",
-        "disposition": "Ryan flagged the remaining list-goal change and the wrapper variable name. Fork amendment 60155b97d1 drops the tools/bazel.mk delta and names and documents the wrapper goals at their definition. Whitespace check passed.",
-        "nextAction": "Qualify ordinary goals, image listings and Bazel-backed and Docker-only shards before source review.",
+        "observedAt": "2026-12-15T02:26:26.097690+00:00",
+        "disposition": "Drops the tools/bazel.mk delta and names and documents the wrapper goals at their definition. Independent review and GNU Make goal-selection checks passed for five entry-point combinations and 24 CPU, GPU and combined shards. The checks inspect the Make graph; they do not run Docker image builds.",
+        "nextAction": "Tamir to review the exact amendment. After approval, publish and reply to Ryan’s two threads.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/60155b97d1",
           "https://github.com/gvisor/gvisor/pull/16951",
           "https://github.com/gvisor/gvisor/pull/16951#discussion_r4912214802"
         ],
-        "recheckCondition": "Focused qualification completes.",
+        "recheckCondition": "Tamir’s source decision or a new public head.",
         "mergeable": "MERGEABLE",
         "attentionDispositions": [
           {
@@ -88790,6 +88790,18 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorProviderHead": "b79cad51119968aff3e0027237e3d646d00b6a4c"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "60155b97d1b2d3d14f1a97f87d06dbb0b081b281",
+        "baseHead": "c8ce8a03f8b9718609894924f7f90268751144e2",
+        "url": "https://github.com/tamird/gvisor/commit/60155b97d1b2d3d14f1a97f87d06dbb0b081b281",
+        "title": "Amend #16951 to address the builder-goal review",
+        "summary": "Drops the tools/bazel.mk delta and names and documents the wrapper goals at their definition.",
+        "body": "Independent review and GNU Make goal-selection checks passed for five entry-point combinations and 24 CPU, GPU and combined shards. The checks inspect the Make graph; they do not run Docker image builds.",
+        "reviewCommand": "git range-diff c8ce8a03f8^! 60155b97d1^!",
+        "requestedAt": "2026-12-15T02:26:26.097690+00:00"
       }
     },
     {
