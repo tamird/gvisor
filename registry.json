@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:26:19.927801+00:00",
+    "updatedAt": "2026-12-15T20:31:44.061102+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145031,11 +145031,11 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "7fcdaa3b4563f73478368022f19be8097bef8d83",
+      "head": "aabe1220afe7c640008b35a6ec5d8c960dcb1b06",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/004add905...7fcdaa3b4",
-      "status": "Agent work",
-      "updatedAt": "2026-12-07T20:38:17.000+00:00",
+      "url": "https://github.com/tamird/gvisor/compare/0b40431f7f...aabe1220af",
+      "status": "Current-base qualification in progress",
+      "updatedAt": "2026-12-15T20:31:44.061102+00:00",
       "summary": "The 47 analyzer commits follow the standalone native NoGo migration. The repaired corpus passed all 900 NoGo targets on AMD64 and ARM64 with the hermetic toolchain overlay.",
       "links": [
         {
@@ -145506,35 +145506,12 @@
         "sourceHead": "7fcdaa3b4563f73478368022f19be8097bef8d83",
         "curatedAt": "2026-12-06T21:24:03.088Z",
         "stage": "Native-first analyzer qualification",
-        "nextAction": "Follow the #18258 release amendment on its approval card. Reconcile remaining native NoGo and analyzer prerequisites against the landed versions before refreshing their source.",
-        "recheckCondition": "Source feedback or a supplier or prerequisite head changes.",
+        "nextAction": "Qualify the native cutover, regenerate the field-alignment changes, and validate the full analyzer range before the next source review.",
+        "recheckCondition": "Terminal current-base cutover NoGo result, rules_go supplier change, or field-alignment regeneration.",
         "evidence": [
-          "https://github.com/tamird/gvisor/compare/7f7ff12d1...4ac1a9bc9a",
-          "https://github.com/tamird/gvisor/compare/7f7ff12d126fa7c21430041093be94d0b88535a1...4ac1a9bc9a1b0e5dd9ecd9f0d49b59f0ea4503ab",
-          "https://github.com/tamird/gvisor/actions/runs/47468854799",
-          "https://github.com/tamird/gvisor/actions/runs/47468856735",
-          "https://github.com/tamird/gvisor/actions/runs/47468859273",
-          "https://github.com/tamird/gvisor/actions/runs/47468861256",
-          "https://github.com/tamird/gvisor/actions/runs/47469503389",
-          "https://github.com/tamird/gvisor/actions/runs/47469505132",
-          "https://github.com/tamird/gvisor/actions/runs/47475332867/artifacts/15913902264",
-          "https://github.com/tamird/gvisor/actions/runs/47475758189/artifacts/15913692293",
-          "https://github.com/tamird/gvisor/actions/runs/47476209735/artifacts/15913738360",
-          "https://github.com/tamird/gvisor/actions/runs/47476486950/artifacts/15913603462",
-          "https://github.com/tamird/gvisor/compare/23fc717bb...0422bcea0",
-          "https://github.com/tamird/gvisor/compare/23fc717bb...004add9051",
-          "https://github.com/tamird/rules_go/commit/060e319d8",
-          "https://github.com/tamird/gvisor/commit/d7ea93c14",
-          "https://app.buildbuddy.io/invocation/39e7632d-9f1e-4921-98a7-813f85c802b5",
-          "https://app.buildbuddy.io/invocation/efb95b5c-e8c1-4ffd-b9c1-304a6e6adb87",
-          "https://app.buildbuddy.io/invocation/b81f56d4-6c02-48e6-8fed-479ae00781ca",
-          "https://github.com/tamird/gvisor/commit/c41237997",
-          "https://app.buildbuddy.io/invocation/063202dc-3b35-42d4-a8c9-43564dbdeffc",
-          "https://app.buildbuddy.io/invocation/0a4b93a8-e672-42a4-8af6-261c6bd839a1",
-          "https://app.buildbuddy.io/invocation/774aafc3-5e64-4040-9ad5-6b4b0413f88a",
-          "https://app.buildbuddy.io/invocation/16f8743a-23d7-4633-8959-c7adf6bb1cbc",
-          "https://app.buildbuddy.io/invocation/1db996e0-b9b5-43a4-835d-3614df5e27ce",
-          "https://app.buildbuddy.io/invocation/f7a80b8f-5723-411d-ae99-78e4ea7b5dc9"
+          "https://github.com/tamird/gvisor/compare/f753ebdcdf...0b40431f7f",
+          "https://github.com/tamird/gvisor/compare/0b40431f7f...aabe1220af",
+          "https://github.com/tamird/gvisor/compare/004add905...7fcdaa3b4"
         ],
         "investigation": "investigation:repository-lint",
         "sourceBase": "004add9051faca9c751bd0bd57757536e65738d6",
@@ -145711,7 +145688,7 @@
           "owner": "root",
           "noMissingFinalCorpusGate": true
         },
-        "disposition": "Both repaired corpus runs passed 900 of 900. The tested tree equals this review range plus the hermetic compiler and RBE overlay.",
+        "disposition": "Replayed 45 analyzer commits above the refreshed native NoGo cutover. The two field-alignment commits need regeneration against the current structs. The prior dual-ISA 900-target results apply only to the previous range.",
         "ARM64KVMFacility": {
           "machineType": "c4a-highmem-96-metal",
           "architecture": "ARM64",
@@ -146709,17 +146686,7 @@
           "pr": "https://github.com/gvisor/gvisor/pull/18255"
         }
       },
-      "ref": "review/x-tools-native-first",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "7fcdaa3b4563f73478368022f19be8097bef8d83",
-        "baseHead": "004add9051faca9c751bd0bd57757536e65738d6",
-        "title": "Review all 47 x/tools analyzer commits",
-        "summary": "The analyzer audit follows the standalone native NoGo migration. The paired AMD64 and ARM64 NoGo corpora each passed 900 targets.",
-        "body": "Review the analyzer audit and per-check migrations at this exact comparison. The standalone native NoGo migration is linked separately. This is a source-feedback request; supplier prerequisites and runtime gates remain open.",
-        "url": "https://github.com/tamird/gvisor/compare/004add905...7fcdaa3b4"
-      }
+      "ref": "review/x-tools-native-first"
     },
     {
       "id": "branch:checklocks-buildkite-coordinator",
@@ -153925,14 +153892,14 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Contributor review pending",
-      "updatedAt": "2026-12-15T20:26:19.927801+00:00",
+      "updatedAt": "2026-12-15T20:31:44.061102+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
         "observedAt": "2026-12-15T14:03:59.552904+00:00",
-        "disposition": "The carried rules_go export removes the private .bzl load. The visibility lint gate and Go 1.22 runtime, Moby and runsc-race builds passed on the musl mirror overlay. Independent review found no blockers.",
-        "nextAction": "Review 8eddff22f to amend #18648.",
-        "recheckCondition": "Exact amendment approval or native feedback.",
+        "disposition": "The public rules_go export removes the private load. Earlier visibility, Go 1.22, Moby and race gates passed. The unchanged patch on current master also passed three dependency analysis tests and built the Ubuntu archive with landed musl mirrors.",
+        "nextAction": "Review ed0ed5898 to amend #18648.",
+        "recheckCondition": "Exact source approval or native feedback.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/852c59e3-45db-45d6-8276-8d654ee41059",
           "https://app.buildbuddy.io/invocation/3feb556b-0b5b-413f-b589-9add01483ef0"
@@ -154029,14 +153996,14 @@
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "8eddff22fd91b822e653e1a6aa5ecc12d367a1f6",
+        "head": "ed0ed5898c9469583ecc9ac17483cf5fdab12b93",
         "baseHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
-        "url": "https://github.com/tamird/gvisor/commit/8eddff22f",
-        "reviewCommand": "git range-diff c84319bdc^! 8eddff22f^!",
+        "url": "https://github.com/tamird/gvisor/commit/ed0ed5898",
+        "reviewCommand": "git range-diff c84319bdc^! ed0ed5898^!",
         "requestedAt": "2026-12-15T19:47:58.970Z",
         "title": "Amend #18648 to use the public Go executable rule",
-        "summary": "Carry the rules_go export so the static transition does not load a private Starlark file.",
-        "body": "The exact bzl-visibility lint gate, Go 1.22 runtime, Moby and runsc-race builds passed on the musl mirror overlay. The rules_go export has its own upstream proposal."
+        "summary": "Use the rules_go export and the landed musl mirrors.",
+        "body": "The original visibility gate and Go 1.22 runtime, Moby and runsc-race builds passed. The patch rebased unchanged, and the current-base dependency analysis tests and Ubuntu archive passed."
       }
     },
     {
