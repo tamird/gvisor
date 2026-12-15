@@ -82717,12 +82717,13 @@
       "inactive": true,
       "followup": {
         "sourceHead": "5612368efd74420ec03ae912a243104030330b91",
-        "observedAt": "2026-12-15T02:34:17.524129+00:00",
+        "observedAt": "2026-12-15T02:38:18.692215+00:00",
         "owner": "root",
-        "disposition": "Previously failing targets passed focused remote reruns. Exact c28676085b now has full AMD64 lockdep and ARM64 unit-suite invocations with shared remote cache and remote test placement.",
-        "nextAction": "Consume the existing native completion streams, AMD64 session 37072 and ARM64 session 56623. Assess any failing target against its selected worker and test log.",
-        "recheckCondition": "Either complete unit-suite invocation terminates.",
+        "disposition": "Full remote unit suites passed on c28676085b on both architectures: ARM64 executed and passed all 380 targets; AMD64 lockdep passed all 380 with 379 executed. Public Buildkite native cgroup v1/v2 remains separate evidence. The related NoGo builder migration is staged at c936166a5e and is under qualification on 02d9dc1c8d.",
+        "nextAction": "Collect the direct NoGo qualification through retained session 93791, and reconcile the public LLVM prerequisite and native Buildkite evidence.",
+        "recheckCondition": "The direct NoGo invocation terminates, or the public LLVM prerequisite changes.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/c936166a5e",
           "https://app.buildbuddy.io/invocation/554e56c8-6c9f-44b0-8838-24813f3d7c1f",
           "https://app.buildbuddy.io/invocation/f079d58b-357b-4f14-90b3-76d2bf360196",
           "https://app.buildbuddy.io/invocation/11bf16e9-3054-4459-afe6-ce81c814ef73",
