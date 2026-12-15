@@ -37,7 +37,7 @@ func TestDoSmoke(t *testing.T) {
 	}
 	cmd := exec.CommandContext(t.Context(), runsc, "--root="+t.TempDir(),
 		"--alsologtostderr", "--network=none", "--debug", "--TESTONLY-unsafe-nonroot=true",
-		"--rootless", "do", "--cwd=/", app, "gvisor-detect")
+		"--gvisor-marker-file", "--rootless", "do", "--cwd=/", app, "gvisor-detect")
 	if output, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("runsc do failed: %v\n%s", err, output)
 	}
