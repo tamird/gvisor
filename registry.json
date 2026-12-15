@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:05:56.890461+00:00",
+    "updatedAt": "2026-12-15T19:09:29.006379+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153872,15 +153872,15 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "First Pass timed out in unit and NoGo",
-      "updatedAt": "2026-12-15T17:06:56.963879+00:00",
+      "status": "Static executable review fixes in qualification",
+      "updatedAt": "2026-12-15T19:09:29.006379+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "2f15e25b528d9863043c14549d0655772f8b7439",
         "observedAt": "2026-12-15T14:03:59.552904+00:00",
-        "disposition": "Both GitHub architecture checks and lint passed. First Pass 5894 timed out in NoGo and cgroupv2 unit tests. The state suite passed uncached on the LLVM head and parent (8.1s and 8.0s). BuildBuddy NoGo completed with all 905 tests passing (29 freshly executed) on the LLVM head with the #18676 musl mirror patch edea721fc and higher RBE parallelism. First Pass remains red.",
-        "nextAction": "Follow #18676 and the outstanding maintainer review. First Pass 5894 terminated NoGo during Protobuf compilation and hit the 60s state test deadline in TestTruncatedStreams. Reuse the existing BuildBuddy state and NoGo evidence. Retry the same head if Buildkite provides a retry, without claiming a diagnosis from the timeout stack.",
-        "recheckCondition": "Musl mirror patch lands, a First Pass retry becomes available, or reviewers respond.",
+        "disposition": "Ryan verified earlier benchmark fixes. Runtime tests fail analysis when the static Go wrapper loses executable identity, and Moby’s runner path changes. First Pass on the public head remains red.",
+        "nextAction": "Consume runtime, Moby, dependency and NoGo qualification for b6e65865f on musl mirror overlay c3dab879f, then review the amendment.",
+        "recheckCondition": "Terminal BuildBuddy receipt or new native feedback.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5894",
           "https://app.buildbuddy.io/invocation/0103885d-dea1-4bf3-bef1-7b7392be058b",
