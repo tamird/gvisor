@@ -25,20 +25,11 @@ def _deps_check_impl(target, ctx):
             if DepsInfo in dep:
                 nodes.update(dep[DepsInfo].nodes)
 
-    if hasattr(ctx.rule.attr, "actual_binary"):
-        dep = ctx.rule.attr.actual_binary
-        if dep and DepsInfo in dep:
-            nodes.update(dep[DepsInfo].nodes)
-
-            # Map target (the wrapper target) as depending on the wrapped target's deps.
-            if dep in dep[DepsInfo].nodes:
-                nodes[target] = dep[DepsInfo].nodes[dep]
-
     return [DepsInfo(nodes = nodes)]
 
 _deps_check = aspect(
     implementation = _deps_check_impl,
-    attr_aspects = ["deps", "actual_binary"],
+    attr_aspects = ["deps"],
 )
 
 def _workspace_of(label):
