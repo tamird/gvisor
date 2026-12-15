@@ -82591,7 +82591,7 @@
       "url": "https://github.com/tamird/gvisor/commit/5612368efd74420ec03ae912a243104030330b91",
       "group": "analysis",
       "status": "Native unit qualification",
-      "updatedAt": "2026-12-15T02:03:51.158052+00:00",
+      "updatedAt": "2026-12-15T02:14:26.975754+00:00",
       "summary": "Fork 5612368efd runs the four unit jobs directly with Bazel and retains worker cgroup mode in the shared test cache key.",
       "evidence": [
         {
@@ -82714,17 +82714,21 @@
       "inactive": true,
       "followup": {
         "sourceHead": "5612368efd74420ec03ae912a243104030330b91",
-        "observedAt": "2026-12-15T02:03:51.158052+00:00",
+        "observedAt": "2026-12-15T02:14:26.975754+00:00",
         "owner": "root",
-        "disposition": "Fork 5612368efd runs the four unit jobs directly with Bazel and retains worker cgroup mode in the shared test cache key. In a same-worker true → false → true probe, Bazel executed the test for each value and reused the original true result on return.",
-        "nextAction": "Run the corrected unit lane on AMD64 and ARM64 and verify the actual worker cgroup modes. The cache probe only verifies keying.",
-        "recheckCondition": "Corrected execution results or LLVM landing.",
+        "disposition": "Fork 5612368efd runs the four unit jobs directly with Bazel and retains worker cgroup mode in the shared test cache key. In a same-worker true → false → true probe, Bazel executed the test for each value and reused the original true result on return. ARM64 RBE ran all 379 tests: 373 passed and six failed. The failures require network namespaces, writable cgroups, or declared NVIDIA test inputs. The managed Linux ARM64 workflow pool has no executor for the native Buildkite-equivalent run.",
+        "nextAction": "Root collects the live AMD64 lockdep terminal result, then checks the established worker capability and offline NVIDIA changes against the six ARM64 failures.",
+        "recheckCondition": "AMD64 reaches terminal status or an ARM64 worker prerequisite changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/5612368efd74420ec03ae912a243104030330b91",
           "https://github.com/gvisor/gvisor/pull/18659#pullrequestreview-6342953524",
           "https://app.buildbuddy.io/invocation/042647d4-a4fd-4784-95d7-f3079d643495",
           "https://app.buildbuddy.io/invocation/2cc31ef9-82b4-431e-bfce-5c1f5125f223",
-          "https://app.buildbuddy.io/invocation/897a479d-74ab-4e4b-acc7-4f8c2c88fdfd"
+          "https://app.buildbuddy.io/invocation/897a479d-74ab-4e4b-acc7-4f8c2c88fdfd",
+          "https://app.buildbuddy.io/invocation/6b14a4aa-6ea3-4b29-9f36-95c6e9d5c619",
+          "https://app.buildbuddy.io/invocation/70001f3c-fff4-4e1e-9bbe-2f31f5588363",
+          "https://github.com/gvisor/gvisor/pull/17861",
+          "https://github.com/gvisor/gvisor/pull/18332"
         ]
       }
     },
