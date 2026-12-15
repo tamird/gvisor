@@ -8929,6 +8929,18 @@
             "https://app.buildbuddy.io/invocation/60c7b12d-4e58-4448-899c-b6a32f8bd741"
           ]
         },
+        "nativeCompileLanes": {
+          "owner": "root",
+          "sourceHead": "0d72942006bc699cd5b14052ebec817cd65ad332",
+          "disposition": "Pinned BuildBuddy driver runs for the complete pkg and runsc build globs on AMD64 and ARM64. The network_plugins tag only occurs under runsc, so the combined Bazel command preserves the existing lane's target selection. The qualification README now pins the remote checkout to avoid uploading local untracked files.",
+          "nextAction": "Collect both terminal Bazel results. Compare the existing AMD64 and ARM64 Buildkite compile lanes and use any failing target as the next change boundary.",
+          "recheckCondition": "Both exact-source BuildBuddy runs finish.",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/ebd73ad6-115f-4ffe-949f-dfbd64ec3a50",
+            "https://app.buildbuddy.io/invocation/4ab9cf81-606d-4c07-9d6e-c730d5516639",
+            "https://github.com/tamird/gvisor/commit/d15047dc1f"
+          ]
+        },
         "checkpointCorpus": {
           "owner": "root",
           "disposition": "The current compatibility target reads an ambient corpus through FSCHECKPOINT_CORPUS_DIR. The generator names fscheckpoint-compat-testing as its publication branch, but GitHub advertises no such branch. The guessed Buildkite pipeline endpoint returns 403 and does not establish that a corpus exists.",
