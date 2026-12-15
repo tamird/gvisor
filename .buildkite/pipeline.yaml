@@ -13,6 +13,16 @@ _templates:
     if: build.env("STAGED_BINARIES") == null
   source_test_presubmit: &source_test_presubmit
     if: build.env("STAGED_BINARIES") == null && build.branch != "master"
+  build_coverage: &build_coverage
+    env:
+      DOCKER_BUILD: "false"
+    command: >-
+      bazel build --color=no --curses=no $${BAZEL_REMOTE_CACHE:-}
+      $${BAZEL_OPTIONS:-} --remote_download_outputs=minimal --keep_going --
+      //runsc:runsc_coverage
+      //runsc:runsc_race_coverage
+      //runsc/cmd/sentry:gvisor_sentry_coverage
+      //runsc/cmd/sentry:gvisor_sentry_race_coverage
   source_test_continuous: &source_test_continuous
     if: build.env("STAGED_BINARIES") == null && build.branch == "master"
   gpu_test: &gpu_test
@@ -138,32 +148,35 @@ steps:
       arch: "arm64"
       queue: "arm64"
 
-  # Build the coverage-instrumented binaries (which are tagged `manual`).
-  - <<: *common
-    <<: *source_test
+  # The full continuous AMD64 build also requests the manual coverage binaries.
+  - <<: [*common, *source_test_presubmit, *build_coverage]
     label: ":world_map: Build coverage binaries (AMD64)"
-    commands:
-      - "make build TARGETS='//runsc:runsc_coverage //runsc:runsc_race_coverage //runsc/cmd/sentry:gvisor_sentry_coverage //runsc/cmd/sentry:gvisor_sentry_race_coverage'"
     agents:
       arch: "amd64"
       queue: "default"
 
-  - <<: *common
-    <<: *source_test
+  - <<: [*common, *source_test, *build_coverage]
     label: ":world_map: Build coverage binaries (ARM64)"
-    commands:
-      - "make build TARGETS='//runsc:runsc_coverage //runsc:runsc_race_coverage //runsc/cmd/sentry:gvisor_sentry_coverage //runsc/cmd/sentry:gvisor_sentry_race_coverage'"
     agents:
       arch: "arm64"
       queue: "arm64"
 
   # Build everything (continuous only).
-  - <<: *common
-    <<: *source_test_continuous
+  - <<: [*common, *source_test_continuous]
     label: ":world_map: Build everything"
-    commands:
-      - "make build OPTIONS='--build_tag_filters=-network_plugins' TARGETS='//...'"
+    env:
+      DOCKER_BUILD: "false"
+    command: >-
+      bazel build --color=no --curses=no $${BAZEL_REMOTE_CACHE:-}
+      $${BAZEL_OPTIONS:-} --remote_download_outputs=minimal --keep_going
+      --build_tag_filters=-network_plugins --
+      //...
+      //runsc:runsc_coverage
+      //runsc:runsc_race_coverage
+      //runsc/cmd/sentry:gvisor_sentry_coverage
+      //runsc/cmd/sentry:gvisor_sentry_race_coverage
     agents:
+      arch: "amd64"
       queue: "default"
 
   # Check that the Go branch builds. This is not technically required, as this build is maintained
