@@ -44,11 +44,19 @@ steps:
   - <<: *common
     <<: *source_test
     label: ":golang: Nogo tests"
-    command: make nogo-tests
+    command: >-
+      bazel test --config=buildkite-test --config=nogo-tests
+      --test_output="$${BAZEL_TEST_OUTPUT:-errors}" $${BAZEL_REMOTE_CACHE:-}
+    env:
+      DOCKER_BUILD: "false"
   - <<: *common
     <<: *source_test
     label: ":test_tube: Unit tests (cgroupv2)"
-    command: make unit-tests
+    command: >-
+      bazel test --config=buildkite-unit
+      --test_output="$${BAZEL_TEST_OUTPUT:-errors}" $${BAZEL_REMOTE_CACHE:-}
+    env:
+      DOCKER_BUILD: "false"
   - <<: *common
     <<: *docker
     # This variant is not really a source test, but we annotate it as such to
