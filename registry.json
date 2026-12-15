@@ -506,8 +506,8 @@
         "owner": "root",
         "observedAt": "2026-12-15T02:24:47.177375+00:00",
         "disposition": "Checked the shard calculations. Single-partition shard assignment is identical to #18112; with distinct partition labels the old mapping duplicates and omits tests. Replied to Ryan with the distinction.",
-        "nextAction": "Follow Ryan’s response to the sharding explanation.",
-        "recheckCondition": "Ryan replies or exact-head CI changes.",
+        "nextAction": "Ryan’s native review was re-requested after the sharding explanation. Follow his response.",
+        "recheckCondition": "Ryan submits another review or exact-head CI changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18320#issuecomment-7721068878",
           "https://github.com/gvisor/gvisor/pull/18112",
@@ -8907,11 +8907,12 @@
         "ownedRootDocker": {
           "sourceHead": "a7e278b805",
           "disposition": "The native AMD64 Docker 28 / systemd cgroup-v2 Bazel root suite passed without the builder image. TestSystemdCgroupJoinTwice now restores its starting cgroup, which fixes the subsequent Docker posture failure. Both Docker posture cases and the two cgroup cases pass. The managed cgroupfs result still has two failures, and cgroup v1 needs a qualified worker.",
-          "nextAction": "Prepare the standalone test cleanup for publication review. Keep the existing required gate while qualifying the reusable Bazel lane and finding a cgroup-v1 worker.",
-          "recheckCondition": "Standalone patch review or a reusable worker with the missing cgroup support.",
+          "nextAction": "The reviewed standalone amendment 113ad59035 is on the fork. Run 49474860818 validates the final hierarchy-selection change. Keep the existing gate and find a cgroup-v1 worker.",
+          "recheckCondition": "Terminal result of run 49474860818 or availability of a reusable worker with the missing cgroup support.",
           "evidence": [
             "https://github.com/tamird/gvisor/actions/runs/49473398997",
-            "https://github.com/tamird/gvisor/commit/d2323e0387",
+            "https://github.com/tamird/gvisor/commit/113ad59035",
+            "https://github.com/tamird/gvisor/actions/runs/49474860818",
             "https://github.com/tamird/gvisor/actions/runs/49470664426",
             "https://github.com/tamird/gvisor/actions/runs/49471799054",
             "https://github.com/tamird/gvisor/actions/runs/49471707937",
