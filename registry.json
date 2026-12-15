@@ -8980,6 +8980,18 @@
             "https://app.buildbuddy.io/invocation/f5a2acaf-c68d-4cc8-9a3a-4ead4e7b8f60"
           ]
         },
+        "managedSyscalls": {
+          "owner": "root",
+          "sourceHead": "0991570afb5296b23bd5d7a07191710e035d6cd5",
+          "disposition": "RSEQ passed on native Linux, ptrace and systrap. Native rtnetlink initially failed for missing ip; the test passed with the pinned networking image declared for the managed test action. A follow-up run selected 1,221 continuous syscall/rtnetlink targets on AMD64, with separately gated KVM and slimvm excluded.",
+          "nextAction": "Collect the full result and separate worker-contract failures from genuine source differences. Keep KVM, slimvm, ARM64 and the other integration gates open.",
+          "recheckCondition": "BuildBuddy invocation 28c9cfc7-0fe0-4efc-bf99-6f9cc13df40f reaches a terminal result.",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/cd98a8e7-b10c-4fe9-86ca-b65f406ca43e",
+            "https://app.buildbuddy.io/invocation/2a4a18e7-5fb1-4193-b7ec-205a89b9f72a",
+            "https://app.buildbuddy.io/invocation/28c9cfc7-0fe0-4efc-bf99-6f9cc13df40f"
+          ]
+        },
         "checkpointCorpus": {
           "owner": "root",
           "disposition": "The current compatibility target reads an ambient corpus through FSCHECKPOINT_CORPUS_DIR. The generator names fscheckpoint-compat-testing as its publication branch, but GitHub advertises no such branch. The guessed Buildkite pipeline endpoint returns 403 and does not establish that a corpus exists.",
