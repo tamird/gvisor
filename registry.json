@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:52:08.277913+00:00",
+    "updatedAt": "2026-12-15T23:55:42.344049+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -6701,21 +6701,21 @@
       "id": "branch:bazel-clang-tidy-llvm",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "research/clang-tidy-c-family",
+      "ref": "qualification/clang-tidy-current-llvm-port",
       "title": "Run clang-tidy through Bazel compile actions",
-      "url": "https://github.com/tamird/gvisor/commit/89a85fa8f",
+      "url": "https://github.com/tamird/gvisor/commit/85fbd84dd",
       "group": "release",
-      "status": "Full clang-tidy passed on both architectures; source review underway",
+      "status": "Current clang-tidy port ready for source review",
       "summary": "Bazel now runs clang-tidy directly on configured compile actions. The current LLVM port passes the full lint entry point for AMD64 and ARM64.",
-      "updatedAt": "2026-12-15T23:49:40.164377+00:00",
+      "updatedAt": "2026-12-15T23:55:42.344049+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "bded164fff6abc4014ad155799a534846d9f0eaa",
+        "sourceHead": "85fbd84dd0b6dea282376d5cfc236149d8ec2235",
         "observedAt": "2026-12-14T19:49:02.001824+00:00",
-        "disposition": "Current LLVM port bded164ff passed full AMD64 and ARM64 lint through tools/lint.sh. The AMD64 graph matched all 385 compile actions across 383 sources. Independent review is checking the delta against the original approved revision.",
-        "nextAction": "Finish review of the port, then queue any required new source decision. Publication depends on #18648.",
+        "disposition": "Exact final caller wrote three valid editor compile entries. Full dual-ISA lint and 385-action parity passed before the metadata and assembly suffix corrections. The wider propagation changes which actions run, so the previous approval does not cover this revision.",
+        "nextAction": "Review the exact source patch; rebase and publish after #18648 lands.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/bded164ff",
+          "https://app.buildbuddy.io/invocation/10849b46-abe1-423d-97ab-0e1e9337f8a4",
           "https://app.buildbuddy.io/invocation/aa52841e-8b5d-4766-b5dd-15f0c97bd299",
           "https://app.buildbuddy.io/invocation/636696cd-649b-405d-ba11-ecb984628fa1",
           "https://app.buildbuddy.io/invocation/db6ae041-36a0-46bd-bb06-692908ae88c7"
@@ -6732,7 +6732,7 @@
           "owner": "root"
         },
         "technicalOwner": "Contributor",
-        "recheckCondition": "Independent review or #18648 lands.",
+        "recheckCondition": "Tamir’s source decision or LLVM lands.",
         "historicalDependencyDispositions": [
           {
             "nextAction": "The independent C/header prerequisite #17446 is landed and source-verified. Review submission only after the remaining LLVM compiler migration and existing source/publication conditions are satisfied; historical full-selection qualification stays source-bound.",
@@ -6803,14 +6803,15 @@
         },
         "curatedAt": "2026-12-05T03:09:31.694699+00:00"
       },
-      "head": "89a85fa8f0b193be67ada38a3d755a080b09dbbc",
+      "head": "85fbd84dd0b6dea282376d5cfc236149d8ec2235",
       "refinement": {
         "before": {
-          "head": "49c4a3a920d738e4bb92d72b41ddfe3a5a8b8ecb"
-        },
-        "after": {
           "head": "89a85fa8f0b193be67ada38a3d755a080b09dbbc",
           "base": "8178e3fe5fa3684427a9c78a66c0a268668de86c"
+        },
+        "after": {
+          "head": "85fbd84dd0b6dea282376d5cfc236149d8ec2235",
+          "base": "0c84207daaa58b35c661403f7b5218992e966f4d"
         }
       },
       "evidence": [
@@ -6886,7 +6887,16 @@
           "at": "2026-12-14T19:31:24.433873+00:00",
           "note": "Tamir approved exact 89a85fa8f0. Publication remains gated on the compiler migration and full configured lint."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "85fbd84dd0b6dea282376d5cfc236149d8ec2235",
+        "url": "https://github.com/tamird/gvisor/commit/85fbd84dd",
+        "title": "Review clang-tidy on the current LLVM stack",
+        "summary": "Run clang-tidy on Bazel compile inputs and cover generated-rule dependencies.",
+        "body": "The AMD64 graph matched 385 compile actions across 383 files, including both signal-handler sources previously missed. Full AMD64 and ARM64 lint passed before the direct Starlark metadata and assembly suffix corrections. The final editor smoke includes two checked-in C++ files and generated ioctl.pb.cc. Publication follows the LLVM prerequisite."
+      }
     },
     {
       "id": "branch:clang-tidy-matched-llvm-inputs",
