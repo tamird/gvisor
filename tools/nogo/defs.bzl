@@ -1,7 +1,7 @@
 """Nogo rules."""
 
 load("//tools:arch.bzl", "ARCHITECTURES", "arch_transition")
-load("//tools/bazeldefs:go.bzl", "go_binary_archive", "go_context", "go_embed_libraries", "go_has_source", "go_importpath", "go_rule", "go_source_files", "nogo_extra_proto_deps")
+load("//tools/bazeldefs:go.bzl", "go_binary_archive", "go_configured_target", "go_context", "go_embed_libraries", "go_has_source", "go_importpath", "go_rule", "go_source_files", "nogo_extra_proto_deps")
 
 NogoConfigInfo = provider(
     "information about a nogo configuration",
@@ -272,8 +272,6 @@ def _nogo_aspect_impl(target, ctx):
     if analyze_sources:
         srcs = ctx.rule.files.srcs
         deps = ctx.rule.attr.deps
-    elif ctx.rule.kind == "go_cross_binary":
-        return [ctx.rule.attr.target[NogoInfo]]
     elif ctx.rule.kind in ("go_proto_library", "go_wrap_cc"):
         # N.B. go_proto_library is strange because transitive dependencies are
         # not also go_proto_library targets. We don't care about analysis of
@@ -283,7 +281,8 @@ def _nogo_aspect_impl(target, ctx):
         srcs = []
         deps = ctx.rule.attr.deps
     else:
-        return [NogoInfo()]
+        child = go_configured_target(ctx.rule)
+        return [child[NogoInfo] if child and NogoInfo in child else NogoInfo()]
 
     # Match the compiler's source order: objectpath identifies named methods
     # by their source-order index, which compiler exports preserve.
@@ -386,7 +385,7 @@ nogo_aspect = go_rule(
         "deps",
         "library",
         "embed",
-        "target",
+        "exports",
     ],
     attrs = {
         "_nogo": attr.label(
@@ -497,7 +496,7 @@ def nogo_test(name, args = [], **kwargs):
     _nogo_test(
         name = name,
         args = nogo_test_args(args),
-        **kwargs
+        **kwargs,
     )
 
 def _nogo_aspect_tricorder_impl(target, _ctx):

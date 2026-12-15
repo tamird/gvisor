@@ -34,24 +34,6 @@ gbenchmark = "@com_google_benchmark//:benchmark"
 gbenchmark_internal = "@com_google_benchmark//:benchmark"
 grpcpp = "@com_github_grpc_grpc//:grpc++"
 
-_CC_TOOLCHAIN_TYPE = "@bazel_tools//tools/cpp:toolchain_type"
-_LLVM_REPO = Label("@llvm//toolchain:all").repo_name
-
-def _using_llvm_impl(ctx):
-    selected = ctx.toolchains[_CC_TOOLCHAIN_TYPE].cc
-
-    # hermetic-llvm uses the canonical cc_toolchain label as its ID.
-    # buildifier: disable=canonical-repository
-    return [config_common.FeatureFlagInfo(value = str(selected.toolchain_id.startswith("@@" + _LLVM_REPO + "//")))]
-
-using_llvm = rule(
-    implementation = _using_llvm_impl,
-    doc = "Whether the selected C toolchain is provided by hermetic-llvm.",
-    # Match rules_go cgo resolution so a C-only execution platform cannot
-    # determine the libc used by the Go linker.
-    toolchains = [_CC_TOOLCHAIN_TYPE, "@io_bazel_rules_go//go:toolchain"],
-)
-
 def _cc_flags_supplier_impl(_ctx):
     variables = platform_common.TemplateVariableInfo({
         "CC_FLAGS": "",
@@ -83,11 +65,10 @@ def cc_binary(name, tcmalloc = False, **kwargs):
     )
 
 def _sidecar_options(settings, _attr):
-    # Unset the command-line allocator override so the binary's own malloc
-    # attribute takes effect. Disabling instrumentation does not remove a
-    # runtime that the user explicitly added to the link.
+    # Freestanding binaries provide their own entry point and link flags.
+    # Drop hosted runtimes selected by the caller, including allocator and
+    # sanitizer flags supplied on the command line.
     sanitizers = ("asan", "hwasan", "lsan", "msan", "tsan", "ubsan")
-    runtime_libs = ["-l" + name for name in sanitizers]
     return {
         "//command_line_option:custom_malloc": None,
         "//command_line_option:features": [
@@ -95,16 +76,12 @@ def _sidecar_options(settings, _attr):
             for feature in settings["//command_line_option:features"]
             if feature not in sanitizers
         ],
-        "//command_line_option:linkopt": [
-            option
-            for option in settings["//command_line_option:linkopt"]
-            if not option.startswith("-fsanitize=") and option not in runtime_libs
-        ] + ["-fno-sanitize=all"],
+        "//command_line_option:linkopt": [],
     }
 
 _sidecar_transition = transition(
     implementation = _sidecar_options,
-    inputs = ["//command_line_option:features", "//command_line_option:linkopt"],
+    inputs = ["//command_line_option:features"],
     outputs = ["//command_line_option:custom_malloc", "//command_line_option:features", "//command_line_option:linkopt"],
 )
 
