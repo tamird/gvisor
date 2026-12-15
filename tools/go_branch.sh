@@ -41,7 +41,7 @@ trap finish EXIT
 
 # Build the exported sources independently of the branch's Git history.
 declare -r go_output="${tmp_dir}/output"
-bazel build --remote_download_outputs=toplevel //:go_export
+bazel build "$@" --remote_download_outputs=toplevel //:go_export
 unzip bazel-bin/go_export.zip -d "${go_output}"
 
 # We expect to have an existing go branch that we will use as the basis for this
