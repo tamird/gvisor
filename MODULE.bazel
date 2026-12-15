@@ -51,6 +51,7 @@ archive_override(
     patch_strip = 1,
     patches = [
         "//tools:rules_cgo.patch",
+        "//tools:rules_go_binary_rule.patch",
         "//tools:rules_go_export.patch",
     ],
     sha256 = "d2b5f08988e3949e6bd921900a7d6d645d804225120f6ec7a89b38dc0d8cabdd",
@@ -102,13 +103,6 @@ http_archive(
 python = use_extension("@rules_python//python/extensions:python.bzl", "python")
 python.defaults(python_version = "3.11")
 python.toolchain(python_version = "3.11")
-
-### Crosstool
-coral_crosstool_extension = use_extension("//tools/bazeldefs:extensions/coral_crosstool.bzl", "coral_crosstool_extension")
-use_repo(coral_crosstool_extension, "coral_crosstool")
-
-crosstool = use_extension("//tools/bazeldefs:extensions/crosstool.bzl", "crosstool_extension")
-use_repo(crosstool, "crosstool")
 
 ### Linux headers
 # BPF programs use these Linux UAPI headers even when another project builds
@@ -536,9 +530,7 @@ img_pull(
 )
 
 ### Toolchains
-register_toolchains("//:cc_toolchain_k8")
-
-register_toolchains("//:cc_toolchain_aarch64")
+register_toolchains("@llvm//toolchain:all")
 
 ### Go
 go_sdk = use_extension("@io_bazel_rules_go//go:extensions.bzl", "go_sdk")
