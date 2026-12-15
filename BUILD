@@ -42,6 +42,15 @@ test_suite(
     tests = [":governance-regen_tests"],
 )
 
+test_suite(
+    name = "lockdep_smoke_tests",
+    tags = ["manual"],
+    tests = [
+        "//pkg/sync/locking:locking_test_matrix",
+        "//test/syscalls:uname_lockdep_matrix",
+    ],
+)
+
 release_files(
     name = "release",
     bins = [
@@ -260,6 +269,28 @@ go_path(
         "//sandboxexec/sandbox",
         "//tools/xdp/cmd",
     ],
+)
+
+# CC toolchain targets for cross-compilation.
+# Required to be explicitly specified in bazel >= 5.
+toolchain(
+    name = "cc_toolchain_k8",
+    target_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+    toolchain = "@crosstool//:cc-compiler-k8",
+    toolchain_type = "@bazel_tools//tools/cpp:toolchain_type",
+)
+
+toolchain(
+    name = "cc_toolchain_aarch64",
+    target_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:aarch64",
+    ],
+    toolchain = "@crosstool//:cc-compiler-aarch64",
+    toolchain_type = "@bazel_tools//tools/cpp:toolchain_type",
 )
 
 filegroup(
