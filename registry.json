@@ -8905,11 +8905,13 @@
           ]
         },
         "ownedRootDocker": {
-          "sourceHead": "ca8b534d3e6d72178793ccc2272e4876f0219c10",
-          "disposition": "Native AMD64 Docker 28.0.4 with systemd/cgroup v2 built and ran the entire root test binary without the builder image. TestCgroupV2, TestCgroupParent and TestSystemdCgroupJoinTwice passed. TestSandboxPostureDocker failed while leaving the sandbox cgroup because its cgroup.procs path was missing. The directfs-suppressed posture case passed. The separate pinned Docker 24 cgroupfs run passed both posture cases and failed TestCgroupV2 and TestCgroupParent. Neither worker covers cgroup v1.",
-          "nextAction": "Keep the existing root gate. Compare the native systemd posture failure against the existing required systemd lane and resolve the fixture difference before replacing the gate.",
-          "recheckCondition": "Diagnosis of the missing systemd scope or availability of a cgroup-v1 worker.",
+          "sourceHead": "a7e278b805",
+          "disposition": "The native AMD64 Docker 28 / systemd cgroup-v2 Bazel root suite passed without the builder image. TestSystemdCgroupJoinTwice now restores its starting cgroup, which fixes the subsequent Docker posture failure. Both Docker posture cases and the two cgroup cases pass. The managed cgroupfs result still has two failures, and cgroup v1 needs a qualified worker.",
+          "nextAction": "Prepare the standalone test cleanup for publication review. Keep the existing required gate while qualifying the reusable Bazel lane and finding a cgroup-v1 worker.",
+          "recheckCondition": "Standalone patch review or a reusable worker with the missing cgroup support.",
           "evidence": [
+            "https://github.com/tamird/gvisor/actions/runs/49473398997",
+            "https://github.com/tamird/gvisor/commit/d2323e0387",
             "https://github.com/tamird/gvisor/actions/runs/49470664426",
             "https://github.com/tamird/gvisor/actions/runs/49471799054",
             "https://github.com/tamird/gvisor/actions/runs/49471707937",
