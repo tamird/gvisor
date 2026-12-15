@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T17:54:00.408274+00:00",
+    "updatedAt": "2026-12-15T18:01:19.318562+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153663,24 +153663,25 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18665,
-      "head": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
+      "head": "855fcacd5295b3412e1e16fcaeb2b580921a799c",
       "title": "Declare the website renderer toolchain",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
-      "status": "Archive amendment ready for source review",
-      "updatedAt": "2026-12-15T16:22:25.757846+00:00",
+      "status": "Renderer amendment published",
+      "updatedAt": "2026-12-15T18:01:19.318562+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
+        "sourceHead": "855fcacd5295b3412e1e16fcaeb2b580921a799c",
         "observedAt": "2026-12-15T16:15:03.765395+00:00",
         "disposition": "The no-tar renderer copies Bazel's declared file contents before archive assembly. The AMD64 host Docker run verified the exact renderer on the website image overlay and served the resulting site. The prior BuildBuddy run verified HTTP revalidation.",
-        "nextAction": "After approval, add DCO and update #18665 to the standalone amendment.",
-        "recheckCondition": "Contributor decision or public PR head change.",
+        "nextAction": "Follow current-head CI and existing reviewers. The separate approved libcurl patch stacks on this renderer.",
+        "recheckCondition": "Review feedback, new checks or renderer merge.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/49586007669",
           "https://app.buildbuddy.io/invocation/3300af1e-5905-4d96-bd0d-211e29e58812",
           "https://github.com/tamird/gvisor/commit/513059453"
-        ]
+        ],
+        "publicationNotice": "https://github.com/gvisor/gvisor/pull/18665#issuecomment-7744718601"
       },
       "settledReviews": [
         {
@@ -153738,20 +153739,24 @@
           "outcome": "superseded",
           "settledAt": "2026-12-15T16:15:03.765395+00:00",
           "note": "Docker qualification exposed a sandbox input symlink. The replacement is 6a605aad54."
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "513059453f487508d2adef4980bcf9d7760936ba",
+          "baseHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
+          "url": "https://github.com/tamird/gvisor/commit/513059453",
+          "title": "Amend #18665 to remove tar subprocesses",
+          "summary": "Write the serving archive with RubyGems and materialize the declared file inputs in Bazel's sandbox.",
+          "body": "The prior BuildBuddy run verified the archive timestamps and HTTP 304. The AMD64 host Docker run verified this renderer on the Bazel image overlay, loaded the archive and served the site. Independent review found no code blockers. https://github.com/tamird/gvisor/actions/runs/49586007669",
+          "reviewCommand": "git range-diff 4b7be8ecf^! 513059453^!",
+          "requestedAt": "2026-12-15T16:22:00Z",
+          "outcome": "posted",
+          "at": "2026-12-15T18:01:19.318562+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18665"
         }
       ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "513059453f487508d2adef4980bcf9d7760936ba",
-        "baseHead": "4b7be8ecf79a5a6e3f7676bdf49187f0118da6e3",
-        "url": "https://github.com/tamird/gvisor/commit/513059453",
-        "title": "Amend #18665 to remove tar subprocesses",
-        "summary": "Write the serving archive with RubyGems and materialize the declared file inputs in Bazel's sandbox.",
-        "body": "The prior BuildBuddy run verified the archive timestamps and HTTP 304. The AMD64 host Docker run verified this renderer on the Bazel image overlay, loaded the archive and served the site. Independent review found no code blockers. https://github.com/tamird/gvisor/actions/runs/49586007669",
-        "reviewCommand": "git range-diff 4b7be8ecf^! 513059453^!",
-        "requestedAt": "2026-12-15T16:22:00Z"
-      }
+      "summary": "Approved native renderer amendment published with DCO. Its tree matches the qualified source."
     },
     {
       "id": "branch:rules-ruby-native-build-tools",
@@ -153835,20 +153840,20 @@
       "id": "branch:website-declared-libcurl",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "proposal/website-declared-libcurl",
+      "ref": "delivery/website-libcurl-after-renderer",
       "title": "Declare libcurl for the website renderer",
-      "url": "https://github.com/tamird/gvisor/commit/1468d6f04",
+      "url": "https://github.com/tamird/gvisor/commit/f877ec4b7",
       "group": "rbe",
-      "status": "Ready for source review",
+      "status": "Approved; waiting for #18665",
       "summary": "Declare the shared libcurl that HTMLProofer loads through Ethon. Bazel builds it for the renderer’s execution platform.",
-      "head": "1468d6f0447c0738fae9d56b1307124476e63371",
-      "updatedAt": "2026-12-15T16:01:37.970328+00:00",
+      "head": "f877ec4b773ebba368b2893be16e42c8076ffd95",
+      "updatedAt": "2026-12-15T18:01:19.318562+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "1468d6f0447c0738fae9d56b1307124476e63371",
+        "sourceHead": "f877ec4b773ebba368b2893be16e42c8076ffd95",
         "disposition": "The pinned Ubuntu remote worker rendered all 85 pages with declared libcurl. ARM64 target analysis selects Bazel's AMD64 execution configuration for the renderer and its libcurl directory. The generated curl entry passed license verification. BundleInstall still runs on the hosted coordinator.",
-        "nextAction": "Review the standalone libcurl patch. After the archive change lands, replay it on master and reuse the applicable results.",
-        "recheckCondition": "Contributor decision or #18665 lands.",
+        "nextAction": "After #18665 merges, replay the unchanged libcurl patch on master, verify the renderer integration and open the separate PR under existing approval.",
+        "recheckCondition": "#18665 merges or its source changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/1468d6f04",
           "https://app.buildbuddy.io/invocation/0d64f515-3c3f-42f7-8035-c726540f3551",
@@ -153898,18 +153903,14 @@
             "https://app.buildbuddy.io/invocation/ad66ef4c-e9b6-4e57-bd6c-f266586ac0d4",
             "https://github.com/tamird/gvisor/actions/runs/49583341353"
           ]
+        },
+        "approvedSource": "1468d6f0447c0738fae9d56b1307124476e63371",
+        "deliveryAfter": {
+          "head": "f877ec4b773ebba368b2893be16e42c8076ffd95",
+          "pullRequests": [
+            "pr:18665"
+          ]
         }
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "1468d6f0447c0738fae9d56b1307124476e63371",
-        "baseHead": "b325c9d38d0da9b7f9b2a75c290a1b97c4f0245e",
-        "url": "https://github.com/tamird/gvisor/commit/1468d6f04",
-        "title": "Review declared libcurl for the website renderer",
-        "summary": "HTMLProofer loads libcurl even when external-link checks are disabled. This supplies the library in the renderer’s execution configuration.",
-        "body": "The renderer and HTMLProofer passed on 85 files on the pinned remote worker. ARM64-target analysis verified that the Ruby renderer and libcurl use the same AMD64 execution configuration. License verification passed. BundleInstall ran on the coordinator. https://app.buildbuddy.io/invocation/0d64f515-3c3f-42f7-8035-c726540f3551",
-        "requestedAt": "2026-12-15T14:30:30.994958+00:00"
       }
     },
     {
@@ -154593,10 +154594,10 @@
       "url": "https://github.com/tamird/gvisor/commit/04be2b048",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
       "group": "bazel",
-      "status": "Ready for source review",
+      "status": "Published as #18689",
       "followup": {
         "owner": "root",
-        "nextAction": "Open the one-commit upstream PR after source approval.",
+        "nextAction": "Follow #18689.",
         "recheckCondition": "Exact contributor decision or overlapping upstream dependency change.",
         "sourceHead": "04be2b048b5a38b114f0fd4733ee7d427285a043",
         "evidence": [
@@ -154606,18 +154607,47 @@
           "https://github.com/bazel-contrib/bazel-gazelle/commit/45c5eebc1"
         ]
       },
-      "updatedAt": "2026-12-15T17:26:03.231246+00:00",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "04be2b048b5a38b114f0fd4733ee7d427285a043",
-        "baseHead": "8d66983647870ae92a40512f5b1f10c2c1bb6d5c",
-        "url": "https://github.com/tamird/gvisor/commit/04be2b048",
-        "title": "Use Gazelle 0.55.0 for cgroups metrics",
-        "summary": "Remove the cgroups-only proto override now that Gazelle generates rules for the shipped bindings and both proto schemas.",
-        "body": "The shim and both schema targets built, Gazelle check passed, and the generated catalog verified all 229 entries. Bazel selects rules_cc 0.2.26, which the generated catalog records. Independent review found no blockers.\n\nhttps://app.buildbuddy.io/invocation/a352605e-454c-405e-b374-971542837f12\nhttps://app.buildbuddy.io/invocation/e8ac5e7b-79d5-47dc-a533-6672230856e7\nhttps://app.buildbuddy.io/invocation/94dd5358-fedf-489f-b8b7-34e127ad9aba",
-        "requestedAt": "2026-12-15T17:26:02.906Z"
-      }
+      "updatedAt": "2026-12-15T18:01:19.318562+00:00",
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "04be2b048b5a38b114f0fd4733ee7d427285a043",
+          "baseHead": "8d66983647870ae92a40512f5b1f10c2c1bb6d5c",
+          "url": "https://github.com/tamird/gvisor/commit/04be2b048",
+          "title": "Use Gazelle 0.55.0 for cgroups metrics",
+          "summary": "Remove the cgroups-only proto override now that Gazelle generates rules for the shipped bindings and both proto schemas.",
+          "body": "The shim and both schema targets built, Gazelle check passed, and the generated catalog verified all 229 entries. Bazel selects rules_cc 0.2.26, which the generated catalog records. Independent review found no blockers.\n\nhttps://app.buildbuddy.io/invocation/a352605e-454c-405e-b374-971542837f12\nhttps://app.buildbuddy.io/invocation/e8ac5e7b-79d5-47dc-a533-6672230856e7\nhttps://app.buildbuddy.io/invocation/94dd5358-fedf-489f-b8b7-34e127ad9aba",
+          "requestedAt": "2026-12-15T17:26:02.906Z",
+          "outcome": "posted",
+          "at": "2026-12-15T18:01:19.318562+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18689"
+        }
+      ]
+    },
+    {
+      "id": "pr:18689",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18689,
+      "url": "https://github.com/google/gvisor/pull/18689",
+      "group": "bazel",
+      "status": "open",
+      "head": "879b85497d17c180cb18a1e448943f863cc59d98",
+      "ref": "delivery/gazelle-0.55.0",
+      "title": "Use Gazelle 0.55.0 for cgroups metrics",
+      "summary": "Published on master with the reviewed patch unchanged and DCO. Current checks pending.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "879b85497d17c180cb18a1e448943f863cc59d98",
+        "nextAction": "Follow the native reviewer requests and current-head CI.",
+        "recheckCondition": "First Pass completes or review feedback arrives.",
+        "nativeReviewRequests": [
+          "EtiennePerot",
+          "relkochta"
+        ]
+      },
+      "updatedAt": "2026-12-15T18:01:19.318562+00:00"
     }
   ],
   "edges": [
