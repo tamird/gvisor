@@ -88,6 +88,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/bazelbuild/rules_go/go/runfiles"
 	"golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/passes/buildssa"
 	"golang.org/x/tools/go/ssa"
@@ -180,7 +181,7 @@ type objdumpAnalyzer struct {
 
 // Run implements nogo.binaryAnalyzer.Run.
 func (ob *objdumpAnalyzer) Run(pass *analysis.Pass, binary io.Reader) (any, error) {
-	return run(pass, binary)
+	return run(pass, binary, "")
 }
 
 // Legacy implements nogo.analyzer.Legacy.
@@ -188,8 +189,8 @@ func (ob *objdumpAnalyzer) Legacy() *analysis.Analyzer {
 	return &ob.Analyzer
 }
 
-// Analyzer includes specific results.
-var Analyzer = &objdumpAnalyzer{
+// LegacyAnalyzer accepts compiled input from the gVisor aspect.
+var LegacyAnalyzer = &objdumpAnalyzer{
 	Analyzer: analysis.Analyzer{
 		Name:      "checkescape",
 		Doc:       "escape analysis checks based on +checkescape annotations",
@@ -197,6 +198,29 @@ var Analyzer = &objdumpAnalyzer{
 		Requires:  []*analysis.Analyzer{buildssa.Analyzer},
 		FactTypes: []analysis.Fact{(*Escapes)(nil)},
 	},
+}
+
+// Analyzer accepts a compiled package archive from rules_go NoGo.
+var Analyzer = func() *analysis.Analyzer {
+	a := LegacyAnalyzer.Analyzer
+	a.Flags.StringVar(&packageArchive, "package-archive", "", "compiled Go package archive")
+	a.Run = runNative
+	return &a
+}()
+
+var packageArchive string
+
+func runNative(pass *analysis.Pass) (any, error) {
+	objdump, err := runfiles.Rlocation("gvisor/tools/checkescape/objdump")
+	if err != nil {
+		return nil, fmt.Errorf("resolve SDK objdump: %w", err)
+	}
+	archive, err := os.Open(packageArchive)
+	if err != nil {
+		return nil, fmt.Errorf("open compiled package archive: %w", err)
+	}
+	defer archive.Close()
+	return run(pass, archive, objdump)
 }
 
 // LinePosition is a low-resolution token.Position.
@@ -640,7 +664,7 @@ type compiledCode struct {
 // allocation placed on the stack.
 //
 // Line keys use <basename.go>:<line>, as provided by objdump, within this package.
-func loadObjdump(binary io.Reader) (*compiledCode, error) {
+func loadObjdump(binary io.Reader, objdump string) (*compiledCode, error) {
 	// Do we have a binary? If it's missing, then the nil will simply be
 	// plumbed all the way down here.
 	if binary == nil {
@@ -681,8 +705,13 @@ func loadObjdump(binary io.Reader) (*compiledCode, error) {
 	defer cancel()
 
 	// Execute go tool objdump given the input.
-	cmd := exec.CommandContext(ctx, flags.Go, "tool", "objdump", input.Name())
-	if goroot, ok := os.LookupEnv("GOROOT"); ok && strings.HasPrefix(goroot, "bazel-out/") {
+	var cmd *exec.Cmd
+	if objdump == "" {
+		cmd = exec.CommandContext(ctx, flags.Go, "tool", "objdump", input.Name())
+	} else {
+		cmd = exec.CommandContext(ctx, objdump, input.Name())
+	}
+	if goroot, ok := os.LookupEnv("GOROOT"); objdump == "" && ok && strings.HasPrefix(goroot, "bazel-out/") {
 		// Under Bazel, our nogo machinery sets GOROOT to a stdlib output tree,
 		// which does not include the prebuilt objdump tool. Some Go versions
 		// may build objdump on-demand via `go tool objdump`, which requires a
@@ -1014,11 +1043,14 @@ func isDirectInterfaceValue(typ types.Type) bool {
 }
 
 // run performs the analysis.
-func run(pass *analysis.Pass, binary io.Reader) (any, error) {
+func run(pass *analysis.Pass, binary io.Reader, objdump string) (any, error) {
 	// Note that if this analysis fails, then we don't actually
 	// fail the analyzer itself. We simply report every possible
 	// escape. In most cases this will work just fine.
-	calls, callsErr := loadObjdump(binary)
+	calls, callsErr := loadObjdump(binary, objdump)
+	if objdump != "" && callsErr != nil {
+		return nil, callsErr
+	}
 	allEscapes := make(map[string][]Escapes)
 	mergedEscapes := make(map[string]Escapes)
 	linePosition := func(inst, parent poser) LinePosition {

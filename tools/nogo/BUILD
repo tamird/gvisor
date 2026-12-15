@@ -49,10 +49,12 @@ nogo(
     },
     config = "config.json",
     go_mod = "//:go.mod",
+    include_package_archive = True,
     visibility = ["//visibility:public"],
     deps = [
         "//tools/checkaligned",
         "//tools/checkconst",
+        "//tools/checkescape",
         "//tools/checkimports",
         "@org_golang_x_tools//go/analysis/passes/appends",
         "@org_golang_x_tools//go/analysis/passes/asmdecl",
