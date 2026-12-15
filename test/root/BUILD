@@ -1,8 +1,28 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("//tools:defs.bzl", "go_library", "go_test", "requires_cap_sys_admin")
 
 package(
     default_applicable_licenses = ["//:license"],
     licenses = ["notice"],
+)
+
+sh_test(
+    name = "owned_daemon_preflight",
+    srcs = ["owned_daemon_preflight.sh"],
+    args = [
+        "$(rootpath //images/basic:alpine_archive)",
+        "$(rootpath //images/basic:ubuntu_archive)",
+    ],
+    data = [
+        "//:release",
+        "//images/basic:alpine_archive",
+        "//images/basic:ubuntu_archive",
+    ],
+    exec_properties = requires_cap_sys_admin() | {
+        "test.container-image": "",
+        "test.network": "off",
+    },
+    tags = ["manual"],
 )
 
 go_library(
