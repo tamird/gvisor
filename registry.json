@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:38:22.451767+00:00",
+    "updatedAt": "2026-12-15T16:40:18.488830+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -507,17 +507,19 @@
       "title": "Restore the root test process after rejoining a systemd scope",
       "url": "https://github.com/google/gvisor/pull/18678",
       "group": "bazel",
-      "status": "Published; public CI and review pending",
+      "status": "First Pass blocked by inotify lint",
       "summary": "Restore the test process to its original cgroup before Docker removes the scope. This prevents the next posture test from failing.",
-      "updatedAt": "2026-12-15T11:00:03.726Z",
+      "updatedAt": "2026-12-15T16:40:18.488830+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "810676f4b5613de57c7af7b71709384d54cee230",
-        "observedAt": "2026-12-15T10:56:39.086Z",
-        "disposition": "Verified publication and native review requests on #18678.",
-        "nextAction": "Follow public CI and review.",
-        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "observedAt": "2026-12-15T16:40:18.234715+00:00",
+        "disposition": "The only remaining failure in the current First Pass is IN_MASK_CREATE in C++ lint. The fix has landed, but a rebase now would adopt the master passt compile failure.",
+        "nextAction": "Once the shared passt repair lands, restore the required checks. Follow public CI and review.",
+        "recheckCondition": "Shared passt repair lands or substantive review arrives.",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/5886",
+          "https://github.com/tamird/gvisor/commit/eda671d92",
           "https://github.com/gvisor/gvisor/pull/18678",
           "https://github.com/tamird/gvisor/actions/runs/49474860818"
         ]
@@ -118756,8 +118758,8 @@
       "title": "Count each waiter once during futex requeue",
       "url": "https://github.com/google/gvisor/pull/17305",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-15T09:15:18.011Z",
+      "status": "First Pass blocked by inotify lint",
+      "updatedAt": "2026-12-15T16:40:18.488830+00:00",
       "summary": "Rebased onto master after #16844 landed. GitHub confirms the new head is mergeable. Package tests and NoGo passed on BuildBuddy; native and systrap syscall tests passed with RBE and the proposed LLVM toolchain after host GCC failed Abseil compilation. Reviewer notice posted.",
       "evidence": [
         {
@@ -118816,10 +118818,12 @@
       "followup": {
         "owner": "root",
         "sourceHead": "0dbf8c9faab07ba7b5ea1f703e42d79fbdea230d",
-        "observedAt": "2026-12-15T09:15:18.011Z",
-        "disposition": "Rebased onto master after #16844 landed. GitHub confirms the new head is mergeable. Package tests and NoGo passed on BuildBuddy; native and systrap syscall tests passed with RBE and the proposed LLVM toolchain after host GCC failed Abseil compilation. Reviewer notice posted.",
-        "nextAction": "Follow First Pass on the rebased head and respond to new reviewer feedback.",
+        "observedAt": "2026-12-15T16:40:18.234721+00:00",
+        "disposition": "The only remaining failure in the current First Pass is IN_MASK_CREATE in C++ lint. The fix has landed, but a rebase now would adopt the master passt compile failure.",
+        "nextAction": "Once the shared passt repair lands, restore the required checks. Follow First Pass on the rebased head and respond to new reviewer feedback.",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/5879",
+          "https://github.com/tamird/gvisor/commit/eda671d92",
           "https://github.com/google/gvisor/pull/17305#discussion_r4527058068",
           "https://github.com/google/gvisor/pull/17305#discussion_r4527058628",
           "https://github.com/tamird/gvisor/actions/runs/42840829395/artifacts/13776082308",
@@ -118833,7 +118837,7 @@
           "https://github.com/gvisor/gvisor/pull/17305#issuecomment-7729725375"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "First Pass completion, native review or import on the new head.",
+        "recheckCondition": "Shared passt repair lands or substantive review arrives.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -153158,17 +153162,19 @@
       "title": "Check Starlark sources with Buildifier in Bazel",
       "url": "https://github.com/google/gvisor/pull/18342",
       "group": "rbe",
-      "status": "Rebased for First Pass inotify fix",
-      "updatedAt": "2026-12-15T16:24:26.037754+00:00",
+      "status": "First Pass blocked by master passt build regression",
+      "updatedAt": "2026-12-15T16:40:18.488830+00:00",
       "summary": "Published the TLDK configuration update and rebased over Cpplint. GitHub verified the PR is mergeable.",
       "followup": {
         "owner": "root",
         "sourceHead": "3026a04993ca885a5f07d624f1429e75ccbcdc8d",
-        "observedAt": "2026-12-15T16:24:30Z",
-        "disposition": "First Pass 5889 failed C++ lint on IN_MASK_CREATE. The root and container failures passed on retry. Rebased onto the master fix with an equivalent range diff, verified the native head and three review requests, and posted the rebase notice.",
-        "nextAction": "Follow First Pass and the outstanding review requests on the exact new head.",
-        "recheckCondition": "Terminal First Pass or new reviewer feedback.",
+        "observedAt": "2026-12-15T16:40:18.234459+00:00",
+        "disposition": "The refreshed First Pass hit the master passt compile failure.",
+        "nextAction": "Once the shared passt repair lands, restore the required checks. Follow First Pass and the outstanding review requests on the exact new head.",
+        "recheckCondition": "Shared passt repair lands or substantive review arrives.",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/5940",
+          "https://github.com/tamird/gvisor/commit/eda671d92",
           "https://buildkite.com/gvisor/first-pass/builds/5889",
           "https://github.com/gvisor/gvisor/commit/e54ea0435",
           "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7741854361"
