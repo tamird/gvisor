@@ -15,10 +15,11 @@ package(
             "//test/cmd/test_app",
         ],
         env = {"GVISOR_SMOKE_RELEASE": release} | extra_env,
+        # The rootless smoke needs a worker that supports nested user namespaces.
         exec_properties = {
             "test.dockerUser": "nobody",
             "test.workload-isolation-type": "firecracker",
-        },
+        } | ({"test.EstimatedMemory": "4GB"} if release == "release-race" else {}),
         tags = ["no-sandbox"],
         deps = ["//pkg/test/testutil"],
     )
