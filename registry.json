@@ -120322,8 +120322,8 @@
       "ref": "review/wrk2-upstream-build-file",
       "head": "3649637fd36ae119561ba9b274599247009f51e3",
       "status": "open",
-      "updatedAt": "2026-12-09T03:26:53.450458+00:00",
-      "summary": "Rebased onto d98564f8f, preserving upstream’s profile-helper source entry. The wrk2 image archive built and the license-check test passed on AMD64 and ARM64 at 3649637fd3. The PR is mergeable; exact-head public checks are in progress and three reviewer requests remain.",
+      "updatedAt": "2026-12-15T01:46:54.686138+00:00",
+      "summary": "Fork e766aa642 builds wrk2 and its linked libraries in opt mode. The default image build compiles OpenSSL ssl_lib.c with -O2, and AMD64 and ARM64 archives built on RBE.",
       "evidence": [
         {
           "label": "Published LuaJIT release",
@@ -120373,9 +120373,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "3649637fd36ae119561ba9b274599247009f51e3",
-        "observedAt": "2026-12-09T03:26:53.450458+00:00",
-        "disposition": "Rebased onto d98564f8f, preserving upstream’s profile-helper source entry. The wrk2 image archive built and the license-check test passed on AMD64 and ARM64 at 3649637fd3. The PR is mergeable; exact-head public checks are in progress and three reviewer requests remain.",
-        "nextAction": "Follow exact-head public CI and the existing native requests to trantoji, zkoopmans and EtiennePerot; diagnose any renewed First Pass failure against this head.",
+        "observedAt": "2026-12-15T01:46:54.686138+00:00",
+        "disposition": "Fork e766aa642 builds wrk2 and its linked libraries in opt mode. The default image build compiles OpenSSL ssl_lib.c with -O2, and AMD64 and ARM64 archives built on RBE.",
+        "nextAction": "Root compares HTTPS CPU per request under the reviewer’s workload before source review.",
         "mergeable": "MERGEABLE",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/fa3d27991",
@@ -120399,9 +120399,13 @@
           "https://github.com/tamird/gvisor/commit/3649637fd36ae119561ba9b274599247009f51e3",
           "https://app.buildbuddy.io/invocation/afd67cb3-5dab-4b5c-916b-6ba833207428",
           "https://github.com/tamird/gvisor/actions/runs/48220471119",
-          "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7539238755"
+          "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7539238755",
+          "https://github.com/tamird/gvisor/commit/e766aa642",
+          "https://app.buildbuddy.io/invocation/c00e6d66-e124-4774-9360-309161396f26",
+          "https://app.buildbuddy.io/invocation/5f2937a8-45b4-4e69-bf53-f84044af6f73",
+          "https://app.buildbuddy.io/invocation/9d68203d-ff6b-437f-b54b-d57aa50a2862"
         ],
-        "recheckCondition": "Exact-head CI terminal result or new reviewer feedback.",
+        "recheckCondition": "Matched measurements or a specific measurement environment blocker.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -120475,7 +120479,8 @@
           "mainObserved": false,
           "scope": "Saved source-bound checkpoint, not a new global API sample"
         },
-        "stage": "Rebase published; review re-requested"
+        "stage": "Rebase published; review re-requested",
+        "candidateHead": "e766aa64283855a8079d54ae52c012cab2daa6b4"
       },
       "dcoAmendment": {
         "oldHead": "fa3d2799126d2db7d489319ddaa6abd84adf19cf",
@@ -152993,21 +152998,22 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "open",
-      "updatedAt": "2026-12-15T01:30:39.581480+00:00",
+      "updatedAt": "2026-12-15T01:46:54.686138+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "observedAt": "2026-12-15T01:30:39.581480+00:00",
-        "disposition": "Equivalent rebase onto the merged clang-tidy correction #18314, preserving the readelf export from master. GitHub reports mergeable; First Pass 5834 is pending. Lucas and Ryan remain requested.",
-        "nextAction": "Root checks First Pass 5834 for the former libc++ header failure and handles incoming review.",
+        "observedAt": "2026-12-15T01:46:54.686138+00:00",
+        "disposition": "C++ lint passed on 6049be7371, clearing the missing libc++ header failure.",
+        "nextAction": "Root follows the remaining First Pass jobs and review.",
         "recheckCondition": "First Pass completes or a reviewer responds.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7719945708",
-          "https://buildkite.com/gvisor/first-pass/builds/5834"
+          "https://buildkite.com/gvisor/first-pass/builds/5834",
+          "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a857-47af-a14b-2c35ab0ab07f"
         ],
         "stage": "published"
       },
-      "summary": "Equivalent rebase onto the merged clang-tidy correction #18314, preserving the readelf export from master. GitHub reports mergeable; First Pass 5834 is pending. Lucas and Ryan remain requested."
+      "summary": "C++ lint passed on 6049be7371, clearing the missing libc++ header failure."
     },
     {
       "id": "pr:18649",
