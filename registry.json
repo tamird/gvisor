@@ -151575,15 +151575,16 @@
         "owner": "root",
         "sourceHead": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
         "stage": "Amendment and reply published",
-        "nextAction": "Follow native CI and new reviewer feedback on the amended head.",
-        "recheckCondition": "Native CI completes or new review feedback arrives.",
+        "nextAction": "Follow native review on the existing PR; Fabian is the relevant maintainer. Recheck the assignment only if repository permissions change.",
+        "recheckCondition": "Maintainer review, changed source or changed GitHub review-request permissions.",
         "curatedAt": "2026-12-06T19:57:29.793Z",
-        "observedAt": "2026-12-06T19:57:29.793Z",
+        "observedAt": "2026-12-15T14:49:41.220297+00:00",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4821#pullrequestreview-6208627967",
           "https://github.com/bazel-contrib/rules_go/pull/4821#discussion_r4815229550",
           "https://app.buildbuddy.io/invocation/9438e4a2-0e20-4010-82cf-501d41717b5e"
-        ]
+        ],
+        "disposition": "Exact head has no failed checks or unresolved threads. GitHub returned HTTP 404 for a native review request to fmeum, who approved the related #4822. The request was not created."
       }
     },
     {
@@ -153656,7 +153657,12 @@
           "https://app.buildbuddy.io/invocation/2df4d76e-f2e7-4750-8a59-4b1a8ba2b89f",
           "https://app.buildbuddy.io/invocation/3872cc38-4fac-4640-8801-8679a8521251"
         ],
-        "observedAt": "2026-12-15T14:30:30.994958+00:00"
+        "observedAt": "2026-12-15T14:49:41.220297+00:00",
+        "nativeBundleFixture": {
+          "source": "37e426d2bf6cc7a510d20c20a2a0da3c3d37072d",
+          "disposition": "The rules_ruby native-gem fixture ran BundleInstall on the pinned Ubuntu RBE platform with declared LLVM, Make and libunwind. The website-specific bundle adds ffi and SassC, which need separate end-to-end evidence.",
+          "evidence": "https://app.buildbuddy.io/invocation/102d627a-28a5-4c1f-942c-28e741814f86"
+        }
       },
       "contributorReview": {
         "kind": "proposal",
