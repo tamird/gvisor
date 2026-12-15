@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:16:07.809155+00:00",
+    "updatedAt": "2026-12-15T22:17:58.861331+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154762,35 +154762,35 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/nogo-first-cutover",
-      "head": "5ce0a058ef60c9c0f1e0c8e068af88d3d7773996",
-      "url": "https://github.com/tamird/gvisor/commit/5ce0a058e",
+      "head": "28c176113882ccf1691e4f9dfbc70bb161492055",
+      "url": "https://github.com/tamird/gvisor/commit/28c176113",
       "group": "analysis",
       "title": "Move Go source checks to rules_go NoGo",
-      "status": "Revised NoGo migration ready for review; waits for #18258",
+      "status": "User-guide revision ready for review; waits for #18258",
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "5ce0a058ef60c9c0f1e0c8e068af88d3d7773996",
+        "head": "28c176113882ccf1691e4f9dfbc70bb161492055",
         "baseHead": "2470140f552fc1b0875cc38d1b43da6047b20626",
-        "url": "https://github.com/tamird/gvisor/commit/5ce0a058e",
-        "reviewCommand": "git range-diff fab44641c1^! 5ce0a058ef^!",
-        "requestedAt": "2026-12-15T22:00:00Z",
+        "url": "https://github.com/tamird/gvisor/commit/28c176113",
+        "reviewCommand": "git range-diff 5ce0a058e^! 28c176113^!",
+        "requestedAt": "2026-12-15T22:17:58.340Z",
         "title": "Review the first native NoGo migration",
-        "summary": "Explain why rules_go NoGo no longer needs a separate aspect for compilation caching and how to migrate object-code and dependency analysis.",
-        "body": "The README is the only file changed since the 36-target qualified revision. The commit message cites the original gVisor aspect and the rules_go validation split."
+        "summary": "The README leads with how to run checks and suppress a source diagnostic, then links the rules_go prerequisites.",
+        "body": "Documentation-only follow-up to the 36-target qualified revision. Independent review verified the commands, links, and distinctions between assembly inputs, SDK archives, external scope, and compiled package objects."
       },
       "followup": {
         "owner": "root",
         "stage": "Publication review",
-        "nextAction": "Review the documentation revision. Publish the approved migration after #18258 lands.",
+        "nextAction": "Review this revision. Publish the approved migration after #18258 lands.",
         "recheckCondition": "Source approval or #18258 lands.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/4996537f-006a-4ccc-8312-4e40f4acffc1",
           "https://github.com/gvisor/gvisor/pull/18258"
         ],
-        "sourceHead": "5ce0a058ef60c9c0f1e0c8e068af88d3d7773996"
+        "sourceHead": "28c176113882ccf1691e4f9dfbc70bb161492055"
       },
-      "updatedAt": "2026-12-15T22:02:29.031542+00:00"
+      "updatedAt": "2026-12-15T22:17:58.861331+00:00"
     }
   ],
   "edges": [
