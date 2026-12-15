@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:01:10.410020+00:00",
+    "updatedAt": "2026-12-15T20:08:25.704129+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -85058,7 +85058,7 @@
       "url": "https://github.com/google/gvisor/pull/16828",
       "group": "runtime",
       "status": "Netip conflict resolution in qualification",
-      "updatedAt": "2026-12-15T20:00:13.880242+00:00",
+      "updatedAt": "2026-12-15T20:08:25.704129+00:00",
       "summary": "The published rebase preserves master’s proxy-only externally routed loopback and keeps outbound packet capture configured on each link. Systrap captures contained one RAW header per file and 5 or 10 records across the one- and two-veth controls, with a matching ping and reply on every tested interface. Both master loopback-option tests passed. Hardware XDP behavior was source-reviewed.",
       "evidence": [
         {
@@ -85167,15 +85167,14 @@
         "owner": "root",
         "sourceHead": "f3610635c821eb19eb9fea76452edbc0f974bc57",
         "observedAt": "2026-12-14T01:09:34.205603+00:00",
-        "disposition": "Candidate 4ecc86895 carries typed prefixes and neighbors into the shared NIC setup. Boot tests and formatting passed on 253275ec8. Sandbox tests failed at network namespace creation on the default worker.",
-        "nextAction": "Verify namespace-dependent sandbox cases execute on the Firecracker overlay 0a304a6db, then review the substantive amendment.",
+        "disposition": "Fork revision 39ba3a8a2 addresses the review finding that SetNetworkArgs skipped a capture descriptor after every link. It now shares the receiver’s payload partition. Nine sandbox routing and loopback cases passed on the prior candidate with a test-only fixture overlay; RXE was unavailable. The retired default-route change was diagnostic only.",
+        "nextAction": "Finish focused boot qualification and verify preconfiguration on a later interface with multiple channels before presenting the amendment.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/4ecc86895",
-          "https://app.buildbuddy.io/invocation/a161ff68-377e-46e7-810d-624a32f357e8",
-          "https://app.buildbuddy.io/invocation/64afa244-330c-4f1f-a274-64c2a2e31757"
+          "https://github.com/tamird/gvisor/commit/39ba3a8a2",
+          "https://app.buildbuddy.io/invocation/3732c1e8-b3d1-402e-896e-5245d9f76e34"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Terminal receipt for 0a304a6db or new native feedback.",
+        "recheckCondition": "Terminal BuildBuddy receipt for 9c032d00a and review of the preconfiguration delta.",
         "attentionDispositions": []
       },
       "dcoAmendment": {
@@ -153643,18 +153642,18 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
       "status": "Renderer amendment published",
-      "updatedAt": "2026-12-15T18:01:19.318562+00:00",
+      "updatedAt": "2026-12-15T20:08:25.704129+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "855fcacd5295b3412e1e16fcaeb2b580921a799c",
         "observedAt": "2026-12-15T16:15:03.765395+00:00",
-        "disposition": "The no-tar renderer copies Bazel's declared file contents before archive assembly. The AMD64 host Docker run verified the exact renderer on the website image overlay and served the resulting site. The prior BuildBuddy run verified HTTP revalidation.",
-        "nextAction": "Follow current-head CI and existing reviewers. The separate approved libcurl patch stacks on this renderer.",
-        "recheckCondition": "Review feedback, new checks or renderer merge.",
+        "disposition": "Current-head First Pass, lint and AMD64/ARM64 Do checks are green. Replied to the archive timestamp finding after verifying the renderer sets entry mtimes from the declared publication time.",
+        "nextAction": "Follow the existing requests to relkochta and milantracy.",
+        "recheckCondition": "New native feedback or merge.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18665#discussion_r4935949439",
           "https://github.com/tamird/gvisor/actions/runs/49586007669",
-          "https://app.buildbuddy.io/invocation/3300af1e-5905-4d96-bd0d-211e29e58812",
-          "https://github.com/tamird/gvisor/commit/513059453"
+          "https://app.buildbuddy.io/invocation/3300af1e-5905-4d96-bd0d-211e29e58812"
         ],
         "publicationNotice": "https://github.com/gvisor/gvisor/pull/18665#issuecomment-7744718601"
       },
