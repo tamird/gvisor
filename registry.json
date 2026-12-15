@@ -3094,14 +3094,14 @@
       "title": "Honor PACKET_COPY_THRESH for mmap packets",
       "url": "https://github.com/google/gvisor/pull/15064",
       "group": "runtime",
-      "status": "open",
+      "status": "Include amendment ready for review",
       "reviewDecision": "",
-      "updatedAt": "2026-12-08T23:00:01.191691+00:00",
-      "summary": "The qualified monotonic-helper lint fix is published. DCO passed and the three native reviewer requests remain active.",
+      "updatedAt": "2026-12-15T00:26:46.237452+00:00",
+      "summary": "The amendment adds the direct sys/types.h include for ssize_t. Matched LLVM clang-tidy and the AMD64 packet_mmap_test build passed with the #18314 tool changes applied.",
       "followup": {
-        "disposition": "The qualified monotonic-helper lint fix is published. DCO passed and the three native reviewer requests remain active.",
+        "disposition": "The amendment adds the direct sys/types.h include for ssize_t. Matched LLVM clang-tidy and the AMD64 packet_mmap_test build passed with the #18314 tool changes applied.",
         "owner": "root",
-        "nextAction": "Follow new head’s CI and existing reviews. Keep the approved packet atomic replacement dependent on this PR landing.",
+        "nextAction": "Tamir reviews the include amendment. Root publishes the approved head and answers the reviewer in the existing thread.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15064",
           "https://github.com/tamird/gvisor/commit/9708dbc9f027a6eece93b1bb9b4f1638038ff31c",
@@ -3133,12 +3133,15 @@
           "https://github.com/gvisor/gvisor/pull/15064#issuecomment-7527579510",
           "https://app.buildbuddy.io/invocation/1ae40ae9-2188-4e57-a284-f1e6fe8d3de0",
           "https://app.buildbuddy.io/invocation/dee5e3d2-e663-4929-a489-0ce3c1e5124f",
-          "https://app.buildbuddy.io/invocation/26cdda7b-38df-472f-ad59-da622a3f54b8"
+          "https://app.buildbuddy.io/invocation/26cdda7b-38df-472f-ad59-da622a3f54b8",
+          "https://github.com/gvisor/gvisor/pull/15064#discussion_r4894354159",
+          "https://github.com/tamird/gvisor/commit/47fa33b7c",
+          "https://app.buildbuddy.io/invocation/1d74f3c1-f878-4c53-bcae-613504baceca"
         ],
         "sourceHead": "9be017762292c2a8658986d55e291222f2048121",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-08T21:02:36.679323+00:00",
-        "recheckCondition": "CI, review, or landing changes.",
+        "observedAt": "2026-12-15T00:26:46.237452+00:00",
+        "recheckCondition": "Amendment approval, exact head change or new review.",
         "curatedAt": "2026-12-08T23:00:01.191691+00:00",
         "nativeAdmission": {
           "run": "https://github.com/tamird/gvisor/actions/runs/44647566688",
@@ -3363,7 +3366,18 @@
           "at": "2026-12-08T23:00:01.191691+00:00",
           "note": "Approved tree published as 9be017762; native DCO passed."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "9be017762292c2a8658986d55e291222f2048121",
+        "head": "47fa33b7c4de0e0d9dbf0588d1ecf3946f7a00b9",
+        "url": "https://github.com/tamird/gvisor/commit/47fa33b7c",
+        "requestedAt": "2026-12-15T00:26:46.237452+00:00",
+        "title": "Amend #15064 to include sys/types.h",
+        "summary": "The amendment adds the direct sys/types.h include for ssize_t. Matched LLVM clang-tidy and the AMD64 packet_mmap_test build passed with the #18314 tool changes applied.",
+        "body": "The amendment adds the direct sys/types.h include for ssize_t. Matched LLVM clang-tidy and the AMD64 packet_mmap_test build passed with the #18314 tool changes applied.\n\n```sh\ncd ~/code/gvisor\ngit range-diff 9be0177622^! 47fa33b7c^!\n```\n\nhttps://github.com/gvisor/gvisor/pull/15064#discussion_r4894354159\nhttps://app.buildbuddy.io/invocation/1d74f3c1-f878-4c53-bcae-613504baceca"
+      }
     },
     {
       "id": "pr:15062",
@@ -73799,7 +73813,7 @@
       "group": "runtime",
       "status": "open",
       "summary": "Public head remains b90213102. Fork candidate 53300c43dc fixes the late-cookie scaling review finding and checks the accepted connection; it differs from tested 174c61c166 only in the test comment. AMD64 and ARM64 focused tests, both affected NoGo targets, the full AMD64 TCP end-to-end target, and Go formatting passed on 174c61c166. Two independent source reviews found no blocking correctness issue. Performance qualification remains.",
-      "updatedAt": "2026-12-09T02:33:59.476740+00:00",
+      "updatedAt": "2026-12-15T00:26:46.237452+00:00",
       "evidence": [
         {
           "label": "All five original packet reports",
@@ -73816,9 +73830,9 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "53300c43dc24f2da71dc65c5e445fb0570e3c9cc",
-        "observedAt": "2026-12-09T02:33:59.476740+00:00",
-        "nextAction": "Assess targeted SYN-cookie performance against same-source A/A stability, complete independent source review, then present the substantive amendment for Tamir review.",
+        "sourceHead": "b90213102ce960d14acdb99c2f44f3eee3429e70",
+        "observedAt": "2026-12-15T00:26:46.237452+00:00",
+        "nextAction": "Root follows the SYN-cookie performance gate before requesting source approval for 53300c43d. Ayush has the tested fork status in the original thread.",
         "recheckCondition": "Performance evidence, independent findings, public-head change, or new reviewer feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/48212156857",
@@ -73826,7 +73840,9 @@
           "https://github.com/tamird/gvisor/actions/runs/48212599248",
           "https://github.com/tamird/gvisor/actions/runs/48213016901",
           "https://github.com/tamird/gvisor/commit/174c61c166264849de777830e557d139fb35637d",
-          "https://github.com/tamird/gvisor/commit/53300c43dc24f2da71dc65c5e445fb0570e3c9cc"
+          "https://github.com/tamird/gvisor/commit/53300c43dc24f2da71dc65c5e445fb0570e3c9cc",
+          "https://github.com/gvisor/gvisor/pull/16784#discussion_r4837664916",
+          "https://github.com/gvisor/gvisor/pull/16784#discussion_r4922387566"
         ]
       },
       "dcoAmendment": {
