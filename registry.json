@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T21:02:03.561404+00:00",
+    "updatedAt": "2026-12-15T21:12:25.283883+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -81808,8 +81808,8 @@
       "title": "Exercise the race-instrumented Sentry in the smoke test",
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
-      "status": "Rechecking Bazel startup smokes with the guest marker enabled",
-      "updatedAt": "2026-12-15T20:51:40.500177+00:00",
+      "status": "Bazel startup smokes ready for amendment review",
+      "updatedAt": "2026-12-15T21:12:25.283883+00:00",
       "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
       "evidence": [
         {
@@ -81919,14 +81919,16 @@
         "owner": "root",
         "sourceHead": "908d21fa88b07543576319932c213edd4cc33910",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
-        "disposition": "The first ordinary run reached the guest but lacked the opt-in /proc marker. The race run timed out without diagnostics. a1e0c1e54 enables the marker in both tests.",
-        "nextAction": "Consume the existing remote rerun and diagnose the race mode if it still times out.",
+        "disposition": "Both Bazel smoke targets passed remote qualification on AMD64 and ARM64. The race release stages a matching instrumented launcher and Sentry.",
+        "nextAction": "Tamir reviews the exact amendment, then public CI checks existing Buildkite callers.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/a1e0c1e54",
-          "https://app.buildbuddy.io/invocation/a75ac07c-9080-4484-b986-a4a5ede01ca7"
+          "https://github.com/tamird/gvisor/commit/0c8c5d490",
+          "https://app.buildbuddy.io/invocation/ef5d94db-7b66-4ccb-ad5a-b6e10b3c3338",
+          "https://app.buildbuddy.io/invocation/724ce202-3f17-47ef-a04a-742ad491238e",
+          "https://app.buildbuddy.io/invocation/684334d6-6a63-46f1-b032-521cdf140018"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Terminal smoke receipt for b858a51716.",
+        "recheckCondition": "Tamir’s decision on 0c8c5d490.",
         "historicalRecoveryDispositions": [
           {
             "head": "d6deb3c8b96837af609b38a557590162bbbd979e",
@@ -82219,6 +82221,18 @@
         "result": "equivalent",
         "method": "reviewed-context-only",
         "verifiedAt": "2026-12-07T21:11:24.203+00:00"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "0c8c5d490a7436c1af07620f3d2958bee4cbef09",
+        "baseHead": "908d21fa88b07543576319932c213edd4cc33910",
+        "url": "https://github.com/tamird/gvisor/commit/0c8c5d490",
+        "title": "Amend #16803 to run the startup smokes in the Bazel unit suite",
+        "summary": "Remove the dedicated Make smoke recipes and global race config. Test matching ordinary and race Bazel releases.",
+        "body": "Both smokes executed successfully on AMD64 and ARM64. They retain rootless startup with networking disabled and verify the guest marker. The race test uses a 4 GB BuildBuddy worker request. Independent review verified unit target selection and that the separate rootful and default-network coverage remains in GitHub Actions. The actual Buildkite builder-container path remains for public CI.",
+        "requestedAt": "2026-12-15T21:12:24.126Z",
+        "reviewCommand": "git range-diff 908d21fa8^! 0c8c5d490^!"
       }
     },
     {
@@ -128709,12 +128723,12 @@
       "repo": "google/gvisor",
       "number": 17568,
       "ref": "research/pty-flush-writable-notification-v2",
-      "head": "00c5cd11a3952bf965588d48dd19329cb45de332",
+      "head": "52ad3019939491be0b0874f6c434eeded231305e",
       "title": "Register the PTY writer before flushing its input",
       "url": "https://github.com/google/gvisor/pull/17568",
       "group": "ci-flakes",
-      "status": "open",
-      "updatedAt": "2026-11-24T06:27:10.701611+00:00",
+      "status": "Rebased unchanged; native CI pending",
+      "updatedAt": "2026-12-15T21:12:25.283883+00:00",
       "summary": "Current00c5cd11 main55777 is terminal FAILED: ARM Docker index6 exhausted three attempts, with image_test timing out15 minutes in privileged bridge TestDockerWithVFS at dockerInGvisorExecOutput→Process.Logs. This matches the reporting/cancellation boundary addressed by open #17836; the underlying Docker stall remains unknown.",
       "evidence": [
         {
@@ -128723,31 +128737,17 @@
         }
       ],
       "followup": {
-        "sourceHead": "00c5cd11a3952bf965588d48dd19329cb45de332",
+        "sourceHead": "52ad3019939491be0b0874f6c434eeded231305e",
         "owner": "root",
-        "nextAction": "Root follows existing #17836 maintainer review/import/landing and actual changed provider evidence. #17836 is OPEN/MERGEABLE with prior green qualification and requested carzh/shailend-g; no duplicate patch, retry, outreach or merge authority is implied.",
+        "nextAction": "Follow native CI on the rebased head.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-24T04:47:08.376554+00:00",
-        "recheckCondition": "Actual #17836 review/import/landing or new bounded source-bound failure evidence.",
+        "recheckCondition": "Exact-head CI result or reviewer feedback.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17568",
-          "https://github.com/tamird/gvisor/commit/63ff9616fe4c004db00310ea45b6e06a521f803c",
-          "https://github.com/tamird/gvisor/commit/428aaa7afcbb5cde47d965639da811061fc06ff6",
-          "https://buildkite.com/gvisor/first-pass/builds/1604",
-          "https://buildkite.com/gvisor/first-pass/builds/1604#01a1eae3-d112-4ab8-8b17-6d2f1daa5da0",
-          "https://github.com/google/gvisor/pull/17568#discussion_r4639197787",
-          "https://github.com/gvisor/gvisor/pull/17568#discussion_r4647187737",
-          "https://github.com/tamird/gvisor/commit/f1a42e1b95c109bbddc49003ad084a9b28ab0664",
-          "https://github.com/gvisor/gvisor/pull/17568#discussion_r4647437580",
-          "https://buildkite.com/gvisor/first-pass/builds/2140#01a1faae-cbe2-4117-b733-0f2d17c6bcdf",
-          "https://github.com/tamird/gvisor/commit/00c5cd11a3952bf965588d48dd19329cb45de332",
-          "https://github.com/gvisor/gvisor/pull/17568#issuecomment-7055962171",
-          "https://buildkite.com/gvisor/first-pass/builds/2208#01a1fbf0-b35b-40e6-8468-fcffb0ecb0b3",
-          "https://github.com/google/gvisor/pull/17568#pullrequestreview-6032431146",
-          "https://buildkite.com/gvisor/pipeline/builds/55777",
-          "https://buildkite.com/gvisor/first-pass/builds/2587"
+          "https://github.com/gvisor/gvisor/pull/17568#issuecomment-7749891720",
+          "https://buildkite.com/gvisor/first-pass/builds/6050"
         ],
-        "disposition": "Current00c5cd11 main55777 is terminal FAILED: ARM Docker index6 exhausted three attempts, with image_test timing out15 minutes in privileged bridge TestDockerWithVFS at dockerInGvisorExecOutput→Process.Logs. This matches the reporting/cancellation boundary addressed by open #17836; the underlying Docker stall remains unknown.",
+        "disposition": "GitHub rebased the unchanged patch to pick up the Docker image cancellation fix in #17836. DCO and approval verified on native readback. Reviewers notified.",
         "curatedAt": "2026-11-21T02:33:33.655Z",
         "attentionDispositions": [
           {
@@ -139005,13 +139005,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 17963,
-      "head": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
+      "head": "6a04c68cdb397d70495f13628f972cb6467568b9",
       "ref": "fix/clang-tidy-failure",
       "title": "Fail when clang-tidy cannot analyze a source",
       "url": "https://github.com/google/gvisor/pull/17963",
       "group": "analysis",
-      "status": "open",
-      "updatedAt": "2026-12-08T05:17:19.348Z",
+      "status": "Rebased unchanged; native CI pending",
+      "updatedAt": "2026-12-15T21:12:25.283883+00:00",
       "evidence": [
         {
           "label": "Published source",
@@ -139022,30 +139022,15 @@
       "recheckCondition": "The current exact-head CI diagnosis or actual source/review/provider event.",
       "followup": {
         "owner": "root",
-        "disposition": "First Pass 3280 fails on the public head because its compilation database contains a GCC-only option. The cgroup-v2 unit retry passed. The approved strict driver applies cleanly atop the current #18314 patch and passes clang-tidy on 381 sources and Bazel lint_test on the fork.",
-        "nextAction": "After #18314 lands, refresh the public branch with the approved strict-driver patch, verify the applied delta, and follow exact-head First Pass.",
-        "recheckCondition": "#18314 lands or changes source, or #17963 gets new feedback or exact-head CI.",
+        "disposition": "GitHub rebased the unchanged patch to pick up the matched LLVM clang-tidy compilation database in #18314. DCO and approval verified on native readback. Reviewers notified.",
+        "nextAction": "Follow native CI on the rebased head.",
+        "recheckCondition": "Exact-head CI result or reviewer feedback.",
         "observedAt": "2026-12-14T16:58:19.405274+00:00",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17963",
-          "https://buildkite.com/gvisor/first-pass/builds/2807",
-          "https://github.com/tamird/gvisor/actions/runs/45613400880/artifacts/15021501658",
-          "https://buildkite.com/gvisor/first-pass/builds/2807#01a212b0-2808-440f-b9f4-99f1dddefc18",
-          "https://buildkite.com/gvisor/first-pass/builds/3280#01a22e91-88c8-4975-b8b7-e5999a01f397",
-          "https://github.com/tamird/gvisor/commit/ddbb162e0",
-          "https://app.buildbuddy.io/invocation/21d1f793-46de-44a6-9817-4168b91becac",
-          "https://app.buildbuddy.io/invocation/6feff638-6724-4922-bb96-ac2418ddd6f5",
-          "https://github.com/tamird/gvisor/commit/a907cbd94",
-          "https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3",
-          "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9",
-          "https://github.com/gvisor/gvisor/pull/18237",
-          "https://github.com/gvisor/gvisor/pull/18314",
-          "https://buildkite.com/gvisor/first-pass/builds/3280",
-          "https://buildkite.com/gvisor/pipeline/builds/56133",
-          "https://github.com/tamird/gvisor/commit/148a9bbe65",
-          "https://app.buildbuddy.io/invocation/02f963de-0385-4268-a7c5-6efa89bdcd57"
+          "https://github.com/gvisor/gvisor/pull/17963#issuecomment-7749842435",
+          "https://buildkite.com/gvisor/first-pass/builds/6049"
         ],
-        "sourceHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
+        "sourceHead": "6a04c68cdb397d70495f13628f972cb6467568b9",
         "providerHead": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
         "mergeable": "MERGEABLE",
         "attentionDispositions": [],
@@ -153908,17 +153893,17 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Public rules_go wrapper ready for amendment review",
-      "updatedAt": "2026-12-15T21:00:38.918143+00:00",
+      "status": "Shared musl platform mapping in qualification",
+      "updatedAt": "2026-12-15T21:12:25.283883+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
         "observedAt": "2026-12-15T14:03:59.552904+00:00",
-        "disposition": "The public musl wrapper replaces the proposed private rules_go export. It keeps the implementation target private and manual. AMD64 and ARM64 caller builds passed.",
-        "nextAction": "Tamir reviews the exact amendment. After approval, publish it and update the outstanding reviewer thread.",
-        "recheckCondition": "Tamir’s decision on 79006329f.",
+        "disposition": "f9dbcbb73 implements Tamir’s requested shared architecture mapping across Go binaries, Go tests and static image payloads and explains syscallbench’s static link.",
+        "nextAction": "Consume the targeted build and format results before replacing the amendment card.",
+        "recheckCondition": "Terminal shared LLVM musl mapping validation.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/79006329f",
+          "https://github.com/tamird/gvisor/commit/f9dbcbb73",
           "https://app.buildbuddy.io/invocation/dba1e426-7f38-4aa4-90b4-f00cfcd2ad98",
           "https://app.buildbuddy.io/invocation/b411b971-caff-4dff-9837-665f11106be6"
         ],
@@ -154010,19 +153995,7 @@
           "at": "2026-12-15T19:38:14.715777+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18648#discussion_r4935598761"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "79006329f7236a0c55b776cea5c18d2174512b64",
-        "baseHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
-        "url": "https://github.com/tamird/gvisor/commit/79006329f",
-        "title": "Amend #18648 to use the released rules_go cross-binary rule",
-        "summary": "Build static cgo targets with musl through public go_cross_binary and keep their implementation targets out of wildcard builds.",
-        "body": "The selected GNU sysroot ships shared libc only. The public wrapper preserves the executable label and runfiles without a rules_go export patch. Wildcard analysis, explicit caller builds and the Moby runfiles check passed on AMD64 and ARM64. AMD64 NoGo and runsc dependency tests passed via cached results. ARM64 NoGo and dependency targets built.",
-        "requestedAt": "2026-12-15T21:00:37.792Z",
-        "reviewCommand": "git range-diff c84319bdc^! 79006329f^!"
-      }
+      ]
     },
     {
       "id": "pr:18649",
