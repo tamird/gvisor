@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:54:48.057556+00:00",
+    "updatedAt": "2026-12-15T20:57:05.399798+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145033,11 +145033,11 @@
       "type": "branch",
       "group": "analysis",
       "repo": "tamird/gvisor",
-      "head": "aabe1220afe7c640008b35a6ec5d8c960dcb1b06",
+      "head": "0b9730c9b46568c74a22ec846bef22bfb4e68296",
       "title": "x/tools analyzer audit and native NoGo migration",
-      "url": "https://github.com/tamird/gvisor/compare/0b40431f7f...aabe1220af",
-      "status": "Current-base qualification in progress",
-      "updatedAt": "2026-12-15T20:31:44.061102+00:00",
+      "url": "https://github.com/tamird/gvisor/compare/0b40431f7f...0b9730c9b4",
+      "status": "Corrected AMD64 corpus running; assembly cutover verified with supplier patch",
+      "updatedAt": "2026-12-15T20:57:05.399798+00:00",
       "summary": "The 47 analyzer commits follow the standalone native NoGo migration. The repaired corpus passed all 900 NoGo targets on AMD64 and ARM64 with the hermetic toolchain overlay.",
       "links": [
         {
@@ -145505,15 +145505,15 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "7fcdaa3b4563f73478368022f19be8097bef8d83",
+        "sourceHead": "0b9730c9b46568c74a22ec846bef22bfb4e68296",
         "curatedAt": "2026-12-06T21:24:03.088Z",
-        "stage": "Native-first analyzer qualification",
-        "nextAction": "Qualify the native cutover, regenerate the field-alignment changes, and validate the full analyzer range before the next source review.",
-        "recheckCondition": "Terminal current-base cutover NoGo result, rules_go supplier change, or field-alignment regeneration.",
+        "stage": "Native NoGo cutover and current-base analyzer qualification",
+        "nextAction": "Consume the corrected AMD64 corpus result, then qualify ARM64 and regenerate field-alignment changes. Assembly migration depends on rules_go #4826 or a reviewed carry.",
+        "recheckCondition": "Corrected AMD64 terminal receipt or rules_go #4826 change.",
         "evidence": [
-          "https://github.com/tamird/gvisor/compare/f753ebdcdf...0b40431f7f",
-          "https://github.com/tamird/gvisor/compare/0b40431f7f...aabe1220af",
-          "https://github.com/tamird/gvisor/compare/004add905...7fcdaa3b4"
+          "https://github.com/tamird/gvisor/compare/0b40431f7f...0b9730c9b4",
+          "https://app.buildbuddy.io/invocation/e5a82e9d-32a2-4ad9-80a7-3de429ac9806",
+          "https://github.com/tamird/gvisor/commit/8601c40e93"
         ],
         "investigation": "investigation:repository-lint",
         "sourceBase": "004add9051faca9c751bd0bd57757536e65738d6",
@@ -145690,7 +145690,7 @@
           "owner": "root",
           "noMissingFinalCorpusGate": true
         },
-        "disposition": "Replayed 45 analyzer commits above the refreshed native NoGo cutover. The two field-alignment commits need regeneration against the current structs. The prior dual-ISA 900-target results apply only to the previous range.",
+        "disposition": "The 59 focused cutover targets pass with rules_go #4826 applied. The AMD64 analyzer corpus exposed a replayed rangeint loop with an unused index and hit the 20-minute deadline. The corrected series folds the fix into rangeint.",
         "ARM64KVMFacility": {
           "machineType": "c4a-highmem-96-metal",
           "architecture": "ARM64",
@@ -146688,7 +146688,7 @@
           "pr": "https://github.com/gvisor/gvisor/pull/18255"
         }
       },
-      "ref": "review/x-tools-native-first"
+      "ref": "review/x-tools-current"
     },
     {
       "id": "branch:checklocks-buildkite-coordinator",
