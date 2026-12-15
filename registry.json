@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:37:40.450228+00:00",
+    "updatedAt": "2026-12-15T23:39:24.236088+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153901,18 +153901,20 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Dependency-policy amendment ready for review",
-      "updatedAt": "2026-12-15T23:36:32.898227+00:00",
+      "updatedAt": "2026-12-15T23:39:24.236088+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "99cf9b971b93254a656f8f331a5276f7554bde1b",
         "observedAt": "2026-12-15T23:02:30.626600+00:00",
-        "disposition": "Both policy tests passed. An injected sandbox edge failed with the expected diagnostic. The public title and description match the current head.",
+        "disposition": "Both policy tests passed on the amendment, and an injected sandbox edge failed with the expected diagnostic. The public description matches the current head. Separately, the AMD64 builderless LLVM integration completed all 7,416 configured targets, including four explicit coverage binaries. It was a build-only run excluding network plugins. ARM64 and the TLDK Ubuntu-image retry are running separately.",
         "nextAction": "Review 884667b42c for publication.",
         "recheckCondition": "Tamir’s review.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648#discussion_r4938453683",
           "https://app.buildbuddy.io/invocation/c34165ba-e034-4c26-9990-29e366a39caf",
-          "https://app.buildbuddy.io/invocation/05d9bfe7-b63d-4d0b-8710-c9d9ae0e1e45"
+          "https://app.buildbuddy.io/invocation/05d9bfe7-b63d-4d0b-8710-c9d9ae0e1e45",
+          "https://app.buildbuddy.io/invocation/23bf537e-0d8d-448e-a7af-0a418d7b4524",
+          "https://app.buildbuddy.io/invocation/b7e98819-20c0-44e4-8018-acd10e1a4217"
         ],
         "firstPass": {
           "head": "2f15e25b528d9863043c14549d0655772f8b7439",
