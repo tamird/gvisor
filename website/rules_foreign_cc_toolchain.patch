@@ -16,7 +16,67 @@ diff --git a/foreign_cc/BUILD.bazel b/foreign_cc/BUILD.bazel
 diff --git a/foreign_cc/private/cc_toolchain_util.bzl b/foreign_cc/private/cc_toolchain_util.bzl
 --- a/foreign_cc/private/cc_toolchain_util.bzl
 +++ b/foreign_cc/private/cc_toolchain_util.bzl
-@@ -265,19 +265,56 @@
+@@ -54,7 +54,16 @@
+     "thin_lto",
+ ]
+ 
+-def _configure_features(ctx, cc_toolchain):
++def configure_external_features(ctx, cc_toolchain):
++    """Configure C++ toolchain features for commands run by an external build.
++
++    Args:
++        ctx: The calling rule's context.
++        cc_toolchain: The resolved C++ toolchain.
++
++    Returns:
++        The feature configuration for the external build.
++    """
+     disabled_features = ctx.disabled_features + FOREIGN_CC_DISABLED_FEATURES
+     if not ctx.coverage_instrumented():
+         # In coverage mode, cc_common.configure_features() adds coverage related flags,
+@@ -80,7 +89,7 @@
+ 
+     cc_toolchain = find_cpp_toolchain(ctx)
+ 
+-    feature_configuration = _configure_features(
++    feature_configuration = configure_external_features(
+         ctx = ctx,
+         cc_toolchain = cc_toolchain,
+     )
+@@ -136,7 +145,7 @@
+         cc_toolchain: optional - Cc toolchain
+     """
+     toolchain = cc_toolchain if cc_toolchain else find_cpp_toolchain(ctx)
+-    feature_configuration = _configure_features(
++    feature_configuration = configure_external_features(
+         ctx = ctx,
+         cc_toolchain = toolchain,
+     )
+@@ -168,7 +177,7 @@
+ # buildifier: disable=function-docstring
+ def get_env_vars(ctx):
+     cc_toolchain = find_cpp_toolchain(ctx)
+-    feature_configuration = _configure_features(
++    feature_configuration = configure_external_features(
+         ctx = ctx,
+         cc_toolchain = cc_toolchain,
+     )
+@@ -205,7 +214,7 @@
+         ctx: rule context
+     """
+     cc_toolchain = find_cpp_toolchain(ctx)
+-    feature_configuration = _configure_features(
++    feature_configuration = configure_external_features(
+         ctx = ctx,
+         cc_toolchain = cc_toolchain,
+     )
+@@ -260,24 +269,61 @@
+         CxxFlagsInfo: A provider containing Cxx flags
+     """
+     cc_toolchain_ = find_cpp_toolchain(ctx)
+-    feature_configuration = _configure_features(
++    feature_configuration = configure_external_features(
+         ctx = ctx,
          cc_toolchain = cc_toolchain_,
      )
  
@@ -80,7 +140,7 @@ diff --git a/foreign_cc/private/cc_toolchain_util.bzl b/foreign_cc/private/cc_to
                  preprocessor_defines = defines,
                  use_pic = use_pic,
              ),
-@@ -287,7 +324,7 @@
+@@ -287,7 +333,7 @@
              action_name = ACTION_NAMES.cpp_compile,
              variables = cc_common.create_compile_variables(
                  feature_configuration = feature_configuration,
@@ -89,7 +149,7 @@ diff --git a/foreign_cc/private/cc_toolchain_util.bzl b/foreign_cc/private/cc_to
                  preprocessor_defines = defines,
                  add_legacy_cxx_options = True,
                  use_pic = use_pic,
-@@ -297,7 +334,7 @@
+@@ -297,7 +343,7 @@
              feature_configuration = feature_configuration,
              action_name = ACTION_NAMES.cpp_link_dynamic_library,
              variables = cc_common.create_link_variables(
@@ -98,7 +158,7 @@ diff --git a/foreign_cc/private/cc_toolchain_util.bzl b/foreign_cc/private/cc_to
                  feature_configuration = feature_configuration,
                  is_using_linker = True,
                  is_linking_dynamic_library = True,
-@@ -309,7 +346,7 @@
+@@ -309,7 +355,7 @@
              feature_configuration = feature_configuration,
              action_name = ACTION_NAMES.cpp_link_static_library,
              variables = cc_common.create_link_variables(
@@ -107,7 +167,7 @@ diff --git a/foreign_cc/private/cc_toolchain_util.bzl b/foreign_cc/private/cc_to
                  feature_configuration = feature_configuration,
                  is_using_linker = False,
                  is_linking_dynamic_library = False,
-@@ -321,7 +358,7 @@
+@@ -321,7 +367,7 @@
              feature_configuration = feature_configuration,
              action_name = ACTION_NAMES.cpp_link_executable,
              variables = cc_common.create_link_variables(
@@ -116,7 +176,7 @@ diff --git a/foreign_cc/private/cc_toolchain_util.bzl b/foreign_cc/private/cc_to
                  feature_configuration = feature_configuration,
                  is_using_linker = True,
                  is_linking_dynamic_library = False,
-@@ -333,25 +370,21 @@
+@@ -333,25 +379,21 @@
              action_name = ACTION_NAMES.assemble,
              variables = cc_common.create_compile_variables(
                  feature_configuration = feature_configuration,
@@ -153,17 +213,19 @@ diff --git a/foreign_cc/private/cc_toolchain_util.bzl b/foreign_cc/private/cc_to
 diff --git a/foreign_cc/utils.bzl b/foreign_cc/utils.bzl
 --- a/foreign_cc/utils.bzl
 +++ b/foreign_cc/utils.bzl
-@@ -1,6 +1,14 @@
+@@ -1,6 +1,16 @@
  """ This file contains useful utilities """
  
  load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
 +load(
 +    "//foreign_cc/private:cc_toolchain_util.bzl",
 +    _absolutize_path_in_str = "absolutize_path_in_str",
++    _configure_external_features = "configure_external_features",
 +    _expand_toolchain_flags = "expand_toolchain_flags",
 +)
 +
 +absolutize_path_in_str = _absolutize_path_in_str
++configure_external_features = _configure_external_features
 +expand_toolchain_flags = _expand_toolchain_flags
  
  def full_label(name):

@@ -3,7 +3,7 @@
 load("@bazel_tools//tools/build_defs/cc:action_names.bzl", "ACTION_NAMES")
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
 load("@rules_cc//cc:defs.bzl", "CcInfo", "cc_common")
-load("@rules_foreign_cc//foreign_cc:utils.bzl", "absolutize_path_in_str", "expand_toolchain_flags")
+load("@rules_foreign_cc//foreign_cc:utils.bzl", "absolutize_path_in_str", "configure_external_features", "expand_toolchain_flags")
 
 def _shell_args(ctx, args):
     return " ".join(['"' + absolutize_path_in_str(ctx.workspace_name, "${EXT_BUILD_ROOT}/", arg).replace('"', '\\"') + '"' for arg in args])
@@ -14,19 +14,7 @@ def _tool_path(ctx, features, action):
 
 def _impl(ctx):
     toolchain = find_cpp_toolchain(ctx)
-    features = cc_common.configure_features(
-        ctx = ctx,
-        cc_toolchain = toolchain,
-        requested_features = ctx.features,
-        unsupported_features = ctx.disabled_features + [
-            "coverage",
-            "fdo_instrument",
-            "fdo_optimize",
-            "layering_check",
-            "module_maps",
-            "thin_lto",
-        ],
-    )
+    features = configure_external_features(ctx, toolchain)
     prefix_map = ["-ffile-prefix-map=$EXT_BUILD_ROOT=."]
     flags = expand_toolchain_flags(
         cc_toolchain = toolchain,
