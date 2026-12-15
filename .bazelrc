@@ -75,6 +75,11 @@ test:buildkite-test --build_event_json_file=.build_events.json
 test:buildkite-unit --config=buildkite-test --config=unit-tests
 test:buildkite-unit --test_env=CGROUPV2
 
+# Include the container tests that require KVM.
+test:container-tests --test_tag_filters=-nogo //runsc/container/...
+test:buildkite-container --config=buildkite-test --config=container-tests
+test:buildkite-container --test_env=CGROUPV2
+
 # Select the ordinary syscall tests used by public CI.
 test:syscalls-amd64 --test_tag_filters=-allsave,-runsc_slimvm
 # Select the AMD64 syscall tests run under lockdep (gVisor platforms only,

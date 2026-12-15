@@ -266,7 +266,7 @@ unit-tests: ## Run the package unit tests.
 
 # Include the runsc/container tests that require KVM.
 container-tests: ## Run all tests in runsc/container/...
-	@$(call test,--test_tag_filters=-nogo --test_env=CGROUPV2=$(CGROUPV2) runsc/container/...)
+	@$(call test,--config=container-tests --test_env=CGROUPV2=$(CGROUPV2))
 .PHONY: container-tests
 
 tests: ## Runs all unit tests and syscall tests.
