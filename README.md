@@ -529,8 +529,8 @@ the current PR head, then conduct the requested review.
 The snapshot and supervisor handoff include `branchCleanup` with its recorded
 owner, next action, authorization blocker and completed scopes. A full audit
 is due 24 hours after its last completion; an empty initial record is due.
-After author obligations and incoming review requests, `nextWork` selects due
-cleanup only when no authorization blocker is recorded. Follow the recorded
+After feedback, review requests, import handoffs, and untriaged CI failures,
+`nextWork` selects due cleanup if its authorization is recorded. Follow the recorded
 owner, next action and recheck condition. Being overdue does not authorize
 deletion: run the command or apply its plan only within the authorized scope.
 Record a completed full audit's verified timestamp and result together in
@@ -654,11 +654,13 @@ the original conflict observation time; a new refresh does not make it new.
 The existing collector and its ten-minute fallback own this intake; no separate
 poller or automatic public acknowledgement is needed.
 
-Then drain `checkFailures`, retained from the existing check report in the same
-snapshot. An empty `changedChecks` list means no transition, not no remaining
-work. Check each current source or matching import failure against its exact
-head and failing check ID/URL; a named owner or an older free-text disposition
-does not establish that this failure has been diagnosed. Keep its concrete
+Then drain `checkFailures` from the same snapshot. The worker handoff
+includes exact-head CI failures whose job URLs are absent from current
+follow-up evidence, even while feedback or imports occupy `nextWork`.
+When those queues are empty, `nextWork` selects the first such failure. An empty
+`changedChecks` list means no transition, not no remaining work. Before acting, verify the exact failing head and job against GitHub or
+the CI provider. A named owner or an older free-text disposition does not
+establish that this failure has been diagnosed. Keep its concrete
 next action in the owner handoff until repaired or explicitly transferred.
 For an open source PR and each open export of its current head,
 `actionCheckIds` identifies failed validation contexts with a link to inspect.

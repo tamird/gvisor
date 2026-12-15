@@ -1972,7 +1972,7 @@ def approved_branches_after_merge(registry: dict, prs: list[dict]) -> list[dict]
 
 
 def worker_handoff(snapshot: dict, incoming: list[dict]) -> dict:
-    """Select feedback from our project work before new review requests or maintenance.
+    """Select project feedback, review requests, and actionable owner work.
 
     nextWork selects unclaimed assignments; reconciliation consumes all pending
     authorFeedback, reviewFollowups and conflicts, including claimed or held work.
@@ -2024,13 +2024,43 @@ def worker_handoff(snapshot: dict, incoming: list[dict]) -> dict:
     if next_work is None:
         next_work = next((row for (repo, _), pr in owned.items() if repo == REPO and (row := pr.get("terminalImportHandoff"))
                           and row["sourceHead"] == pr["head"] and row["imports"] == older_merged_imports(pr)), None)
+    check_failures = []
+    nodes, branches = registry_source_indexes()
+    for failure in snapshot.get("checkFailures", []):
+        source = owned.get((failure["repo"], failure["source"]))
+        if (not source or source["head"] != failure["sourceHead"]
+                or not failure.get("actionCheckIds")):
+            continue
+        followup = registered_source(source, nodes, branches).get("followup", {})
+        # An older review or CI note cannot acknowledge a new failing job.
+        evidence = set()
+        if followup.get("sourceHead") == source["head"] and followup.get("nextAction"):
+            evidence = {entry if isinstance(entry, str) else entry.get("url")
+                        for entry in followup.get("evidence", [])}
+        checks = [check for check in failure["failedChecks"]
+                  if check.get("id") in failure["actionCheckIds"] and check["url"] not in evidence]
+        if checks:
+            check_failures.append({
+                "kind": "checkFailure",
+                "repo": failure["repo"],
+                "number": failure["number"],
+                "source": failure["source"],
+                "sourceHead": source["head"],
+                "head": failure["head"],
+                "url": failure["url"],
+                "failedChecks": [{key: check[key] for key in ("id", "name", "url")} for check in checks],
+                "checkedAt": failure.get("checkedAt") or snapshot.get("checkedAt"),
+                "action": failure["action"],
+            })
+    if next_work is None:
+        next_work = next(iter(check_failures), None)
     if next_work is None and cleanup and cleanup["due"] and not cleanup.get("pendingApproval"):
         next_work = cleanup
     ready = approved_branches_after_merge(REGISTRY, snapshot.get("prs", []))
     if next_work is None and ready:
         next_work = ready[0]
     return {"nextWork": next_work, "authorFeedback": pending, "reviewFollowups": reviewer_replies,
-            "issueFeedback": issue_replies,
+            "issueFeedback": issue_replies, "checkFailures": check_failures,
             "unclaimed": len(unclaimed), "unclaimedReviewFollowups": len(unclaimed_replies),
             "overdue": sum(bool(row.get("overdue")) for row in unclaimed),
             "branchCleanup": cleanup, "approvedBranchesAfterMerge": ready}
