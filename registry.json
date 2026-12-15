@@ -635,10 +635,10 @@
       "url": "https://github.com/tamird/gvisor/commit/84f74bb53",
       "title": "Check cgroup task removal under tasksMu",
       "group": "analysis",
-      "status": "Published as google/gvisor#18286",
+      "status": "Merged",
       "owner": "root",
-      "summary": "Share task membership removal between exit and cgroup migration under tasksMu. The migration call has one diagnostic-only ignore because Checklocks loses the shared filesystem identity through a map lookup.",
-      "updatedAt": "2026-12-07T22:00:04.028+00:00",
+      "summary": "The published change merged as #18286.",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "evidence": {
         "unit": "https://app.buildbuddy.io/invocation/d9c3f9c6-b94f-4ca4-9ea2-519c3180b9c9",
         "nogo": "https://app.buildbuddy.io/invocation/c3330ae1-36d2-4aba-a5d4-e6666f713532",
@@ -648,11 +648,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e61f8affb1430bbb2aebaa21a6d67f94fcca543f",
-        "observedAt": "2026-12-07T22:00:04.028+00:00",
-        "disposition": "Source-identical approved change opened as #18286. DCO passed, First Pass pending, and ayushr2 and fvoznika are assigned.",
-        "nextAction": "Follow First Pass and maintainer review.",
-        "recheckCondition": "CI or review activity."
-      }
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #18286.",
+        "nextAction": "History only.",
+        "recheckCondition": "A new obligation is recorded on this item.",
+        "evidence": [
+          "https://github.com/google/gvisor/pull/18286"
+        ]
+      },
+      "inactive": true
     },
     {
       "id": "pr:18282",
@@ -693,10 +697,10 @@
       "title": "Describe the shared parent cgroup tree mutex",
       "url": "https://github.com/tamird/gvisor/commit/a39988ee3",
       "group": "analysis",
-      "status": "Published as google/gvisor#18282",
+      "status": "Merged",
       "owner": "root",
-      "summary": "Declare that a child cgroup and its parent share the filesystem tree mutex. This removes five Checklocks force annotations. Existing cgroup2fs tests, NoGo on the LLVM projection, and source formatting passed. Independent review confirmed that checkpoint restore preserves the shared mutex path.",
-      "updatedAt": "2026-12-07T20:25:54.392+00:00",
+      "summary": "The published change merged as #18282.",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "recheckCondition": "Source approval or review feedback.",
       "evidence": {
         "qualification": "https://app.buildbuddy.io/invocation/6e4b22d2-80fd-40e2-a68a-bdfeed968ea2",
@@ -705,11 +709,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "a0369ecfb36d97045ea8b37391357d0fc50ebb86",
-        "observedAt": "2026-12-07T20:25:54.392+00:00",
-        "disposition": "The approved source-identical DCO revision is open. Ayush and Frederic have native review requests. DCO passed and First Pass is pending.",
-        "nextAction": "Follow required CI and maintainer feedback.",
-        "recheckCondition": "CI, review, conflict or merge."
-      }
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #18282.",
+        "nextAction": "History only.",
+        "recheckCondition": "A new obligation is recorded on this item.",
+        "evidence": [
+          "https://github.com/google/gvisor/pull/18282"
+        ]
+      },
+      "inactive": true
     },
     {
       "id": "pr:18280",
@@ -749,17 +757,17 @@
       "title": "Check the cgroup freeze-credit update under tasksMu",
       "url": "https://github.com/tamird/gvisor/commit/439ebc839",
       "group": "analysis",
-      "status": "Published as google/gvisor#18280",
-      "summary": "A typed receiver method checks freeze-credit updates under tasksMu. One line ignore at the interface conversion replaces four forces that injected lock state into the switch. The cgroup unit tests, LLVM/RBE NoGo and Goimports passed. Two independent reviewers found no blockers.",
+      "status": "Merged",
+      "summary": "The published change merged as #18280.",
       "head": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
-      "updatedAt": "2026-12-07T19:45:28+00:00",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
-        "observedAt": "2026-12-14T14:55:39.985029+00:00",
-        "disposition": "#18280 merged as 9ed56e44a. The published #18042 already descends from its source tree and its remaining cgroup changes affect different directives.",
-        "nextAction": "Follow native CI and review on #18042. No additional cgroup delta from #18280 is needed.",
-        "recheckCondition": "New #18042 feedback, a changed head, or required CI results.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #18280.",
+        "nextAction": "History only.",
+        "recheckCondition": "A new obligation is recorded on this item.",
         "runtime": "https://app.buildbuddy.io/invocation/c8a0d3b1-4e7b-4ca5-b93e-ee9beab46ca8",
         "nogo": "https://app.buildbuddy.io/invocation/0224483e-0232-44f6-b758-b06a2bce0442",
         "formatting": "https://app.buildbuddy.io/invocation/3580b65c-a44b-494e-af25-7f626c6c5538",
@@ -768,9 +776,11 @@
           "https://github.com/gvisor/gvisor/pull/18280",
           "https://github.com/tamird/gvisor/commit/5e562d78a5",
           "https://app.buildbuddy.io/invocation/85682128-953a-47dd-bf66-705ca91ae8d3",
-          "https://app.buildbuddy.io/invocation/6db7d518-ce23-412a-96dd-0e8b266052b6"
+          "https://app.buildbuddy.io/invocation/6db7d518-ce23-412a-96dd-0e8b266052b6",
+          "https://github.com/google/gvisor/pull/18280"
         ]
-      }
+      },
+      "inactive": true
     },
     {
       "id": "pr:18276",
@@ -9637,21 +9647,27 @@
       "title": "Compare cgroup-v1 memory reservations with the host",
       "url": "https://github.com/gvisor/gvisor/pull/18271",
       "group": "rbe",
-      "status": "Published as #18271",
-      "updatedAt": "2026-12-07T13:45:40+00:00",
+      "status": "Merged",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "042d06f018abc7e75b731c5dbb0ca1938293caac",
-        "nextAction": "Follow CI and maintainer feedback on the current #18271 head.",
-        "recheckCondition": "A required check result, maintainer feedback, or upstream merge state changes.",
-        "observedAt": "2026-12-07T11:27:51+00:00",
+        "nextAction": "History only.",
+        "recheckCondition": "A new obligation is recorded on this item.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
         "latestContributorDecision": {
           "approvedHead": "9cdaafe8da4fceb479f03dd0aff4d1bb3b087d8a",
           "publishedHead": "042d06f018abc7e75b731c5dbb0ca1938293caac",
           "pullRequest": "https://github.com/gvisor/gvisor/pull/18271",
           "decision": "Approved and delivered with DCO."
-        }
-      }
+        },
+        "disposition": "The published change merged as #18271.",
+        "evidence": [
+          "https://github.com/google/gvisor/pull/18271"
+        ]
+      },
+      "inactive": true,
+      "summary": "The published change merged as #18271."
     },
     {
       "id": "branch:rbe-plugin-test-selection",
@@ -9741,17 +9757,17 @@
       "title": "Own plugin binary build configuration in Bazel",
       "url": "https://github.com/tamird/gvisor/commit/3cc32ebf3",
       "group": "rbe",
-      "status": "Published as #18631",
-      "summary": "The exact rebased candidate built ordinary runsc and optimized TLDK runsc together. #18631 is mergeable and requests Ayush and Ryan.",
+      "status": "Merged",
+      "summary": "The published change merged as #18631.",
       "head": "3cc32ebf37082b1355add7a3ce21b3f1f7b90592",
-      "updatedAt": "2026-12-13T21:28:17.774Z",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "3cc32ebf37082b1355add7a3ce21b3f1f7b90592",
-        "observedAt": "2026-12-13T21:28:53.541Z",
-        "disposition": "The exact rebased candidate built ordinary runsc and optimized TLDK runsc together. #18631 is mergeable and requests Ayush and Ryan.",
-        "nextAction": "GitHub reports the exact head mergeable with test, lint and DCO checks passing. Follow landing before advancing release staging.",
-        "recheckCondition": "Current-head CI, review, or landing.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #18631.",
+        "nextAction": "History only.",
+        "recheckCondition": "A new obligation is recorded on this item.",
         "qualification": "https://app.buildbuddy.io/invocation/7e10a7e1-7589-45ed-a1dd-9368214e09cc",
         "prerequisite": "https://github.com/gvisor/gvisor/pull/18275",
         "deliveryAfter": {
@@ -9763,10 +9779,12 @@
         "evidence": [
           "https://github.com/tamird/gvisor/commit/3cc32ebf3",
           "https://app.buildbuddy.io/invocation/dd40c421-5de6-419d-a6fc-b4eafa6f606c",
-          "https://app.buildbuddy.io/invocation/fab5fed2-f89f-4e32-b745-8c207e46f8d4"
+          "https://app.buildbuddy.io/invocation/fab5fed2-f89f-4e32-b745-8c207e46f8d4",
+          "https://github.com/google/gvisor/pull/18631"
         ],
         "publishedPR": "https://github.com/gvisor/gvisor/pull/18631"
-      }
+      },
+      "inactive": true
     },
     {
       "id": "branch:rbe-checkpoint-test-selection",
@@ -14012,21 +14030,21 @@
       "title": "Use netip for packetimpact fixture and packet addresses",
       "url": "https://github.com/tamird/gvisor/tree/packetimpact-netip-current",
       "group": "tests",
-      "status": "Published as google/gvisor#18298",
+      "status": "Merged",
       "head": "47c9cbb66f665f2177b9f38d66b2f8805f4ae62e",
-      "updatedAt": "2026-12-08T02:14:37.375Z",
-      "summary": "The approved PacketImpact patch is published as #18298. Its changed lines are identical to 47c9cbb66. The runner, netlink library, testbench tests and NoGo passed on the rebased integration. Ayush and zkoopmans are requested.",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "summary": "The published change merged as #18298.",
       "followup": {
-        "disposition": "The approved PacketImpact patch is published as #18298. Its changed lines are identical to 47c9cbb66. The runner, netlink library, testbench tests and NoGo passed on the rebased integration. Ayush and zkoopmans are requested.",
+        "disposition": "The published change merged as #18298.",
         "owner": "root",
-        "nextAction": "Follow the native PR.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/google/gvisor/pull/18298",
           "https://app.buildbuddy.io/invocation/eb468cbe-8d40-464b-89d6-253f25d9f955"
         ],
         "reviewedAt": "2026-10-18T00:02:10.306236+00:00",
         "sourceHead": "47c9cbb66f665f2177b9f38d66b2f8805f4ae62e",
-        "observedAt": "2026-12-08T02:14:37.375Z",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
         "branchRefObservation": {
           "repo": "tamird/gvisor",
           "ref": "packetimpact-netip-current",
@@ -14039,7 +14057,7 @@
           "owner": "root"
         },
         "technicalOwner": "work_map_current",
-        "recheckCondition": "Native check or review event."
+        "recheckCondition": "A new obligation is recorded on this item."
       },
       "refinement": {
         "before": {
@@ -14048,7 +14066,8 @@
         "after": {
           "head": "47c9cbb66f665f2177b9f38d66b2f8805f4ae62e"
         }
-      }
+      },
+      "inactive": true
     },
     {
       "id": "pr:18298",
@@ -15980,19 +15999,21 @@
       "ref": "netutils-local-addresses",
       "head": "d44fb0f74326639531a593d777d875449e39e77c",
       "title": "Simplify local interface address filtering",
-      "summary": "The user has paused this seven-candidate netip/cleanup batch to assess an inside-out migration starting with tcpip.Address. Its review request is superseded by that architecture question; this is not awaiting PR-opening approval. Preserve the reviewed source and validation while the core representation, serialization and packet-path contracts are assessed. No upstream PR will be opened during that assessment.\n\nRetained candidate evidence:\n\nContributor review was requested on October 6 for this exact refreshed candidate in one of three concrete batches: seven netip/cleanup changes, five platform changes, and two governance/context changes. The complete source edits and records are unchanged on upstream 8a2c50492; existing validation is reused without a fresh runtime claim. No upstream PR has been authorized or opened for this candidate.\n\nRetained source and validation evidence:\n\nIndependent LocalAddrs cleanup converts checked interface address bytes directly to netip, preserves mapped IPv4 family selection, and emits bare firewall addresses. It removes the obsolete string filter and its isolated test without changing harness behavior. Three consumers compile; four actual IPv4/IPv6 InputDestination leaves pass through the two iptables variants with no skips. Parent f2b7a270 passes in 168.636 seconds, with source-bound outcome 3d63e213bdb0 and independent peer ce793b87fbed. No NAT, distinct nftables runtime, full suite, native Linux or ARM runtime claim. Contributor review/open-PR decision is pending; no code prerequisite.",
+      "summary": "The old LocalAddrs patch never landed. The remaining test/netutils call sites belong to the final netip migration after #18311.",
       "type": "branch",
       "repo": "tamird/gvisor",
       "url": "https://github.com/tamird/gvisor/tree/netutils-local-addresses",
       "group": "tests",
-      "status": "architecture assessment",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Superseded",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "followup": {
-        "disposition": "architecture assessment",
+        "disposition": "The old LocalAddrs patch never landed. The remaining test/netutils call sites belong to the final netip migration after #18311.",
         "owner": "root",
-        "nextAction": "Root to assess replacing core tcpip.Address with netip.Addr and reconcile this candidate before any upstream delivery.",
+        "nextAction": "History only.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/d44fb0f74326639531a593d777d875449e39e77c"
+          "https://github.com/tamird/gvisor/commit/d44fb0f74326639531a593d777d875449e39e77c",
+          "https://github.com/gvisor/gvisor/pull/18311",
+          "https://tamird.github.io/gvisor/?view=investigations#investigation%3Afinish-netip-migration"
         ],
         "reviewedAt": "2026-10-06T16:10:23.448669+00:00",
         "sourceHead": "d44fb0f74326639531a593d777d875449e39e77c",
@@ -16007,8 +16028,10 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00"
+      },
+      "inactive": true
     },
     {
       "id": "branch:tun-samples-netip",
@@ -27803,17 +27826,18 @@
       "title": "Keep parsed netstack addresses as netip values",
       "group": "tests",
       "url": "https://github.com/tamird/gvisor/commit/1bf0d4257bc118af562006dbf14a0dece4eb4225",
-      "status": "Published as google/gvisor#18297",
-      "updatedAt": "2026-12-08T02:01:34.313Z",
-      "summary": "Published the approved netip parser patch as #18297. The changed lines are identical to 1bf0d4257 and DCO is included.",
+      "status": "Merged",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "summary": "The parser work was published and merged in #18297, which removed the testutil wrappers.",
       "followup": {
         "owner": "root",
-        "disposition": "Published the approved netip parser patch as #18297. The changed lines are identical to 1bf0d4257 and DCO is included.",
+        "disposition": "The parser work was published and merged in #18297, which removed the testutil wrappers.",
         "sourceHead": "1bf0d4257bc118af562006dbf14a0dece4eb4225",
-        "observedAt": "2026-12-08T02:01:34.313Z",
-        "nextAction": "Follow the native PR, with Ayush and nybidari requested.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "nextAction": "History only.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18297"
+          "https://github.com/gvisor/gvisor/pull/18297",
+          "https://github.com/gvisor/gvisor/commit/791b21e87"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -27826,7 +27850,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "Native check or review event."
+        "recheckCondition": "A new obligation is recorded on this item."
       },
       "refinement": {
         "before": {
@@ -27835,7 +27859,8 @@
         "after": {
           "head": "1bf0d4257bc118af562006dbf14a0dece4eb4225"
         }
-      }
+      },
+      "inactive": true
     },
     {
       "id": "pr:18297",
@@ -27844,26 +27869,27 @@
       "number": 18297,
       "title": "Use netip directly for netstack test addresses",
       "url": "https://github.com/google/gvisor/pull/18297",
-      "status": "open",
+      "status": "merged",
       "group": "tests",
       "head": "2fa36bf163291658970da24854668d05c4a93528",
       "ref": "delivery/netip-parser-followups",
-      "updatedAt": "2026-12-14T20:32:59.627344+00:00",
-      "summary": "The approved in-place replacement drops both testutil wrappers. GitHub reports the new head mergeable. The same tree passed all 81 affected AMD64 checks and built the TUN echo sample.",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "summary": "Merged at 791b21e87. The in-place replacement removed the testutil wrappers.",
       "followup": {
         "owner": "root",
         "sourceHead": "2fa36bf163291658970da24854668d05c4a93528",
-        "observedAt": "2026-12-14T20:32:59.627344+00:00",
-        "disposition": "The approved in-place replacement drops both testutil wrappers. GitHub reports the new head mergeable. The same tree passed all 81 affected AMD64 checks and built the TUN echo sample.",
-        "nextAction": "Follow new-head CI and the existing Ayush and Ryan review requests.",
-        "recheckCondition": "New-head checks finish or reviewer feedback arrives.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "Merged at 791b21e87. The in-place replacement removed the testutil wrappers.",
+        "nextAction": "History only. The final netip migration follows #18311.",
+        "recheckCondition": "A new obligation is recorded on this item.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/0fa64bf8fb378a951dc8e521e498a270d0a072f3",
           "https://app.buildbuddy.io/invocation/800618b4-41c5-497c-82d3-0ba58e734f31",
           "https://github.com/gvisor/gvisor/pull/18297#discussion_r4918615216",
           "https://app.buildbuddy.io/invocation/564a7a24-ebad-47f2-b3c8-b5a5b6ca3289",
           "https://app.buildbuddy.io/invocation/191e1866-f116-47cc-a2db-211ff1bd9150",
-          "https://github.com/gvisor/gvisor/pull/18297#issuecomment-7712939136"
+          "https://github.com/gvisor/gvisor/pull/18297#issuecomment-7712939136",
+          "https://github.com/gvisor/gvisor/commit/791b21e87"
         ]
       },
       "settledReviews": [
@@ -86026,9 +86052,9 @@
       "title": "Build the Hey, Ollama client and profiling images with Bazel",
       "url": "https://github.com/tamird/gvisor/commit/0e306c458",
       "group": "bazel",
-      "status": "Published as #16871",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "Rebased in 20b3a2343 onto deb6b3ea1.\n\nThe Ollama client, profiling helper and Hey image are published together in one commit. Removing their new Make entries restores the original PostgreSQL context mapping. The earlier six-image output and runtime checks remain tied to the measured source.",
+      "status": "Merged",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "summary": "The published change merged as #16871.",
       "evidence": [
         {
           "label": "Published rebase 20b3a2343",
@@ -86082,9 +86108,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "20b3a2343097da5c10c138d4cd5cd644c629a2a5",
-        "observedAt": "2026-11-12T01:30:45+00:00",
-        "disposition": "The rebased source PR #16871 is open and mergeable. The ten-archive check exercised both revised image PRs.",
-        "nextAction": "Follow maintainer review of the published Go helper source at 8dc316391.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #16871.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/20b3a2343",
           "https://github.com/google/gvisor/pull/16871",
@@ -86110,7 +86136,7 @@
           "owner": "root"
         },
         "technicalOwner": "Maintainer",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "A new obligation is recorded on this item."
       },
       "refinement": {
         "before": {
@@ -86119,7 +86145,8 @@
         "after": {
           "head": "20b3a2343097da5c10c138d4cd5cd644c629a2a5"
         }
-      }
+      },
+      "inactive": true
     },
     {
       "id": "branch:state-graph-print-errors",
@@ -96588,9 +96615,9 @@
       "head": "317c232321bfa6eddbc2e657d5dc4172fa4d959f",
       "url": "https://github.com/tamird/gvisor/commit/317c23232",
       "title": "Clear the semaphore waiter lists on removal",
-      "summary": "Removing a SysV semaphore set notified all five waiters in the regression. Resetting a copied list left all five attached to the removed Set object. The correction reset its actual waiter queues and left zero entries. This retention is visible to code holding the removed Set; ordinary semctl queries cannot inspect it.",
-      "status": "Published as #17127",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "summary": "The published change merged as #17127.",
+      "status": "Merged",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "evidence": [
         {
           "label": "Original and corrected TestUnregister results",
@@ -96621,9 +96648,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "317c232321bfa6eddbc2e657d5dc4172fa4d959f",
-        "observedAt": "2026-11-06T20:45:16.012Z",
-        "disposition": "The approved source is public on #17127.",
-        "nextAction": "Follow upstream review and checks on #17127.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #17127.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17127",
           "https://github.com/tamird/gvisor/commit/317c23232"
@@ -96647,8 +96674,9 @@
           "owner": "root"
         },
         "technicalOwner": "Maintainer",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item."
+      },
+      "inactive": true
     },
     {
       "id": "pr:17127",
@@ -104806,9 +104834,9 @@
       "title": "Run YAML checks with the declared validator",
       "url": "https://github.com/tamird/gvisor/commit/e89aa6319a4dca2dcafeeca7a09bfb2cbfd633cf",
       "group": "bazel",
-      "status": "Published as #17224",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "The macro now declares args, data and toolchains as keyword-only parameters and forwards the remaining test attributes unchanged. A configured caller passed all three through the macro. The revised source removes custom escaping and passes each option separately. Bazel expands the configured schema and source filegroup after select() resolves. Five existing checks validated the same 22 files, and the fixed controls covered a filename and schema containing spaces, an apostrophe and a literal dollar expression. The empty group now fails during analysis, before running the validator. Bazel sorts and deduplicates the input paths; the previous validator reported results from a map keyed by unique file. Extra Bazel --test_arg values reach the validator as additional filenames; none of the five existing owners supplies any. Bazel’s outer setup ran on ordinary Ubuntu before hiding /bin and /usr/bin from the process.",
+      "status": "Merged",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "summary": "The published change merged as #17224.",
       "evidence": [
         {
           "label": "Qualified keyword-only interface, all five existing checks and caller controls",
@@ -104889,9 +104917,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e89aa6319a4dca2dcafeeca7a09bfb2cbfd633cf",
-        "observedAt": "2026-11-08T13:46:27Z",
-        "disposition": "Published the approved change as #17224.",
-        "nextAction": "Follow #17224 for maintainer review and import.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #17224.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17224",
           "https://github.com/tamird/gvisor/commit/e89aa6319a4dca2dcafeeca7a09bfb2cbfd633cf"
@@ -104915,8 +104943,9 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item."
+      },
+      "inactive": true
     },
     {
       "id": "branch:with-cfg-prepend-list-setting",
@@ -106470,9 +106499,9 @@
       "title": "Reserve graph prefixes for inexact values",
       "url": "https://github.com/tamird/gvisor/commit/576430c42e0bb216b2611274a20d08463741c8a9",
       "group": "runtime",
-      "status": "Published as #17233",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "The graph encoder writes a length prefix for inexact values. On a real tmpfs checkpoint with 50,000 files, reserving prefixes only for those values reduced the final output buffer by 1,007,616 bytes. Across 12 paired encodes, allocated bytes fell from 118.9 MiB to 117.9 MiB (−0.81%). Allocation count stayed at 100,937 per encode, and the timing difference was inconclusive (p=.551).",
+      "status": "Merged",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "summary": "The published change merged as #17233.",
       "evidence": [
         {
           "label": "50,000-file checkpoint, buffer capacities and original benchstat",
@@ -106501,9 +106530,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "576430c42e0bb216b2611274a20d08463741c8a9",
-        "observedAt": "2026-11-09T07:51:00+00:00",
-        "disposition": "Ayush approved 576430c42 on #17233.",
-        "nextAction": "Follow #17233 for its Copybara import.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #17233.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17233",
           "https://github.com/tamird/gvisor/commit/576430c42e0bb216b2611274a20d08463741c8a9",
@@ -106528,8 +106557,9 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream import",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item."
+      },
+      "inactive": true
     },
     {
       "id": "branch:native-runtime-test-runner",
@@ -107016,8 +107046,8 @@
       "title": "Store zero-sized target pointers separately",
       "url": "https://github.com/tamird/gvisor/commit/22134a446",
       "group": "runtime",
-      "status": "Published as #17232",
-      "summary": "On a live rootless systrap sandbox with 50,000 tmpfs files, the complete checkpoint was 4.55% faster across 16 alternating pairs (p=.014). All 34 restores verified the files, including the two warmups. A separate counting-writer Encode fell from 118.9 to 115.7 MiB per save with one more allocation at the median.",
+      "status": "Merged",
+      "summary": "The published change merged as #17232.",
       "evidence": [
         {
           "label": "Live 50,000-file checkpoint and 34 verified restores",
@@ -107032,7 +107062,7 @@
           "url": "https://github.com/google/gvisor/pull/17232"
         }
       ],
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -107051,9 +107081,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "22134a44640f341afc4e3357fae072515dccbbf8",
-        "observedAt": "2026-11-09T07:51:00+00:00",
-        "disposition": "Ayush approved 22134a446 on #17232.",
-        "nextAction": "Follow #17232 for its Copybara import.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #17232.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17232",
           "https://github.com/tamird/gvisor/commit/22134a446",
@@ -107078,8 +107108,9 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream import",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item."
+      },
+      "inactive": true
     },
     {
       "id": "branch:state-inline-absorbed-child",
@@ -107090,8 +107121,8 @@
       "title": "Store a single absorbed graph child inline",
       "url": "https://github.com/tamird/gvisor/commit/4774ec693",
       "group": "runtime",
-      "status": "Published as #17231",
-      "summary": "On a kernel with 50,000 tmpfs files, allocations per graph Encode fell from 100,938 to 769. Two independent 16-pair trials of the complete checkpoint found different timing effects: 177.6 to 179.1 ms (p=.696) and 270.6 to 262.2 ms (p=.011). Each trial restored and verified all 34 checkpoints, including the warmups.",
+      "status": "Merged",
+      "summary": "The published change merged as #17231.",
       "evidence": [
         {
           "label": "Encode benchmark and cross-loads",
@@ -107110,7 +107141,7 @@
           "url": "https://github.com/google/gvisor/pull/17231"
         }
       ],
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -107129,9 +107160,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "4774ec693b5ba804bff5918352ff1ff3722f2f65",
-        "observedAt": "2026-11-09T07:51:00+00:00",
-        "disposition": "Ayush approved 4774ec693 on #17231.",
-        "nextAction": "Follow #17231 for its Copybara import.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #17231.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17231",
           "https://github.com/tamird/gvisor/commit/4774ec693",
@@ -107156,8 +107187,9 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream import",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item."
+      },
+      "inactive": true
     },
     {
       "id": "branch:fuse-background-request-lock",
@@ -107168,8 +107200,8 @@
       "title": "Abort FUSE requests under the connection mutex",
       "url": "https://github.com/tamird/gvisor/commit/cd9d815dc",
       "group": "runtime",
-      "status": "Published as #17241",
-      "summary": "Both FUSE transports already update background request limits under connection.mu. Holding that mutex through Abort closes the interval in which a host reply can claim a pending request after disconnect. All 33 runtime cases and both architecture lock analyses passed. Removing the nosave mutex changes the graph checkpoint layout fingerprint.",
+      "status": "Merged",
+      "summary": "The published change merged as #17241.",
       "evidence": [
         {
           "label": "Abort, pending requests, restore and both analyzers",
@@ -107184,7 +107216,7 @@
           "url": "https://github.com/google/gvisor/pull/17241"
         }
       ],
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -107203,9 +107235,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "cd9d815dcc6558cc8d5a9b0afcd118d0718c3ef1",
-        "observedAt": "2026-11-08T17:37:40Z",
-        "disposition": "The approved change was published as #17241.",
-        "nextAction": "Follow upstream review on #17241.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #17241.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17241",
           "https://github.com/tamird/gvisor/commit/cd9d815dc"
@@ -107229,8 +107261,9 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item."
+      },
+      "inactive": true
     },
     {
       "id": "branch:shim-wedged-runtime-tests",
@@ -107768,8 +107801,8 @@
       "title": "Check locking for TCP zero-window probes",
       "url": "https://github.com/tamird/gvisor/commit/e7991239d",
       "group": "analysis",
-      "status": "Published as #17228",
-      "summary": "TestZeroWindowSend and the lock analyzer passed. Removing the mutex requirement from the reset helper produced one missing-lock diagnostic for each of the three guarded fields on both AMD64 and ARM64.",
+      "status": "Merged",
+      "summary": "The published change merged as #17228.",
       "evidence": [
         {
           "label": "Runtime test and three guard findings on both architectures",
@@ -107780,7 +107813,7 @@
           "url": "https://github.com/google/gvisor/pull/17228"
         }
       ],
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -107799,9 +107832,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e7991239d16479fee782b6c3e1bc1e8e954c2d10",
-        "observedAt": "2026-11-08T13:46:44Z",
-        "disposition": "Published the approved change as #17228.",
-        "nextAction": "Follow #17228 for maintainer review and import.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #17228.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17228",
           "https://github.com/tamird/gvisor/commit/e7991239d"
@@ -107825,8 +107858,9 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item."
+      },
+      "inactive": true
     },
     {
       "id": "branch:sandbox-wait-status-lock",
@@ -107837,8 +107871,8 @@
       "title": "Check locking of the sandbox exit status",
       "url": "https://github.com/tamird/gvisor/commit/1d1cc9d55",
       "group": "analysis",
-      "status": "Published as #17227",
-      "summary": "Both analyzers accepted the existing guards. Removing them exposed two distinct unlocked accesses on each of AMD64 and ARM64: the cached read and the address passed to wait4.",
+      "status": "Merged",
+      "summary": "The published change merged as #17227.",
       "evidence": [
         {
           "label": "Guarded and unguarded waits on AMD64 and ARM64",
@@ -107849,7 +107883,7 @@
           "url": "https://github.com/google/gvisor/pull/17227"
         }
       ],
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -107868,9 +107902,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1d1cc9d5559d6ffbd1a174b95e0658cce2487a74",
-        "observedAt": "2026-11-08T13:46:38Z",
-        "disposition": "Published the approved change as #17227.",
-        "nextAction": "Follow #17227 for maintainer review and import.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #17227.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17227",
           "https://github.com/tamird/gvisor/commit/1d1cc9d55"
@@ -107894,8 +107928,9 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item."
+      },
+      "inactive": true
     },
     {
       "id": "branch:netgofer-lifecycle-lock",
@@ -107906,8 +107941,8 @@
       "title": "Check locking of netgofer child state",
       "url": "https://github.com/tamird/gvisor/commit/2d4ed70f4",
       "group": "analysis",
-      "status": "Published as #17226",
-      "summary": "AMD64 and ARM64 lock analyses passed. Moving the mutex release before the startup writes and shutdown reads exposed both fields on both architectures. The PID is independently atomic for metadata serialization.",
+      "status": "Merged",
+      "summary": "The published change merged as #17226.",
       "evidence": [
         {
           "label": "Guarded and unguarded reads and writes on AMD64 and ARM64",
@@ -107922,7 +107957,7 @@
           "url": "https://github.com/google/gvisor/pull/17226"
         }
       ],
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -107941,9 +107976,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "2d4ed70f4c00016a4d3fdff2d5491f3b2f7d71b2",
-        "observedAt": "2026-11-08T13:46:34Z",
-        "disposition": "Published the approved change as #17226.",
-        "nextAction": "Follow #17226 for maintainer review and import.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #17226.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17226",
           "https://github.com/tamird/gvisor/commit/2d4ed70f4"
@@ -107967,8 +108002,9 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item."
+      },
+      "inactive": true
     },
     {
       "id": "branch:java21-multicast-exclusions",
@@ -112492,9 +112528,9 @@
       "title": "Store each checkpoint object's address range once",
       "url": "https://github.com/tamird/gvisor/commit/26a561422",
       "group": "runtime",
-      "status": "Published as #17240",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "Direct encoding of the 50,000-file kernel graph took 138.8 ms versus 144.8 ms and allocated 105.5 MiB versus 118.9 MiB over 12 samples per revision. All 34 Nginx checkpoints restored and served the verified response. The live checkpoint and HTTP comparison detected no latency difference.",
+      "status": "Merged",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "summary": "The published change merged as #17240.",
       "evidence": [
         {
           "label": "Signed single-commit fork proposal",
@@ -112512,9 +112548,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "26a5614227cc0f8401458f2d8beab6a5f02abcc1",
-        "observedAt": "2026-11-09T07:51:00+00:00",
-        "disposition": "Ayush approved 26a561422 on #17240.",
-        "nextAction": "Follow #17240 for its Copybara import.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #17240.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/26a561422",
           "https://github.com/google/gvisor/pull/17240",
@@ -112539,7 +112575,7 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream import",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "A new obligation is recorded on this item."
       },
       "settledReviews": [
         {
@@ -112555,7 +112591,8 @@
           "outcome": "approved",
           "postedURL": "https://github.com/google/gvisor/pull/17240"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "pr:17240",
@@ -115215,9 +115252,9 @@
       "head": "e18f42092698397c1d1ca248b6bc95bec1c910a2",
       "url": "https://github.com/tamird/gvisor/commit/e18f42092",
       "title": "Retry interrupted PacketImpact address dumps",
-      "status": "Published as #17288",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "An interrupted IPv6 address dump stopped an upstream PacketImpact DUT before its testbench started. The fix discards the partial reply and retries only that address family, up to ten attempts. All seven focused Linux controls passed in a private namespace. Two genuine kernel interruptions occurred during 16 successful lookups. An uninstrumented build on the standalone fork timed out after 22 minutes with no TestResult. A separate replay used the exact revised lookup file and unchanged SYN-SENT test on the previously verified ARM64 Firecracker runner integration. All four cases passed without skips. The capture showed payload in both directions on the queued-send connection, inbound payload on the queued-receive connection, and resets acknowledging the initial SYN on the two refused connections.",
+      "status": "Merged",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "summary": "The published change merged as #17288.",
       "evidence": [
         {
           "label": "Published pull request",
@@ -115263,9 +115300,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "e18f42092698397c1d1ca248b6bc95bec1c910a2",
-        "disposition": "Published the approved single commit as #17288.",
-        "nextAction": "Follow #17288 for maintainer review and import.",
-        "observedAt": "2026-11-09T17:17:34+00:00",
+        "disposition": "The published change merged as #17288.",
+        "nextAction": "History only.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
         "evidence": [
           "https://github.com/google/gvisor/pull/17288",
           "https://github.com/tamird/gvisor/commit/e18f42092"
@@ -115289,8 +115326,9 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item."
+      },
+      "inactive": true
     },
     {
       "id": "branch:bazel-unit-test-profile",
@@ -115300,10 +115338,10 @@
       "title": "Select the unit tests with a Bazel configuration",
       "url": "https://github.com/tamird/gvisor/commit/3c4df972e",
       "group": "bazel",
-      "status": "Published as #17281",
+      "status": "Merged",
       "head": "3c4df972e49ddaeb43edf2a66fd25ebdda60bb41",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "Make owns the eight package patterns and filters used by the unit jobs. The mixed RBE presubmit has to duplicate them. The proposed Bazel configuration supplies that selection to either caller. Make still supplies the cgroup version so v1 and v2 test results cache separately.\n\nAll 3,245 configured rows matched for each of cgroup v1 and v2. Adding the syscall and PacketImpact suites to the preset matched all 3,209 mixed rows. The selection job exited red because its reader expected bazel test --nobuild to return zero; the original analysis events were complete. The single admitted AMD64 TestCheckXstateSuccess then ran uncached and passed.",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "summary": "The published change merged as #17281.",
       "evidence": [
         {
           "label": "Original Make and mixed Bazel target selections for both arms",
@@ -115336,9 +115374,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "3c4df972e49ddaeb43edf2a66fd25ebdda60bb41",
-        "observedAt": "2026-11-09T16:31:03+00:00",
-        "disposition": "Published the reviewed revision as #17281.",
-        "nextAction": "Follow #17281 for maintainer review and import.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #17281.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17281",
           "https://github.com/tamird/gvisor/commit/3c4df972e"
@@ -115362,8 +115400,9 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item."
+      },
+      "inactive": true
     },
     {
       "id": "pr:17264",
@@ -115690,10 +115729,10 @@
       "title": "Use test scratch for syscall overlay backing",
       "url": "https://github.com/tamird/gvisor/commit/3ff1e7080",
       "group": "tests",
-      "status": "Published as #17279",
+      "status": "Merged",
       "head": "3ff1e708095db91e220a653d170a8c1f46a4ea82",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "summary": "The syscall test runner hardcodes /tmp for writable overlay backing files. On the ARM64 worker, /tmp shares the root mount and the filesystem gofer failed to remount the root read-only. Use testutil.TmpDir(), as the runner does for its bundle and runtime root. The container shared-volume tests already use test scratch for overlay storage (#15333).",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "summary": "The published change merged as #17279.",
       "evidence": [
         {
           "label": "Standalone one-file change against upstream master",
@@ -115734,9 +115773,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "3ff1e708095db91e220a653d170a8c1f46a4ea82",
-        "observedAt": "2026-11-09T16:23:10+00:00",
-        "disposition": "Published the reviewed revision as #17279.",
-        "nextAction": "Follow #17279 for maintainer review and import.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #17279.",
+        "nextAction": "History only.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17279",
           "https://github.com/tamird/gvisor/commit/3ff1e7080"
@@ -115760,8 +115799,9 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "A new obligation is recorded on this item."
+      },
+      "inactive": true
     },
     {
       "id": "branch:syscall-udp-multicast-interface",
@@ -143606,11 +143646,11 @@
       "repo": "tamird/gvisor",
       "ref": "review/state-map-test-inventory-20261203",
       "head": "5eca0b4be8ba7bf208cc85cb0c36ffe3b7ed8da4",
-      "status": "Published as google/gvisor#18189",
+      "status": "Merged",
       "url": "https://github.com/tamird/gvisor/commit/5eca0b4be8ba7bf208cc85cb0c36ffe3b7ed8da4",
       "title": "Exercise each generated state map type once",
-      "summary": "Approved simplified state map fix is published as #18189 at DCO-only 5eca0b4be8. Tree and parent are identical to tested e12a8ad233. Original allMapPrimitives is unchanged; 812 map types remain, with 2,912 duplicate subtests removed. Follow the native PR; no source opening decision remains.",
-      "updatedAt": "2026-12-04T15:24:11.600227+00:00",
+      "summary": "The published change merged as #18189.",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "evidence": [
         {
           "label": "Fixture inventory, full state suite and NoGo",
@@ -143625,13 +143665,14 @@
         "owner": "root",
         "sourceHead": "5eca0b4be8ba7bf208cc85cb0c36ffe3b7ed8da4",
         "curatedAt": "2026-12-04T15:24:11.600227+00:00",
-        "disposition": "Approved simplified state map fix is published as #18189 at DCO-only 5eca0b4be8. Tree and parent are identical to tested e12a8ad233. Original allMapPrimitives is unchanged; 812 map types remain, with 2,912 duplicate subtests removed. Follow the native PR; no source opening decision remains.",
-        "nextAction": "Follow #18189 native CI/reviews and maintainer-owned landing. No duplicate opening, source question, merge or auto-merge action.",
-        "recheckCondition": "Root supplies verified PR publication receipt or an actual execution blocker.",
+        "disposition": "The published change merged as #18189.",
+        "nextAction": "History only.",
+        "recheckCondition": "A new obligation is recorded on this item.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/49ef9deec86f8ccd0d27b841cd5932ee23ccb086",
           "https://github.com/tamird/gvisor/actions/runs/47209062778/artifacts/15775493213",
-          "https://buildkite.com/gvisor/first-pass/builds/3821"
+          "https://buildkite.com/gvisor/first-pass/builds/3821",
+          "https://github.com/google/gvisor/pull/18189"
         ],
         "qualification": {
           "run": "https://github.com/tamird/gvisor/actions/runs/47361083929",
@@ -143666,7 +143707,8 @@
           },
           "qualification": "https://github.com/tamird/gvisor/actions/runs/47361083929",
           "scope": "8,662 state cases including inventory parity and NoGo; no timing/source qualification transfer beyond unchanged tested tree."
-        }
+        },
+        "observedAt": "2026-12-15T00:35:56.387226+00:00"
       },
       "settledReviews": [
         {
@@ -143722,7 +143764,8 @@
         "after": {
           "head": "e12a8ad23367abc7225e956f95485b10a77a6777"
         }
-      }
+      },
+      "inactive": true
     },
     {
       "id": "branch:first-pass-source-runtime-bzip2-only",
@@ -151875,21 +151918,22 @@
       "title": "Initialize the warning set at its declaration",
       "url": "https://github.com/gvisor/gvisor/pull/18269",
       "group": "analysis",
-      "status": "Published as #18269",
+      "status": "Merged",
       "head": "1f9c763767888c26b3561141b2d726527708db78",
-      "summary": "Move the existing map allocation to its guarded declaration and remove the write suppression. The exact AMD64 log test, scoped Goimports and two independent reviews passed.",
-      "updatedAt": "2026-12-07T11:13:58+00:00",
+      "summary": "The published change merged as #18269.",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
       "recheckCondition": "Tamir decides whether to open the standalone upstream PR, or source changes.",
       "followup": {
         "owner": "root",
         "sourceHead": "1f9c763767888c26b3561141b2d726527708db78",
-        "observedAt": "2026-12-07T11:13:58+00:00",
-        "disposition": "Move the existing map allocation to its guarded declaration and remove the write suppression. The exact AMD64 log test, scoped Goimports and two independent reviews passed.",
-        "nextAction": "Follow current-head CI and maintainer feedback on #18269.",
-        "recheckCondition": "A required CI result, maintainer feedback, or an upstream status change.",
+        "observedAt": "2026-12-15T00:35:56.387226+00:00",
+        "disposition": "The published change merged as #18269.",
+        "nextAction": "History only.",
+        "recheckCondition": "A new obligation is recorded on this item.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/d58b2062-a9fd-4ee3-b452-08bf39922528",
-          "https://app.buildbuddy.io/invocation/6cf3b33f-da44-4de4-ae8f-4bb2d29d19e9"
+          "https://app.buildbuddy.io/invocation/6cf3b33f-da44-4de4-ae8f-4bb2d29d19e9",
+          "https://github.com/google/gvisor/pull/18269"
         ],
         "latestContributorDecision": {
           "approvedHead": "a2459a90d71bdf22087f955a53c11a69dccbe386",
@@ -151897,7 +151941,8 @@
           "pullRequest": "https://github.com/gvisor/gvisor/pull/18269",
           "decision": "Approved and delivered with DCO."
         }
-      }
+      },
+      "inactive": true
     },
     {
       "id": "branch:root-device-probe-child",
@@ -153413,6 +153458,13 @@
     }
   ],
   "edges": [
+    {
+      "from": "pr:18311",
+      "to": "investigation:finish-netip-migration",
+      "type": "depends_on",
+      "reason": "The final netip migration starts after the runsc network conversion lands.",
+      "evidence": "https://github.com/gvisor/gvisor/pull/18311"
+    },
     {
       "type": "depends_on",
       "from": "pr:18314",
@@ -157773,6 +157825,28 @@
     }
   ],
   "investigations": [
+    {
+      "id": "investigation:finish-netip-migration",
+      "title": "Remove remaining net.IP uses",
+      "status": "active",
+      "group": "runtime",
+      "owner": "root",
+      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "summary": "The parser conversion merged in #18297. Start the final netip change once #18311 merges. Include the remaining test/netutils code and identify the standard-library and third-party adapters that still require net.IP.",
+      "findings": [],
+      "evidence": [
+        {
+          "label": "Merged parser migration",
+          "url": "https://github.com/gvisor/gvisor/pull/18297"
+        },
+        {
+          "label": "Remaining prerequisite",
+          "url": "https://github.com/gvisor/gvisor/pull/18311"
+        }
+      ],
+      "nextAction": "Root checks master after #18311 merges and prepares the final net.IP removal. Use netip in owned APIs and verify the necessary external conversions.",
+      "recheckCondition": "#18311 merges on upstream master."
+    },
     {
       "id": "investigation:go-runtime-testdir-selection",
       "title": "Go 1.22 runtime batches can pass without running their selected on-disk tests",
