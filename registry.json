@@ -87025,8 +87025,8 @@
       "title": "Run Buildkite container tests directly with Bazel",
       "url": "https://github.com/tamird/gvisor/commit/939652e5ad9d71caae8f74573e448eee83de09d6",
       "group": "bazel",
-      "status": "Analyzed; current KVM qualification pending",
-      "updatedAt": "2026-12-15T03:08:15.050239+00:00",
+      "status": "KVM qualification in flight",
+      "updatedAt": "2026-12-15T03:12:04.717104+00:00",
       "summary": "The updated patch replaces the container lanes’ native Make route with direct Bazel. It retains the source-only conditions, cgroup cache key and KVM routing, and removes Docker runtime registration because the tests use the declared release runfiles.",
       "evidence": [
         {
@@ -87070,11 +87070,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "939652e5ad9d71caae8f74573e448eee83de09d6",
-        "observedAt": "2026-12-15T03:08:15.050239+00:00",
-        "disposition": "The current LLVM/RBE overlay analyzed nine targets, including seven tests, with zero actions. The hosted coordinator exposes cgroup v2 and no usable /dev/kvm. The earlier native-Make proof exercised all 26 cgroup-v1/v2 KVM guest slots without Docker; it remains evidence for removing registration, not for the current direct Bazel jobs.",
-        "nextAction": "Exercise the current direct Bazel selection on an eligible AMD64 KVM worker. Keep the candidate stacked on direct Unit and NoGo.",
-        "recheckCondition": "Native Unit and NoGo land or an eligible AMD64 KVM worker can run the current selection.",
+        "observedAt": "2026-12-15T03:12:04.717104+00:00",
+        "disposition": "The existing GitHub-hosted AMD64 preflight verified KVM API 12 as root; the unprivileged job user cannot open the device. Managed BuildBuddy lacks KVM and the BYO pool is held on its existing confinement issue. The fork’s unchanged qualification workflow now runs the complete cgroup-v2 container selection on the KVM-capable host with remote compilation and the existing privileged test wrapper.",
+        "nextAction": "Collect the existing 49453015100 run and inspect KVM case outcomes and any skips. Cgroup v1 and production Buildkite still require separate evidence.",
+        "recheckCondition": "The KVM qualification completes or native Buildkite prerequisites change.",
         "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/49452787404",
+          "https://github.com/tamird/gvisor/actions/runs/49453015100",
           "https://github.com/tamird/gvisor/commit/939652e5ad9d71caae8f74573e448eee83de09d6",
           "https://app.buildbuddy.io/invocation/34574f4b-9a97-4fb8-86f1-f9a89da710e9",
           "https://github.com/tamird/gvisor/actions/runs/41710655221/artifacts/13267249546"
