@@ -236,6 +236,9 @@ sh_test(
         "//:release",
     ],
     exec_properties = requires_cap_sys_admin() | {
+        "test.EstimatedCPU": "4",
+        "test.EstimatedFreeDiskBytes": "12GB",
+        "test.EstimatedMemory": "4GB",
         "test.container-image": "",
         "test.network": "off",
     },

@@ -4,6 +4,10 @@ set -euo pipefail
 daemon_dir=$(mktemp -d /tmp/gvisor-root-probe.XXXXXXXX)
 daemon_pid=
 cleanup() {
+    status=$?
+    if ((status != 0)); then
+        tail -60 "$TEST_UNDECLARED_OUTPUTS_DIR/dockerd.log" >&2 || true
+    fi
     if [[ -n "$daemon_pid" ]]; then
         kill "$daemon_pid" 2>/dev/null || true
         wait "$daemon_pid" || true
@@ -38,4 +42,8 @@ for archive in "$@"; do
 done
 for image in alpine ubuntu; do
     docker run --rm --network=none --runtime=runsc "gvisor.dev/images/basic/$image:latest" /bin/true
+    printf 'runsc passed %s\n' "$image"
 done
+kill "$daemon_pid"
+wait "$daemon_pid"
+daemon_pid=
