@@ -895,7 +895,7 @@ WEBSITE_REGION  := us-central1
 
 website-build: WEBSITE_PUBLICATION_TIME := $(or $(WEBSITE_PUBLICATION_TIME),$(shell date -u +%Y-%m-%dT%H:%M:%SZ))
 website-build: ## Build the site image locally.
-	@$(call run,--repo_env=WEBSITE_PUBLICATION_TIME=$(WEBSITE_PUBLICATION_TIME) //website:website,$(WEBSITE_IMAGE))
+	@$(call run,--repo_env=WEBSITE_PUBLICATION_TIME=$(WEBSITE_PUBLICATION_TIME) --//website:image_name=$(WEBSITE_IMAGE) //website:website)
 .PHONY: website-build
 
 website-server: website-build ## Run a local server for development.

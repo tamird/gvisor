@@ -646,7 +646,11 @@ steps:
   - <<: *common
     <<: *source_test
     label: ":earth_americas: Website tests"
-    command: make website-build
+    command: >-
+      bazel build --repo_env=WEBSITE_PUBLICATION_TIME="$$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+      --build_event_json_file=.build_events.json $${BAZEL_REMOTE_CACHE:-} //website:image
+    env:
+      DOCKER_BUILD: "false"
     agents:
       arch: "amd64"
       kernel: "modern"
