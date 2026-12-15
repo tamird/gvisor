@@ -1,5 +1,5 @@
 load("@rules_python//python:py_library.bzl", "py_library")
-load("//tools/bazeldefs:defs.bzl", "py_test_with_lockdep")
+load("//tools/bazeldefs:defs.bzl", "py_test_with_lockdep", "requires_cap_sys_admin")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -25,6 +25,7 @@ py_test_with_lockdep(
     name = "sandbox_py_test",
     srcs = ["tests/sandbox_test.py"],
     data = ["//:release"],
+    exec_properties = requires_cap_sys_admin(ipv6 = True),
     main = "tests/sandbox_test.py",
     tags = ["nogotsan"],
     deps = [
