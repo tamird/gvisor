@@ -5,6 +5,7 @@ go 1.27.4
 require (
 	cloud.google.com/go/auth v0.20.0
 	cloud.google.com/go/auth/oauth2adapt v0.2.8
+	cloud.google.com/go/bigquery v1.44.0
 	cloud.google.com/go/compute/metadata v0.9.0
 	cloud.google.com/go/firestore v1.22.0
 	cloud.google.com/go/storage v1.62.1
@@ -135,3 +136,6 @@ require (
 	sigs.k8s.io/structured-merge-diff/v4 v4.4.2 // indirect
 	sigs.k8s.io/yaml v1.4.0 // indirect
 )
+
+// TODO: Update BigQuery once Arrow's bundled licenses pass the license audit.
+replace cloud.google.com/go/bigquery => cloud.google.com/go/bigquery v1.44.0
