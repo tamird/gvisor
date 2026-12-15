@@ -8932,14 +8932,15 @@
         "nativeCompileLanes": {
           "owner": "root",
           "sourceHead": "0d72942006bc699cd5b14052ebec817cd65ad332",
-          "disposition": "The combined BuildBuddy workload passed on AMD64 and is still running on ARM64. It compiles a superset of the original package targets because the explicit runsc tag filter overrides Bazel's default NoGo filter. The revised Buildkite patch preserves two commands and their original filters while removing the Make caller and output-path queries. A shell stub verified both architectures' parsed commands, including injected cache and caller options.",
-          "nextAction": "Collect the terminal ARM64 result. Confirm native worker toolchain admission and landed prerequisites before requesting publication of the CI change.",
-          "recheckCondition": "Both exact-source BuildBuddy runs finish.",
+          "disposition": "Both exact-checkout BuildBuddy builds passed for 2,372 targets per ISA. AMD64 took 359s with 26,863 remote cache hits and 1,324 remote executions. ARM64 took 1,024s with 13,706 cache hits and 14,812 remote executions; the musl source download timed out before recovery. The combined qualification includes a superset of the old package targets. The independently reviewed Buildkite patch preserves both original filters and passed shell argument preflight. A separate pinned script preflight passed with 364 remote cache hits and no local artifact transfer.",
+          "nextAction": "Confirm native Buildkite worker toolchain admission and the hermetic LLVM prerequisite. Use the pinned build script route for bulk qualifications when outputs are only needed in BuildBuddy.",
+          "recheckCondition": "Merged LLVM prerequisite or validated native Buildkite worker setup.",
           "evidence": [
             "https://app.buildbuddy.io/invocation/ebd73ad6-115f-4ffe-949f-dfbd64ec3a50",
             "https://app.buildbuddy.io/invocation/4ab9cf81-606d-4c07-9d6e-c730d5516639",
             "https://github.com/tamird/gvisor/commit/d15047dc1f",
-            "https://github.com/tamird/gvisor/commit/5fc6b9eb6f"
+            "https://github.com/tamird/gvisor/commit/5fc6b9eb6f",
+            "https://app.buildbuddy.io/invocation/ae87bc74-c0fb-4b2d-9bb8-bc33c4e91bb0"
           ]
         },
         "checkpointCorpus": {
