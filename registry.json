@@ -8785,9 +8785,9 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Resolve the existing Declare native architecture test variants scope and declared dependencies in the owning RBE/source integration; retain its current evidence limits and request contributor review before any new publication.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "observedAt": "2026-12-15T03:24:03.941153+00:00",
+        "nextAction": "Retain the working invocation. Migrate the next existing suite into the owning Bazel declarations while preserving worker capability requirements; do not ship the proof overlay as a PR.",
+        "recheckCondition": "Toolchain #18648 or typed lockdep #18664 lands, or another maintained lane is ready for integration.",
+        "observedAt": "2026-12-15T04:03:32.100454+00:00",
         "lockdepBuildSetting": {
           "sourceHead": "543602031b52bb1a3c4e48a1acec12f9a3dfc3ba",
           "qualificationHead": "006f55cb0e3085d85c713015712050d13c90ce41",
@@ -8801,11 +8801,14 @@
           ]
         },
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/27216c871d",
+          "https://app.buildbuddy.io/invocation/aa02a03b-4a91-43c9-99ce-8b121b4c0fb5",
           "https://github.com/gvisor/gvisor/pull/18664",
           "https://app.buildbuddy.io/invocation/4df80f66-298b-4afa-8d21-d80f8efff473",
           "https://github.com/tamird/gvisor/commit/543602031b",
           "https://app.buildbuddy.io/invocation/e23084d0-dcf6-448b-b018-41d03bfb28ec"
-        ]
+        ],
+        "disposition": "Fork integration 27216c871d opted into existing native architecture rules and the typed lockdep runner transition. A single BuildBuddy Bazel test invocation passed eight targets: Go and C++ on AMD64 and ARM64, two systrap uname lockdep modes, the default locking test and NoGo. Six executed and two were cached. This is focused mixed-matrix proof."
       },
       "updatedAt": "2026-11-17T20:32:28.027492+00:00"
     },
