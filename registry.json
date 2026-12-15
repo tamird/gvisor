@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T17:39:59.773454+00:00",
+    "updatedAt": "2026-12-15T17:46:14.321088+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153249,14 +153249,14 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Netip amendment ready for review after passt merge",
-      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "status": "Repository-wide netip audit in qualification",
+      "updatedAt": "2026-12-15T17:46:14.321088+00:00",
       "summary": "Approved amendment published at 51791a067b with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Tamir: review the exact post-merge amendment. All 30 remaining changed files are byte-identical to the qualified revision.",
-        "recheckCondition": "Exact amendment decision, public PR head change, or new reviewer feedback.",
+        "nextAction": "Verify the affected build, test and formatting gates for 2969d12e60923a75da4be324edd926f199ecf489, then independently review the changes and refresh the exact review card.",
+        "recheckCondition": "Terminal BuildBuddy receipt for 0d4f1159ab277422e729ceea12875f62871cbca6.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/a72f3751a",
           "https://app.buildbuddy.io/invocation/3410b1c7-688e-4db6-b774-f67ab8ae5373",
@@ -153265,7 +153265,8 @@
           "https://github.com/gvisor/gvisor/pull/18686"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "The passt production fix and netip tests landed in #18686. The revised candidate keeps the landed versions and retains the qualified migration. No build rerun against the unrelated fresh-base changes."
+        "disposition": "Typed route and sandbox fixtures convert at API boundaries. The repository-wide audit replaced dotted IPv4 fixture parsing and handled unchecked interface and plugin conversions.",
+        "auditCandidate": "https://github.com/tamird/gvisor/commit/2969d12e6"
       },
       "evidence": [
         {
@@ -153295,19 +153296,7 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "75a3698dbf948b93d9d732cb7a9710eba4f72d08",
-        "baseHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "url": "https://github.com/tamird/gvisor/commit/75a3698db",
-        "title": "Complete the net.IP migration in #18343",
-        "summary": "Review the remaining migration on master after #18686.",
-        "body": "The passt repair from #18686 and its test changes are now on master. This revision drops the duplicate changes. Every remaining changed file matches the BuildBuddy-qualified a72f3751a revision. Seven affected targets built and netstack and egressfilter passed on the declared overlay. No fresh run against the unrelated base changes.\n\nhttps://app.buildbuddy.io/invocation/b1ff747c-e566-4e66-82bd-bc896e5542cd",
-        "reviewCommand": "git range-diff 51791a067^! 75a3698db^!",
-        "requestedAt": "2026-12-15T17:35:40.596Z"
-      }
+      ]
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
