@@ -989,6 +989,15 @@ test('branch issue decisions survive source promotion until settled', () => {
     apply();
     assert.equal(vm.runInContext('model.nodes.length', context), 1);
     assert.equal(vm.runInContext('model.nodes[0].type', context), 'pr');
+
+    branch.ref = 'original-supplier-ref';
+    branch.settledReviews.push({ kind: 'proposal', outcome: 'posted', head,
+      postedURL: context.snapshotInput.prs[0].url });
+    apply();
+    assert.equal(vm.runInContext('model.nodes.length', context), 1);
+    branch.head = 'b'.repeat(40);
+    apply();
+    assert.equal(vm.runInContext('model.nodes.length', context), 2);
   }
 });
 
