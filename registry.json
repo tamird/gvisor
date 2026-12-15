@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T17:13:00.850131+00:00",
+    "updatedAt": "2026-12-15T17:15:59.632545+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -137171,15 +137171,15 @@
       "url": "https://github.com/bazel-contrib/rules_lint/pull/1112",
       "group": "bazel",
       "status": "merged",
-      "updatedAt": "2026-11-23T18:40:13.679878+00:00",
+      "updatedAt": "2026-12-15T17:15:59.632545+00:00",
       "summary": "Native GitHub confirms the approved a3 source merged at20:56:52 as effffed80fcedc10aeb2f449975e334ecb4a0bcd, following Alex’s exact-head approval. Source, approved reply and maintainer landing waits are fulfilled. CI55/base46 failure evidence remains historical; no new source fix or check bypass is claimed. A released version and actual pinned adoption remain separate from this merge.",
       "followup": {
         "owner": "root",
         "sourceHead": "a3fbb54b2930347d57dc1c607f5e7546f738e7a2",
         "observedAt": "2026-11-23T21:36:15.021685+00:00",
         "disposition": "Native GitHub confirms the approved a3 source merged at20:56:52 as effffed80fcedc10aeb2f449975e334ecb4a0bcd, following Alex’s exact-head approval. Source, approved reply and maintainer landing waits are fulfilled. CI55/base46 failure evidence remains historical; no new source fix or check bypass is claimed. A released version and actual pinned adoption remain separate from this merge.",
-        "nextAction": "Follow an actual released version and its source-bound adoption when the existing formatter priority/hold permits it. Do not re-request review, retry old CI, send release outreach or resume low-priority formatting work from the merge alone.",
-        "recheckCondition": "Actual release/adoption event or an explicit change to the existing formatter priority/hold.",
+        "nextAction": "The fix ships in v3.0.0-alpha.2 and BCR #12332 registered it under rules_lint. If formatter work resumes, assess the renamed module and private APIs against that release, or use a containing stable release. The existing formatter hold remains in effect.",
+        "recheckCondition": "Formatter work resumes or a containing stable release is published.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_lint/pull/1112",
           "https://github.com/tamird/rules_lint/commit/4a881d4ef85dc0cbbaaa24a433aac9f373df8649",
@@ -154294,14 +154294,14 @@
       "group": "bazel",
       "status": "Delivered and merged",
       "summary": "The typed lockdep flag landed in b0425522a through #18664.",
-      "updatedAt": "2026-12-15T10:21:46.159Z",
+      "updatedAt": "2026-12-15T17:15:59.632545+00:00",
       "head": "451aa4c6fd71676f78e09024931eb19331b11430",
       "followup": {
         "owner": "root",
         "sourceHead": "451aa4c6fd71676f78e09024931eb19331b11430",
         "observedAt": "2026-12-14T23:54:15.280408+00:00",
         "disposition": "The typed lockdep flag landed in b0425522a through #18664.",
-        "nextAction": "Complete. The explicit locking test matrix is tracked on its own branch.",
+        "nextAction": "Complete. The fork branch was removed after matching the merged patch; #18680 owns the explicit matrix.",
         "recheckCondition": "Reopen only for a demonstrated regression.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/dca579c3-0ae9-4846-a9b0-14c118a04fd4",
@@ -154319,7 +154319,12 @@
           "https://app.buildbuddy.io/invocation/986ac63e-1e21-4c25-b773-8cff825d2ac7",
           "https://github.com/gvisor/gvisor/pull/18664",
           "https://github.com/gvisor/gvisor/commit/b0425522a"
-        ]
+        ],
+        "branchRefObservation": {
+          "state": "absent",
+          "repo": "tamird/gvisor",
+          "ref": "review/lockdep-bazel-flag"
+        }
       },
       "evidence": [
         {
@@ -154347,15 +154352,15 @@
       "url": "https://github.com/tamird/gvisor/commit/3c013fc93",
       "group": "bazel",
       "status": "Superseded by combined lockdep smoke suite",
-      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "updatedAt": "2026-12-15T17:15:59.632545+00:00",
       "summary": "One explicit Bazel suite fixes lockdep on and off for the existing locking fixtures. The ordinary locking target still follows caller settings.",
       "followup": {
         "owner": "root",
         "sourceHead": "3c013fc932063ac7e2a7e164a7a3301df4fec61e",
         "observedAt": "2026-12-15T10:21:46.159Z",
         "disposition": "Qualified on BuildBuddy with shared caching. The two explicit modes and the original wildcard path passed.",
-        "nextAction": "Open the one-commit PR with DCO after source approval.",
-        "recheckCondition": "Contributor decision on 3c013fc932 or a conflicting upstream change.",
+        "nextAction": "Follow the combined matrix on #18680.",
+        "recheckCondition": "A change to the successor PR.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/bff5a23a-63d9-400e-adc3-98672adff8da",
           "https://app.buildbuddy.io/invocation/295c4c9b-08c2-4163-98d3-05970291bb4e",
@@ -154531,6 +154536,23 @@
           "note": "The user directed the remaining migration to stack on #18686."
         }
       ]
+    },
+    {
+      "id": "branch:gazelle-055-cgroups",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "proposal/gazelle-0.55.0",
+      "head": "460b76dc673009bba24743a72038d4754be3550d",
+      "url": "https://github.com/tamird/gvisor/commit/460b76dc6",
+      "title": "Use Gazelle 0.55.0 for cgroups metrics",
+      "group": "bazel",
+      "status": "BuildBuddy qualification in progress",
+      "followup": {
+        "owner": "root",
+        "nextAction": "Check the generated schema targets, shim build, Gazelle output and license verification from the existing completion receipt.",
+        "recheckCondition": "Terminal BuildBuddy receipt at 460b76dc6."
+      },
+      "updatedAt": "2026-12-15T17:15:59.632545+00:00"
     }
   ],
   "edges": [
