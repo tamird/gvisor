@@ -82717,12 +82717,14 @@
       "inactive": true,
       "followup": {
         "sourceHead": "5612368efd74420ec03ae912a243104030330b91",
-        "observedAt": "2026-12-15T02:29:36.209153+00:00",
+        "observedAt": "2026-12-15T02:31:36.039894+00:00",
         "owner": "root",
-        "disposition": "The existing explicit default-route fixture correction passed a fresh ARM64 Firecracker sandbox target. Together with the prior overlay it addresses all six previously failing ARM64 targets across separate runs. AMD64 native netgofer lacks IPv6, and sandbox FD parking returned ENOTCONN where the test expected EPIPE.",
-        "nextAction": "Verify AMD64 IPv6 worker routing and isolate the FD-parking assertion against a supported native runner.",
-        "recheckCondition": "Worker capability or FD-parking evidence changes.",
+        "disposition": "Fresh AMD64 remote reruns of netgofer and sandbox both passed on c28676085b. All previously red targets now have passing focused reruns, including ARM64. A full AMD64 lockdep unit run is in flight on the combined source.",
+        "nextAction": "Collect the existing full AMD64 remote lockdep invocation using retained session 37072, then assess the public Buildkite native-worker gaps.",
+        "recheckCondition": "The full remote lockdep run terminates, or public First Pass provides new evidence.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/11bf16e9-3054-4459-afe6-ce81c814ef73",
+          "https://github.com/tamird/gvisor/commit/c28676085b",
           "https://app.buildbuddy.io/invocation/b70172bc-385f-4144-a902-4b0c31a06b0a",
           "https://app.buildbuddy.io/invocation/4783150a-276a-4fd1-8034-1140300fce8c",
           "https://app.buildbuddy.io/invocation/8c3ef02f-846a-40d1-a42d-d876f3c1b553",
