@@ -8933,14 +8933,17 @@
           "owner": "root",
           "sourceHead": "0d72942006bc699cd5b14052ebec817cd65ad332",
           "disposition": "Both exact-checkout BuildBuddy builds passed for 2,372 targets per ISA. AMD64 took 359s with 26,863 remote cache hits and 1,324 remote executions. ARM64 took 1,024s with 13,706 cache hits and 14,812 remote executions; the musl source download timed out before recovery. The combined qualification includes a superset of the old package targets. The independently reviewed Buildkite patch preserves both original filters and passed shell argument preflight. A separate pinned script preflight passed with 364 remote cache hits and no local artifact transfer.",
-          "nextAction": "Confirm native Buildkite worker toolchain admission and the hermetic LLVM prerequisite. Use the pinned build script route for bulk qualifications when outputs are only needed in BuildBuddy.",
+          "nextAction": "The native AMD64 sidecar preflight failed on the stock host headers (__NR_close_range); the same target passed on the hermetic LLVM integration. ARM64 passed on a GitHub Linux worker, since the BuildBuddy workflow pool has no ARM64 coordinator. Wait for LLVM adoption and retain both RBE builds as evidence; do not add another host package workaround.",
           "recheckCondition": "Merged LLVM prerequisite or validated native Buildkite worker setup.",
           "evidence": [
             "https://app.buildbuddy.io/invocation/ebd73ad6-115f-4ffe-949f-dfbd64ec3a50",
             "https://app.buildbuddy.io/invocation/4ab9cf81-606d-4c07-9d6e-c730d5516639",
             "https://github.com/tamird/gvisor/commit/d15047dc1f",
             "https://github.com/tamird/gvisor/commit/5fc6b9eb6f",
-            "https://app.buildbuddy.io/invocation/ae87bc74-c0fb-4b2d-9bb8-bc33c4e91bb0"
+            "https://app.buildbuddy.io/invocation/ae87bc74-c0fb-4b2d-9bb8-bc33c4e91bb0",
+            "https://app.buildbuddy.io/invocation/36adf80d-688c-4b75-8285-3a7e5900fce4",
+            "https://app.buildbuddy.io/invocation/0f846466-b942-490f-bf44-ea99384b7f8f",
+            "https://github.com/tamird/gvisor/actions/runs/49480445215"
           ]
         },
         "checkpointCorpus": {
