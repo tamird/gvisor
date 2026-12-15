@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T17:46:14.321088+00:00",
+    "updatedAt": "2026-12-15T17:54:00.408274+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -511,21 +511,26 @@
       "group": "bazel",
       "status": "Rebased after shared CI fix",
       "summary": "GitHub rebased the unchanged patch to pick up the #18681 inotify C++ lint fix.",
-      "updatedAt": "2026-12-15T17:39:59.773454+00:00",
+      "updatedAt": "2026-12-15T17:54:00.408274+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "1028de42410c4c6f4b42a7ad1db427fd5cb5d7e3",
         "observedAt": "2026-12-15T16:40:18.234715+00:00",
         "disposition": "Patch identity, DCO and reviewer notice verified after the native rebase to a02c29514. #18681 inotify C++ lint fix addresses the previous shared failure.",
-        "nextAction": "Verify the new required check outcomes and address new reviewer feedback.",
-        "recheckCondition": "Required check completion or substantive review feedback.",
+        "nextAction": "Lucas approved the exact rebased head. Follow the active Ryan and Kerumeto assignments and pending Buildkite checks.",
+        "recheckCondition": "New maintainer review, terminal Buildkite check or upstream head change.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5886",
           "https://github.com/tamird/gvisor/commit/eda671d92",
           "https://github.com/gvisor/gvisor/pull/18678",
           "https://github.com/tamird/gvisor/actions/runs/49474860818"
         ],
-        "rebaseNotice": "https://github.com/gvisor/gvisor/pull/18678#issuecomment-7744118069"
+        "rebaseNotice": "https://github.com/gvisor/gvisor/pull/18678#issuecomment-7744118069",
+        "nativeReviewRequests": [
+          "relkochta",
+          "kerumeto"
+        ],
+        "currentApprovalUrl": "https://github.com/gvisor/gvisor/pull/18678#pullrequestreview-6356992937"
       }
     },
     {
@@ -153249,24 +153254,25 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Repository-wide netip audit in qualification",
-      "updatedAt": "2026-12-15T17:46:14.321088+00:00",
+      "status": "Repository-wide netip amendment ready for review",
+      "updatedAt": "2026-12-15T17:54:00.408274+00:00",
       "summary": "Approved amendment published at 51791a067b with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Verify the affected build, test and formatting gates for 2969d12e60923a75da4be324edd926f199ecf489, then independently review the changes and refresh the exact review card.",
-        "recheckCondition": "Terminal BuildBuddy receipt for 0d4f1159ab277422e729ceea12875f62871cbca6.",
+        "nextAction": "Tamir to review the exact amendment. After approval, update #18343 and notify reviewers.",
+        "recheckCondition": "Exact contributor decision or public PR head change.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/a72f3751a",
-          "https://app.buildbuddy.io/invocation/3410b1c7-688e-4db6-b774-f67ab8ae5373",
-          "https://app.buildbuddy.io/invocation/b1ff747c-e566-4e66-82bd-bc896e5542cd",
-          "https://app.buildbuddy.io/invocation/b7c90a1e-86cf-4c99-822f-3a331e345611",
+          "https://github.com/tamird/gvisor/commit/d82c02c35",
+          "https://app.buildbuddy.io/invocation/d524d8f9-7b01-4f71-a9fe-08620cb71ca8",
+          "https://app.buildbuddy.io/invocation/c5ac5c28-b6e3-4f6b-a83d-007141e2feb7",
+          "https://app.buildbuddy.io/invocation/cbe0de63-7eba-43f1-892f-06a98ff16abf",
+          "https://app.buildbuddy.io/invocation/555524a4-059a-449c-a4ec-62108aaa9437",
           "https://github.com/gvisor/gvisor/pull/18686"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "Typed route and sandbox fixtures convert at API boundaries. The repository-wide audit replaced dotted IPv4 fixture parsing and handled unchecked interface and plugin conversions.",
-        "auditCandidate": "https://github.com/tamird/gvisor/commit/2969d12e6"
+        "disposition": "The tracked Go sources have no explicit net.IP, legacy IP parsers, dotted IPv4 fixture parses, or discarded AddrFromSlice success results. The exact final changed files match the LLVM-qualified overlay. Focused builds, suites and style checks passed across the three source deltas. Host netfilter integration was not run.",
+        "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
       },
       "evidence": [
         {
@@ -153296,7 +153302,19 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "d82c02c356e2051909e9b30046f6bec90d30c7c3",
+        "baseHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
+        "url": "https://github.com/tamird/gvisor/commit/d82c02c35",
+        "title": "Complete the repository-wide netip migration in #18343",
+        "summary": "Keep fixture and interface addresses typed until I/O and handle invalid address bytes at the boundary.",
+        "body": "The amendment includes the repository-wide audit. Route table fixtures convert slices in the test body. Host interface addresses are converted once, sockaddr tests format only at their API boundaries, and the plugin and egress filter report invalid address bytes. The passt merge skew from 935a0da82 and 9dcd3b057 is described in the commit and the already-landed repair is excluded from the diff. Six suites, focused sandbox tests, affected builds, Goimports and final Buildifier passed. Three independent reviewers found no blockers; the final compile-only delta removes a stale import and its direct test dependencies. Host Docker integration was not run.\n\nhttps://app.buildbuddy.io/invocation/d524d8f9-7b01-4f71-a9fe-08620cb71ca8\nhttps://app.buildbuddy.io/invocation/c5ac5c28-b6e3-4f6b-a83d-007141e2feb7\nhttps://app.buildbuddy.io/invocation/cbe0de63-7eba-43f1-892f-06a98ff16abf",
+        "reviewCommand": "git range-diff 51791a067^! d82c02c35^!",
+        "requestedAt": "2026-12-15T17:54:00.058Z"
+      }
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
