@@ -153085,11 +153085,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "observedAt": "2026-12-15T02:55:16.777937+00:00",
-        "disposition": "All GitHub checks passed. First Pass 5834 remains red: AMD64 syscall shard 0 timed out during GitHub checkout and cgroupv2 unit timed out during gRPC compilation. The other three interrupted shards passed on retry.",
-        "nextAction": "The GitHub re-trigger workflow only creates the separate post-approval Pipeline and cannot retry First Pass. The two First Pass 5834 timeouts need a Buildkite operator or an upstream CI change. Full fork RBE unit and NoGo qualification passed; they do not validate the Buildkite bootstrap.",
-        "recheckCondition": "A same-head First Pass retry, new upstream CI source, or maintainer response.",
+        "observedAt": "2026-12-15T03:39:00.418038+00:00",
+        "disposition": "Ryan requested changes on 6049be7371 after verifying native AMD64 release, race binaries, signal and vDSO behavior, and ARM64 cross-build outputs. The fork C/C++ fix 6b6adf051a passed AMD64 benchmark wildcard builds with static syscallbench, hackbench and fsstress binaries. First Pass 5834 still has two timeouts.",
+        "nextAction": "Finish static Go race-build and NoGo/dependency qualification, address the sidecar transition finding, and prepare one amended revision.",
+        "recheckCondition": "Fork validation completes or new native review arrives.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18648#pullrequestreview-6343758778",
+          "https://github.com/tamird/gvisor/commit/6b6adf051a",
+          "https://app.buildbuddy.io/invocation/85064dfd-82fd-4eeb-b2ed-6a1ba90474a4",
           "https://buildkite.com/gvisor/first-pass/builds/5834",
           "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a85a-47ff-adb6-ca6d273d3898",
           "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7719945708",
