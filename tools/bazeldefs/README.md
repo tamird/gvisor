@@ -53,11 +53,16 @@ worker capacity still limit the number of actions that can run at once.
 
 ## Mixed CI qualification
 
-Run this from the qualification branch to exercise the source-header,
-governance, C++ lint, NoGo, lockdep, and runtime smoke gates together:
+Use a published commit for qualification. Passing its full SHA as
+`--run_from_commit` tells BuildBuddy to check out that source without
+mirroring local changes or untracked files.
+
+Run the following to exercise the source-header, governance, C++ lint, NoGo,
+lockdep, and runtime smoke gates together:
 
 ```sh
-bb remote --os=linux --arch=amd64 test --config=rbe --keep_going \
+bb remote --os=linux --arch=amd64 --run_from_commit="$SOURCE_SHA" \
+  test --config=rbe --keep_going \
   --build_tag_filters= --test_output=errors \
   --aspects=//tools/clang_tidy:clang_tidy.bzl%clang_tidy \
   --output_groups=+clang_tidy \
