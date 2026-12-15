@@ -205,9 +205,11 @@
         "nextAction": "Publish the proposal after contributor approval.",
         "recheckCondition": "Contributor decision or a changed source revision.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/83117cc7-b99c-43c3-8738-d1f42bbcc67f",
           "https://github.com/tamird/gvisor/commit/f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1",
           "https://app.buildbuddy.io/invocation/4a4dcf4c-bfc2-4aa7-9360-5ffa49e9ba19"
-        ]
+        ],
+        "chunking": "A BuildBuddy build of the cached 13,299,872-byte runsc binary logged one SplitBlob request with chunking enabled. The build succeeded. The method count does not establish RPC status or throughput benefit, and this run did not exercise uploads."
       },
       "contributorReview": {
         "kind": "proposal",
@@ -217,7 +219,7 @@
         "url": "https://github.com/tamird/gvisor/commit/2f7eff82e",
         "title": "Add opt-in profiles for remote Bazel builds",
         "summary": "Explain the independent choices for diagnostics and cache chunking.",
-        "body": "Capture is opt-in because it writes per-action and gRPC logs and a larger profile. Chunking changes large-blob transfers and requires server support. Keeping them independent lets one capture a failure with the existing cache behavior or measure transfers without the capture overhead. Source and validation are unchanged.",
+        "body": "Capture is opt-in because it writes per-action and gRPC logs and a larger profile. Chunking changes large-blob transfers and requires server support. Keeping them independent lets one capture a failure with the existing cache behavior or measure transfers without the capture overhead. Source and validation are unchanged. A BuildBuddy build of the cached 13,299,872-byte runsc binary logged one SplitBlob request with chunking enabled. The build succeeded. The method count does not establish RPC status or throughput benefit, and this run did not exercise uploads.",
         "requestedAt": "2026-12-15T11:50:57.303Z"
       },
       "settledReviews": [
@@ -74470,8 +74472,8 @@
       "title": "Build pkg and runsc without the builder image",
       "url": "https://github.com/tamird/gvisor/commit/81c40a1d0",
       "group": "bazel",
-      "status": "Two-architecture qualification in progress; LLVM prerequisite open",
-      "updatedAt": "2026-12-15T11:45:53.311Z",
+      "status": "Qualified on both architectures; LLVM prerequisite open",
+      "updatedAt": "2026-12-15T11:53:43.984Z",
       "summary": "Reuse the existing Buildkite job routes and target filters with the pinned native Bazelisk hook. Compile-only jobs avoid image startup and the unused output-path query.",
       "evidence": [
         {
@@ -74549,18 +74551,37 @@
         }
       ],
       "followup": {
-        "owner": "review_revisions",
+        "owner": "root",
         "sourceHead": "81c40a1d00a13e8893f9991c8ee56883dc0485dd",
-        "observedAt": "2026-12-15T11:45:53.311Z",
-        "disposition": "Independent source review passed. Exact source uses the previously reviewed LLVM/musl overlay for qualification. The AMD64 pipeline schema test passed. Both architecture builds are running under BuildBuddy. The ARM64 build uses an AMD64 coordinator with ARM64-preferred execution because no ARM64 coordinator was available.",
-        "nextAction": "Finish the AMD64 and ARM64 target builds and record exact results.",
-        "recheckCondition": "Both BuildBuddy runs reach terminal results.",
+        "observedAt": "2026-12-15T11:53:43.984Z",
+        "disposition": "Each architecture built 1,497 pkg targets and 338 filtered runsc targets, with the expected ELF ISA. Pipeline schema and independent review passed. The ARM64 run used an AMD64 coordinator with ARM64-preferred remote execution. Qualification used the declared LLVM overlay and the musl mirror backport, which recovered upstream download timeouts. Both jobs forward whitespace-delimited agent flags.",
+        "nextAction": "After contributor approval and #18648 landing, recheck the compiler inputs and open the compile-lane PR.",
+        "recheckCondition": "Contributor decision or #18648 merges.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
           "https://github.com/gvisor/gvisor/pull/18676",
           "https://app.buildbuddy.io/invocation/c3b01322-a99d-4232-9c92-41293f371981",
           "https://app.buildbuddy.io/invocation/e65cae44-02cb-43c2-a720-24da56b0ccc6"
         ]
+      },
+      "refinement": {
+        "before": {
+          "head": "d30816db365b44801393af8fe721795897ab5a65"
+        },
+        "after": {
+          "head": "81c40a1d00a13e8893f9991c8ee56883dc0485dd"
+        }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "81c40a1d00a13e8893f9991c8ee56883dc0485dd",
+        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+        "url": "https://github.com/tamird/gvisor/commit/81c40a1d0",
+        "title": "Build pkg and runsc without the builder image",
+        "summary": "Reuse the existing Buildkite job routes and target filters with the pinned native Bazelisk hook. Compile-only jobs avoid image startup and the unused output-path query.",
+        "body": "Each architecture built 1,497 pkg targets and 338 filtered runsc targets, with the expected ELF ISA. Pipeline schema and independent review passed. The ARM64 run used an AMD64 coordinator with ARM64-preferred remote execution. Qualification used the declared LLVM overlay and the musl mirror backport, which recovered upstream download timeouts. Both jobs forward whitespace-delimited agent flags.",
+        "requestedAt": "2026-12-15T11:53:43.984Z"
       }
     },
     {
