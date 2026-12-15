@@ -87034,8 +87034,8 @@
       "title": "Run Buildkite container tests directly with Bazel",
       "url": "https://github.com/tamird/gvisor/commit/939652e5ad9d71caae8f74573e448eee83de09d6",
       "group": "bazel",
-      "status": "KVM suite executed; container failures remain",
-      "updatedAt": "2026-12-15T03:20:37.869018+00:00",
+      "status": "Matched baseline reproduced container failures",
+      "updatedAt": "2026-12-15T03:27:22.696382+00:00",
       "summary": "The updated patch replaces the container lanes’ native Make route with direct Bazel. It retains the source-only conditions, cgroup cache key and KVM routing, and removes Docker runtime registration because the tests use the declared release runfiles.",
       "evidence": [
         {
@@ -87079,11 +87079,12 @@
       "followup": {
         "owner": "root",
         "sourceHead": "939652e5ad9d71caae8f74573e448eee83de09d6",
-        "observedAt": "2026-12-15T03:24:03.941153+00:00",
-        "disposition": "The cgroup-v2 KVM run completed: six targets passed and container_test failed on all eight shards. The XML includes 166 passing KVM records and two failing KVM records, with no KVM skips. The latter are a gofer executable permission error in TestUIDMap and an empty mounts document in chained checkpoint restore. Several other cases report sandbox exit while creating loopback.",
-        "nextAction": "Inspect the existing matched baseline for UIDMap, chained checkpoint restore and shared mounts on source before the direct container CI patch.",
-        "recheckCondition": "Baseline run 49454479546 terminates.",
+        "observedAt": "2026-12-15T03:27:22.696382+00:00",
+        "disposition": "The direct cgroup-v2 run passed six targets. Its container_test failures in UIDMap, chained checkpoint restore and shared mounts reproduced with the same diagnostics on the matched pre-change source (46 passing and 11 failing XML records in the focused baseline). The baseline isolates those failures from the CI entry-point change. Full container coverage and cgroup-v1 validation remain open.",
+        "nextAction": "Reuse these results and validate the direct lanes on a worker with known-good container baseline and both cgroup modes. Keep the current Buildkite lanes until qualified.",
+        "recheckCondition": "A compatible native Buildkite or private worker is available and the declared compiler prerequisite #18648 lands.",
         "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/49454479546/artifacts/16838718031",
           "https://github.com/tamird/gvisor/actions/runs/49454479546",
           "https://github.com/tamird/gvisor/actions/runs/49453015100/artifacts/16838179654",
           "https://app.buildbuddy.io/invocation/6d1019c1-2764-48ed-a335-60a96e942802",
