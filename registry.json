@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:15:46.765762+00:00",
+    "updatedAt": "2026-12-15T23:20:59.750390+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154619,7 +154619,7 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "Amendment published",
+      "status": "BigQuery rationale in description; reviewer response pending",
       "head": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
@@ -154627,19 +154627,24 @@
       "followup": {
         "owner": "root",
         "sourceHead": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
-        "nextAction": "Follow required checks and maintainer review.",
-        "recheckCondition": "New native feedback or required-check outcome.",
+        "nextAction": "Wait for Milan’s response to the rationale. Keep #16834 stacked behind this change.",
+        "recheckCondition": "New review response, CI failure, or merge.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
         ],
-        "disposition": "Published the approved BigQuery pin with the requested TODO and DCO. Existing build and license evidence covers the unchanged dependency inputs.",
+        "disposition": "Milan requested the reason for the BigQuery pin. The squash description now matches the reviewed commit and explains the Arrow license audit failure. Tamir replied in the original thread and Milan is already requested.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/f3ccbb2c-01d6-4bf6-9db7-3e09a18fde87",
           "https://app.buildbuddy.io/invocation/b8b59f64-ed7a-4d8d-83e8-ce8a283d8e16"
-        ]
+        ],
+        "latestReviewFeedback": {
+          "head": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
+          "url": "https://github.com/gvisor/gvisor/pull/18689#discussion_r4938102870",
+          "reply": "https://github.com/gvisor/gvisor/pull/18689#discussion_r4938305388"
+        }
       },
-      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
+      "updatedAt": "2026-12-15T23:20:59.750390+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
