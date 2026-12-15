@@ -5946,7 +5946,7 @@
         "sourceHead": "be90b48140bff63fd99eebd1f1cfa14c1fab7024",
         "observedAt": "2026-11-09T19:26:47+00:00",
         "disposition": "Two concurrent Make writers and a concurrent Make/standalone pair each published the expected files without leaving a stale archive.",
-        "nextAction": "Review the complete Flit backend and release staging change. Each concurrent producer published its own wheel and sdist under the destination lock. It can open once #16766 lands.",
+        "nextAction": "Follow the existing Flit source review and Carzh’s re-import of #16766, which is approved and still open. Keep the existing producer until that staging prerequisite lands.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/be90b4814",
           "https://github.com/tamird/gvisor/actions/runs/42683100964/artifacts/13703726459",
@@ -5964,7 +5964,7 @@
           "owner": "root"
         },
         "technicalOwner": "Contributor",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "Contributor decision on be90b4814 or upstream staging prerequisite #16766 lands."
       },
       "contributorReview": {
         "kind": "proposal",
@@ -67306,8 +67306,8 @@
         "owner": "root",
         "sourceHead": "dcba6299493f61c86d04b413abdda955d425e44f",
         "observedAt": "2026-12-14T23:54:15.280408+00:00",
-        "disposition": "Approved renderer published after #18044 merged. Both site and serving archives built on BuildBuddy with the #18648 LLVM patch applied.",
-        "nextAction": "Root follows #18665 review and current-head checks.",
+        "disposition": "Native #18665 head 4b7be8ecf7 has no failing checks. GitHub lists Jing and Ryan as requested reviewers.",
+        "nextAction": "Follow the native review of #18665 and current-head checks.",
         "evidence": [
           {
             "label": "Buildkite release with local registry authentication and a simulated Cloud Run deployment",
@@ -67476,6 +67476,10 @@
               "head": "a5265547f8c17b32b19021c4d8f9100c1012c2aa"
             }
           }
+        ],
+        "nativeReviewRequests": [
+          "milantracy",
+          "relkochta"
         ]
       },
       "evidence": [
