@@ -18,7 +18,7 @@ package(
         exec_properties = {
             "test.dockerUser": "nobody",
             "test.workload-isolation-type": "firecracker",
-        },
+        } | ({"test.EstimatedMemory": "4GB"} if release == "release-race" else {}),
         tags = ["no-sandbox"],
         deps = ["//pkg/test/testutil"],
     )
