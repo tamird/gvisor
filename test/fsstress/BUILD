@@ -1,4 +1,4 @@
-load("//tools:defs.bzl", "go_library", "go_test", "requires_cap_sys_admin")
+load("//tools:defs.bzl", "go_test", "requires_cap_sys_admin")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -8,6 +8,7 @@ package(
 go_test(
     name = "fsstress_test",
     size = "large",
+    args = ["-image=$(rootpath //images/basic:fsstress_test_archive)"],
     srcs = [
         "fsstress_test.go",
     ],
@@ -15,7 +16,6 @@ go_test(
         "//:release",
         "//images/basic:fsstress_test_archive",
     ],
-    embed = [":fsstress"],
     exec_properties = requires_cap_sys_admin(),
     tags = ["no-sandbox"],
     deps = [
@@ -24,9 +24,4 @@ go_test(
         "@com_github_containerd_containerd_v2//pkg/archive:go_default_library",
         "@com_github_containerd_containerd_v2//pkg/archive/compression:go_default_library",
     ],
-)
-
-go_library(
-    name = "fsstress",
-    srcs = ["fsstress.go"],
 )

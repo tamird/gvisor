@@ -18,6 +18,7 @@ import (
 	"archive/tar"
 	"context"
 	"encoding/json"
+	"flag"
 	"io"
 	"math/rand"
 	"os"
@@ -29,6 +30,8 @@ import (
 	"gvisor.dev/gvisor/pkg/test/testutil"
 	"gvisor.dev/gvisor/sandboxexec/sandbox"
 )
+
+var imagePath = flag.String("image", "", "fsstress image archive runfile")
 
 // unpackRootfs applies the layers in manifest order. Their order in the
 // Docker save archive is independent of their order in the image.
@@ -92,14 +95,17 @@ func unpackRootfs(t *testing.T, path string) string {
 }
 
 func TestFsstress(t *testing.T) {
-	if _, staged := os.LookupEnv(sandbox.RunscPathEnvVar); !staged {
+	if *imagePath == "" {
+		t.Fatal("the -image flag must name the fsstress image archive")
+	}
+	if os.Getenv(sandbox.RunscPathEnvVar) == "" {
 		runsc, err := testutil.FindRunsc()
 		if err != nil {
 			t.Fatal(err)
 		}
 		t.Setenv(sandbox.RunscPathEnvVar, runsc)
 	}
-	image, err := testutil.FindFile("images/basic/fsstress_load_docker.tar")
+	image, err := testutil.FindFile(*imagePath)
 	if err != nil {
 		t.Fatal(err)
 	}
