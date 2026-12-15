@@ -72,7 +72,7 @@ def apply_batch(source: str, batch: dict, now: str) -> tuple[str, list[str]]:
             "id": key, "type": "branch", "repo": repo, "ref": ref, "head": head,
             "url": url, **fields, "updatedAt": now,
         }
-    deliveries: dict[str, set[str]] = {}
+    deliveries: dict[str, dict[str, str]] = {}
     for pull in pulls:
         match pull:
             case {"from": str(branch), "repo": str(repo), "number": int(number), **fields}:
@@ -97,7 +97,7 @@ def apply_batch(source: str, batch: dict, now: str) -> tuple[str, list[str]]:
             "url": f"https://github.com/{repo}/pull/{number}",
             "group": origin["group"], "status": "open", **fields, "updatedAt": now,
         }
-        deliveries.setdefault(branch, set()).add(added[identity]["url"])
+        deliveries.setdefault(branch, {})[added[identity]["url"]] = fields["head"]
 
     for key, update in updates.items():
         if key not in records:
@@ -130,7 +130,10 @@ def apply_batch(source: str, batch: dict, now: str) -> tuple[str, list[str]]:
             decision = node.get("contributorReview")
             match update["settleReview"], decision:
                 case {"head": str(review_head), **receipt_fields}, {"head": decision_head, "status": "pending"}:
-                    destinations = {node["url"]} if node["type"] == "pr" else deliveries.get(key, set())
+                    if node["type"] == "pr":
+                        destinations = {node["url"]: result.get("head")}
+                    else:
+                        destinations = deliveries.get(key, {})
                     posted_url = receipt_fields.get("postedURL")
                     if posted_url is None and len(destinations) == 1:
                         posted_url, = destinations
@@ -146,6 +149,14 @@ def apply_batch(source: str, batch: dict, now: str) -> tuple[str, list[str]]:
                     }
                     result.pop("contributorReview")
                     result["settledReviews"] = result.get("settledReviews", []) + [receipt]
+                    if (
+                        node["type"] == "branch"
+                        and decision.get("kind", "proposal") == "proposal"
+                        and "inactive" not in fields
+                        and result.get("head") in (review_head, destinations[pr_url])
+                        and not any(review.get("status") == "pending" for review in result.get("additionalReviews", []))
+                    ):
+                        result["inactive"] = True
                 case _:
                     raise ValueError(f"Expected an exact pending decision and delivery URL for {key}")
         replacements.append((start, end, _record(result)))
