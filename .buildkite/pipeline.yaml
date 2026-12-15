@@ -122,8 +122,15 @@ steps:
     <<: *source_test_presubmit
     label: ":world_map: Build runsc and pkg (AMD64)"
     commands:
-      - "make build TARGETS=//pkg/..."
-      - "make build OPTIONS='--build_tag_filters=-network_plugins' TARGETS='//runsc/...'"
+      - >-
+        bazel build --color=no --curses=no $${BAZEL_REMOTE_CACHE:-}
+        $${BAZEL_OPTIONS:-} --keep_going --remote_download_outputs=toplevel //pkg/...
+      - >-
+        bazel build --color=no --curses=no $${BAZEL_REMOTE_CACHE:-}
+        $${BAZEL_OPTIONS:-} --keep_going --remote_download_outputs=toplevel
+        --build_tag_filters=-network_plugins //runsc/...
+    env:
+      DOCKER_BUILD: "false"
     agents:
       arch: "amd64"
       queue: "default"
@@ -132,8 +139,15 @@ steps:
     <<: *source_test_presubmit
     label: ":world_map: Build runsc and pkg (ARM64)"
     commands:
-      - "make build TARGETS=//pkg/..."
-      - "make build OPTIONS='--build_tag_filters=-network_plugins' TARGETS='//runsc/...'"
+      - >-
+        bazel build --color=no --curses=no $${BAZEL_REMOTE_CACHE:-}
+        $${BAZEL_OPTIONS:-} --keep_going --remote_download_outputs=toplevel //pkg/...
+      - >-
+        bazel build --color=no --curses=no $${BAZEL_REMOTE_CACHE:-}
+        $${BAZEL_OPTIONS:-} --keep_going --remote_download_outputs=toplevel
+        --build_tag_filters=-network_plugins //runsc/...
+    env:
+      DOCKER_BUILD: "false"
     agents:
       arch: "arm64"
       queue: "arm64"
