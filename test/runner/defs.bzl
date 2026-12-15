@@ -1,5 +1,6 @@
 """Defines a rule for syscall test targets."""
 
+load("@with_cfg.bzl//:with_cfg.bzl", "with_cfg")
 load("//tools:defs.bzl", "default_platform", "platform_capabilities", "platforms", "save_restore_platforms")
 
 # Maps platform names to a GVISOR_PLATFORM_SUPPORT environment variable consumed by platform_util.cc
@@ -17,17 +18,25 @@ def _runner_test_impl(ctx):
     setup = ""
     if ctx.attr.requires_atime:
         setup = "%s --require-atime " % ctx.executable._setup_container.short_path
-    runner_content = "\n".join([
+    runner_lines = [
         "#!/bin/bash",
         "set -euf -x -o pipefail",
+    ]
+    runtime_arg = ""
+    if ctx.attr.use_runfiles_runtime:
+        # A runtime override could replace the instrumented executables.
+        runner_lines.append("unset RUNTIME GVISOR_SIDECAR_BINARIES_DIR")
+        runtime_arg = " --runsc="
+    runner_content = "\n".join(runner_lines + [
         "if [[ -n \"${TEST_UNDECLARED_OUTPUTS_DIR}\" ]]; then",
         "  mkdir -p \"${TEST_UNDECLARED_OUTPUTS_DIR}\"",
         "  chmod a+rwx \"${TEST_UNDECLARED_OUTPUTS_DIR}\"",
         "fi",
-        "exec %s%s %s \"$@\" %s\n" % (
+        "exec %s%s %s \"$@\"%s %s\n" % (
             setup,
             ctx.files.runner[0].short_path,
             " ".join(ctx.attr.runner_args),
+            runtime_arg,
             ctx.files.test[0].short_path,
         ),
     ])
@@ -58,6 +67,7 @@ _runner_test = rule(
             mandatory = True,
         ),
         "runner_args": attr.string_list(),
+        "use_runfiles_runtime": attr.bool(),
         "requires_atime": attr.bool(
             doc = "Enable host-backed atime updates; requires CAP_SYS_ADMIN on noatime mounts.",
         ),
@@ -73,6 +83,13 @@ _runner_test = rule(
     test = True,
     implementation = _runner_test_impl,
 )
+
+# with_cfg calls the generated internal rule by name.
+# buildifier: disable=unused-variable
+_lockdep_runner_test, _lockdep_runner_test_internal = with_cfg(_runner_test).set(
+    Label("//tools:enable_lockdep"),
+    True,
+).build()
 
 def _syscall_test(
         test,
@@ -213,16 +230,24 @@ def _syscall_test(
     if platform == "ptrace":
         runner_args.append("--trace")
 
-    # Call the rule above.
-    _runner_test(
-        name = name,
+    attrs = dict(
         test = test,
         # Native always uses a host directory; FUSE variants use guest tmpfs.
         requires_atime = requires_atime and (platform == "native" or not use_tmpfs),
         runner_args = runner_args,
-        tags = tags,
         **kwargs
     )
+    _runner_test(name = name, tags = tags, **attrs)
+
+    # Native tests use the host kernel. Benchmarks measure the uninstrumented
+    # runtime.
+    if platform != "native" and "perf" not in tags:
+        _lockdep_runner_test(
+            name = name + "_lockdep",
+            tags = tags + ["lockdep"],
+            use_runfiles_runtime = True,
+            **attrs
+        )
 
 def all_platforms():
     """All platforms returns a list of all platforms."""
