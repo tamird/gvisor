@@ -10535,7 +10535,7 @@
         "owner": "root",
         "sourceHead": "7cd922ceae95d466200afb7e5d8578de9e2f7081",
         "observedAt": "2026-12-14T14:55:39.985029+00:00",
-        "nextAction": "Follow #18631 and #18261. Recheck the approved staging patch against the canonical TLDK build after both land.",
+        "nextAction": "Follow #18261 through maintainer review. Recheck the approved staging patch against the canonical TLDK build when it lands.",
         "recheckCondition": "Canonical TLDK setting or plugin build owner changes or lands.",
         "qualification": "https://app.buildbuddy.io/invocation/ce11b8d1-badf-45e5-9a8f-c2d4ffa7db6e",
         "raceSidecar": "https://app.buildbuddy.io/invocation/40938004-4bf4-4a08-bc8c-d2814ed6e6c7",
@@ -10545,7 +10545,7 @@
           "https://app.buildbuddy.io/invocation/f733dd81-1037-4676-820e-e9956c407266",
           "https://app.buildbuddy.io/invocation/e895f116-4d8b-412b-bad7-5badc6145b9b"
         ],
-        "disposition": "#18275 has merged. The plugin build dependency #18261 still waits for #18631, which remains open."
+        "disposition": "#18275 and #18631 have merged. #18261 is mergeable and First Pass is green at fbbb84639. Lucas Manning and Zach Koopmans are requested; no review has been submitted."
       },
       "settledReviews": [
         {
@@ -37407,9 +37407,9 @@
       "title": "Declare the file-capability test image",
       "url": "https://github.com/tamird/gvisor/commit/c684613a66293f371d06e1437f3f4a57c96ed112",
       "group": "bazel",
-      "status": "Contributor approved; APT enumeration and shared-base integration pending",
+      "status": "AMD64 integration passed; upstream prerequisites pending",
       "updatedAt": "2026-11-26T06:25:44.630702+00:00",
-      "summary": "Existing accepted source and fork publication are complete at c684613a66. Resource/output acceptance does not need repeating. Upstream opening still requires APT enumeration (#15146 and its source-review gate) and the missing actual shared APT base; #16871 supplies pure-Go helpers, not helper_base. Existing approval, runtime/license evidence and independent holds remain scoped.",
+      "summary": "The approved standalone source was c684613a6. The combined fork integration c6c378bfa uses the declared shared APT base. Both AMD64 archives built on BuildBuddy, and license verification passed for all 465 catalog entries. Independent review and the APT, helper-base and LLVM prerequisites remain open.",
       "links": [
         {
           "label": "Passing image and runtime qualification",
@@ -37677,9 +37677,9 @@
       "title": "Assemble the sudo test image from pinned packages",
       "url": "https://github.com/tamird/gvisor/commit/18bc62e2b65a531265d3505c2e6b45805e09ece4",
       "group": "bazel",
-      "status": "Contributor approved; APT enumeration and shared-base integration pending",
+      "status": "AMD64 integration passed; upstream prerequisites pending",
       "updatedAt": "2026-11-26T06:25:44.630702+00:00",
-      "summary": "Existing accepted source and fork publication are complete at 18bc62e2b6. Resource/output acceptance does not need repeating. Upstream opening still requires APT enumeration (#15146 and its source-review gate) and the missing actual shared APT base; #16871 supplies pure-Go helpers, not helper_base. Existing approval, runtime/license evidence and independent holds remain scoped.",
+      "summary": "The approved standalone source was 18bc62e2b. The combined fork integration c6c378bfa uses the declared shared APT base. Both AMD64 archives built on BuildBuddy, and license verification passed for all 465 catalog entries. Independent review and the APT, helper-base and LLVM prerequisites remain open.",
       "links": [
         {
           "label": "Reviewed declared image",
