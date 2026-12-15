@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:22:02.746788+00:00",
+    "updatedAt": "2026-12-15T18:24:24.196065+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153194,22 +153194,19 @@
       "title": "Check Starlark sources with Buildifier in Bazel",
       "url": "https://github.com/google/gvisor/pull/18342",
       "group": "rbe",
-      "status": "Rebased after the master passt repair",
-      "updatedAt": "2026-12-15T17:38:06.282141+00:00",
+      "status": "Supplier fix released; maintainer review pending",
+      "updatedAt": "2026-12-15T18:24:24.196065+00:00",
       "summary": "The previous Do check failed to compile passt against the new Sentry netip API. The equivalent patch now includes the merged fix, and new checks are pending.",
       "followup": {
         "owner": "root",
         "sourceHead": "f401102794e6d3f857c842442f6d97343908f13c",
         "observedAt": "2026-12-15T16:40:18.234459+00:00",
-        "disposition": "Native rebase with identical patch and DCO. Reviewer notice saved.",
-        "nextAction": "Follow the new public checks and outstanding reviews.",
-        "recheckCondition": "Required checks complete or native review feedback arrives.",
+        "disposition": "Exact head consumes buildifier_prebuilt 10.3.0.1, which contains the upstream runfiles fix. No failing native checks were reported, and Etienne, Fabian and Ryan are already requested.",
+        "nextAction": "Follow current maintainer review and handle actual feedback.",
+        "recheckCondition": "Reviewer feedback, required check or PR state change.",
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/5940",
-          "https://github.com/tamird/gvisor/commit/eda671d92",
-          "https://buildkite.com/gvisor/first-pass/builds/5889",
-          "https://github.com/gvisor/gvisor/commit/e54ea0435",
-          "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7741854361"
+          "https://github.com/keith/buildifier-prebuilt/releases/tag/10.3.0.1",
+          "https://github.com/gvisor/gvisor/pull/18342"
         ],
         "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7744066187"
       },
@@ -153307,20 +153304,22 @@
       "title": "Resolve binary runfiles beside action launchers",
       "url": "https://github.com/keith/buildifier-prebuilt/pull/182",
       "group": "rbe",
-      "status": "open",
-      "updatedAt": "2026-12-09T02:29:20.916429+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-15T18:24:24.196065+00:00",
       "summary": "Six-line launcher fix. Matched real gVisor action fails without the patch and passes with it; the synthetic test was removed. All 40 supplier CI checks passed on 047537106. Native request for Keith's review returned HTTP 404 under this account, so maintainer review remains outstanding.",
       "followup": {
         "owner": "root",
         "sourceHead": "047537106de6ebc8cd69341edff644f8f7800e60",
-        "nextAction": "Follow maintainer review through the PR notification; native reviewer assignment returned HTTP 404. After a supplier release, replace the temporary gVisor patch in #18342.",
-        "recheckCondition": "Maintainer feedback, upstream merge/release, or a check-state change.",
+        "nextAction": "Follow the canonical gVisor consumer #18342.",
+        "recheckCondition": "New independent consumer issue.",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/48209170340",
-          "https://github.com/tamird/gvisor/actions/runs/48209173831",
-          "https://github.com/keith/buildifier-prebuilt/actions/runs/48209890569"
-        ]
-      }
+          "https://github.com/keith/buildifier-prebuilt/pull/182",
+          "https://github.com/keith/buildifier-prebuilt/releases/tag/10.3.0.1",
+          "https://github.com/gvisor/gvisor/pull/18342"
+        ],
+        "disposition": "Native merge 26c393ed7 is included in release 10.3.0.1. The gVisor consumer #18342 already uses that release and carries no runfiles patch."
+      },
+      "inactive": true
     },
     {
       "id": "pr:18270",
