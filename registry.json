@@ -8786,20 +8786,22 @@
         "owner": "root",
         "nextAction": "Resolve the existing Declare native architecture test variants scope and declared dependencies in the owning RBE/source integration; retain its current evidence limits and request contributor review before any new publication.",
         "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "observedAt": "2026-12-15T03:20:37.869018+00:00",
+        "observedAt": "2026-12-15T03:24:03.941153+00:00",
         "lockdepBuildSetting": {
           "sourceHead": "543602031b52bb1a3c4e48a1acec12f9a3dfc3ba",
           "qualificationHead": "006f55cb0e3085d85c713015712050d13c90ce41",
           "owner": "root",
-          "disposition": "Replayed the existing typed lockdep build setting on current master without carrying the temporary fixture or an extra module dependency into the proposed patch. The fork qualification runs both modes in one suite and checks the existing --config=lockdep entry point.",
-          "nextAction": "Collect retained BuildBuddy session 67264, confirm the active test code for both settings, then review the minimal prerequisite.",
-          "recheckCondition": "Either qualification gate terminates.",
+          "disposition": "The existing #18664 implementation is patch-equivalent to the qualified setting. One invocation ran both locking modes and the explicit --config=lockdep entry point ran the lockdep-only tests. The duplicate proposal ref was removed while the qualification source remains reachable.",
+          "nextAction": "Reuse the typed flag in the combined test matrix after #18664 lands.",
+          "recheckCondition": "#18664 merges or receives substantive review.",
           "evidence": [
-            "https://github.com/tamird/gvisor/commit/543602031b",
-            "https://app.buildbuddy.io/invocation/e23084d0-dcf6-448b-b018-41d03bfb28ec"
+            "https://github.com/gvisor/gvisor/pull/18664",
+            "https://app.buildbuddy.io/invocation/4df80f66-298b-4afa-8d21-d80f8efff473"
           ]
         },
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18664",
+          "https://app.buildbuddy.io/invocation/4df80f66-298b-4afa-8d21-d80f8efff473",
           "https://github.com/tamird/gvisor/commit/543602031b",
           "https://app.buildbuddy.io/invocation/e23084d0-dcf6-448b-b018-41d03bfb28ec"
         ]
@@ -87077,11 +87079,12 @@
       "followup": {
         "owner": "root",
         "sourceHead": "939652e5ad9d71caae8f74573e448eee83de09d6",
-        "observedAt": "2026-12-15T03:20:37.869018+00:00",
+        "observedAt": "2026-12-15T03:24:03.941153+00:00",
         "disposition": "The cgroup-v2 KVM run completed: six targets passed and container_test failed on all eight shards. The XML includes 166 passing KVM records and two failing KVM records, with no KVM skips. The latter are a gofer executable permission error in TestUIDMap and an empty mounts document in chained checkpoint restore. Several other cases report sandbox exit while creating loopback.",
-        "nextAction": "Compare the failed cases against the unchanged runtime on an equivalent native worker. Preserve the native cgroup-v1 and production Buildkite gates. Do not repeat the full matrix without a targeted changed input.",
-        "recheckCondition": "An exact baseline or a focused worker correction explains the remaining failures.",
+        "nextAction": "Inspect the existing matched baseline for UIDMap, chained checkpoint restore and shared mounts on source before the direct container CI patch.",
+        "recheckCondition": "Baseline run 49454479546 terminates.",
         "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/49454479546",
           "https://github.com/tamird/gvisor/actions/runs/49453015100/artifacts/16838179654",
           "https://app.buildbuddy.io/invocation/6d1019c1-2764-48ed-a335-60a96e942802",
           "https://github.com/tamird/gvisor/actions/runs/49452787404",
@@ -153427,9 +153430,45 @@
           "url": "https://app.buildbuddy.io/invocation/f3ecb223-2ceb-44a7-b63f-49bef4da10b4"
         }
       ]
+    },
+    {
+      "id": "pr:18664",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18664,
+      "ref": "delivery/lockdep-bazel-flag",
+      "title": "Declare lockdep as a Bazel build flag",
+      "url": "https://github.com/google/gvisor/pull/18664",
+      "group": "bazel",
+      "status": "open",
+      "summary": "Use a boolean build setting to select lockdep per target while preserving --config=lockdep.",
+      "updatedAt": "2026-12-15T03:24:23.038388+00:00",
+      "head": "b0c5711b157387472f3eb9f590a9cf8c1aab2dba",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "b0c5711b157387472f3eb9f590a9cf8c1aab2dba",
+        "observedAt": "2026-12-15T03:24:23.038388+00:00",
+        "disposition": "Ryan approved the exact head. DCO, First Pass and main Pipeline passed. Verified the native request for trantoji. Patch-equivalent fork verification exercised both lockdep modes and the CLI-config entry point.",
+        "nextAction": "Follow trantoji’s second review.",
+        "recheckCondition": "Native review, CI or PR state changes.",
+        "mergeable": "MERGEABLE",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18664",
+          "https://app.buildbuddy.io/invocation/4df80f66-298b-4afa-8d21-d80f8efff473"
+        ]
+      }
     }
   ],
   "edges": [
+    {
+      "type": "depends_on",
+      "from": "pr:18664",
+      "to": "branch:rbe-platform-matrix",
+      "reason": "The lockdep matrix needs a typed build setting for per-target transitions.",
+      "evidence": [
+        "https://app.buildbuddy.io/invocation/4df80f66-298b-4afa-8d21-d80f8efff473"
+      ]
+    },
     {
       "from": "pr:18648",
       "to": "branch:buildkite-native-unit-tests",
