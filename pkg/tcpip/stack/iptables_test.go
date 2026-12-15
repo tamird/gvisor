@@ -42,9 +42,9 @@ var (
 )
 
 func TestFilterAddress(t *testing.T) {
-	v4 := netip.MustParseAddr("192.0.2.1")
-	v4Mask := netip.MustParseAddr("255.255.255.0")
-	v4Network := netip.MustParseAddr("192.0.2.0")
+	v4 := netip.AddrFrom4([4]byte{192, 0, 2, 1})
+	v4Mask := netip.AddrFrom4([4]byte{255, 255, 255, 0})
+	v4Network := netip.AddrFrom4([4]byte{192, 0, 2, 0})
 	v6 := netip.MustParseAddr("2001:db8::1")
 	v6Mask := netip.MustParseAddr("ffff:ffff:ffff:ffff::")
 	v6Network := netip.MustParseAddr("2001:db8::")
@@ -54,7 +54,7 @@ func TestFilterAddress(t *testing.T) {
 		matches                bool
 	}{
 		{"IPv4 match", v4, v4Mask, v4Network, true},
-		{"IPv4 mismatch", v4, v4Mask, netip.MustParseAddr("198.51.100.0"), false},
+		{"IPv4 mismatch", v4, v4Mask, netip.AddrFrom4([4]byte{198, 51, 100, 0}), false},
 		{"IPv6 match", v6, v6Mask, v6Network, true},
 		{"IPv4 wildcard", v4, netip.Addr{}, netip.Addr{}, true},
 		{"IPv6 wildcard", v6, netip.Addr{}, netip.Addr{}, true},
@@ -84,7 +84,7 @@ func TestIsSpecified(t *testing.T) {
 		{netip.Addr{}, false},
 		{netip.IPv4Unspecified(), false},
 		{netip.IPv6Unspecified(), false},
-		{netip.MustParseAddr("192.0.2.1"), true},
+		{netip.AddrFrom4([4]byte{192, 0, 2, 1}), true},
 		{netip.IPv6Loopback(), true},
 	} {
 		if got, want := isSpecified(test.addr), test.want; got != want {

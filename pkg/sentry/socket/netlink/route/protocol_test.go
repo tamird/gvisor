@@ -16,7 +16,7 @@ package route
 
 import (
 	"bytes"
-	"net"
+	"net/netip"
 	"testing"
 
 	"gvisor.dev/gvisor/pkg/abi/linux"
@@ -64,78 +64,11 @@ func TestProtocolBasics(t *testing.T) {
 	}
 }
 
-func TestCommonPrefixLen(t *testing.T) {
-	tests := []struct {
-		name string
-		a    []byte
-		b    []byte
-		want int
-	}{
-		{
-			name: "exact IPv4",
-			a:    net.ParseIP("192.168.1.1").To4(),
-			b:    net.ParseIP("192.168.1.1").To4(),
-			want: 32,
-		},
-		{
-			name: "24-bit match IPv4",
-			a:    net.ParseIP("192.168.1.1").To4(),
-			b:    net.ParseIP("192.168.1.2").To4(),
-			want: 30, // 1 = 00000001, 2 = 00000010 -> first 6 bits match in 4th byte
-		},
-		{
-			name: "16-bit match IPv4",
-			a:    net.ParseIP("192.168.1.1").To4(),
-			b:    net.ParseIP("192.168.2.1").To4(),
-			want: 22, // 1 = 00000001, 2 = 00000010 -> 16 + 6 = 22 bits
-		},
-		{
-			name: "0-bit match IPv4",
-			a:    net.ParseIP("10.0.0.1").To4(),
-			b:    net.ParseIP("192.168.1.1").To4(),
-			want: 0,
-		},
-		{
-			name: "exact IPv6",
-			a:    net.ParseIP("2001:db8::1"),
-			b:    net.ParseIP("2001:db8::1"),
-			want: 128,
-		},
-		{
-			name: "partial IPv6",
-			a:    net.ParseIP("2001:db8::1"),
-			b:    net.ParseIP("2001:db8::2"),
-			want: 126,
-		},
-		{
-			name: "different lengths",
-			a:    net.ParseIP("2001:db8::1"),
-			b:    net.ParseIP("192.168.1.1").To4(),
-			want: 0,
-		},
-		{
-			name: "empty slices",
-			a:    []byte{},
-			b:    []byte{},
-			want: 0,
-		},
-	}
-
-	for _, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			got := commonPrefixLen(tc.a, tc.b)
-			if got != tc.want {
-				t.Errorf("commonPrefixLen(%v, %v) = %d, want %d", tc.a, tc.b, got, tc.want)
-			}
-		})
-	}
-}
-
 func TestFillRoute(t *testing.T) {
-	v4Dst := net.ParseIP("192.168.1.100").To4()
-	v4Net1 := net.ParseIP("192.168.1.0").To4()
-	v4Net2 := net.ParseIP("192.168.0.0").To4()
-	v4Gw := net.ParseIP("10.0.0.1").To4()
+	v4Dst := []byte{192, 168, 1, 100}
+	v4Net1 := []byte{192, 168, 1, 0}
+	v4Net2 := []byte{192, 168, 0, 0}
+	v4Gw := []byte{10, 0, 0, 1}
 
 	routes := []inet.Route{
 		{
@@ -148,7 +81,7 @@ func TestFillRoute(t *testing.T) {
 		{
 			Family:          linux.AF_INET,
 			DstAddr:         v4Net1,
-			DstLen:          24,
+			DstLen:          25,
 			OutputInterface: 2,
 			Scope:           linux.RT_SCOPE_UNIVERSE,
 		},
@@ -161,8 +94,8 @@ func TestFillRoute(t *testing.T) {
 		},
 	}
 
-	// 1. Longest prefix match selects the /24 route over /16 and default.
-	rt, err := fillRoute(routes, linux.AF_INET, v4Dst)
+	// 1. Longest prefix match selects the /25 route over /16 and default.
+	rt, err := fillRoute(routes, v4Dst)
 	if err != nil {
 		t.Fatalf("fillRoute failed: %v", err)
 	}
@@ -180,8 +113,8 @@ func TestFillRoute(t *testing.T) {
 	}
 
 	// 2. Destination matching only default route.
-	v4Other := net.ParseIP("8.8.8.8").To4()
-	rt, err = fillRoute(routes, linux.AF_INET, v4Other)
+	v4Other := []byte{8, 8, 8, 8}
+	rt, err = fillRoute(routes, v4Other)
 	if err != nil {
 		t.Fatalf("fillRoute failed: %v", err)
 	}
@@ -193,19 +126,19 @@ func TestFillRoute(t *testing.T) {
 	routesNoDefault := []inet.Route{
 		{
 			Family:          linux.AF_INET,
-			DstAddr:         net.ParseIP("10.0.0.0").To4(),
+			DstAddr:         []byte{10, 0, 0, 0},
 			DstLen:          8,
 			OutputInterface: 5,
 			Scope:           linux.RT_SCOPE_UNIVERSE,
 		},
 	}
-	_, err = fillRoute(routesNoDefault, linux.AF_INET, v4Other)
+	_, err = fillRoute(routesNoDefault, v4Other)
 	if err != syserr.ErrNetworkUnreachable {
 		t.Errorf("got err = %v, want ErrNetworkUnreachable", err)
 	}
 
 	// 4. Empty routes slice -> ErrNetworkUnreachable.
-	_, err = fillRoute(nil, linux.AF_INET, v4Dst)
+	_, err = fillRoute(nil, v4Dst)
 	if err != syserr.ErrNetworkUnreachable {
 		t.Errorf("got err = %v, want ErrNetworkUnreachable", err)
 	}
@@ -219,14 +152,14 @@ func TestFillRoute(t *testing.T) {
 			Scope:           linux.RT_SCOPE_UNIVERSE,
 		},
 	}
-	_, err = fillRoute(routesNoDst, linux.AF_INET, v4Dst)
+	_, err = fillRoute(routesNoDst, v4Dst)
 	if err != syserr.ErrNetworkUnreachable {
 		t.Errorf("got err = %v, want ErrNetworkUnreachable", err)
 	}
 
 	// 6. IPv6 route matching.
-	v6Dst := net.ParseIP("2001:db8::1")
-	v6Net := net.ParseIP("2001:db8::")
+	v6Dst := netip.MustParseAddr("2001:db8::1").AsSlice()
+	v6Net := netip.MustParseAddr("2001:db8::").AsSlice()
 	v6Routes := []inet.Route{
 		{
 			Family:          linux.AF_INET6,
@@ -236,7 +169,7 @@ func TestFillRoute(t *testing.T) {
 			Scope:           linux.RT_SCOPE_UNIVERSE,
 		},
 	}
-	rt, err = fillRoute(v6Routes, linux.AF_INET6, v6Dst)
+	rt, err = fillRoute(v6Routes, v6Dst)
 	if err != nil {
 		t.Fatalf("fillRoute IPv6 failed: %v", err)
 	}
@@ -249,7 +182,7 @@ func TestFillRoute(t *testing.T) {
 }
 
 func TestParseForDestination(t *testing.T) {
-	dstIP := net.ParseIP("192.168.1.1").To4()
+	dstIP := []byte{192, 168, 1, 1}
 
 	// 1. Valid message with RTA_DST attribute.
 	msg := nlmsg.NewMessage(linux.NetlinkMessageHeader{
@@ -260,7 +193,7 @@ func TestParseForDestination(t *testing.T) {
 	})
 	msg.PutAttr(linux.RTA_DST, primitive.AsByteSlice(dstIP))
 
-	_, gotDst, err := parseForDestination(msg)
+	gotDst, err := parseForDestination(msg)
 	if err != nil {
 		t.Fatalf("parseForDestination failed: %v", err)
 	}
@@ -278,7 +211,7 @@ func TestParseForDestination(t *testing.T) {
 	msgMulti.PutAttr(linux.RTA_OIF, primitive.AllocateInt32(2))
 	msgMulti.PutAttr(linux.RTA_DST, primitive.AsByteSlice(dstIP))
 
-	_, gotDst, err = parseForDestination(msgMulti)
+	gotDst, err = parseForDestination(msgMulti)
 	if err != nil {
 		t.Fatalf("parseForDestination with multiple attrs failed: %v", err)
 	}
@@ -295,20 +228,20 @@ func TestParseForDestination(t *testing.T) {
 	})
 	msgNoDst.PutAttr(linux.RTA_OIF, primitive.AllocateInt32(2))
 
-	_, _, err = parseForDestination(msgNoDst)
+	_, err = parseForDestination(msgNoDst)
 	if err != syserr.ErrInvalidArgument {
 		t.Errorf("got err = %v, want ErrInvalidArgument", err)
 	}
 
 	// 4. Empty message.
 	emptyMsg := nlmsg.NewMessage(linux.NetlinkMessageHeader{})
-	_, _, err = parseForDestination(emptyMsg)
+	_, err = parseForDestination(emptyMsg)
 	if err != syserr.ErrInvalidArgument {
 		t.Errorf("got err = %v, want ErrInvalidArgument", err)
 	}
 
 	// 5. Message with an IPv6 RTA_DST attribute.
-	dstIP6 := net.ParseIP("2001:db8::1").To16()
+	dstIP6 := netip.MustParseAddr("2001:db8::1").AsSlice()
 	msgDst6 := nlmsg.NewMessage(linux.NetlinkMessageHeader{
 		Type: linux.RTM_GETROUTE,
 	})
@@ -317,7 +250,7 @@ func TestParseForDestination(t *testing.T) {
 	})
 	msgDst6.PutAttr(linux.RTA_DST, primitive.AsByteSlice(dstIP6))
 
-	_, gotDst, err = parseForDestination(msgDst6)
+	gotDst, err = parseForDestination(msgDst6)
 	if err != nil {
 		t.Fatalf("parseForDestination with an IPv6 RTA_DST failed: %v", err)
 	}
@@ -335,7 +268,7 @@ func TestParseForDestination(t *testing.T) {
 		})
 		msgBadDst.PutAttr(linux.RTA_DST, primitive.AsByteSlice(make([]byte, size)))
 
-		_, _, err = parseForDestination(msgBadDst)
+		_, err = parseForDestination(msgBadDst)
 		if err != syserr.ErrInvalidArgument {
 			t.Errorf("got err = %v for a %d byte RTA_DST, want ErrInvalidArgument", err, size)
 		}
@@ -343,8 +276,8 @@ func TestParseForDestination(t *testing.T) {
 }
 
 func TestParseForDestinationFamily(t *testing.T) {
-	v4 := net.ParseIP("192.168.1.1").To4()
-	v6 := net.ParseIP("2001:db8::1").To16()
+	v4 := []byte{192, 168, 1, 1}
+	v6 := netip.MustParseAddr("2001:db8::1").AsSlice()
 
 	tests := []struct {
 		name    string
@@ -420,15 +353,12 @@ func TestParseForDestinationFamily(t *testing.T) {
 				msg.PutAttr(linux.RTA_DST, primitive.AsByteSlice(test.dst))
 			}
 
-			gotFamily, gotDst, err := parseForDestination(msg)
+			gotDst, err := parseForDestination(msg)
 			if err != test.wantErr {
 				t.Fatalf("got err = %v, want %v", err, test.wantErr)
 			}
 			if test.wantErr != nil {
 				return
-			}
-			if gotFamily != test.family {
-				t.Errorf("got family = %d, want %d", gotFamily, test.family)
 			}
 			if !bytes.Equal(gotDst, test.wantDst) {
 				t.Errorf("got dst = %v, want %v", gotDst, test.wantDst)
