@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:45:38.542536+00:00",
+    "updatedAt": "2026-12-15T23:46:29.573921+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -6704,26 +6704,20 @@
       "title": "Run clang-tidy through Bazel compile actions",
       "url": "https://github.com/tamird/gvisor/commit/89a85fa8f",
       "group": "release",
-      "status": "Blocked on prerequisites",
-      "summary": "Approved 89a85fa8f0 is replayed at 5ebc12afa on the open hermetic LLVM PR #18648. #18237 fixed the old FUSE ssize_t diagnostic. The exact FUSE target passed ten fresh remote clang-tidy actions. Full clang-tidy passed for both AMD64 and ARM64 targets.",
-      "updatedAt": "2026-12-14T19:49:02.001824+00:00",
+      "status": "Current LLVM port covers all selected sources; runtime qualification running",
+      "summary": "Existing approved clang-tidy approach is ported to the current declared LLVM stack. The new port has its own qualification.",
+      "updatedAt": "2026-12-15T23:46:29.573921+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "5ebc12afa552d8a43d3c1895ecc8c6a1da0a92b7",
+        "sourceHead": "bded164fff6abc4014ad155799a534846d9f0eaa",
         "observedAt": "2026-12-14T19:49:02.001824+00:00",
-        "disposition": "Approved 89a85fa8f0 is replayed at 5ebc12afa on the open hermetic LLVM PR #18648. #18237 fixed the old FUSE ssize_t diagnostic. The exact FUSE target passed ten fresh remote clang-tidy actions. Full clang-tidy passed for both AMD64 and ARM64 targets.",
-        "nextAction": "When #18648 lands, verify the landed compiler tree matches the qualified tree and publish the approved lint change.",
+        "disposition": "The current port replaced the database and Python runner with Bazel compile-input actions. AMD64 graph comparison matched 385 compile actions across 383 repository sources, including the generated signal-handler inputs. A focused smoke produced four diagnostic artifacts remotely.",
+        "nextAction": "Verify the full AMD64 and ARM64 lint invocations, then compare the port to the approved patch before publication after #18648.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17446",
-          "https://github.com/tamird/gvisor/commit/89a85fa8f",
-          "https://github.com/tamird/gvisor/actions/runs/42920937695/artifacts/13812971162",
-          "https://github.com/tamird/gvisor/actions/runs/42923279810/artifacts/13812582816",
-          "https://github.com/tamird/gvisor/actions/runs/42915366560/artifacts/13810936299",
-          "https://github.com/tamird/gvisor/actions/runs/41593214329/artifacts/13211346681",
-          "https://app.buildbuddy.io/invocation/65a0825c-34d6-4e58-8bd8-a3eaee9d289e",
-          "https://github.com/tamird/gvisor/actions/runs/47466912384",
-          "https://github.com/tamird/gvisor/actions/runs/47469855489",
-          "https://github.com/tamird/gvisor/actions/runs/47470569977"
+          "https://github.com/tamird/gvisor/commit/bded164ff",
+          "https://app.buildbuddy.io/invocation/a811b814-1d21-4cfb-85e4-15334baf282a",
+          "https://app.buildbuddy.io/invocation/aa52841e-8b5d-4766-b5dd-15f0c97bd299",
+          "https://github.com/gvisor/gvisor/pull/18648"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -6737,7 +6731,7 @@
           "owner": "root"
         },
         "technicalOwner": "Contributor",
-        "recheckCondition": "#18648 lands or changes source.",
+        "recheckCondition": "Terminal lint result or LLVM prerequisite lands.",
         "historicalDependencyDispositions": [
           {
             "nextAction": "The independent C/header prerequisite #17446 is landed and source-verified. Review submission only after the remaining LLVM compiler migration and existing source/publication conditions are satisfied; historical full-selection qualification stays source-bound.",
