@@ -8905,10 +8905,10 @@
           ]
         },
         "ownedRootDocker": {
-          "sourceHead": "895fcaa1788e8338dda4ff3aae7fc1ad8f376d25",
-          "disposition": "The full cgroupfs v2 suite ran on a pinned Docker 24.0.9 worker with a private bridge. The directfs posture case now passes; Docker 20 lacked the OCI annotation API. TestCgroupV2 still fails on memory.swap.max and io.bfq.weight, and TestCgroupParent fails on the missing requested parent. The cgroup-v1 and systemd-specific cases skip. First Pass 5823's native systemd root job passed both failures and TestSystemdCgroupJoinTwice. A native AMD64 preflight verified Docker 28 with systemd/cgroup v2, swap accounting and the memory and I/O controllers.",
-          "nextAction": "The first systemd attempt failed during compilation with source permission and missing-input errors under root-run Bazel. The replacement keeps Bazel unprivileged and elevates only the root test. Collect the replacement result and keep the two cgroupfs failures open.",
-          "recheckCondition": "Terminal result of fork qualification 49471799054.",
+          "sourceHead": "ca8b534d3e6d72178793ccc2272e4876f0219c10",
+          "disposition": "Native AMD64 Docker 28.0.4 with systemd/cgroup v2 built and ran the entire root test binary without the builder image. TestCgroupV2, TestCgroupParent and TestSystemdCgroupJoinTwice passed. TestSandboxPostureDocker failed while leaving the sandbox cgroup because its cgroup.procs path was missing. The directfs-suppressed posture case passed. The separate pinned Docker 24 cgroupfs run passed both posture cases and failed TestCgroupV2 and TestCgroupParent. Neither worker covers cgroup v1.",
+          "nextAction": "Keep the existing root gate. Compare the native systemd posture failure against the existing required systemd lane and resolve the fixture difference before replacing the gate.",
+          "recheckCondition": "Diagnosis of the missing systemd scope or availability of a cgroup-v1 worker.",
           "evidence": [
             "https://github.com/tamird/gvisor/actions/runs/49470664426",
             "https://github.com/tamird/gvisor/actions/runs/49471799054",
