@@ -45,6 +45,19 @@ Bazel assembles its image directly.
 
 Docker still builds the separate ASCII image converter using `golang:1.25`.
 
+## ACL test image
+
+`//images/basic:libacl` packages `setfacl`, `getfacl`, Dash and GNU coreutils
+from the declared Ubuntu snapshot, including their dependencies and license
+notices. Its account files define the `alice` user and `employees` group used
+by `TestLibaclOnTmpMount` to check named ACL inheritance on tmpfs. No package
+installation scripts run while assembling the image.
+
+`//images/basic:libacl_archives` builds the archive for the Bazel target
+architecture.
+The existing `make load-basic_libacl` interface loads the selected architecture
+under the test-facing `basic/libacl` name.
+
 ## Adding new images
 
 Images can be assembled with `rules_img`; see `basic/BUILD` for examples. Group
