@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T15:52:08.375061+00:00",
+    "updatedAt": "2026-12-15T16:01:37.970328+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153654,7 +153654,7 @@
       "group": "rbe",
       "status": "Ready for source review",
       "summary": "Allow Bundler to use Bazel-declared executables, including Make and compiler wrappers, when it changes directories to build native gems.",
-      "updatedAt": "2026-12-15T15:00:05.647061+00:00",
+      "updatedAt": "2026-12-15T16:01:37.970328+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "cd88457aef25f2104e228d8d564d5c77d1a1b458",
@@ -153666,7 +153666,12 @@
           "https://app.buildbuddy.io/invocation/50b5a606-3015-4074-bcca-ebcff7d7ac6a",
           "https://app.buildbuddy.io/invocation/4adcaf40-c7b8-4561-94b0-aa9420d5f1b5",
           "https://github.com/tamird/rules_ruby/actions/runs/49570449584"
-        ]
+        ],
+        "upstreamIntegration": {
+          "head": "c8fad2782c7216e0b2ef992f8a38a2d33cae8a39",
+          "result": "The proposed sandbox-path reproducibility fix merges cleanly with declared native tools. It still uses a separate compiler probe and does not declare or stage the native build tools. Check the combined native bundle after the fix lands.",
+          "evidence": "https://github.com/bazel-contrib/rules_ruby/pull/463"
+        }
       },
       "contributorReview": {
         "kind": "proposal",
@@ -153727,7 +153732,7 @@
       "status": "Ready for source review",
       "summary": "Declare the shared libcurl that HTMLProofer loads through Ethon. Bazel builds it for the renderer’s execution platform.",
       "head": "1468d6f0447c0738fae9d56b1307124476e63371",
-      "updatedAt": "2026-12-15T15:52:08.375061+00:00",
+      "updatedAt": "2026-12-15T16:01:37.970328+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "1468d6f0447c0738fae9d56b1307124476e63371",
@@ -153774,6 +153779,14 @@
           "evidence": [
             "https://github.com/tamird/gvisor/commit/4759437ab",
             "https://app.buildbuddy.io/invocation/1e2d24ba-f093-4680-a0dd-854b23a0d656"
+          ]
+        },
+        "nativeImageSmoke": {
+          "head": "4759437ab67da529d507cb61bde470a297ded0f8",
+          "disposition": "The real Make caller built and located the load archive on the managed BuildBuddy runner. Docker load could not reach the host daemon. The existing GitHub Actions qualification workflow now owns the Docker-capable host smoke.",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/ad66ef4c-e9b6-4e57-bd6c-f266586ac0d4",
+            "https://github.com/tamird/gvisor/actions/runs/49583341353"
           ]
         }
       },
