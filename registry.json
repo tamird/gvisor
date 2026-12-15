@@ -7080,61 +7080,42 @@
       "id": "branch:rbe-execution-config",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "rbe-execution-config",
+      "ref": "review/rbe-execution-current",
       "title": "Configure remote builds and syscall tests",
-      "url": "https://github.com/tamird/gvisor/tree/rbe-execution-config",
+      "url": "https://github.com/tamird/gvisor/commit/b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
       "group": "rbe",
-      "status": "contributor approved; compiler prerequisite pending",
-      "summary": "Revised source is public at 0be5c425a5705e43b043c3d9aefef7839ececa3c; the preceding eb7873c60d09626f85306e055e4c50f5e8d50702 result remains retained. This six-path extraction introduces the shared opt-in BuildBuddy configuration, two pinned Linux OCI execution platforms, and one syscall test-property helper consumed by the existing runner. Native, ptrace and systrap tests request root Firecracker workers with IPv6; explicit caller properties are preserved and ordinary local behavior is unchanged. The configuration includes 400 actions, disabled remote-action-building throttling and cache compression. It subsumes the earlier rbe-public-qualification extraction task and pending rbe-concurrency-400 proposal at 77a7b4c69335f3407a7f54b544372e08ea3fa6e1; those refs and historical results remain preserved. The earlier 35496ce44 proposal had only a 32-action default.\n\nThe declared compiler is an actual prerequisite for these minimal workers. All 13 compiler-stack commits are exact patch-preserving replays onto upstream fc3ec9c05164524d342fbd0e5a0881c5e86d09ad, ending at b52c6dde683274f277cbc6c0b7e63f0b7521078c before this extraction. Source and record peers pass. Focused parent e1d94bff-f9c2-4af4-8dfc-03ce107450d9 is independently closed PASS: outcome 788f2f4f01a9 and the root review bind 100 CAS artifacts, 27 source blobs plus commit, and three actual worker/log joins. Native and systrap Uname each pass all four cases with no skips; the ordinary Go owner passes with quiet XML that supplies no named-case counts. Configuration-only checks establish their bounded compilation/property contract. The contributor requested symmetric platform constraints, explicit execution wiring and usable authentication instructions. The revised six-path source is independently reviewed and published: both platforms inherit matching Go cgo constraints, AMD64/ARM64 configurations select matching host platforms and preferred execution order, and the README uses authenticated bb remote examples. Revised routing parent dc5066a9-8648-453e-be77-f5a257a9fb34 at exact 0be5 closed OK in 284.639 seconds. Outcome 6189de01fe1a and independent peer 37870c3792bc bind 136 indexed artifacts, 27 source blobs plus commit and four actual uncached single attempts. AMD64 and ARM64 atomicbitops owners pass on their respective pinned OCI workers; native/shared AMD64 Uname each pass four named cases without skips on root Firecracker workers. Five configuration/property/action queries execute zero actions and verify both platform orders, matching host/target configuration, compression and 400-action setting. Actual syscall Action/Command properties include IPv6; Uname is not an IPv6 connectivity check. The quiet Go XML supplies no named-case counts, cached compilation is not fresh execution evidence, and one capped compilation stdout remains an explicit log limitation. The earlier eb787 result remains exact-source evidence; the contributor approved exact revised head 0be5c425a5705e43b043c3d9aefef7839ececa3c on October 2. That approval persists; upstream submission is held only for the declared compiler stack and its unlanded prerequisites, not another contributor review. The new gate establishes one actual ARM64 OCI owner; it does not establish ARM Firecracker, broad CI or performance. Historical observations established 400 in-flight actions and 65–229 sampled running actions, not a measured speedup. Coordinator memory and provider capacity remain independent limits; KVM, slimvm and ARM Firecracker capability are not established. Primary 4c97fcc42cf4840e9a2f0c426a569f684cda1306 integrates the reviewed routing/documentation delta while preserving its qualification variants; the actual gate source remains standalone 0be5.",
+      "status": "Approved implementation; awaiting LLVM prerequisite",
+      "summary": "Opt-in BuildBuddy execution platforms, explicit AMD64 and ARM64 action placement, and Firecracker properties for native, ptrace and systrap syscall tests. The current fork commit preserves the approved execution patch and fixes the documented coordinator flags.",
       "followup": {
         "branchRefObservation": {
           "repo": "tamird/gvisor",
-          "ref": "rbe-execution-config",
-          "head": "0be5c425a5705e43b043c3d9aefef7839ececa3c",
-          "observedAt": "2026-11-17T19:58:24.544895+00:00",
+          "ref": "review/rbe-execution-current",
+          "head": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
+          "observedAt": "2026-12-15T03:04:24.203666+00:00",
           "state": "present",
           "canonicalPRs": [],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
+          "nextAction": "Reverify the rebased source before delivery.",
+          "recheckCondition": "The LLVM prerequisite lands or source changes.",
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Root follows the revised e61 cache-source and issue-text decisions separately, alongside existing compiler/platform, deployment/trust and evidence gates. No hosted-enforcement or performance comparison claim follows from cache qualification.",
-        "recheckCondition": "Qualified provider correction and actual deployed behavior, terminal owner evidence for the analyzer policy, or actual upstream prerequisite landing; no repeat of the completed 70857 Nogo gate.",
-        "observedAt": "2026-11-23T22:28:52.692599+00:00",
+        "nextAction": "After #18648 lands, reconcile exact source against the landed LLVM commit and reuse the unchanged execution evidence. Review the documentation amendment before opening the upstream PR.",
+        "recheckCondition": "LLVM prerequisite lands or execution configuration changes.",
+        "observedAt": "2026-12-15T03:04:24.203666+00:00",
         "curatedAt": "2026-11-26T03:23:27.234261+00:00",
-        "disposition": "The exact70857 standalone Nogo qualification remains complete and cache-assisted, not a cold-cache speedup or native ARM-host proof. Namespace and bounded PTY runtime records retain their actual per-source remote/local/architecture limits. Approved network-default requests in fork support do not prove cloud enforcement: BuildBuddy14275 is merged, but hosted deployment is unverified. Old cache source86cff remains superseded. Revised e61e5c1d8 and its refreshed issue text passed technical review and now have separate actual publication questions. compiler/platform prerequisites and performance holds remain separate. Jobs50/e00 is its own candidate/configuration proof, not adopted into arbitrary old qualifications.",
+        "disposition": "Replayed the approved execution configuration onto the exact public LLVM head. Both documented commands explicitly use a Linux AMD64 coordinator, which fixes Mac CLI runner selection independently of action architecture. Full combined AMD64/ARM64 unit and NoGo runs qualified the same execution patch with their respective worker overlays.",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/45011783743",
-          "https://github.com/tamird/gvisor/actions/runs/45011783743/artifacts/14750124755",
-          "https://github.com/tamird/gvisor/actions/runs/45014763993",
-          "https://github.com/tamird/gvisor/actions/runs/45014763993/artifacts/14751568288",
-          "https://app.buildbuddy.io/invocation/829e7b0e-19df-4b36-baeb-6b936264dc4a",
-          "https://github.com/tamird/gvisor/commit/4686744ce429cb988a30c5023b4cbf2ca5e0adc0",
-          "https://github.com/tamird/gvisor/commit/a24c2b7f3a7def6252a1c06b276991736449059d",
-          "https://github.com/tamird/gvisor/actions/runs/45023075798",
-          "https://github.com/tamird/gvisor/actions/runs/45023080624",
-          "https://github.com/tamird/gvisor/commit/6e2c0cddf64e8c0c0ddf68a6d8936a9401fd0d22",
-          "https://github.com/tamird/gvisor/actions/runs/45022004632",
-          "https://github.com/tamird/gvisor/actions/runs/45027138923",
-          "https://github.com/tamird/gvisor/actions/runs/45027141642",
-          "https://github.com/tamird/gvisor/actions/runs/45027141512",
-          "https://github.com/tamird/gvisor/commit/b6039146c367cb05d1894a7d439f4728c1b12859",
-          "https://github.com/tamird/gvisor/commit/918578a848117f35f8f163f555371e4e2b5b7c74",
-          "https://github.com/tamird/gvisor/actions/runs/45035250411",
-          "https://github.com/tamird/gvisor/actions/runs/45036030135",
-          {
-            "label": "Corrected-source host A/A",
-            "url": "https://github.com/tamird/gvisor/actions/runs/45055533293/artifacts/14767149238"
-          },
-          "https://github.com/tamird/gvisor/actions/runs/44905173511",
-          "https://github.com/tamird/gvisor/actions/runs/44905178697",
-          "https://github.com/tamird/gvisor/actions/runs/45261803627/artifacts/14861107334",
-          "https://app.buildbuddy.io/invocation/501e8924-fa50-41e6-adce-9ca51ea22a74",
-          "https://github.com/buildbuddy-io/buildbuddy/commit/3d0a8571862e680a4f93099a6e5387032cacad80"
-        ]
+          "https://github.com/tamird/gvisor/commit/b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
+          "https://github.com/tamird/gvisor/commit/0be5c425a5705e43b043c3d9aefef7839ececa3c",
+          "https://www.buildbuddy.io/docs/remote-bazel/#configuring-the-remote-runner",
+          "https://app.buildbuddy.io/invocation/554e56c8-6c9f-44b0-8838-24813f3d7c1f",
+          "https://app.buildbuddy.io/invocation/f079d58b-357b-4f14-90b3-76d2bf360196",
+          "https://app.buildbuddy.io/invocation/944e166a-4078-48c7-bfee-65551345b6f2"
+        ],
+        "sourceHead": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c"
       },
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00"
+      "updatedAt": "2026-12-15T03:04:24.203666+00:00",
+      "head": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c"
     },
     {
       "id": "branch:rbe-syscall-memory",
@@ -154302,14 +154283,13 @@
       ]
     },
     {
-      "from": "branch:hermetic-compiler-review",
+      "from": "pr:18648",
       "to": "branch:rbe-execution-config",
       "type": "depends_on",
-      "reason": "Minimal pinned OCI workers require the declared compiler stack. The extraction replays all 13 reviewed compiler-stack commits unchanged onto fc3; no compiler implementation or dependency catalog change is introduced.",
+      "reason": "The pinned OCI execution platforms require the declared LLVM toolchains.",
       "evidence": [
-        "https://github.com/tamird/gvisor/commit/7a0dc16e5c2822e3aa4a93f981b2131a399dc043",
-        "https://github.com/tamird/gvisor/commit/b52c6dde683274f277cbc6c0b7e63f0b7521078c",
-        "https://github.com/tamird/gvisor/commit/eb7873c60d09626f85306e055e4c50f5e8d50702"
+        "https://github.com/gvisor/gvisor/pull/18648",
+        "https://github.com/tamird/gvisor/commit/b9e7708f7087161c720dfbe5a68fd1c9aa18967c"
       ]
     },
     {
