@@ -13,6 +13,13 @@ _templates:
     if: build.env("STAGED_BINARIES") == null
   source_test_presubmit: &source_test_presubmit
     if: build.env("STAGED_BINARIES") == null && build.branch != "master"
+  build_packages: &build_packages
+    env:
+      DOCKER_BUILD: "false"
+    command: >-
+      bazel build --color=no --curses=no $${BAZEL_REMOTE_CACHE:-}
+      $${BAZEL_OPTIONS:-} --remote_download_outputs=minimal --keep_going
+      --build_tag_filters=-network_plugins,-nogo -- //pkg/... //runsc/...
   source_test_continuous: &source_test_continuous
     if: build.env("STAGED_BINARIES") == null && build.branch == "master"
   gpu_test: &gpu_test
@@ -118,22 +125,14 @@ steps:
       queue: "default"
 
   # Build runsc and pkg (presubmits only).
-  - <<: *common
-    <<: *source_test_presubmit
+  - <<: [*common, *source_test_presubmit, *build_packages]
     label: ":world_map: Build runsc and pkg (AMD64)"
-    commands:
-      - "make build TARGETS=//pkg/..."
-      - "make build OPTIONS='--build_tag_filters=-network_plugins' TARGETS='//runsc/...'"
     agents:
       arch: "amd64"
       queue: "default"
 
-  - <<: *common
-    <<: *source_test_presubmit
+  - <<: [*common, *source_test_presubmit, *build_packages]
     label: ":world_map: Build runsc and pkg (ARM64)"
-    commands:
-      - "make build TARGETS=//pkg/..."
-      - "make build OPTIONS='--build_tag_filters=-network_plugins' TARGETS='//runsc/...'"
     agents:
       arch: "arm64"
       queue: "arm64"
