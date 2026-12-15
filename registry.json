@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T21:50:48.204020+00:00",
+    "updatedAt": "2026-12-15T22:02:29.031542+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -563,17 +563,17 @@
       "title": "Exercise both lockdep modes in one Bazel invocation",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Contributor review pending",
+      "status": "Simplification requested on the lockdep graph amendment",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T20:34:59.949528+00:00",
+      "updatedAt": "2026-12-15T22:02:29.031542+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
         "disposition": "Public head fails Buildifier on superseded rule bindings and First Pass C++ lint on IN_MASK_CREATE. The pending revision removes the old bindings and descends from the landed header fix #18681. Ordinary and lockdep syscall and save/restore smokes, staged selection and pinned formatting passed. Full combined CI duration remains unmeasured.",
-        "nextAction": "Review ecc83bc7c for the PR amendment.",
-        "recheckCondition": "Exact amendment approval or native feedback. Check required CI on the amended head.",
+        "nextAction": "Simplify the lockdep graph and the staged-runtime boundary before returning a revised amendment.",
+        "recheckCondition": "Source revision with ordinary, lockdep, and staged target selection verified.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/b84fbc6a-b5b4-4c8c-8b01-fa67acf74fad",
           "https://app.buildbuddy.io/invocation/57073f4f-bac9-4d60-a67c-9bc979bb986b",
@@ -614,18 +614,6 @@
           ],
           "nextAction": "Consume the full AMD64 and ARM64 cgroup-v2 unit runs. Locate an admitted worker for cgroup-v1 before migration."
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "ecc83bc7c2d80d2f2122f5d86661f618bd20f016",
-        "baseHead": "69d151d2f83a6808b210aee4657928544016c73a",
-        "url": "https://github.com/tamird/gvisor/commit/ecc83bc7c",
-        "reviewCommand": "git range-diff 69d151d2f^! ecc83bc7c^!",
-        "requestedAt": "2026-12-15T19:38:14.171Z",
-        "title": "Amend #18680 to run both syscall modes in the normal Bazel graph",
-        "summary": "Document why staged binaries make lockdep targets incompatible.",
-        "body": "Only documentation changed after the ordinary and save/restore smokes and exact staged selection checks. The external runtime replaces the instrumented runfiles binaries. Full combined CI duration remains unmeasured."
       }
     },
     {
@@ -85834,8 +85822,8 @@
       "title": "Use Bazel to clear Gazelle repository environments",
       "url": "https://github.com/google/gvisor/pull/16834",
       "group": "bazel",
-      "status": "Gazelle 0.55 environment patch ready for review; waits for #18689",
-      "updatedAt": "2026-12-15T21:25:40.031812+00:00",
+      "status": "Approved; awaiting Gazelle 0.55.0 in #18689",
+      "updatedAt": "2026-12-15T22:02:29.031542+00:00",
       "summary": "First Pass and main passed. Trantoji approved. Milan now has a native review request alongside Etienne, Ayush and Ryan.",
       "evidence": [
         {
@@ -85884,10 +85872,10 @@
       "followup": {
         "sourceHead": "9a381a96ea1f06b9bcbe3cbdf7726a55a0feaba3",
         "owner": "root",
-        "nextAction": "Tamir reviews b99feef8b. Deliver the reviewed amendment after #18689 lands.",
+        "nextAction": "After #18689 lands, verify the approved environment patch against the landed source and publish the amendment.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-15T01:51:34.600248+00:00",
-        "recheckCondition": "Contributor decision or #18689 landing.",
+        "recheckCondition": "#18689 merges or changes the environment-patch base.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/b99feef8b",
           "https://app.buildbuddy.io/invocation/b3ff74af-f681-4aba-869d-34870bfd1db0",
@@ -85919,7 +85907,8 @@
           }
         ],
         "stage": "Rebase published; review re-requested",
-        "providerHead": "9a381a96ea1f06b9bcbe3cbdf7726a55a0feaba3"
+        "providerHead": "9a381a96ea1f06b9bcbe3cbdf7726a55a0feaba3",
+        "approvedHead": "b99feef8b82c196b1d12a4fed00cf0779033ef1a"
       },
       "dcoAmendment": {
         "oldHead": "3f09760978f08d3dfba28a63885c0533f2b03a02",
@@ -85943,19 +85932,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "recheckCondition": "Exact-head check/review/import change or independently evidenced provider recovery.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "b99feef8b82c196b1d12a4fed00cf0779033ef1a",
-        "baseHead": "9a381a96ea1f06b9bcbe3cbdf7726a55a0feaba3",
-        "url": "https://github.com/tamird/gvisor/commit/b99feef8b",
-        "title": "Amend #16834 after the Gazelle 0.55.0 upgrade",
-        "summary": "Stack the environment cleanup on #18689, regenerate its patch against the release, and cite the upstream removal condition.",
-        "body": "The release removes the host test command. This amendment removes the remaining env invocation. Both patch tools accept the new context, independent review verified unchanged environment behavior, and the two cgroups proto targets resolved and Go libraries built. First Pass is green on the separate upgrade PR.",
-        "requestedAt": "2026-12-15T21:25:39.565Z",
-        "reviewCommand": "git range-diff 9a381a96e^! b99feef8b^!"
-      }
+      "recheckCondition": "Exact-head check/review/import change or independently evidenced provider recovery."
     },
     {
       "id": "pr:16868",
@@ -153890,19 +153867,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18648,
-      "head": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
+      "head": "99cf9b971b93254a656f8f331a5276f7554bde1b",
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Shared musl mapping ready for amendment review",
-      "updatedAt": "2026-12-15T21:22:01.794906+00:00",
+      "status": "LLVM amendment published; awaiting CI and review",
+      "updatedAt": "2026-12-15T22:02:29.031542+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
+        "sourceHead": "99cf9b971b93254a656f8f331a5276f7554bde1b",
         "observedAt": "2026-12-15T14:03:59.552904+00:00",
-        "disposition": "The shared mapping is qualified on both architectures, including a representative consumer of each form. The public rules_go wrapper still avoids the private export.",
-        "nextAction": "Tamir reviews the exact amendment. After approval, publish and update the reviewer thread.",
-        "recheckCondition": "Tamir’s decision on 163ae3920.",
+        "disposition": "Published the approved LLVM revision with the platform selection inlined. Ryan’s native re-request is confirmed.",
+        "nextAction": "Follow First Pass and maintainer review. Resume builderless delivery after landing.",
+        "recheckCondition": "Exact-head CI, reviewer response, or merge.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/163ae3920",
           "https://app.buildbuddy.io/invocation/b11e7c02-046c-4af8-86a4-a00e5e597fbc"
@@ -153994,20 +153971,23 @@
           "outcome": "posted",
           "at": "2026-12-15T19:38:14.715777+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18648#discussion_r4935598761"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "163ae39203701903e8e1ae1d14fbce6813c81d67",
+          "baseHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
+          "url": "https://github.com/tamird/gvisor/commit/163ae3920",
+          "title": "Amend #18648 to share the musl platform selection",
+          "summary": "Select the musl platform from the same mapping for Go binaries, Go tests and static image payloads.",
+          "body": "Removed the architecture comment and explained why syscallbench links statically. Buildifier and representative static Go binaries, Go tests and C image payload builds passed on AMD64 and ARM64. The previous wrapper run verified Moby runfiles on both architectures.",
+          "requestedAt": "2026-12-15T21:19:21.640Z",
+          "reviewCommand": "git range-diff 79006329f^! 163ae3920^!",
+          "outcome": "posted",
+          "at": "2026-12-15T22:02:29.031542+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18648#discussion_r4937504224"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "163ae39203701903e8e1ae1d14fbce6813c81d67",
-        "baseHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
-        "url": "https://github.com/tamird/gvisor/commit/163ae3920",
-        "title": "Amend #18648 to share the musl platform selection",
-        "summary": "Select the musl platform from the same mapping for Go binaries, Go tests and static image payloads.",
-        "body": "Removed the architecture comment and explained why syscallbench links statically. Buildifier and representative static Go binaries, Go tests and C image payload builds passed on AMD64 and ARM64. The previous wrapper run verified Moby runfiles on both architectures.",
-        "requestedAt": "2026-12-15T21:19:21.640Z",
-        "reviewCommand": "git range-diff 79006329f^! 163ae3920^!"
-      }
+      ]
     },
     {
       "id": "pr:18649",
@@ -154771,33 +154751,35 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/nogo-first-cutover",
-      "head": "fab44641c1d5b6d3a6d3ca5ae158b17d365a3b40",
-      "url": "https://github.com/tamird/gvisor/commit/fab44641c",
+      "head": "5ce0a058ef60c9c0f1e0c8e068af88d3d7773996",
+      "url": "https://github.com/tamird/gvisor/commit/5ce0a058e",
       "group": "analysis",
       "title": "Move Go source checks to rules_go NoGo",
-      "status": "First native migration ready for review; waits for #18258",
+      "status": "Revised NoGo migration ready for review; waits for #18258",
       "contributorReview": {
-        "baseHead": "2470140f552fc1b0875cc38d1b43da6047b20626",
-        "title": "Review the first native NoGo migration",
-        "summary": "Move seven source-only checks to rules_go and use inline nilness suppressions for the deliberate fault stores.",
-        "body": "All 36 focused NoGo targets passed on the LLVM overlay. Independent review found no blocking source issue; the README now describes the remaining legacy aspect. The patch can land after #18258 without waiting for assembly suppression support.",
         "kind": "proposal",
         "status": "pending",
-        "head": "fab44641c1d5b6d3a6d3ca5ae158b17d365a3b40",
-        "url": "https://github.com/tamird/gvisor/commit/fab44641c",
-        "requestedAt": "2026-12-15T21:23:11.562626+00:00"
+        "head": "5ce0a058ef60c9c0f1e0c8e068af88d3d7773996",
+        "baseHead": "2470140f552fc1b0875cc38d1b43da6047b20626",
+        "url": "https://github.com/tamird/gvisor/commit/5ce0a058e",
+        "reviewCommand": "git range-diff fab44641c1^! 5ce0a058ef^!",
+        "requestedAt": "2026-12-15T22:00:00Z",
+        "title": "Review the first native NoGo migration",
+        "summary": "Explain why rules_go NoGo no longer needs a separate aspect for compilation caching and how to migrate object-code and dependency analysis.",
+        "body": "The README is the only file changed since the 36-target qualified revision. The commit message cites the original gVisor aspect and the rules_go validation split."
       },
       "followup": {
         "owner": "root",
         "stage": "Publication review",
-        "nextAction": "Review this first migration. If approved, publish after the rules_go bump in #18258 lands.",
-        "recheckCondition": "Tamir’s decision or #18258 landing.",
+        "nextAction": "Review the documentation revision. Publish the approved migration after #18258 lands.",
+        "recheckCondition": "Source approval or #18258 lands.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/4996537f-006a-4ccc-8312-4e40f4acffc1",
           "https://github.com/gvisor/gvisor/pull/18258"
-        ]
+        ],
+        "sourceHead": "5ce0a058ef60c9c0f1e0c8e068af88d3d7773996"
       },
-      "updatedAt": "2026-12-15T21:23:11.562626+00:00"
+      "updatedAt": "2026-12-15T22:02:29.031542+00:00"
     }
   ],
   "edges": [
