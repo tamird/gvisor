@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:29:31.255875+00:00",
+    "updatedAt": "2026-12-15T16:38:22.451767+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154443,6 +154443,53 @@
           "https://github.com/gvisor/gvisor/pull/18665"
         ]
       }
+    },
+    {
+      "id": "branch:passt-netip-build",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "repair/passt-netip-build",
+      "head": "eda671d92848a6ffc06747f89104270401fa3605",
+      "url": "https://github.com/tamird/gvisor/commit/eda671d92",
+      "title": "Update passt network configuration to netip",
+      "group": "bazel",
+      "status": "Ready for source review",
+      "summary": "Restore the runsc build after the passt and netip changes landed together.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "eda671d92848a6ffc06747f89104270401fa3605",
+        "observedAt": "2026-12-15T16:37:15Z",
+        "disposition": "Exact-source NoGo passed. Declared LLVM restored the runsc link and test build. The three focused passt tests ran and passed against identical passt files. The broader sandbox suite failed on network namespace permissions. Independent review found no blockers.",
+        "nextAction": "After source approval, add DCO and open the gVisor PR. Follow native review, then restore the affected First Pass checks when the fix lands.",
+        "recheckCondition": "Contributor decision, competing upstream fix, or change to the affected files on master.",
+        "mergeValidation": {
+          "currentPolicy": "The master ruleset does not require status checks to match the latest base. #18311's Do checks ran before passt landed and its later Buildkite pipeline checked the old PR head. Master Do caught the combined failure.",
+          "owner": "gVisor CI maintainers",
+          "nextAction": "Consider requiring a fresh merged-tree build signal before merging. A branch ruleset change requires upstream maintainer authority.",
+          "evidence": [
+            "https://github.com/gvisor/gvisor/actions/runs/48127792896",
+            "https://buildkite.com/gvisor/pipeline/builds/57290",
+            "https://github.com/gvisor/gvisor/actions/runs/49583734189"
+          ]
+        },
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/98880015-10b6-4c66-9107-b12d5f5a5623",
+          "https://app.buildbuddy.io/invocation/f28507ea-7ca4-4cf6-a6d8-9dee5e0e01a5",
+          "https://app.buildbuddy.io/invocation/40d96f51-b066-4572-b279-71c51e48822c",
+          "https://github.com/gvisor/gvisor/actions/runs/49583734189"
+        ]
+      },
+      "contributorReview": {
+        "title": "Open the passt build repair",
+        "summary": "Use the netip Sentry API while preserving the passt arguments, addresses and routes.",
+        "body": "Exact-source NoGo passed. The LLVM overlay built runsc, and the existing passt argument, MAC and route tests passed with identical passt files. The broader sandbox suite reported network namespace permission errors. Independent review found no blockers. https://app.buildbuddy.io/invocation/40d96f51-b066-4572-b279-71c51e48822c",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "eda671d92848a6ffc06747f89104270401fa3605",
+        "url": "https://github.com/tamird/gvisor/commit/eda671d92",
+        "requestedAt": "2026-12-15T16:38:22.451767+00:00"
+      },
+      "updatedAt": "2026-12-15T16:38:22.451767+00:00"
     }
   ],
   "edges": [
