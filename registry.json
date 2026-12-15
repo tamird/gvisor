@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:45:15.739053+00:00",
+    "updatedAt": "2026-12-15T18:48:59.018094+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -142876,16 +142876,16 @@
       "url": "https://github.com/google/gvisor/pull/18050",
       "ref": "review/actions-bazel-cache-go-worktree",
       "head": "36e78035abacfb34efa99f36d149289d77e74ee4",
-      "status": "Rebased after shared CI fix",
+      "status": "First Pass green; reviewer decision pending",
       "summary": "GitHub rebased the unchanged patch to pick up the #18686 passt build repair.",
-      "updatedAt": "2026-12-15T17:39:59.773454+00:00",
+      "updatedAt": "2026-12-15T18:48:59.018094+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "36e78035abacfb34efa99f36d149289d77e74ee4",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "Patch identity, DCO and reviewer notice verified after the native rebase to a02c29514. #18686 passt build repair addresses the previous shared failure.",
-        "nextAction": "Follow new CI and Milan's existing cache-key re-review. His changes-requested review remains recorded.",
-        "recheckCondition": "Required check completion or substantive review feedback.",
+        "disposition": "First Pass, DCO and GitHub workflow checks passed on 36e78035a. Milan's changes-requested state remains and his native re-review is already requested. Etienne and Ryan are also requested.",
+        "nextAction": "Follow the existing review requests. Address new substantive feedback when it arrives.",
+        "recheckCondition": "Native review, required check or head change.",
         "curatedAt": "2026-12-05T15:57:31.289653+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
@@ -143004,18 +143004,7 @@
           "status": "Answered publicly in comment 7260997637; reply obligation retired."
         },
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/5937",
-          "https://github.com/gvisor/gvisor/actions/runs/49583734189",
-          "https://github.com/tamird/gvisor/commit/eda671d92",
-          "https://github.com/tamird/gvisor/commit/00ba24f8a",
-          "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7741352757",
-          "https://buildkite.com/gvisor/first-pass/builds/5893#01a2798f-69fc-48ff-885e-bd63c05fd657",
-          "https://github.com/tamird/gvisor/commit/d2d390048",
-          "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7733608006",
-          "https://buildkite.com/gvisor/pipeline/builds/57261#01a27906-ea92-4842-a5df-d1ff1edc8a78",
-          "https://github.com/google/gvisor/pull/18050#issuecomment-7246125520",
-          "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7287845126",
-          "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7513933082"
+          "https://github.com/gvisor/gvisor/pull/18050"
         ],
         "crossPrCacheAssessment": {
           "result": "Default-branch caches are shared across pull requests; PR-created caches are merge-ref scoped.",
@@ -154615,19 +154604,19 @@
       "followup": {
         "owner": "root",
         "sourceHead": "879b85497d17c180cb18a1e448943f863cc59d98",
-        "nextAction": "Consume the BigQuery and shim builds plus license catalog regeneration. Review the resulting exact amendment before publication.",
-        "recheckCondition": "Terminal BuildBuddy receipt for 892136c8c.",
+        "nextAction": "Consume the BigQuery and shim build results plus the generated catalog, then review the exact amendment.",
+        "recheckCondition": "Terminal BuildBuddy receipt for 511d2c1ae.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
         ],
-        "disposition": "First Pass 5982 failed in C++ lint and cgroupv2 unit analysis because Gazelle 0.55.0 lacked an Arrow checksum for the resolved BigQuery dependency. Fork repair 892136c8c moves the selected BigQuery version into go.mod and records the transitive checksums.",
+        "disposition": "Fork repair 511d2c1ae supersedes 892136c8c. The Linux dependency graph added the AMD64 cpuid checksum missed by macOS resolution. The repair's build and catalog gates are rerunning with the actual shim target and Docker disabled for the generator.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5982",
-          "https://github.com/tamird/gvisor/commit/892136c8c"
+          "https://github.com/tamird/gvisor/commit/511d2c1ae"
         ]
       },
-      "updatedAt": "2026-12-15T18:45:15.739053+00:00"
+      "updatedAt": "2026-12-15T18:48:59.018094+00:00"
     }
   ],
   "edges": [
