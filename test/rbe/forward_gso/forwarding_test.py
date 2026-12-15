@@ -127,6 +127,7 @@ def main():
     assert os.geteuid() == 0
     records=Path(os.environ["TEST_UNDECLARED_OUTPUTS_DIR"])
     base=Path(os.environ["TEST_SRCDIR"])/os.environ["TEST_WORKSPACE"]
+    helper = (base / sys.argv[1]).resolve()
     modes=os.environ["PCAP_CASES"].split(",")
     result=dict(expected=modes, source=os.environ["PRODUCT_SHA"], results={}, failures={})
     with tempfile.TemporaryDirectory(dir=os.environ["TEST_TMPDIR"]) as directory:
@@ -140,7 +141,7 @@ def main():
                 # own the XML, logs and undeclared outputs throughout the run.
                 answer = run(sys.executable, "-B",
                              str(Path(__file__).resolve()), "--guest-case", str(binary),
-                             str((base / "test/rbe/forward_gso/router").resolve()), str(root), m)
+                             str(helper), str(root), m)
                 [receipt] = [line.removeprefix("fixture: ") for line in answer.splitlines()
                              if line.startswith("fixture: ")]
                 result["results"][m] = json.loads(receipt)
