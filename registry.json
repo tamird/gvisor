@@ -8896,10 +8896,12 @@
         },
         "ownedRootDocker": {
           "sourceHead": "895fcaa1788e8338dda4ff3aae7fc1ad8f376d25",
-          "disposition": "The full cgroupfs v2 suite ran on a pinned Docker 24.0.9 worker with a private bridge. The directfs posture case now passes; Docker 20 lacked the OCI annotation API. TestCgroupV2 still fails on memory.swap.max and io.bfq.weight, and TestCgroupParent fails on the missing requested parent. The cgroup-v1 and systemd-specific cases skip. First Pass 5823's native systemd root job passed both failures and TestSystemdCgroupJoinTwice.",
-          "nextAction": "Keep the native root gate. Reuse the declared images and installed-runtime test binary on a qualified systemd worker; verify cgroup controllers and then the complete suite. Keep the cgroupfs findings visible until they are resolved.",
-          "recheckCondition": "A suitable systemd worker is admitted or a cgroupfs fix changes one of the two failed cases.",
+          "disposition": "The full cgroupfs v2 suite ran on a pinned Docker 24.0.9 worker with a private bridge. The directfs posture case now passes; Docker 20 lacked the OCI annotation API. TestCgroupV2 still fails on memory.swap.max and io.bfq.weight, and TestCgroupParent fails on the missing requested parent. The cgroup-v1 and systemd-specific cases skip. First Pass 5823's native systemd root job passed both failures and TestSystemdCgroupJoinTwice. A native AMD64 preflight verified Docker 28 with systemd/cgroup v2, swap accounting and the memory and I/O controllers.",
+          "nextAction": "Collect the full root Bazel test result for ca8b534d3e on the native systemd worker. Retain the two cgroupfs failures as unresolved.",
+          "recheckCondition": "Terminal result of fork qualification 49470790404.",
           "evidence": [
+            "https://github.com/tamird/gvisor/actions/runs/49470664426",
+            "https://github.com/tamird/gvisor/actions/runs/49470790404",
             "https://app.buildbuddy.io/invocation/5ae299b3-7a66-4f61-8be5-a03b5241bea6",
             "https://buildkite.com/gvisor/first-pass/builds/5823#01a27737-7731-4fbc-9bd2-5b259d794dab",
             "https://docs.docker.com/engine/release-notes/24.0/",
