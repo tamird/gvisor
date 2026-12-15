@@ -153657,11 +153657,21 @@
           "https://app.buildbuddy.io/invocation/2df4d76e-f2e7-4750-8a59-4b1a8ba2b89f",
           "https://app.buildbuddy.io/invocation/3872cc38-4fac-4640-8801-8679a8521251"
         ],
-        "observedAt": "2026-12-15T14:49:41.220297+00:00",
+        "observedAt": "2026-12-15T14:57:42.561545+00:00",
         "nativeBundleFixture": {
           "source": "37e426d2bf6cc7a510d20c20a2a0da3c3d37072d",
           "disposition": "The rules_ruby native-gem fixture ran BundleInstall on the pinned Ubuntu RBE platform with declared LLVM, Make and libunwind. The website-specific bundle adds ffi and SassC, which need separate end-to-end evidence.",
           "evidence": "https://app.buildbuddy.io/invocation/102d627a-28a5-4c1f-942c-28e741814f86"
+        },
+        "nativeWebsite": {
+          "supplierHead": "cd88457aef25f2104e228d8d564d5c77d1a1b458",
+          "disposition": "The full AMD64 website experiment built //website:files with pinned Ubuntu RBE and local fallback disabled. It reused the remote native bundle and ran the renderer, which passed HTMLProofer on 85 files. The experiment also carried #18648, declared LLVM, Make, libffi and native runtime inputs, and used a fixed publication timestamp.",
+          "archiveSHA256": "9fb6d81611454e6ec2edebcc3483406b476dc941e41f84d7a166a1507431719b",
+          "nextAction": "Reduce the experimental compiler glue to reviewable supplier and consumer changes. Retain the tested flags and artifact inputs, then verify the actual review candidates.",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/4adcaf40-c7b8-4561-94b0-aa9420d5f1b5",
+            "https://app.buildbuddy.io/invocation/102d627a-28a5-4c1f-942c-28e741814f86"
+          ]
         }
       },
       "contributorReview": {
