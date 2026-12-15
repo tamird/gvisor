@@ -108,12 +108,13 @@ type fieldList []fieldEntry
 
 // resolvedValue identifies a lock through SSA or an exported global identity.
 type resolvedValue struct {
-	value     ssa.Value
-	fieldList fieldList
+	value ssa.Value
 
 	// key identifies an imported global whose declaration or package is absent
 	// from SSA. It is synthesized where the declaration's type is available.
 	key string
+
+	fieldList fieldList
 }
 
 // makeResolvedValue makes a new resolvedValue.
