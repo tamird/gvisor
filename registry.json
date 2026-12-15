@@ -153635,11 +153635,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "2f15e25b528d9863043c14549d0655772f8b7439",
-        "observedAt": "2026-12-15T13:02:10.856813+00:00",
-        "disposition": "Both GitHub architecture checks and lint passed. First Pass 5894 timed out in NoGo and cgroupv2 unit tests. The state suite passed uncached on the exact LLVM head and parent on the same BuildBuddy worker (8.1s and 8.0s). The exact-head BuildBuddy NoGo build also timed out, after analyzing 905 targets and processing over 26,000 actions.",
-        "nextAction": "Retain the matched state test and NoGo timeout. Pursue a same-head First Pass retry when a maintainer can retry the timed-out jobs, or a qualified fix for the NoGo scheduling bottleneck.",
-        "recheckCondition": "New exact-head First Pass result, NoGo scheduling evidence, or new reviewer feedback.",
+        "observedAt": "2026-12-15T14:03:59.552904+00:00",
+        "disposition": "Both GitHub architecture checks and lint passed. First Pass 5894 timed out in NoGo and cgroupv2 unit tests. The state suite passed uncached on the LLVM head and parent (8.1s and 8.0s). BuildBuddy NoGo completed with all 905 tests passing (29 freshly executed) on the LLVM head with the #18676 musl mirror patch edea721fc and higher RBE parallelism. First Pass remains red.",
+        "nextAction": "Follow the musl mirror patch and request a same-head First Pass retry when available. Reuse the matched state test and complete BuildBuddy NoGo result.",
+        "recheckCondition": "Musl mirror patch lands, a First Pass retry becomes available, or reviewers respond.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/0103885d-dea1-4bf3-bef1-7b7392be058b",
+          "https://app.buildbuddy.io/invocation/d286dcce-697d-4ac8-9c5c-57aaf8f831be",
           "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7733829656",
           "https://app.buildbuddy.io/invocation/adc6b226-5d22-4c82-98de-a5c330f6b0d4",
           "https://github.com/gvisor/gvisor/pull/18676",
