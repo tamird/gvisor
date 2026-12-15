@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:49:14.654521+00:00",
+    "updatedAt": "2026-12-15T19:55:38.769806+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -85056,8 +85056,8 @@
       "title": "Share packet capture across runsc network interfaces",
       "url": "https://github.com/google/gvisor/pull/16828",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-14T01:09:34.205603+00:00",
+      "status": "Netip conflict resolution in qualification",
+      "updatedAt": "2026-12-15T19:55:38.769806+00:00",
       "summary": "The published rebase preserves master’s proxy-only externally routed loopback and keeps outbound packet capture configured on each link. Systrap captures contained one RAW header per file and 5 or 10 records across the one- and two-veth controls, with a matching ping and reply on every tested interface. Both master loopback-option tests passed. Hardware XDP behavior was source-reviewed.",
       "evidence": [
         {
@@ -85166,8 +85166,8 @@
         "owner": "root",
         "sourceHead": "f3610635c821eb19eb9fea76452edbc0f974bc57",
         "observedAt": "2026-12-14T01:09:34.205603+00:00",
-        "disposition": "Verified patch-equivalent rebase published with DCO. It preserves master’s netip conversions and proxy RecvMMsg fix. Independent comparisons and both affected package test targets passed. The prior First Pass quota failure belonged to the superseded head.",
-        "nextAction": "Follow First Pass for the exact published head and the existing carzh and fvoznika review requests.",
+        "disposition": "The conflict is with #18311’s landed runsc address migration. Fork 4ecc86895 carries typed prefixes and neighbor addresses into the shared NIC setup while preserving the capture and proxy policy.",
+        "nextAction": "Qualify the boot and sandbox integration on 253275ec8, then review the substantive amendment.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/42853172872/artifacts/13780519983",
           "https://github.com/tamird/gvisor/actions/runs/42849969524/artifacts/13781021188",
@@ -85186,7 +85186,7 @@
           "https://github.com/gvisor/gvisor/pull/16828#issuecomment-7684261173"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "An exact-head First Pass or review result, or a new conflict.",
+        "recheckCondition": "Terminal BuildBuddy result for 253275ec8 or new native review.",
         "attentionDispositions": []
       },
       "dcoAmendment": {
@@ -142693,17 +142693,17 @@
       "group": "ci-flakes",
       "title": "Backport Node's header-timeout test fix",
       "url": "https://github.com/google/gvisor/pull/18048",
-      "head": "e5cc1a77dbd7ea05493cf4bdaf64e191f5644df2",
-      "status": "open",
-      "summary": "Rebased and verified mergeable. The header-timeout backport is unchanged and the recipe preserves master's landed HTTP/1.0 backport. Earlier approvals were dismissed and the reviewers were re-requested. Main 56088 failed on the missing Node image. Follow the new head before revisiting that diagnosis.",
-      "updatedAt": "2026-12-13T21:31:39.256Z",
+      "head": "73901451d6f242d554b9c37409f27ce6430c30b6",
+      "status": "Rebased and mergeable",
+      "summary": "Resolved the Dockerfile conflict with the landed TLS backport. The header-timeout patch and its application commands are unchanged. GitHub confirms mergeability and existing auto-merge.",
+      "updatedAt": "2026-12-15T19:55:38.769806+00:00",
       "followup": {
-        "owner": "stack_review",
-        "sourceHead": "e5cc1a77dbd7ea05493cf4bdaf64e191f5644df2",
+        "owner": "root",
+        "sourceHead": "73901451d6f242d554b9c37409f27ce6430c30b6",
         "approvedSource": "df38bf9fb6490b3f999ac26e7e98fce6cc1b06e3",
-        "disposition": "Rebased and verified mergeable. The header-timeout backport is unchanged and the recipe preserves master's landed HTTP/1.0 backport. Earlier approvals were dismissed and the reviewers were re-requested. Main 56088 failed on the missing Node image. Follow the new head before revisiting that diagnosis.",
-        "nextAction": "Follow exact-head CI and the native review requests. Retain the independent Node image recovery work.",
-        "recheckCondition": "Terminal required checks, reviewer response, or a compatible Node image.",
+        "disposition": "Exact-lease rebase preserves both Node backports and DCO. Reviewer notice posted. Existing reviewers and auto-merge remain.",
+        "nextAction": "Follow exact-head CI and current review requests.",
+        "recheckCondition": "Native CI, review or landing changes.",
         "curatedAt": "2026-12-03T21:28:39.124323+00:00",
         "qualificationReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/node-headers-timeout-qualification-receipt.json",
         "admission": {
@@ -142755,7 +142755,7 @@
           "relkochta"
         ],
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18048#issuecomment-7680742885"
+          "https://github.com/gvisor/gvisor/pull/18048#issuecomment-7747859798"
         ]
       },
       "evidence": [
