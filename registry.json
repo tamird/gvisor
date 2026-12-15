@@ -153648,13 +153648,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "cd88457aef25f2104e228d8d564d5c77d1a1b458",
-        "observedAt": "2026-12-15T15:00:05.647061+00:00",
-        "disposition": "The fork ref matches the supplier patch used in the website RBE proof. On Linux, the native-gem fixture built with declared Make and the existing launcher test passed on the earlier tool-input revision.",
+        "observedAt": "2026-12-15T15:06:09.867201+00:00",
+        "disposition": "The fork ref matches the supplier patch used in the website RBE proof. On Linux, the native-gem fixture built with declared Make and the existing launcher test passed on the earlier tool-input revision. The Windows fixture built the bundle, passed the launcher test, and verified the absolute tool path on a qualification child with identical supplier implementation.",
         "nextAction": "After contributor review, open the rules_ruby PR. Keep gVisor’s consumer-specific compiler setup in a separate change.",
         "recheckCondition": "Contributor decision or upstream rules_ruby source change.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/50b5a606-3015-4074-bcca-ebcff7d7ac6a",
-          "https://app.buildbuddy.io/invocation/4adcaf40-c7b8-4561-94b0-aa9420d5f1b5"
+          "https://app.buildbuddy.io/invocation/4adcaf40-c7b8-4561-94b0-aa9420d5f1b5",
+          "https://github.com/tamird/rules_ruby/actions/runs/49570449584"
         ]
       },
       "contributorReview": {
@@ -153665,7 +153666,7 @@
         "url": "https://github.com/tamird/rules_ruby/commit/cd88457ae",
         "title": "Review declared native build tools for rules_ruby",
         "summary": "Give BundleInstall execution-platform tool inputs and an absolute build-time PATH.",
-        "body": "The website used these inputs to build its native gems on BuildBuddy and passed HTMLProofer on all 85 files. The rules_ruby change is four files, 28 additions and three deletions. Windows execution has not been verified. https://app.buildbuddy.io/invocation/4adcaf40-c7b8-4561-94b0-aa9420d5f1b5",
+        "body": "The website used these inputs to build its native gems on BuildBuddy and passed HTMLProofer on all 85 files. The rules_ruby change is four files, 28 additions and three deletions. Windows bundle installation, the launcher test, and the build-only PATH check passed. https://github.com/tamird/rules_ruby/actions/runs/49570449584 https://app.buildbuddy.io/invocation/4adcaf40-c7b8-4561-94b0-aa9420d5f1b5",
         "requestedAt": "2026-12-15T15:00:05.647061+00:00"
       }
     },
