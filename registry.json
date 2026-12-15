@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T18:50:03.262970+00:00",
+    "updatedAt": "2026-12-15T18:53:41.436072+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -431,31 +431,19 @@
       "title": "Backport the hermetic LLVM musl archive mirrors",
       "url": "https://github.com/google/gvisor/pull/18676",
       "group": "bazel",
-      "status": "Rebased after the master passt repair",
+      "status": "CI green; second maintainer approval pending",
       "summary": "The previous Do check failed to compile passt against the new Sentry netip API. The equivalent patch now includes the merged fix, and new checks are pending.",
-      "updatedAt": "2026-12-15T17:38:06.282141+00:00",
+      "updatedAt": "2026-12-15T18:53:41.436072+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "cb1098e0912868c3d708b049a287cefffc44c00a",
         "observedAt": "2026-12-15T16:28:27.417265+00:00",
-        "disposition": "Native rebase with identical patch and DCO. Reviewer notice saved.",
-        "nextAction": "Follow the new public checks and outstanding reviews.",
-        "recheckCondition": "Required checks complete or native review feedback arrives.",
+        "disposition": "Ryan approved the current musl mirror patch. DCO, First Pass and main Buildkite passed. Etienne is already requested and the maintainer-approval gate is pending.",
+        "nextAction": "Follow the existing maintainer request. On landing, compare the canonical patch with the LLVM qualification overlay and refresh #18648 as warranted.",
+        "recheckCondition": "Second maintainer approval, merge or changed native head.",
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/5938",
-          "https://github.com/gvisor/gvisor/actions/runs/49583734189",
-          "https://github.com/tamird/gvisor/commit/eda671d92",
-          "https://github.com/tamird/gvisor/commit/9c15ec5e3",
-          "https://github.com/gvisor/gvisor/pull/18676#issuecomment-7741352712",
           "https://github.com/gvisor/gvisor/pull/18676",
-          "https://app.buildbuddy.io/invocation/78708be4-a3aa-460f-a66a-25a0e94a3601",
-          "https://app.buildbuddy.io/invocation/ca99ed82-c54d-4083-9009-45101b510d87",
-          "https://app.buildbuddy.io/invocation/1b3ba9d3-4a84-40df-90e4-5322925bbb65",
-          "https://github.com/hermeticbuild/hermetic-llvm/commit/c2688aeec",
-          "https://app.buildbuddy.io/invocation/aed8c707-4a6d-4fc9-b406-8d37730aeff1",
-          "https://buildkite.com/gvisor/first-pass/builds/5888",
-          "https://github.com/gvisor/gvisor/pull/18681",
-          "https://buildkite.com/gvisor/first-pass/builds/5896"
+          "https://github.com/gvisor/gvisor/pull/18648"
         ],
         "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18676#issuecomment-7744066143"
       }
