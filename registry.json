@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:23:31.440029+00:00",
+    "updatedAt": "2026-12-15T22:25:01.335702+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -563,17 +563,17 @@
       "title": "Select lockdep syscall variants from Bazel",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Amendment published; First Pass and maintainer review pending",
+      "status": "Waits for #17049 before landing",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T22:23:31.440029+00:00",
+      "updatedAt": "2026-12-15T22:25:01.335702+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
         "observedAt": "2026-12-15T11:33:31.867Z",
         "disposition": "Published the approved simplification with identical source and passing DCO. Posted the reviewer notice. Etienne and Ryan remain requested on the native PR.",
-        "nextAction": "Follow First Pass and reviewer feedback on the exact amended head.",
-        "recheckCondition": "Native CI completion, reviewer response, or source head changes.",
+        "nextAction": "After #17049 lands, rebase the lockdep variant onto the Bash-free launcher and verify ordinary, lockdep and First Pass selection.",
+        "recheckCondition": "#17049 merge or a source or CI change that affects the overlap.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/3b5243e2-c749-4f36-a00c-dc880bc4faea",
           "https://app.buildbuddy.io/invocation/246f2146-cb8c-4702-9411-624ce0bba606"
@@ -610,7 +610,8 @@
             "https://app.buildbuddy.io/invocation/cbc43840-d50c-4f6f-a47c-5e72d85914ed"
           ],
           "nextAction": "Consume the full AMD64 and ARM64 cgroup-v2 unit runs. Locate an admitted worker for cgroup-v1 before migration."
-        }
+        },
+        "prerequisite": "https://github.com/gvisor/gvisor/pull/17049"
       },
       "settledReviews": [
         {
@@ -91840,8 +91841,8 @@
       "head": "5734a9e0fece38bcc47c9fd41257c1d592a68b24",
       "url": "https://github.com/google/gvisor/pull/17049",
       "title": "Start syscall tests without Bash",
-      "status": "Published; public CI and review pending",
-      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "status": "Approved and First Pass green; land before #18680",
+      "updatedAt": "2026-12-15T22:25:01.335702+00:00",
       "summary": "Published the syscall runner argument diagnostic and replied to the reviewer.",
       "evidence": [
         {
@@ -91918,9 +91919,9 @@
         "owner": "root",
         "sourceHead": "5734a9e0fece38bcc47c9fd41257c1d592a68b24",
         "observedAt": "2026-12-15T10:56:39.086Z",
-        "disposition": "Verified publication and native review requests on #17049.",
-        "nextAction": "Follow public CI and review.",
-        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "disposition": "Native approval, First Pass and DCO are current. Lucas, Ryan, nybidari and kerumeto are already requested. #18680 waits for this Bash-free launcher.",
+        "nextAction": "Follow maintainer landing, then adapt #18680 to the landed runner.",
+        "recheckCondition": "Native merge, CI, or review change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17049",
           "https://github.com/gvisor/gvisor/pull/17049#discussion_r4881654034",
@@ -154799,6 +154800,12 @@
     }
   ],
   "edges": [
+    {
+      "from": "pr:17049",
+      "to": "pr:18680",
+      "type": "depends_on",
+      "reason": "Land the Bash-free syscall launcher first so lockdep variants use the shared launcher."
+    },
     {
       "type": "depends_on",
       "from": "pr:18664",
