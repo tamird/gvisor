@@ -1389,6 +1389,7 @@ syscall_test(
 syscall_lockdep_matrix(
     name = "uname_lockdep_matrix",
     test = "//test/syscalls/linux:uname_test",
+    visibility = ["//:__pkg__"],
 )
 
 syscall_test(

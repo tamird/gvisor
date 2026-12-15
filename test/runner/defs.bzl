@@ -238,7 +238,7 @@ def _syscall_test(
     )
     return ":" + name
 
-def syscall_lockdep_matrix(name, test):
+def syscall_lockdep_matrix(name, test, visibility):
     """Runs the same shared-gofer test with both lockdep settings."""
     native.test_suite(
         name = name,
@@ -256,6 +256,7 @@ def syscall_lockdep_matrix(name, test):
             )
             for lockdep in [False, True]
         ],
+        visibility = visibility,
     )
 
 def all_platforms():
