@@ -5,6 +5,7 @@ load("//images:defs.bzl", "docker_image")
 load("//tools:defs.bzl", "bzl_library")
 load("//tools/yamltest:defs.bzl", "yaml_test")
 load("//website:defs.bzl", "doc", "docs")
+load(":native_cc.bzl", "native_cc")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -256,4 +257,31 @@ bzl_library(
     name = "repositories_bzl",
     srcs = ["repositories.bzl"],
     visibility = ["//visibility:private"],
+)
+
+native_cc(
+    name = "cc",
+    ffi = "@libffi//:ffi",
+    visibility = ["@website_bundle//:__pkg__"],
+)
+
+native_cc(
+    name = "c++",
+    cxx = True,
+    visibility = ["@website_bundle//:__pkg__"],
+)
+
+platform(
+    name = "ruby_remote",
+    constraint_values = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
+    exec_properties = {
+        "Arch": "amd64",
+        "OSFamily": "linux",
+        "container-image": "docker://docker.io/library/ubuntu@sha256:b8b6ee6aa931ecd9d0d952abc34dc0e5f7c6a30c6bb71b079fe399fde0329c02",
+        "network": "off",
+        "workload-isolation-type": "oci",
+    },
 )

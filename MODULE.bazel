@@ -1129,7 +1129,16 @@ go_deps.gazelle_override(
 
 # Website rendering and validation tools.
 bazel_dep(name = "curl", version = "8.23.0", dev_dependency = True)
+bazel_dep(name = "make", version = "4.4.1.bcr.3", dev_dependency = True)
+bazel_dep(name = "libffi", version = "3.8.0", dev_dependency = True)
 bazel_dep(name = "rules_ruby", version = "1.0.0-rc2", dev_dependency = True)
+
+# Use the supplier prototype in this fork-only qualification.
+git_override(
+    module_name = "rules_ruby",
+    commit = "cd88457aef25f2104e228d8d564d5c77d1a1b458",
+    remote = "https://github.com/tamird/rules_ruby.git",
+)
 
 ruby = use_extension("@rules_ruby//ruby:extensions.bzl", "ruby", dev_dependency = True)
 ruby.toolchain(
@@ -1152,6 +1161,12 @@ use_repo(node, "nodejs")
 
 ruby.bundle_fetch(
     name = "website_bundle",
+    build_tools = [
+        "//website:cc",
+        "//website:c++",
+        "@make//:make",
+    ],
+    env = {"BUNDLE_BUILD__FFI": "--enable-system-libffi"},
     # rules_ruby rc2 ignores lock checksums during repository downloads.
     # Pin gems before it extracts their executable metadata:
     # https://github.com/bazel-contrib/rules_ruby/issues/63
