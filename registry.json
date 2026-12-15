@@ -153318,9 +153318,9 @@
         "owner": "root",
         "sourceHead": "451aa4c6fd71676f78e09024931eb19331b11430",
         "observedAt": "2026-12-14T23:54:15.280408+00:00",
-        "disposition": "The fork suite matches all 1,206 legacy test labels and the real wrapper analyzed those tests and the build-only filegroup. Five explicit compile roots preserve six binaries; the standalone group built with 175 remote actions and 554 remote cache hits.",
+        "disposition": "The fork suite matches all 1,206 legacy test labels and the real wrapper analyzed those tests and the build-only filegroup. Five explicit compile roots preserve six binaries; the standalone group built with 175 remote actions and 554 remote cache hits. The exact lane candidate also ran both systrap veth modes successfully on RBE.",
         "nextAction": "Root retains the fork lane pending full runtime validation and #18664 upstream review.",
-        "recheckCondition": "#18664 review or build-only coverage result.",
+        "recheckCondition": "#18664 review or landing, or a new runtime result.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/dca579c3-0ae9-4846-a9b0-14c118a04fd4",
           "https://github.com/tamird/gvisor/commit/0095553f9",
@@ -153333,7 +153333,8 @@
           "https://app.buildbuddy.io/invocation/dd47ed96-d1a2-4b81-be4f-3cd9909220d8",
           "https://github.com/tamird/gvisor/commit/9ed481755",
           "https://app.buildbuddy.io/invocation/5a640dd8-0a44-4cae-983c-2340d7ec351a",
-          "https://app.buildbuddy.io/invocation/2644fef0-0552-4ec1-b5dc-4fc8af081c36"
+          "https://app.buildbuddy.io/invocation/2644fef0-0552-4ec1-b5dc-4fc8af081c36",
+          "https://app.buildbuddy.io/invocation/986ac63e-1e21-4c25-b773-8cff825d2ac7"
         ]
       },
       "evidence": [
