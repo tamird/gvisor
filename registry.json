@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T17:27:10.803639+00:00",
+    "updatedAt": "2026-12-15T17:36:54.282318+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1027,20 +1027,20 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "delivery/runtime-native-test",
-      "head": "80a2d068311d8fd49539753ab9f8ee9e4a1d27d5",
+      "head": "86b034f35cadaf1372b7014363710f9379c1bd37",
       "title": "Pass runtime test arguments through Bazel",
       "url": "https://github.com/google/gvisor/pull/18321",
       "group": "rbe",
-      "status": "open",
-      "updatedAt": "2026-12-15T01:22:42.339828+00:00",
-      "summary": "The live runtime test launcher proposal supersedes #17225. It preserves exclusion arguments as single argv entries, plus the release and proctor runfiles.",
+      "status": "Rebased with approvals preserved; CI pending",
+      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "followup": {
         "owner": "root",
-        "sourceHead": "80a2d068311d8fd49539753ab9f8ee9e4a1d27d5",
-        "observedAt": "2026-12-15T02:21:20.128002+00:00",
-        "disposition": "Ryan approved exact head 80a2d06831 after checking runner arguments and runfiles for Go, Java and PHP.",
-        "nextAction": "Follow required checks and remaining maintainer review.",
-        "recheckCondition": "Exact-head CI or review changes.",
+        "sourceHead": "86b034f35cadaf1372b7014363710f9379c1bd37",
+        "observedAt": "2026-12-15T17:35:40.596Z",
+        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
+        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
+        "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18321",
           "https://app.buildbuddy.io/invocation/e127a40a-2a73-4635-a3f3-aa0c6e8ecd3c",
@@ -1048,7 +1048,8 @@
           "https://app.buildbuddy.io/invocation/430a327d-2746-466c-86ea-4da102d48416"
         ],
         "curatedAt": "2026-12-08T19:57:11.878074+00:00",
-        "mergeable": "MERGEABLE"
+        "mergeable": "MERGEABLE",
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18321#issuecomment-7743987955"
       },
       "settledReviews": [
         {
@@ -1153,25 +1154,26 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "delivery/runtime-shard-log-summary",
-      "head": "0feb78f2fe21eaaed13f832bab0171a44c50bbc7",
+      "head": "bab4e147b6714bb3a6e87c241d3c535105ab77ad",
       "title": "Summarize runtime shard selection in test logs",
       "url": "https://github.com/google/gvisor/pull/18319",
       "group": "rbe",
-      "status": "open",
-      "updatedAt": "2026-12-09T10:24:16.891Z",
-      "summary": "Published as #18319 with DCO and verified native reviewer assignments.",
+      "status": "Rebased with approvals preserved; CI pending",
+      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow required checks and existing reviewers on #18319.",
-        "recheckCondition": "Exact-head CI or review changes.",
-        "disposition": "Published as #18319 with DCO and verified native reviewer assignments.",
-        "observedAt": "2026-12-09T10:24:16.891Z",
+        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
+        "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
+        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
+        "observedAt": "2026-12-15T17:35:40.596Z",
         "curatedAt": "2026-12-08T19:57:11.878074+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18319"
         ],
-        "sourceHead": "0feb78f2fe21eaaed13f832bab0171a44c50bbc7",
-        "mergeable": "MERGEABLE"
+        "sourceHead": "bab4e147b6714bb3a6e87c241d3c535105ab77ad",
+        "mergeable": "MERGEABLE",
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18319#issuecomment-7743987933"
       },
       "settledReviews": [
         {
@@ -14179,10 +14181,10 @@
       "title": "Run Go and C++ tests on native architectures",
       "url": "https://github.com/google/gvisor/pull/15370",
       "group": "bazel",
-      "status": "open",
-      "head": "26ba0d9df5858110ad4311ec0e61f59657411f5a",
-      "updatedAt": "2026-12-15T00:20:15.890762+00:00",
-      "summary": "Ryan confirmed in review 6246954480 that all five inline findings are addressed and approved the exact head again in 6249746018 after the prose update. The unchanged patch has existing requests to Fabricio, Rex and Ayush.",
+      "status": "Rebased with approvals preserved; CI pending",
+      "head": "c573f31c99ea8b94c590bc9ec1f282696df42e38",
+      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "number": 15370,
       "reviewDecision": null,
       "evidence": [
@@ -14414,10 +14416,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "26ba0d9df5858110ad4311ec0e61f59657411f5a",
-        "observedAt": "2026-12-15T00:20:15.890762+00:00",
-        "disposition": "Ryan confirmed in review 6246954480 that all five inline findings are addressed and approved the exact head again in 6249746018 after the prose update. The unchanged patch has existing requests to Fabricio, Rex and Ayush.",
-        "nextAction": "Root follows the second maintainer approval or substantive new feedback.",
+        "sourceHead": "c573f31c99ea8b94c590bc9ec1f282696df42e38",
+        "observedAt": "2026-12-15T17:35:40.596Z",
+        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
+        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/compare/4c00d64a2...95322f057",
           "https://app.buildbuddy.io/invocation/9dd3180c-0665-4eb2-b2bb-808b41426d6f",
@@ -14433,7 +14435,7 @@
           "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7529635658"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Another review, exact head change, or CI result.",
+        "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -14719,7 +14721,8 @@
           "notice": "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7425599864",
           "owner": "root"
         },
-        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7497924405"
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7497924405",
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7743986839"
       }
     },
     {
@@ -54813,7 +54816,7 @@
       "number": 16594,
       "group": "runtime",
       "ref": "review/mount-promise-waiter-notification",
-      "head": "0457ceaff749389c8ab16b1623692cad34b3c813",
+      "head": "539c66e39756c43cc0510a5c97098ec5946e7be9",
       "title": "Avoid closing a registered mount promise waiter",
       "url": "https://github.com/google/gvisor/pull/16594",
       "evidence": [
@@ -54914,9 +54917,9 @@
           "url": "https://buildkite.com/gvisor/first-pass/builds/4589"
         }
       ],
-      "updatedAt": "2026-12-09T08:12:59.748906+00:00",
-      "status": "Reviewer wait",
-      "summary": "Ryan verified the mount-promise race with a stress test and left two inline nits on f5839a5. Current public head 0457ceaff updates the wait helper comment and removes the unreachable closed-channel check. Root verified the diff and replied on both threads; Ryan is already requested natively. Exact-head First Pass 4589 failed 23 jobs with exit 80 and no public job logs. Adjacent First Pass 4588 and 4590 passed; the cause of 4589 is not established.",
+      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "status": "Rebased with approvals preserved; CI pending",
+      "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "refinement": {
         "before": {
           "head": "f11e71355d869135bab5bdadb03d2a9f9ee65eab",
@@ -54929,10 +54932,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "0457ceaff749389c8ab16b1623692cad34b3c813",
-        "observedAt": "2026-12-15T08:55:12.602498+00:00",
-        "disposition": "Ryan approved exact head 0457ceaff7. First Pass 5722 and main build 57190 passed. Ayush and Konstantin have native requests.",
-        "nextAction": "Follow the remaining native review. The earlier First Pass admission failure no longer blocks this head.",
+        "sourceHead": "539c66e39756c43cc0510a5c97098ec5946e7be9",
+        "observedAt": "2026-12-15T17:35:40.596Z",
+        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
+        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16594",
           "https://github.com/tamird/gvisor/commit/8d9ce8738115e23dec693545967f2c21124df6df",
@@ -54955,7 +54958,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/5722",
           "https://buildkite.com/gvisor/pipeline/builds/57190"
         ],
-        "recheckCondition": "Maintainer review or exact-head checks change.",
+        "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
         "curatedAt": "2026-12-08T22:17:51.651897+00:00",
         "projectFeedback": {
           "source": "b2cbea854fc9094a9b295a6226a90bccc4dad2ca",
@@ -55004,7 +55007,8 @@
           "head": "f5839a5fd3f29c3776c3a6e5db6f92b30e969d9f",
           "check": "SUCCESS"
         },
-        "stage": "First Pass denied 23 jobs before agent admission, with coordinator quota exit 80. DCO passed."
+        "stage": "First Pass denied 23 jobs before agent admission, with coordinator quota exit 80. DCO passed.",
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/16594#issuecomment-7743986975"
       },
       "reapproval": {
         "kind": "content-amendment",
@@ -81755,7 +81759,7 @@
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-07T21:11:24.203+00:00",
+      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
       "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
       "evidence": [
         {
@@ -82133,7 +82137,12 @@
             ]
           },
           "owner": "root"
-        }
+        },
+        "nativeReviewRequests": [
+          "fvoznika",
+          "manninglucas",
+          "relkochta"
+        ]
       },
       "dcoAmendment": {
         "oldHead": "c58f36d4e068c2b0aa31a207fabbb37e25b60472",
@@ -91260,12 +91269,12 @@
       "group": "runtime",
       "repo": "google/gvisor",
       "ref": "review/tcp-timeout-and-close-timer-locks",
-      "head": "9ba33026e48adc84631583c8781309a0e4ae7891",
+      "head": "88fb12dd078fc5fa5d78c8c4cfd572d862563a10",
       "url": "https://github.com/google/gvisor/pull/17046",
       "title": "Check locking for TCP timeout options and close timers",
-      "status": "Rebased with approvals preserved",
-      "updatedAt": "2026-12-15T16:44:43.734933+00:00",
-      "summary": "Socket option calls take the endpoint mutex when changing the user timeout, deferred accept interval, or FIN-WAIT-2 linger timeout. The handshake, retransmission and close paths read them under the same lock.",
+      "status": "Rebased with approvals preserved; CI pending",
+      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "evidence": [
         {
           "label": "Four lines added for the two close timers",
@@ -91309,12 +91318,12 @@
         }
       ],
       "followup": {
-        "sourceHead": "9ba33026e48adc84631583c8781309a0e4ae7891",
+        "sourceHead": "88fb12dd078fc5fa5d78c8c4cfd572d862563a10",
         "owner": "root",
-        "nextAction": "Follow First Pass 5948 and the existing Parth and Ayush review requests.",
+        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-15T16:44:43.487304+00:00",
-        "recheckCondition": "First Pass or native review state changes.",
+        "observedAt": "2026-12-15T17:35:40.596Z",
+        "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17046#issuecomment-7742456095",
           "https://buildkite.com/gvisor/first-pass/builds/5948",
@@ -91403,7 +91412,8 @@
         ],
         "stage": "First Pass passed after the equivalent rebase. Main pipeline was pending.",
         "curatedAt": "2026-12-08T22:04:22.849582+00:00",
-        "disposition": "GitHub performed a native rebase with the expected old head. Range diff confirmed an unchanged patch. Native readback shows APPROVED and retains the existing auto-merge request."
+        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/17046#issuecomment-7743987430"
       },
       "dcoAmendment": {
         "oldHead": "f6e341d0b9ad32e924c88e863c00258982fc221e",
@@ -125155,10 +125165,10 @@
       ]
     },
     {
-      "head": "c4098b8d0fdcf02ea31202c40f54a4c774c794fc",
+      "head": "7d6e8a7444ec61c6c544cc088c27c7d9d396bbb7",
       "title": "Visit every ephemeral port for any starting offset",
       "group": "runtime",
-      "summary": "Starting at the largest uint32 offset, stock gVisor visited 16045 twice and skipped 16049. It could allocate only 49 of 50 available ports in the expanded test. All 42 ports package test records passed on the proposed change on native AMD64.",
+      "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "ref": "proposal/ephemeral-port-offset-remainder",
       "evidence": [
         {
@@ -125188,10 +125198,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "c4098b8d0fdcf02ea31202c40f54a4c774c794fc",
-        "observedAt": "2026-12-15T08:55:12.602498+00:00",
-        "disposition": "Ryan approved exact head c4098b8d0f. GitHub reports mergeable, with existing review requests to Fedor and Ayush.",
-        "nextAction": "Follow review and exact-head checks.",
+        "sourceHead": "7d6e8a7444ec61c6c544cc088c27c7d9d396bbb7",
+        "observedAt": "2026-12-15T17:35:40.596Z",
+        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
+        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17480",
           "https://github.com/tamird/gvisor/actions/runs/43046747374/artifacts/13866939565",
@@ -125203,7 +125213,7 @@
           "https://github.com/gvisor/gvisor/pull/17480#pullrequestreview-6342627080"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Maintainer review or exact-head checks change.",
+        "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -125226,15 +125236,16 @@
               ]
             }
           }
-        ]
+        ],
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/17480#issuecomment-7743987436"
       },
       "id": "pr:17480",
       "repo": "google/gvisor",
       "number": 17480,
       "type": "pr",
-      "status": "open",
+      "status": "Rebased with approvals preserved; CI pending",
       "url": "https://github.com/google/gvisor/pull/17480",
-      "updatedAt": "2026-11-17T19:05:00.391405+00:00",
+      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
       "dcoAmendment": {
         "oldHead": "1033f2ccec2f41b936b4b4ba565c801cbbedb6bd",
         "newHead": "c4098b8d0fdcf02ea31202c40f54a4c774c794fc",
@@ -137439,21 +137450,21 @@
       "type": "pr",
       "number": 17885,
       "repo": "google/gvisor",
-      "head": "edc602ef341a5e08ef3e1dca82db13c30ec5f148",
+      "head": "c425e03abc998bba12eb7eeba38f75510dcbd15c",
       "title": "Backport Node's local TLS fallback test",
       "url": "https://github.com/google/gvisor/pull/17885",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-13T21:31:39.256Z",
-      "summary": "Carzh approved exact edc602ef3 and First Pass 5766 passed. Zach remains requested. Main Buildkite 57210 and the maintainer approval check were pending at readback.",
+      "status": "Rebased with approvals preserved; CI pending",
+      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "followup": {
         "owner": "root",
-        "sourceHead": "edc602ef341a5e08ef3e1dca82db13c30ec5f148",
+        "sourceHead": "c425e03abc998bba12eb7eeba38f75510dcbd15c",
         "providerHead": "be1c0a4b02854152b37c11254161764f0bf963b9",
-        "observedAt": "2026-12-13T21:31:39.256Z",
-        "disposition": "Carzh approved exact edc602ef3 and First Pass 5766 passed. Zach remains requested. Main Buildkite 57210 and the maintainer approval check were pending at readback.",
-        "nextAction": "Follow Zach’s existing review request and main Buildkite 57210.",
-        "recheckCondition": "Main Buildkite or review changes, or a new source head.",
+        "observedAt": "2026-12-15T17:35:40.596Z",
+        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
+        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
+        "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17885",
           "https://buildkite.com/gvisor/first-pass/builds/2468",
@@ -137756,7 +137767,8 @@
         "nativeReviewRequests": [
           "zkoopmans",
           "carzh"
-        ]
+        ],
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/17885#issuecomment-7743987438"
       },
       "recheckCondition": "An existing authorized fork pipeline/build handle, a qualified same-build artifact handoff, or a source-bound published patched image. First Pass success alone is not main-build artifact proof.",
       "evidence": [
@@ -142507,20 +142519,20 @@
       "title": "Budget smoke jobs for cold builds",
       "url": "https://github.com/google/gvisor/pull/18043",
       "ref": "review/first-pass-smoke-budgets-20261127",
-      "head": "05d3d53682df956516e5052b25d63fbb8c836e68",
-      "status": "open",
-      "summary": "First Pass smoke jobs passed in 3789 and schema in 3794. Main 56366 hit the Node error-serdes timeout; unrelated #16076 main 56401 now shows the same natural timeout signature and a passing shard retry. The PR changes only smoke timeouts. Relkochta approved and Etienne remains requested. The recurrence is context, not a source-cause or fix claim.",
-      "updatedAt": "2026-12-04T02:11:25.040730+00:00",
+      "head": "920c19c849699fb79b6158f32cea994b3d8277c1",
+      "status": "Rebased with approvals preserved; CI pending",
+      "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
+      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
       "followup": {
         "owner": "root",
-        "disposition": "First Pass smoke jobs passed in 3789 and schema in 3794. Main 56366 hit the Node error-serdes timeout; unrelated #16076 main 56401 now shows the same natural timeout signature and a passing shard retry. The PR changes only smoke timeouts. Relkochta approved and Etienne remains requested. The recurrence is context, not a source-cause or fix claim.",
-        "nextAction": "Follow the existing requested maintainer review and native CI lifecycle. Natural Node recurrence is now recorded; do not request a retry, reopen a backport or duplicate the reviewer request.",
-        "recheckCondition": "Substantive maintainer/source/check event or evidence from the existing Node26/license route.",
+        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
+        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
+        "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
         "curatedAt": "2026-12-04T02:11:25.040730+00:00",
-        "sourceHead": "05d3d53682df956516e5052b25d63fbb8c836e68",
+        "sourceHead": "920c19c849699fb79b6158f32cea994b3d8277c1",
         "approvedSource": "05d3d53682df956516e5052b25d63fbb8c836e68",
         "candidateHead": "05d3d53682df956516e5052b25d63fbb8c836e68",
-        "observedAt": "2026-12-03T18:09:36.827613+00:00",
+        "observedAt": "2026-12-15T17:35:40.596Z",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/3119",
           "https://buildkite.com/gvisor/pipeline/builds/56075",
@@ -142563,7 +142575,8 @@
           "status": "Contributor approved; waiting for licensing prerequisites",
           "remainingGate": "Licensing prerequisites and existing source/publication boundaries remain; follow the owning Node26 record.",
           "provenance": "Root verified supersession/current license gate; native upgrade/backport records remain unchanged."
-        }
+        },
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18043#issuecomment-7743987945"
       },
       "settledReviews": [
         {
@@ -144496,10 +144509,10 @@
       "title": "Pin the webhook deployment to the published image for this build",
       "url": "https://github.com/google/gvisor/pull/16963",
       "ref": "review/webhook-published-manifest",
-      "head": "143873e2bda646a0343eeb30553fa04afdc1804a",
-      "status": "open",
-      "updatedAt": "2026-12-08T22:11:42.720750+00:00",
-      "summary": "Ryan requested direct template rendering and removal of the shell digest check. An amended commit is ready for Tamir’s review. Nine digest cases passed, and the rendered template is byte-identical.",
+      "head": "aeae4fdd3197751a156a931c5575acb1a609b112",
+      "status": "Rebased with approvals preserved; CI pending",
+      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "evidence": [
         {
           "label": "Delivered equivalent source",
@@ -144516,11 +144529,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "143873e2bda646a0343eeb30553fa04afdc1804a",
+        "sourceHead": "aeae4fdd3197751a156a931c5575acb1a609b112",
         "curatedAt": "2026-12-08T22:11:42.720750+00:00",
         "stage": "Approved amendment published; DCO passed and Ryan was notified and re-requested.",
-        "nextAction": "Follow exact-head CI and native review.",
-        "recheckCondition": "Required check completes or reviewer responds.",
+        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
+        "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
         "publication": {
           "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
           "base": "820638b4ad204521f9ea6a9cd82d47ae8bdb40cc",
@@ -144556,8 +144569,8 @@
           "provenance": "Root native terminal handoff; no duplicate provider read.",
           "recordedAt": "2026-12-04T19:36:00.882524+00:00"
         },
-        "disposition": "Ryan requested direct template rendering and removal of the shell digest check. An amended commit is ready for Tamir’s review. Nine digest cases passed, and the rendered template is byte-identical.",
-        "observedAt": "2026-12-08T19:21:14.714042+00:00",
+        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
+        "observedAt": "2026-12-15T17:35:40.596Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083113",
           "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083122",
@@ -144570,7 +144583,8 @@
           "EtiennePerot",
           "relkochta"
         ],
-        "mergeable": "MERGEABLE"
+        "mergeable": "MERGEABLE",
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/16963#issuecomment-7743986948"
       },
       "reviewDecision": "CHANGES_REQUESTED",
       "settledReviews": [
@@ -153228,14 +153242,14 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Revised netip amendment ready for review",
-      "updatedAt": "2026-12-15T17:13:00.850131+00:00",
+      "status": "Netip amendment ready for review after passt merge",
+      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
       "summary": "Approved amendment published at 51791a067b with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Tamir: review the exact standalone amendment. If #18686 merges first, verify and drop the duplicate production delta before delivery.",
-        "recheckCondition": "Exact amendment decision or passt fix merged to master.",
+        "nextAction": "Tamir: review the exact post-merge amendment. All 30 remaining changed files are byte-identical to the qualified revision.",
+        "recheckCondition": "Exact amendment decision, public PR head change, or new reviewer feedback.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/a72f3751a",
           "https://app.buildbuddy.io/invocation/3410b1c7-688e-4db6-b774-f67ab8ae5373",
@@ -153244,7 +153258,7 @@
           "https://github.com/gvisor/gvisor/pull/18686"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "The revised fork commit incorporates the address-construction audit. The exact changed paths match the qualified LLVM overlay. Seven affected targets built and netstack and egressfilter passed. Independent review found no blockers."
+        "disposition": "The passt production fix and netip tests landed in #18686. The revised candidate keeps the landed versions and retains the qualified migration. No build rerun against the unrelated fresh-base changes."
       },
       "evidence": [
         {
@@ -153278,14 +153292,14 @@
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "a72f3751a40170290259713582334e070cf532fe",
+        "head": "75a3698dbf948b93d9d732cb7a9710eba4f72d08",
         "baseHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "url": "https://github.com/tamird/gvisor/commit/a72f3751a",
+        "url": "https://github.com/tamird/gvisor/commit/75a3698db",
         "title": "Complete the net.IP migration in #18343",
-        "summary": "Review the standalone passt repair and netip migration with consistent IPv4 fixtures.",
-        "body": "The candidate includes the passt build fix after 935a0da82 and 9dcd3b057 landed together. IPv4 fixtures use AddrFrom4, sandbox setup accepts typed prefixes, and netfilter helpers keep addresses typed until command-line formatting. Seven affected targets built, netstack and egressfilter passed, and three independent reviewers found no blockers. Docker integration was not run.\n\nhttps://app.buildbuddy.io/invocation/3410b1c7-688e-4db6-b774-f67ab8ae5373\nhttps://app.buildbuddy.io/invocation/b1ff747c-e566-4e66-82bd-bc896e5542cd",
-        "reviewCommand": "git range-diff 51791a067^! a72f3751a^!",
-        "requestedAt": "2026-12-15T17:13:00.516Z"
+        "summary": "Review the remaining migration on master after #18686.",
+        "body": "The passt repair from #18686 and its test changes are now on master. This revision drops the duplicate changes. Every remaining changed file matches the BuildBuddy-qualified a72f3751a revision. Seven affected targets built and netstack and egressfilter passed on the declared overlay. No fresh run against the unrelated base changes.\n\nhttps://app.buildbuddy.io/invocation/b1ff747c-e566-4e66-82bd-bc896e5542cd",
+        "reviewCommand": "git range-diff 51791a067^! 75a3698db^!",
+        "requestedAt": "2026-12-15T17:35:40.596Z"
       }
     },
     {
@@ -153561,24 +153575,25 @@
       "number": 18643,
       "title": "Check parent dir lock in kernfs creation",
       "url": "https://github.com/google/gvisor/pull/18643",
-      "status": "First Pass checkout timed out",
+      "status": "Rebased with approvals preserved; CI pending",
       "group": "analysis",
-      "head": "ff0e809695f9ae6a536f7be28643e23055a7336c",
-      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
-      "summary": "Approved source published with DCO. Native review requests for rexren-gif and relkochta were verified.",
+      "head": "dbfd2685950943a8a1c860ea87dfa6cefb581981",
+      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "followup": {
         "owner": "root",
-        "sourceHead": "ff0e809695f9ae6a536f7be28643e23055a7336c",
-        "observedAt": "2026-12-15T08:55:12.602498+00:00",
-        "disposition": "Ryan approved exact head ff0e809695. First Pass 5832 and main build 57237 passed. Ayush was requested and verified on GitHub alongside the existing request.",
-        "nextAction": "Follow the second maintainer review.",
-        "recheckCondition": "Maintainer review or exact-head checks change.",
+        "sourceHead": "dbfd2685950943a8a1c860ea87dfa6cefb581981",
+        "observedAt": "2026-12-15T17:35:40.596Z",
+        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
+        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
+        "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18643",
           "https://buildkite.com/gvisor/first-pass/builds/5713",
           "https://buildkite.com/gvisor/first-pass/builds/5832",
           "https://buildkite.com/gvisor/pipeline/builds/57237"
-        ]
+        ],
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18643#issuecomment-7743988355"
       }
     },
     {
