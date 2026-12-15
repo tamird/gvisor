@@ -68933,9 +68933,9 @@
       "title": "Build source exports without a Git version stamp",
       "url": "https://github.com/tamird/gvisor/commit/0cde7083c",
       "group": "rbe",
-      "status": "Revised design in fork qualification",
-      "summary": "The revised draft uses the existing dual-architecture release target and adds no Makefile changes. The preceding revision's unchanged Go producer emitted 0~devel and 20261214.0 for the expected stamp inputs. The LLVM overlay reached configured analysis of the real archives target.",
-      "updatedAt": "2026-12-14T23:56:24.487525+00:00",
+      "status": "Both architecture packages qualified; checkpoint validation pending",
+      "summary": "On the LLVM overlay, one Bazel invocation built all six AMD64 and ARM64 release outputs. Both Debian packages report 20261214.0 and the correct architecture. The two archive formats are present for each architecture.",
+      "updatedAt": "2026-12-15T00:13:51.027383+00:00",
       "evidence": [
         {
           "label": "Signed source with distinct version imports",
@@ -69059,9 +69059,9 @@
       "followup": {
         "owner": "approved_rebase_queue / root",
         "sourceHead": "0cde7083c4cfe9bf16681e974d4f7e5e41aff272",
-        "observedAt": "2026-11-11T19:23:26+00:00",
-        "disposition": "The revised draft uses the existing dual-architecture release target and adds no Makefile changes. The preceding revision's unchanged Go producer emitted 0~devel and 20261214.0 for the expected stamp inputs. The LLVM overlay reached configured analysis of the real archives target.",
-        "nextAction": "Root verifies both architecture packages, then named and unnamed checkpoint identity before source review.",
+        "observedAt": "2026-12-15T00:13:51.027383+00:00",
+        "disposition": "On the LLVM overlay, one Bazel invocation built all six AMD64 and ARM64 release outputs. Both Debian packages report 20261214.0 and the correct architecture. The two archive formats are present for each architecture.",
+        "nextAction": "Root verifies checkpoint identity on the current source. The separate #16587 change fixes the build-clock dependency in the Debian changelog.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8b4856bbd",
           "https://github.com/tamird/gvisor/actions/runs/43078670798/artifacts/13883378238",
@@ -69105,7 +69105,7 @@
           "owner": "root"
         },
         "technicalOwner": "approved_rebase_queue",
-        "recheckCondition": "Terminal package-version preflight or build/review blocker.",
+        "recheckCondition": "Checkpoint smoke result or release prerequisite merge.",
         "curatedAt": "2026-11-21T11:39:23.196920+00:00"
       }
     },
