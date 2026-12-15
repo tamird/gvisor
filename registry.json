@@ -91244,8 +91244,8 @@
       "url": "https://github.com/google/gvisor/pull/17049",
       "title": "Start syscall tests without Bash",
       "status": "Rebased; fresh CI pending",
-      "updatedAt": "2026-12-15T00:40:26.407696+00:00",
-      "summary": "Published an equivalent rebase that includes #17836. The failed ARM64 Docker job timed out in the old image exec log reader; the Windows job stopped during checkout. The syscall setup helper and systrap uname target built with LLVM on RBE.",
+      "updatedAt": "2026-12-15T01:37:16.497626+00:00",
+      "summary": "The amendment restores the runner argument diagnostic requested in review. The systrap uname test passed and its log shows the complete argument vector before exec.",
       "evidence": [
         {
           "label": "Native ARM64 FileRead, runner argument and directory permissions on the standalone commit",
@@ -91307,24 +91307,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "8d14a64cb8f36a02e93b788886ad07466fd009f9",
-        "observedAt": "2026-12-15T00:40:26.407696+00:00",
-        "nextAction": "Root follows fresh public checks and the existing review requests. Reviewers received the rebase notice.",
-        "recheckCondition": "Fresh required checks finish or a reviewer responds.",
+        "observedAt": "2026-12-15T01:37:16.497626+00:00",
+        "nextAction": "Tamir reviews the exact amendment. Root publishes and replies after approval.",
+        "recheckCondition": "Tamir approves the amendment or the public head changes.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17049",
-          "https://github.com/tamird/gvisor/commit/c825b4c37e988240d853788a3a1dceb1ec027db4",
-          "https://github.com/tamird/gvisor/actions/runs/44194408510",
-          "https://github.com/tamird/gvisor/actions/runs/44194413157",
-          "https://github.com/tamird/gvisor/commit/0d76d304564e0701023a0274f9419e4d6bdba585",
-          "https://github.com/tamird/gvisor/actions/runs/44204427955",
-          "https://github.com/tamird/gvisor/actions/runs/44204432168",
-          "https://buildkite.com/gvisor/first-pass/builds/1654",
-          "https://github.com/gvisor/gvisor/pull/17049#issuecomment-7718946003",
-          "https://buildkite.com/gvisor/pipeline/builds/57006#01a262dc-b2bf-4d77-811b-dcd9cf450393",
-          "https://app.buildbuddy.io/invocation/76f6b0f7-e492-4f5d-ad98-7aef95d7bfa8",
-          "https://github.com/gvisor/gvisor/pull/17836"
+          "https://github.com/gvisor/gvisor/pull/17049#discussion_r4881654034",
+          "https://app.buildbuddy.io/invocation/b031c6c2-f45a-4973-8828-a106b56d2c99"
         ],
-        "disposition": "Published an equivalent rebase that includes #17836. The failed ARM64 Docker job timed out in the old image exec log reader; the Windows job stopped during checkout. The syscall setup helper and systrap uname target built with LLVM on RBE.",
+        "disposition": "The amendment restores the runner argument diagnostic requested in review. The systrap uname test passed and its log shows the complete argument vector before exec.",
         "base": "bf5df9a1c9211afe4dbd7267c4423e9ae575f7fa",
         "mergeable": "MERGEABLE",
         "qualificationHistory": [
@@ -91359,6 +91349,18 @@
             "sourceBase": "1f33fe3003455db178b97f3b43d3a012f1611994"
           }
         }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "22886d7b670fc41209e48bcbd445aa7134b7f754",
+        "baseHead": "8d14a64cb8f36a02e93b788886ad07466fd009f9",
+        "url": "https://github.com/tamird/gvisor/commit/22886d7b670fc41209e48bcbd445aa7134b7f754",
+        "title": "Amend #17049 to log the syscall runner arguments",
+        "summary": "The amendment restores the runner argument diagnostic requested in review. The systrap uname test passed and its log shows the complete argument vector before exec.",
+        "body": "The six-line change prints the exact arguments passed to execv, with each argument visibly delimited. The AMD64 systrap uname test, clang-format and independent review passed.",
+        "reviewCommand": "git range-diff 8d14a64cb^! 22886d7b67^!",
+        "requestedAt": "2026-12-15T01:37:16.497626+00:00"
       }
     },
     {
