@@ -5419,20 +5419,17 @@
       "url": "https://github.com/google/gvisor/pull/16236",
       "group": "bazel",
       "status": "merged",
-      "summary": "This PR selected Linux 6.18 headers using a backport. BCR llvm 0.8.27 includes the upstream API. #17641 upgrades gVisor and removes both local LLVM patches.",
+      "summary": "Merged as cf5708fbb. The Linux UAPI header version is selected independently of LLVM.",
       "head": "b8420d7dcbd3e30af337bc8b544fd62fc6e24dae",
-      "updatedAt": "2026-12-05T03:09:31.694699+00:00",
+      "updatedAt": "2026-12-15T01:38:55.169536+00:00",
       "followup": {
         "owner": "Complete",
         "sourceHead": "b8420d7dcbd3e30af337bc8b544fd62fc6e24dae",
-        "observedAt": "2026-11-13T17:04:18.636367+00:00",
-        "disposition": "Released in BCR llvm 0.8.27. The gVisor upgrade is open as #17641.",
-        "nextAction": "Follow the upgrade on #17641.",
+        "observedAt": "2026-12-15T01:38:55.169536+00:00",
+        "disposition": "Merged as cf5708fbb. The Linux UAPI header version is selected independently of LLVM.",
+        "nextAction": "No remaining action on the merged PR.",
         "evidence": [
-          "https://github.com/hermeticbuild/hermetic-llvm/pull/883",
-          "https://github.com/google/gvisor/pull/16236#issuecomment-6383595195",
-          "https://registry.bazel.build/modules/llvm/0.8.27",
-          "https://github.com/google/gvisor/pull/17641"
+          "https://github.com/gvisor/gvisor/commit/cf5708fbb"
         ],
         "downstreamPrerequisite": {
           "dependent": "branch:bazel-clang-tidy-llvm",
@@ -5441,7 +5438,9 @@
           "provenance": "Existing merged record and root native verification",
           "scope": "Does not satisfy compiler/export/adapter or independent GNU/validation holds"
         },
-        "curatedAt": "2026-12-05T03:09:31.694699+00:00"
+        "curatedAt": "2026-12-05T03:09:31.694699+00:00",
+        "stage": "merged",
+        "recheckCondition": "A concrete regression in the landed source."
       },
       "number": 16236,
       "evidence": [
@@ -81230,9 +81229,9 @@
       "title": "Keep the Linux header default in the root module",
       "url": "https://github.com/google/gvisor/pull/16804",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-07T21:11:24.203+00:00",
-      "summary": "Published the patch-equivalent rebase d7c04a518 and notified reviewers. Main pipeline 56109 failed on the previous head while the pre-command hook looked up an obsolete branch. Auto-merge remains enabled.",
+      "status": "merged",
+      "updatedAt": "2026-12-15T01:38:55.169536+00:00",
+      "summary": "Merged as 31ae9274a. The root module owns the Linux header default.",
       "evidence": [
         {
           "label": "Downstream C controls isolate the vDSO and ARM platform package imports",
@@ -81319,24 +81318,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "d7c04a518eafd22abb3bd44fc47596a01caaae76",
-        "observedAt": "2026-12-03T15:46:03.204916+00:00",
-        "disposition": "Published the patch-equivalent rebase d7c04a518 and notified reviewers. Main pipeline 56109 failed on the previous head while the pre-command hook looked up an obsolete branch. Auto-merge remains enabled.",
-        "nextAction": "Follow CI on the rebased head and respond to maintainer feedback.",
+        "observedAt": "2026-12-15T01:38:55.169536+00:00",
+        "disposition": "Merged as 31ae9274a. The root module owns the Linux header default.",
+        "nextAction": "No remaining action on the merged PR.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/df7f8f67a",
-          "https://github.com/google/gvisor/pull/16804",
-          "https://github.com/google/gvisor/pull/17420",
-          "https://github.com/gvisor/gvisor/pull/16804",
-          "https://github.com/tamird/gvisor/commit/df7f8f67ad7688435492a84df323d1690053bf86",
-          "https://github.com/tamird/gvisor/commit/c4ba49a4cca1db20a8914c2f2ea29c3b94b615ed",
-          "https://buildkite.com/gvisor/first-pass/builds/1492",
-          "https://buildkite.com/gvisor/first-pass/builds/1492#01a1ead5-b99d-495e-a0f6-9b7422c33e4f",
-          "https://buildkite.com/gvisor/first-pass/builds/1492#01a1ead5-b9a2-4491-9972-11c2b21474d1",
-          "https://github.com/gvisor/gvisor/pull/16804#issuecomment-7383668873",
-          "https://buildkite.com/gvisor/pipeline/builds/56109"
+          "https://github.com/gvisor/gvisor/commit/31ae9274a"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A check finishes or a reviewer responds.",
+        "recheckCondition": "A concrete regression in the landed source.",
         "curatedAt": "2026-12-03T15:46:03.204916+00:00",
         "nativeReviewAudit": {
           "at": "2026-12-01T01:18:39.815768+00:00",
@@ -81371,7 +81360,7 @@
           "nextAction": "Follow Ryan’s existing requested review and import of exact c4ba49a4, with 1492 admission/CI tracked separately. Replace the stale df7f next-action binding; no duplicate notification or new contributor decision.",
           "sourceHead": "c4ba49a4cca1db20a8914c2f2ea29c3b94b615ed"
         },
-        "stage": "Rebased; upstream checks and review"
+        "stage": "merged"
       },
       "links": [
         {
@@ -96137,9 +96126,9 @@
       "title": "Declare readelf for the vDSO layout test",
       "url": "https://github.com/google/gvisor/pull/17122",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-04T22:11:40.270124+00:00",
-      "summary": "Exact 47ee6e7ab4 now has both required Do checks, DCO and First Pass 3975 SUCCESS; MERGEABLE, maintainer review pending. Existing Manning/Xinzhong requests retained; root follows normal review events.",
+      "status": "merged",
+      "updatedAt": "2026-12-15T01:38:55.169536+00:00",
+      "summary": "Merged as e02d43c39. The vDSO layout test uses LLVM readelf declared in Bazel.",
       "evidence": [
         {
           "label": "AMD64 and ARM64 vDSOs and three malformed ELF controls",
@@ -96226,27 +96215,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "758f08588fd9206c15524545e83d1cd40ad635cc",
-        "observedAt": "2026-12-08T19:05:59.814959+00:00",
-        "disposition": "Patch-equivalent rebase published. GitHub confirms mergeable; existing review requests remain active.",
-        "nextAction": "Follow existing Manning/Xinzhong maintainer review requests; restored Do, DCO and First Pass 3975 succeeded. No duplicate outreach, retry or source change.",
+        "observedAt": "2026-12-15T01:38:55.169536+00:00",
+        "disposition": "Merged as e02d43c39. The vDSO layout test uses LLVM readelf declared in Bazel.",
+        "nextAction": "No remaining action on the merged PR.",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/43414236340/artifacts/14030702508",
-          "https://github.com/google/gvisor/pull/17627",
-          "https://github.com/tamird/gvisor/commit/9328b5d2a",
-          "https://github.com/tamird/gvisor/actions/runs/43355492128/artifacts/14006111161",
-          "https://github.com/google/gvisor/pull/17640",
-          "https://github.com/google/gvisor/commit/f1e8b6956",
-          "https://github.com/google/gvisor/pull/17639",
-          "https://buildkite.com/gvisor/pipeline/builds/54911#01a1d588-0523-436d-b726-2b971edacb47",
-          "https://github.com/gvisor/gvisor/pull/17122",
-          "https://github.com/tamird/gvisor/commit/9328b5d2a294fd706a70a5446ff8382c52d32134",
-          "https://github.com/tamird/gvisor/commit/7d87f0fda8c391bc35e1a040d3b8786eae6adef3",
-          "https://buildkite.com/gvisor/first-pass/builds/1538",
-          "https://buildkite.com/gvisor/first-pass/builds/1538#01a1ead5-acc3-4ad0-8269-29ab66027a51",
-          "https://github.com/google/gvisor/pull/17122#issuecomment-7527887655"
+          "https://github.com/gvisor/gvisor/commit/e02d43c39"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Normal exact-head Do/First Pass completion or substantive existing reviewer feedback.",
+        "recheckCondition": "A concrete regression in the landed source.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -96316,7 +96292,8 @@
           "mergeable": "MERGEABLE",
           "review": "Maintainer review pending",
           "provenance": "Root normal native recheck; no mirrored polling"
-        }
+        },
+        "stage": "merged"
       },
       "refinement": {
         "before": {
@@ -100135,8 +100112,8 @@
       "group": "bazel",
       "ref": "proposal/runsc-version-line",
       "head": "befeb49f0a05f9a5ae8c06882f1b0dc95f39b654",
-      "summary": "The reviewer reports that Google's internal go_test rule rejects x_defs, preventing the runsc package from loading. The amendment finds the declared binary with testutil.FindFile and checks its first version line. It accepts a nonempty workspace tag or build number and rejects VERSION_MISSING.",
-      "updatedAt": "2026-12-07T21:11:24.203+00:00",
+      "summary": "Merged as 16618a585. The runsc version check reads the declared binary and first output line.",
+      "updatedAt": "2026-12-15T01:38:55.169536+00:00",
       "evidence": [
         {
           "label": "Proposed amendment",
@@ -100210,16 +100187,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "befeb49f0a05f9a5ae8c06882f1b0dc95f39b654",
-        "observedAt": "2026-11-17T19:01:06.487079+00:00",
-        "disposition": "Footer-only DCO metadata is published and green; technical source/import obligations remain. Obtain the unavailable importing-owner private first diagnostic before changing source.",
-        "nextAction": "Root follows new-head CI to terminal. Obtain the unavailable importing-owner private first diagnostic before changing source. No repeated approval or outreach for the completed metadata update.",
+        "observedAt": "2026-12-15T01:38:55.169536+00:00",
+        "disposition": "Merged as 16618a585. The runsc version check reads the declared binary and first output line.",
+        "nextAction": "No remaining action on the merged PR.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/17169",
-          "https://github.com/tamird/gvisor/commit/3cc89424a",
-          "https://github.com/google/gvisor/pull/17169#discussion_r4501609272",
-          "https://github.com/gvisor/gvisor/pull/17675"
+          "https://github.com/gvisor/gvisor/commit/16618a585"
         ],
-        "recheckCondition": "Current-head CI terminal/change, substantive technical feedback, source/import lifecycle change or an already-pending source-review decision; root remains accountable.",
+        "recheckCondition": "A concrete regression in the landed source.",
         "curatedAt": "2026-11-19T07:47:10.548489+00:00",
         "priorImportNextAction": "Use the existing importing-maintainer channel to obtain the first original error before making source changes; preserve source head and existing reviews. For16737 track matching17614 and its private36700 failure. DCO import coordination: Root coordinates #17675 at 3a7c094984c1. Inspect the listed import’s current CI and importing maintainer disposition. Preserve the exported source revision and its approval. If it is about to land, let that delivery finish; otherwise reconcile the same-tree replacement with the importing workstream before rewriting the source. Never push the upstream export branch.",
         "closedExportReconciliation": {
@@ -100279,14 +100253,15 @@
           "reviewDecision": "REVIEW_REQUIRED",
           "scope": "Actual current-head checks; historical approvals retain their original review identity/timestamp. No new human review or import completion inferred.",
           "nextAction": "Root follows remaining source-review or technical import disposition; current checks are green."
-        }
+        },
+        "stage": "merged"
       },
       "id": "pr:17169",
       "type": "pr",
       "repo": "google/gvisor",
       "number": 17169,
       "url": "https://github.com/google/gvisor/pull/17169",
-      "status": "open",
+      "status": "merged",
       "refinement": {
         "before": {
           "base": "70008149cff7b8d3b858877ae9c359b9046d19c5",
