@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T22:44:47.309042+00:00",
+    "updatedAt": "2026-12-15T22:45:59.170679+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -48384,15 +48384,15 @@
       "title": "Build runsc and Sentry coverage binaries with rules_go",
       "url": "https://github.com/google/gvisor/pull/16507",
       "group": "bazel",
-      "status": "Conflict cleared; fresh CI pending",
+      "status": "First Pass and DCO passed; maintainer review pending",
       "summary": "Rebased onto master using its existing with_cfg.bzl version instead of adding the older pin. All four coverage binaries linked for both target architectures on RBE with the LLVM prerequisite.",
-      "updatedAt": "2026-12-15T00:40:26.407696+00:00",
+      "updatedAt": "2026-12-15T22:45:59.170679+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b796849b025a95b3c62ec674bb59baaeed4376a7",
-        "observedAt": "2026-12-15T00:40:26.407696+00:00",
-        "disposition": "Rebased onto master using its existing with_cfg.bzl version instead of adding the older pin. All four coverage binaries linked for both target architectures on RBE with the LLVM prerequisite.",
-        "nextAction": "Root follows exact-head checks and existing review requests. The public rebase notice links the fix.",
+        "observedAt": "2026-12-15T22:45:58.854201+00:00",
+        "disposition": "First Pass 5820, both architecture smoke checks, lint and DCO passed at the current head. Prior LLVM qualification linked all four coverage binaries for both ISAs. This PR removes build_cover.sh and its toolchain script.",
+        "nextAction": "Use the existing native review requests. Preserve this PR as the coverage build migration before changing Buildkite coverage callers.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -48498,7 +48498,7 @@
           "https://app.buildbuddy.io/invocation/96d66a1b-22c3-419e-9883-61e8affbbad3"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New check result, reviewer feedback, or prerequisite merge.",
+        "recheckCondition": "Substantive review, branch state change, or merge.",
         "base": "eb263e1f414d0bceaf10decea6c73e2c77332112",
         "qualificationHistory": [
           {
@@ -49961,7 +49961,7 @@
             }
           }
         },
-        "stage": "Published; maintainer review and First Pass shard retry pending",
+        "stage": "Maintainer review",
         "latestContributorDecision": {
           "approvedHead": "8a954441aee27dd27734e72dccf5f488271aadd8",
           "publishedHead": "4bf8d5406fe4175b9b0541d442d628be1528fbb9",
@@ -49969,10 +49969,9 @@
           "benchstat": "https://app.buildbuddy.io/invocation/c5b19410-efa3-40ab-b286-01f3e10c74bf"
         },
         "latestFirstPass": {
-          "head": "4bf8d5406fe4175b9b0541d442d628be1528fbb9",
-          "url": "https://buildkite.com/gvisor/first-pass/builds/4241#01a250da-4ddd-4e01-9033-ae24b84cd031",
-          "state": "checkout network timeout",
-          "shard": 8
+          "head": "b796849b025a95b3c62ec674bb59baaeed4376a7",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/5820",
+          "state": "passed"
         },
         "nativeReviewRequests": [
           "EtiennePerot",
