@@ -1,10 +1,11 @@
 """Platforms and remote syscall test requirements."""
 
-def syscall_test_exec_properties(platform):
+def syscall_test_exec_properties(platform, container_image = None):
     """Returns defaults for remote syscall test execution.
 
     Args:
       platform: Native or runsc platform used by the test runner.
+      container_image: Optional image for the managed test worker.
 
     Returns:
       Test-runner properties; compilation keeps the execution platform's defaults.
@@ -19,6 +20,8 @@ def syscall_test_exec_properties(platform):
             "test.network-enable-ipv6": "true",
             "test.workload-isolation-type": "firecracker",
         }
+        if container_image:
+            properties["test.container-image"] = container_image
     return select({
         Label("//tools/bazeldefs:rbe"): properties,
         "//conditions:default": {},
