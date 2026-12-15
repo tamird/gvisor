@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T15:48:43.978959+00:00",
+    "updatedAt": "2026-12-15T15:52:08.375061+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153727,7 +153727,7 @@
       "status": "Ready for source review",
       "summary": "Declare the shared libcurl that HTMLProofer loads through Ethon. Bazel builds it for the renderer’s execution platform.",
       "head": "1468d6f0447c0738fae9d56b1307124476e63371",
-      "updatedAt": "2026-12-15T15:48:43.978959+00:00",
+      "updatedAt": "2026-12-15T15:52:08.375061+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "1468d6f0447c0738fae9d56b1307124476e63371",
@@ -153768,13 +153768,12 @@
           ]
         },
         "nativeImage": {
-          "head": "c2d0c37c82e8c2255c72e334201efe23926b9a7f",
-          "disposition": "BuildBuddy built the AMD64 website OCI manifest and Docker-load archive without local fallback on the compiler and supplier overlays. Readback verified the custom tag, entry point, exposed port, executable server and rendered index. The archive inspection used cached build outputs after correcting the runner's Python compatibility.",
-          "nextAction": "Review the image change after the existing archive and native bundle prerequisites are ready. Check the actual Buildkite job on its host and the developer loader before changing the production lane.",
+          "head": "4759437ab67da529d507cb61bde470a297ded0f8",
+          "disposition": "BuildBuddy built the website manifest and host-load archive without local fallback. Readback checked the custom image tag, entry point, exposed port, executable server and rendered index. Make dry-run selected the declared archive and host Docker daemon. The Buildkite command preserves a supplied publication time and falls back to UTC.",
+          "nextAction": "Review the image change after the archive and native bundle prerequisites are ready. Run the actual Buildkite job and developer Docker load before replacing the production lane.",
           "evidence": [
-            "https://github.com/tamird/gvisor/commit/c2d0c37c8",
-            "https://app.buildbuddy.io/invocation/0799677e-eb18-4964-8847-91a275425a3f",
-            "https://app.buildbuddy.io/invocation/c284f22b-d802-4a88-abf7-2afa148756fd"
+            "https://github.com/tamird/gvisor/commit/4759437ab",
+            "https://app.buildbuddy.io/invocation/1e2d24ba-f093-4680-a0dd-854b23a0d656"
           ]
         }
       },
