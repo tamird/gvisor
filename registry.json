@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T21:12:25.283883+00:00",
+    "updatedAt": "2026-12-15T21:17:17.681023+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -334,12 +334,12 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18679,
-      "head": "befe812cf5405349a7ded02dd85698f45a6fb00c",
+      "head": "3e3dd5c33ebda9d8272f331538f85108b00ff6b5",
       "title": "Address remaining feedback from merged pull requests",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18679",
-      "status": "Rebased onto the landed C++ lint fix",
-      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
+      "status": "All four original patches restored on current master",
+      "updatedAt": "2026-12-15T21:17:17.681023+00:00",
       "summary": "Published the approved merged-review follow-ups, including the syscall README correction from the second pass.",
       "refinement": {
         "before": {
@@ -353,15 +353,14 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "befe812cf5405349a7ded02dd85698f45a6fb00c",
+        "sourceHead": "3e3dd5c33ebda9d8272f331538f85108b00ff6b5",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Both C++ lint jobs failed on missing IN_MASK_CREATE. The identical documentation patch now includes #18681. GitHub dismissed the two approvals; Ayush and Ryan are re-requested. Auto-merge remains enabled.",
-        "nextAction": "Follow replacement CI and both re-review requests.",
-        "recheckCondition": "Current-head CI or re-review.",
+        "disposition": "The first rebase incorrectly cherry-picked only the tip. Restored four unchanged patches and verified their DCO and GitHub commit list. Auto-merge is still on, both reviewer requests are present, and First Pass is pending.",
+        "nextAction": "Follow First Pass and Ryan and Ayush’s review on the restored head.",
+        "recheckCondition": "Exact-head CI or review event.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18679#issuecomment-7749254711",
-          "https://buildkite.com/gvisor/first-pass/builds/6030",
-          "https://buildkite.com/gvisor/pipeline/builds/57361"
+          "https://github.com/gvisor/gvisor/pull/18679/commits",
+          "https://github.com/gvisor/gvisor/pull/18679#issuecomment-7749254711"
         ]
       },
       "settledReviews": [
@@ -153223,21 +153222,20 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Amendment ready for Tamir’s review",
-      "updatedAt": "2026-12-15T20:54:48.057556+00:00",
+      "status": "Approved; testing the requested IP fixture cleanup",
+      "updatedAt": "2026-12-15T21:17:17.681023+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Tamir reviews the exact fork amendment against 72754cdce.",
-        "recheckCondition": "Tamir’s decision on 9d06f45c4.",
+        "nextAction": "Publish the approved amendment when the focused route tests and NoGo finish.",
+        "recheckCondition": "Terminal route qualification for 629864c63.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/9d06f45c4",
-          "https://app.buildbuddy.io/invocation/030d41e5-2fdc-4489-95b3-43fe1b1da1b3",
-          "https://app.buildbuddy.io/invocation/1427dde7-5f80-4d88-a66d-54142c107fbf"
+          "https://github.com/tamird/gvisor/commit/c3bae1b33",
+          "https://app.buildbuddy.io/invocation/030d41e5-2fdc-4489-95b3-43fe1b1da1b3"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "Route and address qualification passed. The last edit only deduplicates the expected UDS fixture address; the changed test target builds.",
+        "disposition": "Tamir approved 9d06f45c4 with a request to use parsed addresses. c3bae1b33 changes the five IPv4 slice literals to MustParseAddr().AsSlice() and carries DCO.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
       },
       "evidence": [
@@ -153268,19 +153266,7 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "9d06f45c4763ac8917064d339115a59d95e1cdff",
-        "baseHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "url": "https://github.com/tamird/gvisor/commit/9d06f45c4",
-        "title": "Amend #18343 to preserve the destination family through route lookup",
-        "summary": "Use the rtnetlink family to decode the destination, preserve mapped IPv6, and encode the reply at the boundary.",
-        "body": "The commit documents when to parse text, use fixed-width constructors, and check AddrFromSlice. Review found no blocking issue in the route parser. All 22 affected route, TCP/IP, state, egress and NoGo targets passed. The revised outbound UDS test builds; it was not run.",
-        "requestedAt": "2026-12-15T20:54:47.341Z",
-        "reviewCommand": "git range-diff 72754cdce^! 9d06f45c4^!"
-      }
+      ]
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
