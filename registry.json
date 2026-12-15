@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T17:26:03.231246+00:00",
+    "updatedAt": "2026-12-15T17:27:10.803639+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -6884,7 +6884,7 @@
       "url": "https://github.com/tamird/gvisor/commit/cbdb6eafaaba08a7aee0cf68fd298446c9317dcc",
       "group": "release",
       "status": "Merged as #18314",
-      "updatedAt": "2026-12-08T18:21:53.938694+00:00",
+      "updatedAt": "2026-12-15T17:27:10.803639+00:00",
       "summary": "The strict caller passed on 378 AMD64 and 376 ARM64-target sources with the existing FUSE prerequisite applied. Both runs preserved a preexisting editor database. The patch replaces the separate clang-tidy download with the pinned LLVM tool.",
       "evidence": [
         {
@@ -6905,8 +6905,8 @@
         "sourceHead": "cbdb6eafaaba08a7aee0cf68fd298446c9317dcc",
         "observedAt": "2026-12-14T15:28:09.730874+00:00",
         "disposition": "#17067 landed as c503a9f53. Current #18314 head cbdb6eafa addresses all three findings from Milan, and all three threads have replies. Milan is requested again; GitHub still shows his earlier changes-requested review.",
-        "nextAction": "Follow Milan’s re-review of #18314. The approved compile-action clang-tidy candidate separately waits for hermetic LLVM #18648.",
-        "recheckCondition": "New review on #18314 or landing of #18648.",
+        "nextAction": "Delivered in #18314. Fork ref is absent.",
+        "recheckCondition": "A demonstrated regression or a new downstream dependency issue.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/fddf84fa-82d7-4662-bbf1-275c04c349f3",
           "https://app.buildbuddy.io/invocation/b8880c00-2bd6-4d4d-a4fd-e13471d232b9",
@@ -6924,7 +6924,13 @@
           "EtiennePerot",
           "relkochta",
           "milantracy"
-        ]
+        ],
+        "branchRefObservation": {
+          "repo": "tamird/gvisor",
+          "ref": "fix/clang-tidy-hermetic-inputs",
+          "state": "absent",
+          "observedAt": "2026-12-15T17:27:10.487Z"
+        }
       },
       "inactive": true
     },
@@ -10657,15 +10663,21 @@
         "observedAt": "2026-12-07T20:21:29.592+00:00",
         "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
         "disposition": "The exact DCO commit was published after the execution override; GitHub verified it is mergeable.",
-        "nextAction": "Use the upstream checkpoint suites in combined Bazel qualification.",
-        "recheckCondition": "A dependent test lane adopts the suites.",
+        "nextAction": "Delivered in #18276. Fork ref is absent.",
+        "recheckCondition": "A demonstrated regression or a new downstream dependency issue.",
         "priorIntegration": "https://github.com/tamird/gvisor/commit/8ce3e97d0",
         "selection": "https://app.buildbuddy.io/invocation/6f6bfd3a-117c-4995-a79f-6fa95eaefbb4",
         "combinedAnalysis": "https://app.buildbuddy.io/invocation/dc7854d9-ff36-479a-9537-b426dbd7c255",
         "buildifier": "https://app.buildbuddy.io/invocation/d8af1c39-bdce-4835-8eb5-8ea94407fca6",
-        "upstream": "https://github.com/google/gvisor/pull/18276"
+        "upstream": "https://github.com/google/gvisor/pull/18276",
+        "branchRefObservation": {
+          "repo": "tamird/gvisor",
+          "ref": "proposal/checkpoint-native-suites",
+          "state": "absent",
+          "observedAt": "2026-12-15T17:27:10.487Z"
+        }
       },
-      "updatedAt": "2026-12-07T20:21:29.592+00:00",
+      "updatedAt": "2026-12-15T17:27:10.803639+00:00",
       "head": "c322f088ac2d05856653664ef88993cb943bd324"
     },
     {
@@ -151764,7 +151776,7 @@
       "url": "https://github.com/tamird/gvisor/commit/7ec87caf6",
       "title": "Build gVisor with Bazel 9.3.3",
       "status": "Merged as #18242",
-      "updatedAt": "2026-12-06T22:07:32.568Z",
+      "updatedAt": "2026-12-15T17:27:10.803639+00:00",
       "summary": "Bazel 9.3.3 landed on upstream master as 1f6c1d3ba. The version file behind .bazelversion contains 9.3.3.",
       "evidence": [
         {
@@ -151788,12 +151800,18 @@
         "owner": "root",
         "sourceHead": "7ec87caf67268a6dfbe055249d005ac7aea5ded0",
         "curatedAt": "2026-12-06T21:47:01.568Z",
-        "nextAction": "Use the landed pin on new qualification projections. Keep the older fork-pinned receipts with their original sources.",
-        "recheckCondition": "New qualification projection or new Bazel version work.",
+        "nextAction": "Delivered in #18242. Fork ref is absent.",
+        "recheckCondition": "A demonstrated regression or a new downstream dependency issue.",
         "disposition": "Bazel 9.3.3 landed on upstream master as 1f6c1d3ba. The version file behind .bazelversion contains 9.3.3.",
         "publishedURL": "https://github.com/gvisor/gvisor/pull/18242",
         "observedAt": "2026-12-07T06:47:21.130Z",
-        "mergeCommit": "1f6c1d3ba780414f77d373ef9cf3da185c6740f5"
+        "mergeCommit": "1f6c1d3ba780414f77d373ef9cf3da185c6740f5",
+        "branchRefObservation": {
+          "repo": "tamird/gvisor",
+          "ref": "fix/bazel-9.3.3",
+          "state": "absent",
+          "observedAt": "2026-12-15T17:27:10.487Z"
+        }
       },
       "inactive": true
     },
