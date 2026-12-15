@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:46:08.775287+00:00",
+    "updatedAt": "2026-12-15T20:52:42.785927+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -81803,8 +81803,8 @@
       "title": "Exercise the race-instrumented Sentry in the smoke test",
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
-      "status": "Bazel startup smoke revision in qualification",
-      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
+      "status": "Rechecking Bazel startup smokes with the guest marker enabled",
+      "updatedAt": "2026-12-15T20:51:40.500177+00:00",
       "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
       "evidence": [
         {
@@ -81914,13 +81914,14 @@
         "owner": "root",
         "sourceHead": "908d21fa88b07543576319932c213edd4cc33910",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
-        "disposition": "The prior staging-only proposal is superseded by e329f0b78. Ordinary and race startups now use explicit Bazel release inputs. The pending revision removes the dedicated CI smoke jobs, Make recipes and race config alias.",
-        "nextAction": "Verify both declared releases boot and the smoke targets are in the ordinary unit selection.",
+        "disposition": "The first ordinary run reached the guest but lacked the opt-in /proc marker. The race run timed out without diagnostics. a1e0c1e54 enables the marker in both tests.",
+        "nextAction": "Consume the existing remote rerun and diagnose the race mode if it still times out.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/e329f0b78"
+          "https://github.com/tamird/gvisor/commit/a1e0c1e54",
+          "https://app.buildbuddy.io/invocation/a75ac07c-9080-4484-b986-a4a5ede01ca7"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Terminal ordinary and race startup receipt.",
+        "recheckCondition": "Terminal smoke receipt for b858a51716.",
         "historicalRecoveryDispositions": [
           {
             "head": "d6deb3c8b96837af609b38a557590162bbbd979e",
@@ -153224,19 +153225,20 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Address-construction revision in qualification",
-      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
+      "status": "Route lookup qualified; UDS fixture revised",
+      "updatedAt": "2026-12-15T20:52:42.785927+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "51791a067b8ce447e77bc9e1e1f421c668c78257",
-        "nextAction": "Finish affected validation and compare 72754cdce against 21e086b48 for the next review.",
-        "recheckCondition": "Terminal netip address and route tests.",
+        "nextAction": "Validate the changed UDS fixture and present the range against 72754cdce.",
+        "recheckCondition": "Focused UDS test build.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/21e086b48"
+          "https://github.com/tamird/gvisor/commit/9d06f45c4",
+          "https://app.buildbuddy.io/invocation/030d41e5-2fdc-4489-95b3-43fe1b1da1b3"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "72754cdce is the approved review baseline subject to Tamir’s address-construction feedback. 21e086b48 documents the rule, decodes the netlink family at the ingress and keeps mapped IPv6 typed through lookup.",
+        "disposition": "All 22 affected targets passed before independent review. 9d06f45c4 keeps the tested route logic and makes the outbound UDS test use one expected IP.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
       },
       "evidence": [
@@ -153880,17 +153882,18 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Public go_cross_binary alternative in qualification",
-      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
+      "status": "Testing wildcard selection of the public LLVM musl wrapper",
+      "updatedAt": "2026-12-15T20:52:42.785927+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c84319bdcf71d70874aeb30a6502b9f10e1da3db",
         "observedAt": "2026-12-15T14:03:59.552904+00:00",
-        "disposition": "The pending raw Go rule export is held per user feedback. Test the released public go_cross_binary API for static cgo and runfiles compatibility before deciding whether an export is needed.",
-        "nextAction": "Verify the Go runtime, Moby runfiles, race link, dependency and NoGo consumers on cefb83893.",
-        "recheckCondition": "Terminal public Go cross-binary qualification.",
+        "disposition": "The public go_cross_binary qualified through explicit consumers. Review found that wildcard builds could select its helper without the musl transition. 79006329f marks the helper private and manual.",
+        "nextAction": "Consume the refreshed wildcard and explicit caller qualification before asking for publication review.",
+        "recheckCondition": "Terminal LLVM wildcard and caller qualification.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/cefb83893"
+          "https://github.com/tamird/gvisor/commit/79006329f",
+          "https://app.buildbuddy.io/invocation/61054d3b-7bf5-4c84-a46f-cd8fafba5e64"
         ],
         "firstPass": {
           "head": "2f15e25b528d9863043c14549d0655772f8b7439",
