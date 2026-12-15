@@ -154007,7 +154007,7 @@
       "title": "Run governance and source header checks as one Bazel suite",
       "url": "https://github.com/tamird/gvisor/commit/32156eb05",
       "group": "bazel",
-      "status": "Qualified follow-up awaiting the source-header PR",
+      "status": "Qualified and ready for source review",
       "summary": "The existing Bazel governance suite now includes the source-header check. GitHub CI and the maintainer instructions call Bazel directly, replacing both Make wrappers. All three tests passed and regeneration matched both checked-in files.",
       "updatedAt": "2026-12-14T23:05:40.770406+00:00",
       "head": "32156eb0521fd74e989a1554054011cbd9a72aad",
@@ -154016,7 +154016,7 @@
         "sourceHead": "32156eb0521fd74e989a1554054011cbd9a72aad",
         "observedAt": "2026-12-14T23:05:40.770406+00:00",
         "disposition": "The existing Bazel governance suite now includes the source-header check. GitHub CI and the maintainer instructions call Bazel directly, replacing both Make wrappers. All three tests passed and regeneration matched both checked-in files.",
-        "nextAction": "Rebase the follow-up once #18220 lands. Preserve #18050’s cache setup if it has landed, then present the resulting change for review.",
+        "nextAction": "Review the exact patch now. After #18220 lands, replay it on master and preserve #18050’s cache setup if it has landed.",
         "recheckCondition": "#18220 or #18050 changes integration state.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/23c770c2-5aa2-4f37-b0b3-0ccb17706137"
@@ -154027,7 +154027,17 @@
           "label": "Three tests and native regeneration",
           "url": "https://app.buildbuddy.io/invocation/23c770c2-5aa2-4f37-b0b3-0ccb17706137"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "32156eb0521fd74e989a1554054011cbd9a72aad",
+        "url": "https://github.com/tamird/gvisor/commit/32156eb05",
+        "title": "Review the native Bazel governance suite",
+        "summary": "One Bazel suite runs the governance and source-header checks. CI and the maintainer instructions call Bazel directly, and the change removes both Make wrappers.",
+        "body": "All three tests passed and Bazel regenerated both checked-in files without changes. The patch is based on the current #18220 head and can be reviewed now. Publication follows #18220. https://app.buildbuddy.io/invocation/23c770c2-5aa2-4f37-b0b3-0ccb17706137",
+        "requestedAt": "2026-12-15T14:12:29.286298+00:00"
+      }
     },
     {
       "id": "branch:lockdep-bazel-flag",
