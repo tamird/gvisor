@@ -83258,10 +83258,13 @@
       "followup": {
         "owner": "approved_rebase_queue",
         "sourceHead": "6120840dd63fe6d6a189e60df21a2ab9dc2690f7",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Equivalent FUSE recovery 6120840dd6 and its notice are delivered. AMD64 native/systrap executed all four selected cases without skips or failures; dual-ISA owning NoGo/source checks passed. First Pass 3940 passed after automatic checkpoint retry; existing reviewer and other native-check conditions remain.",
-        "nextAction": "Follow remaining exact-head native checks and the existing reviewer/integration conditions. First Pass is terminal passed; do not manually retry or infer all checks/reviews passed.",
+        "observedAt": "2026-12-15T02:58:09.605728+00:00",
+        "disposition": "Ayush and Ryan approved the current head. The PR description now includes the synthetic compatibility explanation. Fork amendment 6560d4d278 fixes the ioctl comment and uses the existing FUSE-device requirement directly in the poll test.",
+        "nextAction": "Collect the existing Linux test-binary qualification through session 12424. Then surface the exact source amendment with the native FUSE execution result or device limitation.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/6560d4d278",
+          "https://github.com/gvisor/gvisor/pull/16818#discussion_r4923456979",
+          "https://github.com/gvisor/gvisor/pull/16818#discussion_r4923456985",
           "https://github.com/google/gvisor/pull/16818",
           "https://github.com/google/gvisor/pull/16818#discussion_r4532722608",
           "https://github.com/tamird/gvisor/actions/runs/42936387438/artifacts/13818159617",
@@ -83309,7 +83312,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-465b-9835-dd216788573d",
           "https://buildkite.com/gvisor/first-pass/builds/1496#01a1ead5-697b-4d53-96fe-6f1f046a2257"
         ],
-        "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes.",
+        "recheckCondition": "Exact fork qualification completes or the public head changes.",
         "mergeable": "MERGEABLE",
         "curatedAt": "2026-12-04T16:04:18.856931+00:00",
         "currentConflictAssessment": {
@@ -94510,11 +94513,13 @@
       "followup": {
         "sourceHead": "c02a41fed60887d1308f63f51b35f3054c519751",
         "owner": "root",
-        "nextAction": "Reconcile the handshake patch with the landed hasher removal and verify compiler, Checklocks and affected handshake behavior before requesting source review.",
+        "nextAction": "Collect the existing Linux lockdep TCP, forwarder and NoGo results from session 43446, then verify the rebase disposition.",
         "mergeable": "CONFLICTING",
-        "observedAt": "2026-12-15T02:55:16.777937+00:00",
-        "recheckCondition": "The reconciled candidate and validation are available.",
+        "observedAt": "2026-12-15T02:58:09.605728+00:00",
+        "recheckCondition": "Exact fork qualification completes or the public head changes.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/41d93f7e28",
+          "https://app.buildbuddy.io/invocation/3e20eb85-7771-4ff9-ae30-20f048eb8c9e",
           "https://github.com/gvisor/gvisor/pull/17195",
           "https://github.com/gvisor/gvisor/pull/17109",
           "https://github.com/tamird/gvisor/commit/065bb7a8de487c05a87db399dad9dbef03c172a9",
@@ -94545,7 +94550,7 @@
             }
           }
         ],
-        "disposition": "The accept.go conflict overlaps merged #17195, which removed the shared SYN-cookie hasher and its lock. The old PR carries an annotation against that deleted lock."
+        "disposition": "Fork rebase 41d93f7e28 carries the listener lock refactor without restoring the SYN-cookie lock or adding the obsolete exclusion. The only changed patch line beyond context is the deleted-lock annotation."
       },
       "dcoAmendment": {
         "oldHead": "065bb7a8de487c05a87db399dad9dbef03c172a9",
