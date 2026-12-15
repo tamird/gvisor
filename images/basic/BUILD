@@ -225,8 +225,10 @@ image_outputs(
 
 sh_test(
     name = "owned_daemon_preflight",
+    size = "large",
     srcs = ["owned_daemon_preflight.sh"],
     args = [
+        "$(rootpath //test/root:root_test)",
         "$(rootpath :alpine_archive)",
         "$(rootpath :ubuntu_archive)",
     ],
@@ -234,6 +236,7 @@ sh_test(
         ":alpine_archive",
         ":ubuntu_archive",
         "//:release",
+        "//test/root:root_test",
     ],
     exec_properties = requires_cap_sys_admin() | {
         "test.EstimatedCPU": "4",

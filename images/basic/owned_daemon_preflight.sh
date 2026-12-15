@@ -40,13 +40,14 @@ for ((i=0; i<60; i++)); do
     sleep 1
 done
 [[ $(docker info --format '{{.DefaultRuntime}}') == runsc ]]
+suite=$1
+shift
 for archive in "$@"; do
     docker load --input "$archive"
 done
-for image in alpine ubuntu; do
-    docker run --rm --network=none --runtime=runsc "gvisor.dev/images/basic/$image:latest" /bin/true
-    printf 'runsc passed %s\n' "$image"
-done
+suite_status=0
+"$suite" --config_path="$daemon_dir/daemon.json" --runtime=runsc -test.v || suite_status=$?
 kill "$daemon_pid"
 wait "$daemon_pid"
 daemon_pid=
+exit "$suite_status"
