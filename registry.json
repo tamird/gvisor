@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T19:47:59.440182+00:00",
+    "updatedAt": "2026-12-15T19:49:14.654521+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -563,7 +563,7 @@
       "group": "bazel",
       "status": "Contributor review pending",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T19:38:14.715777+00:00",
+      "updatedAt": "2026-12-15T19:49:14.654521+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
@@ -585,6 +585,21 @@
           "possibleLockingDependents": 197,
           "scope": "Unconfigured query includes dependencies in inactive select branches.",
           "evidence": "https://app.buildbuddy.io/invocation/33329359-b1fd-4ef8-a1d7-b79c95ade414"
+        },
+        "configuredUnitSelection": {
+          "sourceHead": "28cb43ee8a310d99a67f2621f05aae573063deea",
+          "configuredRuntimeDependencyLabels": 203,
+          "goTests": 197,
+          "otherTargets": [
+            "//:build_test",
+            "//vdso:vdso_test",
+            "//sandboxexec/sandbox/python:sandbox_py_test",
+            "//runsc:runsc_deps_test",
+            "//pkg/tcpip:netstack_deps_test",
+            "//runsc/cmd/sentry:gvisor_sentry_deps_test"
+          ],
+          "scope": "Configured AMD64 graph with explicit non-tool dependency edges. This inventory records graph reachability, not executed coverage or equivalence to the lockdep unit lane.",
+          "evidence": "https://app.buildbuddy.io/invocation/c5d5ec79-f73a-4b6a-880d-636ca3e0326f"
         }
       },
       "contributorReview": {
