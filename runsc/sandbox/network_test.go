@@ -377,6 +377,10 @@ func TestCollectLinksAndRoutes_SingleInterface(t *testing.T) {
 			},
 			Routes: []sentryapi.Route{
 				{
+					Destination: netip.PrefixFrom(netip.IPv4Unspecified(), 0),
+					Gateway:     netip.AddrFrom4([4]byte{10, 0, 0, 254}),
+				},
+				{
 					Destination: netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 0}), 24),
 				},
 				{
@@ -394,13 +398,7 @@ func TestCollectLinksAndRoutes_SingleInterface(t *testing.T) {
 		t.Errorf("FDBasedLinks mismatch:\ngot  %+v\nwant %+v", args.FDBasedLinks, wantFDLinks)
 	}
 
-	wantGW := sentryapi.DefaultRoute{
-		Name: "testveth0",
-		Route: sentryapi.Route{
-			Destination: netip.PrefixFrom(netip.IPv4Unspecified(), 0),
-			Gateway:     netip.AddrFrom4([4]byte{10, 0, 0, 254}),
-		},
-	}
+	wantGW := sentryapi.DefaultRoute{}
 	if args.Defaultv4Gateway != wantGW {
 		t.Errorf("Defaultv4Gateway mismatch:\ngot  %+v\nwant %+v", args.Defaultv4Gateway, wantGW)
 	}
@@ -579,6 +577,10 @@ func TestCollectLinksAndRoutes_MultipleInterfaces(t *testing.T) {
 			},
 			Routes: []sentryapi.Route{
 				{
+					Destination: netip.PrefixFrom(netip.IPv4Unspecified(), 0),
+					Gateway:     netip.AddrFrom4([4]byte{10, 0, 0, 254}),
+				},
+				{
 					Destination: netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 0}), 24),
 				},
 			},
@@ -603,13 +605,7 @@ func TestCollectLinksAndRoutes_MultipleInterfaces(t *testing.T) {
 		t.Errorf("FDBasedLinks mismatch:\ngot  %+v\nwant %+v", args.FDBasedLinks, wantFDLinks)
 	}
 
-	wantGW := sentryapi.DefaultRoute{
-		Name: "testveth0",
-		Route: sentryapi.Route{
-			Destination: netip.PrefixFrom(netip.IPv4Unspecified(), 0),
-			Gateway:     netip.AddrFrom4([4]byte{10, 0, 0, 254}),
-		},
-	}
+	wantGW := sentryapi.DefaultRoute{}
 	if args.Defaultv4Gateway != wantGW {
 		t.Errorf("Defaultv4Gateway mismatch:\ngot  %+v\nwant %+v", args.Defaultv4Gateway, wantGW)
 	}
@@ -662,6 +658,10 @@ func TestCollectLinksAndRoutes_IPv6Disabled(t *testing.T) {
 				netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 1}), 24),
 			},
 			Routes: []sentryapi.Route{
+				{
+					Destination: netip.PrefixFrom(netip.IPv4Unspecified(), 0),
+					Gateway:     netip.AddrFrom4([4]byte{10, 0, 0, 254}),
+				},
 				{
 					Destination: netip.PrefixFrom(netip.AddrFrom4([4]byte{10, 0, 0, 0}), 24),
 				},
