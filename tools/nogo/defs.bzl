@@ -89,7 +89,7 @@ def _nogo_stdlib_impl(ctx):
         # sources in the inputs.
         inputs = inputs + stdlib_srcs,
         outputs = [facts_file, findings_file],
-        tools = depset(go_ctx.runfiles.to_list() + ctx.files._nogo),
+        tools = depset(ctx.files._nogo + [ctx.executable._objdump], transitive = [go_ctx.stdlib_libs]),
         executable = ctx.files._nogo[0],
         env = go_ctx.env,
         mnemonic = "GoStandardLibraryAnalysis",
@@ -97,8 +97,6 @@ def _nogo_stdlib_impl(ctx):
         # Since these actions are generally I/O bound, reading source files,
         # facts, binaries and serializing results, disable sandboxing. This can
         # be enabled without any issues for correctness, but we want to avoid
-        # paying the FUSE penalty.
-        execution_requirements = {"no-sandbox": "1"},
         arguments = [args],
         toolchain = None,
     )
@@ -120,6 +118,11 @@ nogo_stdlib = go_rule(
     attrs = {
         "_nogo": attr.label(
             default = "//tools/nogo:nogo_tool",
+            cfg = "exec",
+        ),
+        "_objdump": attr.label(
+            default = "//tools/nogo:objdump",
+            executable = True,
             cfg = "exec",
         ),
         "_target": attr.label(
@@ -175,7 +178,7 @@ def _nogo_config(ctx, args, deps, attr = None):
     go_ctx = go_context(ctx, goos = nogo_target_info.goos, goarch = nogo_target_info.goarch, attr = attr)
     args.add_all(go_ctx.nogo_args)
     args.add_all([
-        "-go=%s" % go_ctx.go.path,
+        "-objdump=%s" % ctx.executable._objdump.path,
         "-GOOS=%s" % go_ctx.goos,
         "-GOARCH=%s" % go_ctx.goarch,
         "-tags=%s" % (",".join(go_ctx.gotags)),
@@ -346,13 +349,11 @@ def _nogo_aspect_impl(target, ctx):
     ctx.actions.run(
         inputs = inputs + srcs,
         outputs = [findings_file, facts_file],
-        tools = depset(go_ctx.runfiles.to_list() + ctx.files._nogo),
+        tools = depset(ctx.files._nogo + [ctx.executable._objdump], transitive = [go_ctx.stdlib_libs]),
         executable = ctx.files._nogo[0],
         env = go_ctx.env,
         mnemonic = "GoStaticAnalysis",
         progress_message = "Analyzing %s" % target.label,
-        # See above.
-        execution_requirements = {"no-sandbox": "1"},
         arguments = [args],
         toolchain = None,
     )
@@ -388,6 +389,11 @@ nogo_aspect = go_rule(
     attrs = {
         "_nogo": attr.label(
             default = "//tools/nogo:nogo_tool",
+            cfg = "exec",
+        ),
+        "_objdump": attr.label(
+            default = "//tools/nogo:objdump",
+            executable = True,
             cfg = "exec",
         ),
         "_target": attr.label(
