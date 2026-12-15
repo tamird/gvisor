@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:20:59.750390+00:00",
+    "updatedAt": "2026-12-15T23:24:51.839676+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -74683,13 +74683,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/buildkite-native-packages",
-      "head": "cf985b65d46481c0d19d73cee9f38fdbea8f52a5",
+      "head": "8544ca1c67ce15df529adf06d5054d8bf177dac8",
       "title": "Build pkg and runsc without the builder image",
-      "url": "https://github.com/tamird/gvisor/commit/cf985b65d",
+      "url": "https://github.com/tamird/gvisor/commit/8544ca1c6",
       "group": "bazel",
-      "status": "Qualified on both architectures; LLVM prerequisite open",
-      "updatedAt": "2026-12-15T12:00:31.036Z",
-      "summary": "Reuse the existing Buildkite job routes and target filters with the pinned native Bazelisk hook. Compile-only jobs avoid image startup and the unused output-path query.",
+      "status": "One invocation verified on both architectures; LLVM prerequisite open",
+      "updatedAt": "2026-12-15T23:24:51.839676+00:00",
+      "summary": "Build pkg and runsc without the builder image in one Bazel invocation.",
       "evidence": [
         {
           "label": "Two passing pkg builds and the blocked runsc builds",
@@ -74767,39 +74767,40 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "cf985b65d46481c0d19d73cee9f38fdbea8f52a5",
-        "observedAt": "2026-12-15T12:00:31.036Z",
-        "disposition": "Each architecture built 1,497 pkg targets and 338 filtered runsc targets, with the expected ELF ISA. Pipeline schema and independent review passed. The ARM64 run used an AMD64 coordinator with ARM64-preferred remote execution. Qualification used the declared LLVM overlay and the musl mirror backport, which recovered upstream download timeouts. Both jobs forward whitespace-delimited agent flags.",
+        "sourceHead": "8544ca1c67ce15df529adf06d5054d8bf177dac8",
+        "observedAt": "2026-12-15T23:24:51.476245+00:00",
+        "disposition": "Exact LLVM configured comparison retained all 1,716 compiler roots and only omitted 119 dedicated NoGo wrappers on each ISA.",
         "nextAction": "After contributor approval and #18648 landing, recheck the compiler inputs and open the compile-lane PR.",
         "recheckCondition": "Contributor decision or #18648 merges.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/12d4dabe-353d-46ab-bd08-f2ec69b92039",
           "https://app.buildbuddy.io/invocation/ad239739-e202-44cd-a600-6206d0000695",
           "https://app.buildbuddy.io/invocation/00dc9224-bcc3-461b-9bbb-2af091cbb6a0",
-          "https://github.com/gvisor/gvisor/pull/18648",
-          "https://github.com/gvisor/gvisor/pull/18676",
-          "https://app.buildbuddy.io/invocation/c3b01322-a99d-4232-9c92-41293f371981",
-          "https://app.buildbuddy.io/invocation/e65cae44-02cb-43c2-a720-24da56b0ccc6"
+          "https://github.com/gvisor/gvisor/pull/18648"
         ],
-        "singleInvocation": "Bazel 9.3.3 does not support --target_query. Two commands preserve the runsc-only tag filter without a generated shell inventory."
+        "singleInvocation": "Both architectures configured with --build_tag_filters=-network_plugins,-nogo."
       },
       "refinement": {
         "before": {
-          "head": "81c40a1d00a13e8893f9991c8ee56883dc0485dd"
+          "head": "cf985b65d46481c0d19d73cee9f38fdbea8f52a5",
+          "base": "b0425522ace67cf450fed3636ee9b21ac6896a7e"
         },
         "after": {
-          "head": "cf985b65d46481c0d19d73cee9f38fdbea8f52a5"
+          "head": "8544ca1c67ce15df529adf06d5054d8bf177dac8",
+          "base": "b0425522ace67cf450fed3636ee9b21ac6896a7e"
         }
       },
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "cf985b65d46481c0d19d73cee9f38fdbea8f52a5",
+        "head": "8544ca1c67ce15df529adf06d5054d8bf177dac8",
         "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
-        "url": "https://github.com/tamird/gvisor/commit/cf985b65d",
+        "url": "https://github.com/tamird/gvisor/commit/8544ca1c6",
         "title": "Build pkg and runsc without the builder image",
-        "summary": "Reuse the existing Buildkite job routes and target filters with the pinned native Bazelisk hook. Compile-only jobs avoid image startup and the unused output-path query.",
-        "body": "Each architecture built 1,497 pkg targets and 338 filtered runsc targets, with the expected ELF ISA. Pipeline schema and independent review passed. The ARM64 run used an AMD64 coordinator with ARM64-preferred remote execution. Qualification used the declared LLVM overlay and the musl mirror backport, which recovered upstream download timeouts. Both jobs forward whitespace-delimited agent flags. Final flags use minimal downloads. A matched cached probe left runsc remote. Top-level downloads materialized 13,299,872 bytes without recompiling.",
-        "requestedAt": "2026-12-15T12:00:31.036Z"
+        "summary": "Run pkg and runsc in one native Bazel build with --keep_going. Dedicated NoGo jobs retain the excluded wrappers.",
+        "body": "Both LLVM configurations retain 1,716 compiler roots and omit 119 wrappers covered by the dedicated NoGo job. YAML and independent review passed. Earlier separate builds passed on both architectures. The combined invocation was checked through analysis.",
+        "requestedAt": "2026-12-15T23:24:51.476245+00:00",
+        "reviewCommand": "git range-diff cf985b65d^! 8544ca1c6^!"
       }
     },
     {
