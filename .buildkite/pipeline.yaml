@@ -377,7 +377,11 @@ steps:
   - <<: *common
     <<: *source_test
     label: ":test_tube: Unit tests (cgroupv1)"
-    command: make unit-tests
+    command: >-
+      bazel test --config=buildkite-unit
+      --test_output="$${BAZEL_TEST_OUTPUT:-errors}" $${BAZEL_REMOTE_CACHE:-}
+    env:
+      DOCKER_BUILD: "false"
     agents:
       cgroup: "v1"
       arch: "amd64"
@@ -385,14 +389,22 @@ steps:
   - <<: *common
     <<: *source_test
     label: ":lock: Unit tests (lockdep, AMD64)"
-    command: make BAZEL_OPTIONS=--config=lockdep unit-tests
+    command: >-
+      bazel test --config=buildkite-unit --config=lockdep
+      --test_output="$${BAZEL_TEST_OUTPUT:-errors}" $${BAZEL_REMOTE_CACHE:-}
+    env:
+      DOCKER_BUILD: "false"
     agents:
       arch: "amd64"
       queue: "default"
   - <<: *common
     <<: *source_test
     label: ":test_tube: Unit tests (ARM64)"
-    command: make unit-tests
+    command: >-
+      bazel test --config=buildkite-unit
+      --test_output="$${BAZEL_TEST_OUTPUT:-errors}" $${BAZEL_REMOTE_CACHE:-}
+    env:
+      DOCKER_BUILD: "false"
     agents:
       arch: "arm64"
       queue: "arm64"
