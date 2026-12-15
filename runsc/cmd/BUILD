@@ -15,6 +15,10 @@ package(
             "//test/cmd/test_app",
         ],
         env = {"GVISOR_SMOKE_RELEASE": release} | extra_env,
+        exec_properties = {
+            "test.dockerUser": "nobody",
+            "test.workload-isolation-type": "firecracker",
+        },
         tags = ["no-sandbox"],
         deps = ["//pkg/test/testutil"],
     )
