@@ -8786,7 +8786,23 @@
         "owner": "root",
         "nextAction": "Resolve the existing Declare native architecture test variants scope and declared dependencies in the owning RBE/source integration; retain its current evidence limits and request contributor review before any new publication.",
         "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "observedAt": "2026-11-17T19:58:24.544925+00:00"
+        "observedAt": "2026-12-15T03:20:37.869018+00:00",
+        "lockdepBuildSetting": {
+          "sourceHead": "543602031b52bb1a3c4e48a1acec12f9a3dfc3ba",
+          "qualificationHead": "006f55cb0e3085d85c713015712050d13c90ce41",
+          "owner": "root",
+          "disposition": "Replayed the existing typed lockdep build setting on current master without carrying the temporary fixture or an extra module dependency into the proposed patch. The fork qualification runs both modes in one suite and checks the existing --config=lockdep entry point.",
+          "nextAction": "Collect retained BuildBuddy session 67264, confirm the active test code for both settings, then review the minimal prerequisite.",
+          "recheckCondition": "Either qualification gate terminates.",
+          "evidence": [
+            "https://github.com/tamird/gvisor/commit/543602031b",
+            "https://app.buildbuddy.io/invocation/e23084d0-dcf6-448b-b018-41d03bfb28ec"
+          ]
+        },
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/543602031b",
+          "https://app.buildbuddy.io/invocation/e23084d0-dcf6-448b-b018-41d03bfb28ec"
+        ]
       },
       "updatedAt": "2026-11-17T20:32:28.027492+00:00"
     },
@@ -58450,8 +58466,8 @@
           "url": "https://github.com/gvisor/gvisor/pull/16663#issuecomment-7438427901"
         }
       ],
-      "status": "open",
-      "updatedAt": "2026-12-05T13:39:58.811349+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-15T02:59:40Z",
       "refinement": {
         "before": {
           "head": "54a734f173ae271dbb6aecbcc61dd3c615a09a6b"
@@ -58552,10 +58568,12 @@
       "followup": {
         "owner": "approved_rebase_queue / root",
         "sourceHead": "93203ee3c725896c1d1e329692a1da37bc1ab235",
-        "observedAt": "2026-12-15T02:53:07.408861+00:00",
-        "disposition": "Use BCR Cpplint 1.6.1 to preserve the existing C++11 header checks. Upstream deliberately removed seven restrictions in 2.0.0. The C++11 header lists are identical in 1.4.0 and 1.6.1. The Linux source inventory, lint caller tests and license tests passed. The warning filter is scoped to the deprecated sre_compile import.",
-        "nextAction": "Tamir to review the exact amendment. Then publish and reply to Ryan on the current revision.",
+        "observedAt": "2026-12-15T03:20:37.869018+00:00",
+        "disposition": "Ryan and Milan approved and the native PR merged with BCR Cpplint 2.0.2. The proposed 1.6.1 amendment is superseded by the maintainers’ merge decision.",
+        "nextAction": "No open PR action. Retain the version-policy evidence for later source-lint work.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/commit/22bb3c2224d974e77fa344df5f2660efdac85c9c",
+          "https://github.com/tamird/gvisor/commit/ffb193aa92885a8f7e61c87c102d3be4865fdbf9",
           "https://github.com/gvisor/gvisor/pull/16663#discussion_r4923538351",
           "https://app.buildbuddy.io/invocation/828138a3-d187-498b-b438-820506f3a760",
           "https://github.com/cpplint/cpplint/commit/751798f03",
@@ -58580,7 +58598,7 @@
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
         "providerHead": "93203ee3c725896c1d1e329692a1da37bc1ab235",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir decides or the public head changes.",
+        "recheckCondition": "A concrete regression or new policy decision.",
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
         "curatedAt": "2026-12-05T13:39:58.811349+00:00",
         "attentionDispositions": [
@@ -58641,18 +58659,7 @@
         }
       },
       "recheckCondition": "Actual current-head CI/admission, reviewer response, source revision or import event; no amendment answer remains due.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "ffb193aa92885a8f7e61c87c102d3be4865fdbf9",
-        "baseHead": "93203ee3c725896c1d1e329692a1da37bc1ab235",
-        "url": "https://github.com/tamird/gvisor/commit/ffb193aa92885a8f7e61c87c102d3be4865fdbf9",
-        "title": "Amend #16663 to preserve the C++11 header checks",
-        "summary": "Use BCR Cpplint 1.6.1 to preserve the existing C++11 header checks. Upstream deliberately removed seven restrictions in 2.0.0.",
-        "body": "The C++11 header lists are identical in 1.4.0 and 1.6.1. The Linux source inventory, lint caller tests and license tests passed. The warning filter is scoped to the deprecated sre_compile import.",
-        "reviewCommand": "git range-diff 93203ee3c7^! ffb193aa92^!",
-        "requestedAt": "2026-12-15T02:53:07.408861+00:00"
-      }
+      "mergeCommit": "22bb3c2224d974e77fa344df5f2660efdac85c9c"
     },
     {
       "id": "pr:16664",
@@ -87025,8 +87032,8 @@
       "title": "Run Buildkite container tests directly with Bazel",
       "url": "https://github.com/tamird/gvisor/commit/939652e5ad9d71caae8f74573e448eee83de09d6",
       "group": "bazel",
-      "status": "KVM qualification in flight",
-      "updatedAt": "2026-12-15T03:12:04.717104+00:00",
+      "status": "KVM suite executed; container failures remain",
+      "updatedAt": "2026-12-15T03:20:37.869018+00:00",
       "summary": "The updated patch replaces the container lanes’ native Make route with direct Bazel. It retains the source-only conditions, cgroup cache key and KVM routing, and removes Docker runtime registration because the tests use the declared release runfiles.",
       "evidence": [
         {
@@ -87070,11 +87077,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "939652e5ad9d71caae8f74573e448eee83de09d6",
-        "observedAt": "2026-12-15T03:12:04.717104+00:00",
-        "disposition": "The existing GitHub-hosted AMD64 preflight verified KVM API 12 as root; the unprivileged job user cannot open the device. Managed BuildBuddy lacks KVM and the BYO pool is held on its existing confinement issue. The fork’s unchanged qualification workflow now runs the complete cgroup-v2 container selection on the KVM-capable host with remote compilation and the existing privileged test wrapper.",
-        "nextAction": "Collect the existing 49453015100 run and inspect KVM case outcomes and any skips. Cgroup v1 and production Buildkite still require separate evidence.",
-        "recheckCondition": "The KVM qualification completes or native Buildkite prerequisites change.",
+        "observedAt": "2026-12-15T03:20:37.869018+00:00",
+        "disposition": "The cgroup-v2 KVM run completed: six targets passed and container_test failed on all eight shards. The XML includes 166 passing KVM records and two failing KVM records, with no KVM skips. The latter are a gofer executable permission error in TestUIDMap and an empty mounts document in chained checkpoint restore. Several other cases report sandbox exit while creating loopback.",
+        "nextAction": "Compare the failed cases against the unchanged runtime on an equivalent native worker. Preserve the native cgroup-v1 and production Buildkite gates. Do not repeat the full matrix without a targeted changed input.",
+        "recheckCondition": "An exact baseline or a focused worker correction explains the remaining failures.",
         "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/49453015100/artifacts/16838179654",
+          "https://app.buildbuddy.io/invocation/6d1019c1-2764-48ed-a335-60a96e942802",
           "https://github.com/tamird/gvisor/actions/runs/49452787404",
           "https://github.com/tamird/gvisor/actions/runs/49453015100",
           "https://github.com/tamird/gvisor/commit/939652e5ad9d71caae8f74573e448eee83de09d6",
