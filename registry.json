@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:28:49.246142+00:00",
+    "updatedAt": "2026-12-15T16:29:31.255875+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154414,6 +154414,34 @@
         "summary": "Build the executable-only webhook image archive with Bazel and use a fresh published tag in the deployment manifest.",
         "body": "BuildBuddy verified the Linux amd64 archive. The manifest test verified versioned tags and rejection of untagged and latest images. Final revision changes only the usage example. Independent review completed. https://app.buildbuddy.io/invocation/77554163-b823-4961-b993-0f8a243f53ed",
         "requestedAt": "2026-12-15T16:16:21.480719+00:00"
+      }
+    },
+    {
+      "id": "branch:bazel-website-image",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "proposal/bazel-website-image",
+      "head": "b3d4d6c7a2860923e0a970a79c4d588f86653ede",
+      "url": "https://github.com/tamird/gvisor/commit/b3d4d6c7a",
+      "title": "Build the website image without Docker",
+      "group": "bazel",
+      "status": "Blocked on renderer toolchain dependencies",
+      "summary": "Assemble the website image in Bazel. Load the archive into the host daemon only for serving or publishing.",
+      "updatedAt": "2026-12-15T16:29:31.255875+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "b3d4d6c7a2860923e0a970a79c4d588f86653ede",
+        "observedAt": "2026-12-15T16:29:31.255875+00:00",
+        "disposition": "Pinned Buildifier and analysis passed. The standalone RBE build failed in two actions: ambient GCC rejected flags for the systrap sysmsg tool, and Bundler used an ambient compiler that could not build the Ruby native extension. The combined declared compiler and Ruby overlay passed archive generation and host Docker serving.",
+        "nextAction": "Advance #18648 and the rules_ruby and rules_foreign_cc toolchain changes, and deliver the #18665 renderer amendment after approval. Reuse the working overlay until the declared dependencies are available.",
+        "recheckCondition": "Renderer amendment approval or a compiler or Ruby toolchain prerequisite landing.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/d31000b2-212f-4e5e-ad7d-3000d7c96f4e",
+          "https://app.buildbuddy.io/invocation/e2fd4792-7920-493d-ba5a-3081326f20b6",
+          "https://github.com/tamird/gvisor/actions/runs/49586007669",
+          "https://github.com/gvisor/gvisor/pull/18648",
+          "https://github.com/gvisor/gvisor/pull/18665"
+        ]
       }
     }
   ],
