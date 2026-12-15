@@ -153271,7 +153271,7 @@
         "sourceHead": "6049be7371cb1a19e560d6fa82ad448498562422",
         "observedAt": "2026-12-15T04:53:19.338047+00:00",
         "disposition": "The corrected NoGo rule recognizes configured static Go tests. All 909 tests passed in the full corpus check; 887 passed on the prior wider run and the 22 repaired tests executed in the focused run. Both original repro targets passed on the standalone amendment before a whitespace-only cleanup.",
-        "nextAction": "After contributor approval, add DCO and update #18648, reply to the findings and re-request Ryan’s review.",
+        "nextAction": "After contributor approval of e04cdb34c4, add DCO, update #18648, answer Ryan’s findings and re-request his review. Follow exact-head First Pass, including the two lanes that timed out on 6049be7371.",
         "recheckCondition": "Contributor reviews e04cdb34c4 or upstream head changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/e04cdb34c45f4c6443d85dffa8014cdbead3d153",
@@ -153295,11 +153295,17 @@
           "https://buildkite.com/gvisor/first-pass/builds/5834",
           "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a85a-47ff-adb6-ca6d273d3898",
           "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7719945708",
-          "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a857-47af-a14b-2c35ab0ab07f"
+          "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a857-47af-a14b-2c35ab0ab07f",
+          "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a858-4f98-a60a-9fa6722ef1d9"
         ],
-        "stage": "published"
+        "stage": "published",
+        "nativeCompileConsumers": [
+          "https://github.com/tamird/gvisor/commit/5fc6b9eb6f",
+          "https://app.buildbuddy.io/invocation/36adf80d-688c-4b75-8285-3a7e5900fce4",
+          "https://app.buildbuddy.io/invocation/0f846466-b942-490f-bf44-ea99384b7f8f"
+        ]
       },
-      "summary": "C++ lint passed on 6049be7371, clearing the missing libc++ header failure.",
+      "summary": "C++ lint passed on 6049be7371. First Pass 5834 timed out in the unit lane while compiling gRPC and in one syscall shard during checkout. The exact amendment remains on the contributor review queue.",
       "settledReviews": [
         {
           "kind": "amendment",
