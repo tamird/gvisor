@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:15:03.994063+00:00",
+    "updatedAt": "2026-12-15T16:16:21.480719+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154351,6 +154351,41 @@
         ]
       },
       "inactive": true
+    },
+    {
+      "id": "branch:bazel-webhook-image",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "proposal/bazel-webhook-image",
+      "head": "fe6828a2ff8317a93185332db1e6df3ac7490470",
+      "url": "https://github.com/tamird/gvisor/commit/fe6828a2f",
+      "title": "Build the webhook image with Bazel",
+      "group": "bazel",
+      "status": "Ready for source review",
+      "summary": "Build the executable-only webhook image archive with Bazel and use a fresh published tag in the deployment manifest.",
+      "updatedAt": "2026-12-15T16:16:21.480719+00:00",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "fe6828a2ff8317a93185332db1e6df3ac7490470",
+        "observedAt": "2026-12-15T16:16:21.480719+00:00",
+        "disposition": "AMD64 BuildBuddy verified the executable-only archive, its entry point, and its custom tag. Manifest generation accepted a versioned tag and rejected missing and latest tags. The final revision changes only the usage example.",
+        "nextAction": "Open the standalone gVisor PR after source approval.",
+        "recheckCondition": "Contributor decision or new upstream overlap.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/77554163-b823-4961-b993-0f8a243f53ed",
+          "https://github.com/tamird/gvisor/commit/fe6828a2f"
+        ]
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "fe6828a2ff8317a93185332db1e6df3ac7490470",
+        "url": "https://github.com/tamird/gvisor/commit/fe6828a2f",
+        "title": "Open the Bazel webhook image PR",
+        "summary": "Build the executable-only webhook image archive with Bazel and use a fresh published tag in the deployment manifest.",
+        "body": "BuildBuddy verified the Linux amd64 archive. The manifest test verified versioned tags and rejection of untagged and latest images. Final revision changes only the usage example. Independent review completed. https://app.buildbuddy.io/invocation/77554163-b823-4961-b993-0f8a243f53ed",
+        "requestedAt": "2026-12-15T16:16:21.480719+00:00"
+      }
     }
   ],
   "edges": [
