@@ -74454,14 +74454,14 @@
       "id": "branch:buildkite-native-packages",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/buildkite-pkg-make",
-      "head": "bcec52ddaaddedf04de03988486d72647187e309",
-      "title": "Build pkg and runsc on the Buildkite agent",
-      "url": "https://github.com/tamird/gvisor/commit/bcec52dda",
+      "ref": "proposal/buildkite-native-packages",
+      "head": "81c40a1d00a13e8893f9991c8ee56883dc0485dd",
+      "title": "Build pkg and runsc without the builder image",
+      "url": "https://github.com/tamird/gvisor/commit/81c40a1d0",
       "group": "bazel",
-      "status": "Superseded",
-      "updatedAt": "2026-11-06T14:23:14.234Z",
-      "summary": "The three package/architecture steps only selected native Make and its CPU config. Preserve the distinct pkg and runsc target filters when the remote graph submits these roots together.\n\nEarlier qualification. The three Buildkite compile jobs run Make on the agent and pass the architecture, cache and quoted options to Bazel. Both command paths selected the same 1,951 pkg and 391 runsc configurations per architecture. Earlier builds covered the common targets. All five newly added targets built for AMD64 and ARM64 on the same AMD64 Linux worker. Bazel skipped the two x86-only slimvm targets on ARM64.",
+      "status": "Two-architecture qualification in progress; LLVM prerequisite open",
+      "updatedAt": "2026-12-15T11:45:53.311Z",
+      "summary": "Reuse the existing Buildkite job routes and target filters with the pinned native Bazelisk hook. Compile-only jobs avoid image startup and the unused output-path query.",
       "evidence": [
         {
           "label": "Two passing pkg builds and the blocked runsc builds",
@@ -74524,14 +74524,6 @@
           "url": "https://github.com/tamird/gvisor/actions/runs/41612428442/artifacts/13218859862"
         }
       ],
-      "refinement": {
-        "before": {
-          "head": "d30816db365b44801393af8fe721795897ab5a65"
-        },
-        "after": {
-          "head": "bcec52ddaaddedf04de03988486d72647187e309"
-        }
-      },
       "settledReviews": [
         {
           "kind": "proposal",
@@ -74545,7 +74537,20 @@
           "note": "Superseded by the contributor’s direction to use one Bazel invocation on RBE. The three package/architecture steps only selected native Make and its CPU config. Preserve the distinct pkg and runsc target filters when the remote graph submits these roots together."
         }
       ],
-      "inactive": true
+      "followup": {
+        "owner": "review_revisions",
+        "sourceHead": "81c40a1d00a13e8893f9991c8ee56883dc0485dd",
+        "observedAt": "2026-12-15T11:45:53.311Z",
+        "disposition": "Independent source review passed. Exact source uses the previously reviewed LLVM/musl overlay for qualification. The AMD64 pipeline schema test passed. Both architecture builds are running under BuildBuddy. The ARM64 build uses an AMD64 coordinator with ARM64-preferred execution because no ARM64 coordinator was available.",
+        "nextAction": "Finish the AMD64 and ARM64 target builds and record exact results.",
+        "recheckCondition": "Both BuildBuddy runs reach terminal results.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18648",
+          "https://github.com/gvisor/gvisor/pull/18676",
+          "https://app.buildbuddy.io/invocation/c3b01322-a99d-4232-9c92-41293f371981",
+          "https://app.buildbuddy.io/invocation/e65cae44-02cb-43c2-a720-24da56b0ccc6"
+        ]
+      }
     },
     {
       "id": "branch:grpc-native-codegen",
@@ -131910,6 +131915,9 @@
         "nextAction": "Follow the tested compile changes to publication. Qualify runtime worker capabilities and compare like-for-like end-to-end PR CI before estimating latency savings.",
         "recheckCondition": "Full continuous build result, a source decision on CI/cache changes, or a verified private-worker capability change.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/bec8f465-76b8-4e09-a225-88aab529e376",
+          "https://buildkite.com/gvisor/first-pass/builds/5882#01a27958-eb4d-40f5-9f2f-4ef2130025fd",
+          "https://buildkite.com/gvisor/first-pass/builds/5882#01a27958-eb4c-487a-bc1a-ef0e5137831e",
           "https://buildkite.com/gvisor/first-pass/builds/5872",
           "https://buildkite.com/gvisor/first-pass/builds/5876",
           "https://github.com/gvisor/gvisor/issues/17832",
@@ -134762,6 +134770,13 @@
           "recheckCondition": "Access to an eligible M3-or-later Mac or a qualifying physical ARM64 Linux worker.",
           "scope": "Repository configuration and host documentation verified. No host allocated, no runtime admission or worker-pool claim.",
           "runtimeBuild": "https://app.buildbuddy.io/invocation/7d3be4e6-6872-41b6-9d12-811247c8aae3"
+        },
+        "llvmSourceActions": {
+          "owner": "root",
+          "sourceHead": "cc30d9faada95b16c946fced1ee66d22ce512ca1",
+          "disposition": "First Pass 5882 shows local LLVM compilation in both NoGo and unit. Configured paths on the LLVM overlay prove that the existing NVIDIA driver parser and its header archive each need clang-tblgen and LLVM Support. Those package declarations predate the toolchain PR. This does not attribute every LLVM action to these paths.",
+          "nextAction": "Reuse shared cache results and retain parser coverage. Use RBE for eligible source-built LLVM tooling on cold-cache workers.",
+          "recheckCondition": "Native compile-lane qualification or upstream RBE configuration change."
         }
       },
       "updatedAt": "2026-12-08T05:47:58.953Z",
@@ -142623,17 +142638,17 @@
       "title": "Cache Bazel builds in GitHub Actions",
       "url": "https://github.com/google/gvisor/pull/18050",
       "ref": "review/actions-bazel-cache-go-worktree",
-      "head": "ccad3a1d05cd31afea2c3fcee1c55a754e790efe",
-      "status": "open",
-      "summary": "Exact #18050 ccad3a1d05 retains green DCO/native GitHub validation and workflow-partitioned cache setup, with Milan CHANGES_REQUESTED. FirstPass3954 failed checkpoint KVM hop0 inspection after three cgroupv2 attempts. Source points to existing #17208 printer-boundary candidate; matching KVM/performance remain held. No cache-code or rebase remedy inferred.",
-      "updatedAt": "2026-12-05T15:57:31.289653+00:00",
+      "head": "9464e8027b35de110d3734d6127f954d1c60a30e",
+      "status": "Patch-equivalent rebase; fresh CI running",
+      "summary": "First Pass failed in the chained KVM checkpoint test on the old head. The same container suite passed on master. Range-diff verifies an unchanged cache patch.",
+      "updatedAt": "2026-12-15T11:40:12.860Z",
       "followup": {
         "owner": "root",
-        "sourceHead": "ccad3a1d05cd31afea2c3fcee1c55a754e790efe",
+        "sourceHead": "9464e8027b35de110d3734d6127f954d1c60a30e",
         "approvedSource": "c7063459245822f1ba467134f30bd3cd0a82998c",
-        "disposition": "Exact #18050 ccad3a1d05 retains green DCO/native GitHub validation and workflow-partitioned cache setup, with Milan CHANGES_REQUESTED. FirstPass3954 failed checkpoint KVM hop0 inspection after three cgroupv2 attempts. Source points to existing #17208 printer-boundary candidate; matching KVM/performance remain held. No cache-code or rebase remedy inferred. Replied to Jing’s cache-key review on the current head: workflow keys separate Governance from Go, Go PR and push jobs are mutually exclusive, and Do jobs differ by architecture. Jing, Ryan and Etienne remain requested.",
-        "nextAction": "Root follows Jing’s response and the existing requests. Preserve the independent checkpoint/KVM failure disposition.",
-        "recheckCondition": "New substantive review, changed native checks, checkpoint correctness result or natural recurrence.",
+        "disposition": "First Pass failed in the chained KVM checkpoint test on the old head. The same container suite passed on master. Range-diff verifies an unchanged cache patch.",
+        "nextAction": "Follow fresh CI and the existing review requests.",
+        "recheckCondition": "CI outcome or reviewer feedback.",
         "curatedAt": "2026-12-05T15:57:31.289653+00:00",
         "qualification": {
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
@@ -142752,6 +142767,8 @@
           "status": "Answered publicly in comment 7260997637; reply obligation retired."
         },
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7733608006",
+          "https://buildkite.com/gvisor/pipeline/builds/57261#01a27906-ea92-4842-a5df-d1ff1edc8a78",
           "https://github.com/google/gvisor/pull/18050#issuecomment-7246125520",
           "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7287845126",
           "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7513933082"
@@ -142792,7 +142809,7 @@
           "nextAction": "Follow substantive native review and actual CI/admission changes. The cross-PR cache question is answered; no duplicate reply, source amendment or cache-write expansion is needed.",
           "sourceHead": "977d30f634d7070e5a6f390f971b2de2fa7f923f"
         },
-        "observedAt": "2026-12-08T10:25:23.441Z",
+        "observedAt": "2026-12-15T11:40:12.860Z",
         "actionableComment": {
           "kind": "comment",
           "head": "977d30f634d7070e5a6f390f971b2de2fa7f923f",
@@ -153446,7 +153463,14 @@
           "https://buildkite.com/gvisor/first-pass/builds/5834#01a27750-a858-4f98-a60a-9fa6722ef1d9",
           "https://github.com/tamird/gvisor/commit/a3e292a80612f38fcfe9f6598dbfc3deb125b0d3",
           "https://app.buildbuddy.io/invocation/aa57f1bf-557a-4030-a4d6-fd5a1131df03"
-        ]
+        ],
+        "firstPass": {
+          "head": "689c218212fc703fe2fc1c552d2254a4b3444fd9",
+          "disposition": "The smoke-race retry passed after the musl source host timed out. Unit and NoGo are still executing, and the final gate is waiting.",
+          "evidence": [
+            "https://buildkite.com/gvisor/first-pass/builds/5882#01a27964-6fd2-4922-bc0d-c74031ce0c3e"
+          ]
+        }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
       "settledReviews": [
