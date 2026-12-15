@@ -624,6 +624,8 @@ syscall_test(
 syscall_test(
     size = "large",
     add_overlay = True,
+    # PipeFdCount opens descriptors past 66000.
+    args = ["--host-nofile=131072"],
     shard_count = more_shards,
     test = "//test/syscalls/linux:pipe_test",
 )
