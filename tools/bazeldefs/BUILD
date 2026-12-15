@@ -1,4 +1,5 @@
-load("//tools:defs.bzl", "bzl_library")
+load("//tools:defs.bzl", "bool_flag", "bzl_library")
+load("//tools:release_version.bzl", "release_label")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -76,8 +77,36 @@ config_setting(
     ],
 )
 
-genrule(
+bool_flag(
+    name = "declared_release",
+    build_setting_default = False,
+)
+
+config_setting(
+    name = "declared_release_build",
+    flag_values = {":declared_release": "true"},
+    visibility = ["//:sandbox"],
+)
+
+release_label(
+    name = "release_label",
+    build_setting_default = "",
+    tags = ["manual"],
+    visibility = ["//:sandbox"],
+)
+
+alias(
     name = "version",
+    actual = select({
+        ":declared_release_build": ":release_label",
+        "//conditions:default": ":git_version",
+    }),
+    tags = ["manual"],
+    visibility = ["//:sandbox"],
+)
+
+genrule(
+    name = "git_version",
     outs = ["version.txt"],
     cmd = "cat bazel-out/stable-status.txt | grep STABLE_VERSION | cut -d' ' -f2- | sed 's/^[^[:digit:]]*//g' >$@",
     stamp = 1,
@@ -86,5 +115,4 @@ genrule(
         "nobuilder",
         "notap",
     ],
-    visibility = ["//:sandbox"],
 )

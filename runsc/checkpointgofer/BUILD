@@ -1,4 +1,5 @@
 load("//tools:defs.bzl", "go_binary")
+load("//tools:release_version.bzl", "RELEASE_VERSION_TOOLCHAINS", "RELEASE_VERSION_X_DEFS")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -18,10 +19,11 @@ go_binary(
     name = "checkpointgofer_binary",
     srcs = ["main.go"],
     pure = True,
+    toolchains = RELEASE_VERSION_TOOLCHAINS,
     visibility = [
         "//visibility:public",
     ],
-    x_defs = {"gvisor.dev/gvisor/runsc/version.version": "{STABLE_VERSION}"},
+    x_defs = RELEASE_VERSION_X_DEFS,
     deps = [
         "//pkg/sentry/state/stateipc",
         "//pkg/unet",
