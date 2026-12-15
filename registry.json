@@ -254,18 +254,19 @@
       "title": "Own plugin binary build configuration in Bazel",
       "url": "https://github.com/google/gvisor/pull/18631",
       "group": "rbe",
-      "status": "open",
+      "status": "merged",
       "head": "3cc32ebf37082b1355add7a3ce21b3f1f7b90592",
-      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
+      "updatedAt": "2026-12-14T22:59:28Z",
       "summary": "The exact rebased candidate built ordinary runsc and optimized TLDK runsc together. #18631 is mergeable and requests Ayush and Ryan.",
       "followup": {
         "owner": "root",
         "sourceHead": "3cc32ebf37082b1355add7a3ce21b3f1f7b90592",
-        "observedAt": "2026-12-14T01:25:15.105498+00:00",
-        "disposition": "The exact rebased candidate built ordinary runsc and optimized TLDK runsc together. #18631 is mergeable and requests Ayush and Ryan.",
-        "nextAction": "Etienne approved the exact current head. Follow the outstanding native requests to Ayush and Ryan; reconcile the TLDK package move if #18342 lands first.",
-        "recheckCondition": "Current-head CI, review, landing, or #18342 relocates the TLDK setting.",
+        "observedAt": "2026-12-15T02:45:09.376385+00:00",
+        "disposition": "Merged as 3362265ee.",
+        "nextAction": "No open PR action.",
+        "recheckCondition": "A landed regression or a relevant dependent needs follow-up.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/commit/3362265eef85ad1a0f195b0c11a9e818738499f9",
           "https://app.buildbuddy.io/invocation/fab5fed2-f89f-4e32-b745-8c207e46f8d4",
           "https://github.com/gvisor/gvisor/pull/18631#pullrequestreview-6323244533"
         ],
@@ -274,7 +275,8 @@
           "ayushr2",
           "relkochta"
         ]
-      }
+      },
+      "mergeCommit": "3362265eef85ad1a0f195b0c11a9e818738499f9"
     },
     {
       "id": "pr:18318",
@@ -21699,8 +21701,8 @@
       "head": "c6cbc9af350111d705f9107c87e9d365efa70f99",
       "title": "Clear PSH on the leading part of an MSS split",
       "url": "https://github.com/google/gvisor/pull/18652",
-      "status": "open",
-      "updatedAt": "2026-12-14T20:32:59.627344+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-15T00:37:57Z",
       "summary": "The standalone PSH fix is mergeable. The existing path-MTU test failed before and passed after. Fernando is requested.",
       "evidence": [
         {
@@ -21715,11 +21717,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c6cbc9af350111d705f9107c87e9d365efa70f99",
-        "observedAt": "2026-12-14T20:32:59.627344+00:00",
-        "disposition": "Approved source published and review requested.",
-        "nextAction": "Follow CI and Fernando’s review.",
-        "recheckCondition": "Exact-head CI or reviewer feedback changes."
-      }
+        "observedAt": "2026-12-15T02:45:09.376385+00:00",
+        "disposition": "Merged as d0621576c.",
+        "nextAction": "No open PR action.",
+        "recheckCondition": "A landed regression or a relevant dependent needs follow-up.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/commit/d0621576cd10e7fac60b635afe24c8f8ba1a93fc"
+        ]
+      },
+      "mergeCommit": "d0621576cd10e7fac60b635afe24c8f8ba1a93fc"
     },
     {
       "id": "pr:15618",
@@ -102766,8 +102772,8 @@
       "title": "Hash TCP SYN cookies without shared state",
       "url": "https://github.com/google/gvisor/pull/17195",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-08T00:27:16.847Z",
+      "status": "merged",
+      "updatedAt": "2026-12-15T01:56:32Z",
       "summary": "Rebased the same cookie hashing behavior onto upstream netip. The TCP unit and all four end-to-end shards passed. The PR description attributes benchmark results to the pre-netip revision. GitHub reports mergeable.",
       "evidence": [
         {
@@ -102805,10 +102811,11 @@
       "followup": {
         "owner": "root",
         "sourceHead": "8743e0f42d0cc9143daa99d6ced480ebd75b0c98",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Rebased the same cookie hashing behavior onto upstream netip. The TCP unit and all four end-to-end shards passed. The PR description attributes benchmark results to the pre-netip revision. GitHub reports mergeable.",
-        "nextAction": "Follow exact-head CI and the existing Manning and nybidari review requests.",
+        "observedAt": "2026-12-15T02:45:09.376385+00:00",
+        "disposition": "Merged as 787cc8d22.",
+        "nextAction": "No open PR action.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/commit/787cc8d22b12543391a208c3b3af397fc7d8ed88",
           "https://github.com/google/gvisor/pull/17195",
           "https://github.com/tamird/gvisor/commit/e12c6d591",
           "https://github.com/gvisor/gvisor/pull/17195",
@@ -102844,7 +102851,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1548#01a1ead9-6a4d-421e-8306-6df2f2ef1b86"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Required checks finish, feedback arrives, or the PR head changes.",
+        "recheckCondition": "A landed regression or a relevant dependent needs follow-up.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -102918,7 +102925,8 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      }
+      },
+      "mergeCommit": "787cc8d22b12543391a208c3b3af397fc7d8ed88"
     },
     {
       "id": "pr:17196",
@@ -150627,8 +150635,8 @@
       "title": "Release NoGo resources before recording results",
       "url": "https://github.com/google/gvisor/pull/18240",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-05T22:33:37.567886+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-15T01:55:20Z",
       "summary": "Exact approved 3304d4e466 delivered at a024ee5ff3 with normal signature and DCO. Native MERGEABLE/REVIEW_REQUIRED; First Pass 4090 passed. Existing qualification and independent conditions remain source-bound.",
       "evidence": [
         {
@@ -150814,10 +150822,16 @@
             }
           ]
         },
-        "nextAction": "Root follows exact current native CI and maintainer feedback on https://github.com/gvisor/gvisor/pull/18240. Retain existing source-bound performance, hardware and review conditions.",
-        "recheckCondition": "Changed exact-head native CI/review or terminal lifecycle.",
-        "qualificationScope": "Reuse only exact approved-source owning-target evidence; full repo/hardware outcomes not inferred."
-      }
+        "nextAction": "No open PR action.",
+        "recheckCondition": "A landed regression or a relevant dependent needs follow-up.",
+        "qualificationScope": "Reuse only exact approved-source owning-target evidence; full repo/hardware outcomes not inferred.",
+        "observedAt": "2026-12-15T02:45:09.376385+00:00",
+        "disposition": "Merged as ae8d7770e.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/commit/ae8d7770ece3480c3e6e2c139c35d630e4706157"
+        ]
+      },
+      "mergeCommit": "ae8d7770ece3480c3e6e2c139c35d630e4706157"
     },
     {
       "id": "pr:buildbuddy-io/buildbuddy:14431",
@@ -152587,17 +152601,18 @@
       "followup": {
         "owner": "root",
         "sourceHead": "8ffca9920a3f20c6f963f9f4f7c26aaef730df78",
-        "nextAction": "Follow exact-head checks and the existing Etienne, Frederic and Ryan review requests.",
-        "recheckCondition": "Checks finish, review arrives, or #18631 lands.",
+        "nextAction": "Collect the existing qualification on session 14677, then review the conflict resolution before updating the public branch.",
+        "recheckCondition": "Qualification completes or the public head changes.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/f1278f0f28",
           "https://github.com/gvisor/gvisor/pull/18342",
           "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7697292586",
           "https://app.buildbuddy.io/invocation/862a3e52-8c03-4098-94f4-9404d7f061d2",
           "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7711937928"
         ],
-        "observedAt": "2026-12-14T19:54:12.498159+00:00",
-        "disposition": "Rebased over the systrap BUILD refactor and preserved its new rules. The format test passed from cache. GitHub reports mergeable and DCO passed on the new head.",
-        "mergeable": "MERGEABLE"
+        "observedAt": "2026-12-15T02:45:09.376385+00:00",
+        "disposition": "Public head conflicts after the TLDK build configuration landed. Fork candidate f1278f0f28 carries the landed transition through the package move and retains both vDSO imports. Formatting and configured TLDK dependency checks are in flight.",
+        "mergeable": "CONFLICTING"
       }
     },
     {
@@ -152737,22 +152752,27 @@
       "head": "d759129fd90cb00d27f15c078e76d3e3d6e93b31",
       "title": "Let adversarial review converge without a round limit",
       "url": "https://github.com/google/gvisor/pull/18354",
-      "status": "open",
-      "updatedAt": "2026-12-09T11:16:27.074Z",
+      "status": "merged",
+      "updatedAt": "2026-12-15T02:01:30Z",
       "summary": "Removed the mandatory stop after three adversarial rounds at Tamir’s request. The convergence rule remains. Etienne and Ryan have native review requests.",
       "followup": {
         "owner": "root",
         "sourceHead": "d759129fd90cb00d27f15c078e76d3e3d6e93b31",
-        "nextAction": "Follow required checks and Etienne/Ryan review; address substantive feedback.",
-        "recheckCondition": "CI result, review, or mergeability change.",
-        "observedAt": "2026-12-09T11:16:27.074Z"
+        "nextAction": "No open PR action.",
+        "recheckCondition": "A landed regression or a relevant dependent needs follow-up.",
+        "observedAt": "2026-12-15T02:45:09.376385+00:00",
+        "disposition": "Merged as 70dcb6f48.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/commit/70dcb6f482c35db1c95f42a3f02a1cb1bf157708"
+        ]
       },
       "evidence": [
         {
           "label": "Published process change",
           "url": "https://github.com/gvisor/gvisor/pull/18354"
         }
-      ]
+      ],
+      "mergeCommit": "70dcb6f482c35db1c95f42a3f02a1cb1bf157708"
     },
     {
       "id": "branch:rbe-byo-device-pilot",
@@ -153351,8 +153371,8 @@
   ],
   "edges": [
     {
-      "from": "branch:buildkite-native-unit-tests",
-      "to": "pr:18648",
+      "from": "pr:18648",
+      "to": "branch:buildkite-native-unit-tests",
       "type": "depends_on",
       "reason": "Declared native and cross compiler toolchains replace the builder compilers."
     },
@@ -153504,8 +153524,8 @@
       "evidence": "https://github.com/tamird/gvisor/tree/hermetic-bpf"
     },
     {
-      "from": "branch:builder-without-cross-compilers",
-      "to": "pr:18648",
+      "from": "pr:18648",
+      "to": "branch:builder-without-cross-compilers",
       "type": "depends_on",
       "reason": "The declared LLVM compiler and target sysroots replace the Ubuntu cross-compilers.",
       "evidence": [
