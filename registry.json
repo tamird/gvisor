@@ -8904,12 +8904,17 @@
           "sourceHead": "543602031b52bb1a3c4e48a1acec12f9a3dfc3ba",
           "qualificationHead": "006f55cb0e3085d85c713015712050d13c90ce41",
           "owner": "root",
-          "disposition": "The existing #18664 implementation is patch-equivalent to the qualified setting. One invocation ran both locking modes and the explicit --config=lockdep entry point ran the lockdep-only tests. The duplicate proposal ref was removed while the qualification source remains reachable.",
-          "nextAction": "Reuse the typed flag in the combined test matrix after #18664 lands.",
-          "recheckCondition": "#18664 merges or receives substantive review.",
+          "disposition": "The typed flag merged in #18664. Separate fork proposals exercise the locking unit fixtures and the systrap syscall runtime with both flag values in one invocation.",
+          "nextAction": "Follow the two source-review decisions before upstream delivery. The full lockdep syscall lane still uses the current CI pipeline.",
+          "recheckCondition": "Approval of either matrix, or a configuration issue in the existing lockdep lane.",
           "evidence": [
             "https://github.com/gvisor/gvisor/pull/18664",
-            "https://app.buildbuddy.io/invocation/4df80f66-298b-4afa-8d21-d80f8efff473"
+            "https://app.buildbuddy.io/invocation/4df80f66-298b-4afa-8d21-d80f8efff473",
+            "https://github.com/tamird/gvisor/commit/3c013fc93",
+            "https://github.com/tamird/gvisor/commit/8403ea3e4",
+            "https://app.buildbuddy.io/invocation/b1716581-fa98-496d-a7e1-05719063ceda",
+            "https://app.buildbuddy.io/invocation/77503c9d-4f7b-4db4-9b00-9abdad926646",
+            "https://app.buildbuddy.io/invocation/8aa519a3-a134-4907-93b1-4b955312773b"
           ]
         },
         "evidence": [
@@ -9118,6 +9123,43 @@
         }
       },
       "updatedAt": "2026-11-17T20:32:28.027492+00:00"
+    },
+    {
+      "id": "branch:lockdep-syscall-matrix",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "proposal/lockdep-syscall-matrix",
+      "head": "8403ea3e4afbf48be4240728145df5fff3cac3a6",
+      "title": "Exercise both lockdep modes in the syscall runner",
+      "url": "https://github.com/tamird/gvisor/commit/8403ea3e4",
+      "group": "bazel",
+      "status": "Contributor review requested",
+      "updatedAt": "2026-12-15T10:33:28.847Z",
+      "summary": "Add one explicit Bazel suite that runs the same systrap uname fixture with lockdep on and off.",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "8403ea3e4afbf48be4240728145df5fff3cac3a6",
+        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+        "url": "https://github.com/tamird/gvisor/commit/8403ea3e4",
+        "title": "Exercise both lockdep modes in the syscall runner",
+        "summary": "Add one explicit Bazel suite that runs the same systrap uname fixture with lockdep on and off.",
+        "body": "Both modes passed on AMD64 and ARM64 with the declared LLVM/RBE prerequisites. The ARM64 action graph confirms distinct lockdep build settings even under --config=lockdep. The manual suite requires the declared runtime and sidecars. Buildifier and independent review passed.",
+        "requestedAt": "2026-12-15T10:33:28.847Z"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "8403ea3e4afbf48be4240728145df5fff3cac3a6",
+        "observedAt": "2026-12-15T10:33:28.847Z",
+        "disposition": "The explicit uname suite ran in both lockdep modes on AMD64 and ARM64. Existing wildcard and staged-runtime callers retain their ordinary variants.",
+        "nextAction": "Open the one-commit PR with DCO after source approval.",
+        "recheckCondition": "Contributor decision or upstream integration change.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/b1716581-fa98-496d-a7e1-05719063ceda",
+          "https://app.buildbuddy.io/invocation/77503c9d-4f7b-4db4-9b00-9abdad926646",
+          "https://app.buildbuddy.io/invocation/8aa519a3-a134-4907-93b1-4b955312773b"
+        ]
+      }
     },
     {
       "id": "branch:pgalloc-buffer-storage",
