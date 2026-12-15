@@ -435,23 +435,26 @@
       "title": "Backport the hermetic LLVM musl archive mirrors",
       "url": "https://github.com/google/gvisor/pull/18676",
       "group": "bazel",
-      "status": "Published; public CI and review pending",
+      "status": "First Pass blocked by shared inotify lint failure",
       "summary": "The musl source host timed out during a cold ARM64 race build. Carry the merged LLVM mirror fix while gVisor pins 0.8.27.",
-      "updatedAt": "2026-12-15T11:00:03.726Z",
+      "updatedAt": "2026-12-15T13:47:50.734508+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "edea721fcd421e859fef620b237fe2a8857529e0",
-        "observedAt": "2026-12-15T10:56:39.086Z",
-        "disposition": "Verified publication and native review requests on #18676.",
-        "nextAction": "Follow public CI and review.",
-        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "observedAt": "2026-12-15T13:47:50.734508+00:00",
+        "disposition": "First Pass 5888 failed three C++ lint attempts on the missing IN_MASK_CREATE constant. The standalone fix #18681 now passes First Pass 5896 and awaits its two requested reviewers.",
+        "nextAction": "Rebase the approved mirror patch when #18681 lands to pick up the lint fix.",
+        "recheckCondition": "Native #18681 merge or new reviewer feedback on #18676.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18676",
           "https://app.buildbuddy.io/invocation/78708be4-a3aa-460f-a66a-25a0e94a3601",
           "https://app.buildbuddy.io/invocation/ca99ed82-c54d-4083-9009-45101b510d87",
           "https://app.buildbuddy.io/invocation/1b3ba9d3-4a84-40df-90e4-5322925bbb65",
           "https://github.com/hermeticbuild/hermetic-llvm/commit/c2688aeec",
-          "https://app.buildbuddy.io/invocation/aed8c707-4a6d-4fc9-b406-8d37730aeff1"
+          "https://app.buildbuddy.io/invocation/aed8c707-4a6d-4fc9-b406-8d37730aeff1",
+          "https://buildkite.com/gvisor/first-pass/builds/5888",
+          "https://github.com/gvisor/gvisor/pull/18681",
+          "https://buildkite.com/gvisor/first-pass/builds/5896"
         ]
       }
     },
