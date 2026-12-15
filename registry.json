@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:22:25.757846+00:00",
+    "updatedAt": "2026-12-15T16:24:26.037754+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153142,30 +153142,24 @@
       "repo": "google/gvisor",
       "number": 18342,
       "ref": "qualification/starlark-buildifier",
-      "head": "7d802259e98566000df739831e0a3e02eb6d8d39",
+      "head": "3026a04993ca885a5f07d624f1429e75ccbcdc8d",
       "title": "Check Starlark sources with Buildifier in Bazel",
       "url": "https://github.com/google/gvisor/pull/18342",
       "group": "rbe",
-      "status": "Published; public CI and review pending",
-      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "status": "Rebased for First Pass inotify fix",
+      "updatedAt": "2026-12-15T16:24:26.037754+00:00",
       "summary": "Published the TLDK configuration update and rebased over Cpplint. GitHub verified the PR is mergeable.",
       "followup": {
         "owner": "root",
-        "sourceHead": "7d802259e98566000df739831e0a3e02eb6d8d39",
-        "observedAt": "2026-12-15T10:56:39.086Z",
-        "disposition": "Verified publication and native review requests on #18342.",
-        "nextAction": "Follow public CI and review.",
-        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "sourceHead": "3026a04993ca885a5f07d624f1429e75ccbcdc8d",
+        "observedAt": "2026-12-15T16:24:30Z",
+        "disposition": "First Pass 5889 failed C++ lint on IN_MASK_CREATE. The root and container failures passed on retry. Rebased onto the master fix with an equivalent range diff, verified the native head and three review requests, and posted the rebase notice.",
+        "nextAction": "Follow First Pass and the outstanding review requests on the exact new head.",
+        "recheckCondition": "Terminal First Pass or new reviewer feedback.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18342",
-          "https://app.buildbuddy.io/invocation/bedc6bf7-3a5f-49d0-81fd-06fd1237f504",
-          "https://app.buildbuddy.io/invocation/e5b0a779-80ca-4e36-a37d-ee6a1b2f9d10",
-          "https://app.buildbuddy.io/invocation/7a50d2c0-5876-4dd6-b53f-a4c47ce64b46",
-          "https://github.com/tamird/gvisor/commit/f1278f0f28",
-          "https://github.com/gvisor/gvisor/pull/18342",
-          "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7697292586",
-          "https://app.buildbuddy.io/invocation/862a3e52-8c03-4098-94f4-9404d7f061d2",
-          "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7711937928"
+          "https://buildkite.com/gvisor/first-pass/builds/5889",
+          "https://github.com/gvisor/gvisor/commit/e54ea0435",
+          "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7741854361"
         ]
       },
       "settledReviews": [
