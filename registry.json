@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:19:17.608639+00:00",
+    "updatedAt": "2026-12-15T16:21:04.497375+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -572,23 +572,35 @@
       "title": "Exercise both lockdep modes in one Bazel invocation",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "CI fix in qualification",
+      "status": "CI repair ready for source review",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T16:19:17.608639+00:00",
+      "updatedAt": "2026-12-15T16:21:04.497375+00:00",
       "summary": "The root lockdep_smoke_tests suite selects locking and uname fixtures in both modes. Buildkite already covers both configurations in separate jobs, so the suite is opt-in.",
       "followup": {
         "owner": "root",
         "sourceHead": "69d151d2f83a6808b210aee4657928544016c73a",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "GitHub lint found missing argument docs and unused bindings for the rules instantiated by with_cfg. First Pass independently hit the inotify compile failure fixed in e54ea04350. The fork amendment fixes the source lint and includes the landed inotify fix.",
-        "nextAction": "Verify the pinned Buildifier and Bazel test selection on 437080904, then request source review of the amendment.",
-        "recheckCondition": "Terminal BuildBuddy preflight receipt for 437080904.",
+        "disposition": "The fork amendment fixes the Buildifier warnings and includes the landed inotify compile fix. Pinned Buildifier passed on all changed Starlark files. Bazel selected the locking and uname tests in both modes. The previous functional runs cover the same test definitions.",
+        "nextAction": "After approval, add DCO, update #18680 and notify the reviewers.",
+        "recheckCondition": "Contributor decision or public PR head change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/actions/runs/49528988600/job/152487997142",
           "https://buildkite.com/gvisor/first-pass/builds/5892",
-          "https://github.com/gvisor/gvisor/commit/e54ea0435",
-          "https://github.com/tamird/gvisor/commit/437080904"
+          "https://app.buildbuddy.io/invocation/d79606a5-21f8-4d77-be01-f879519742fa",
+          "https://app.buildbuddy.io/invocation/e7830cf9-8650-44a7-80ad-6bfcea11e27d"
         ]
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "43708090418bcae1082964c863632fb49012ff38",
+        "baseHead": "69d151d2f83a6808b210aee4657928544016c73a",
+        "url": "https://github.com/tamird/gvisor/commit/437080904",
+        "title": "Amend #18680 to fix Buildifier and pick up the inotify fix",
+        "summary": "Document the macro arguments and suppress warnings on the bindings required by with_cfg.",
+        "body": "Pinned Buildifier passed. The configured query returned all four tests. Independent review confirmed that the lint edits preserve the rules and transitions. First Pass can now pick up the landed inotify fix.",
+        "reviewCommand": "git range-diff 69d151d2f^! 437080904^!",
+        "requestedAt": "2026-12-15T16:21:00Z"
       }
     },
     {
