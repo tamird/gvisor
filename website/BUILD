@@ -41,6 +41,13 @@ image_load(
     tags = ["manual"],
 )
 
+filegroup(
+    name = "website_archive",
+    srcs = [":website"],
+    output_group = "tarball",
+    tags = ["manual"],
+)
+
 # HTMLProofer loads libcurl through Ethon.
 copy_to_directory(
     name = "libcurl",
