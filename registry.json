@@ -80938,16 +80938,17 @@
       "followup": {
         "owner": "root",
         "sourceHead": "908d21fa88b07543576319932c213edd4cc33910",
-        "observedAt": "2026-12-15T01:05:24.820424+00:00",
-        "disposition": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
-        "nextAction": "Root checks required CI on 908d21fa88 when it completes. Lucas and Fabian have native review requests.",
+        "observedAt": "2026-12-15T04:15:34.802438+00:00",
+        "disposition": "Exact head 908d21fa88 passed First Pass 5823. The race smoke job built //:release-race, started the sandbox and exited successfully. Lucas and Fabian are requested.",
+        "nextAction": "Follow the existing native review requests.",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/5823#01a27737-772a-402e-8ac5-a5c374d94308",
           "https://github.com/gvisor/gvisor/pull/16803#issuecomment-7719385754",
           "https://app.buildbuddy.io/invocation/9f9ecee4-3711-4917-9a17-776a8b9a1ce6",
           "https://app.buildbuddy.io/invocation/0030dffc-17d4-4afb-be5e-3606968c5533"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Terminal race smoke result or new source change.",
+        "recheckCondition": "Reviewer response or PR lands.",
         "historicalRecoveryDispositions": [
           {
             "head": "d6deb3c8b96837af609b38a557590162bbbd979e",
@@ -153356,11 +153357,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "990aed0df6b3effdd53a0345ce2c0c274ee25123",
-        "observedAt": "2026-12-14T22:45:04.187780+00:00",
-        "disposition": "AMD64 and ARM64 RBE, the direct Bazel caller, and the staged-runtime Make caller passed at 83ec7ff25. The only subsequent change treats SUDO_UID=0 as a root caller and uses the existing unprivileged fallback. All three cases passed with that path at 990aed0df.",
-        "nextAction": "Carry the migration forward once #17861 supplies the shared worker requirement. Revalidate on that integration base and exercise the GitHub-hosted workflow before publication.",
-        "recheckCondition": "The worker-requirements PR or suitable integration base changes.",
+        "observedAt": "2026-12-15T04:15:34.802438+00:00",
+        "disposition": "Fork integration selects the matched race launcher and Sentry through the declared release fileset. AMD64 passed all six normal/race cases at 4d4f7fde35, and ARM64 race passed all three at 9a2dc6a9ca. The cold ARM64 build needed the unreleased upstream musl mirror patch. The updated test keeps Sentry race diagnostics on stderr while preserving normal sandbox startup.",
+        "nextAction": "Use the qualified targets in the Bazel CI matrix. Prepare a delivery candidate when the capability and matched race release prerequisites are available on the intended base.",
+        "recheckCondition": "#17861 or #16803 lands, or hermetic-llvm releases its mirror patch.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/9a2dc6a9ca",
+          "https://app.buildbuddy.io/invocation/193a3397-f016-4321-b359-50ee85379c10",
+          "https://app.buildbuddy.io/invocation/ca99ed82-c54d-4083-9009-45101b510d87",
+          "https://app.buildbuddy.io/invocation/78708be4-a3aa-460f-a66a-25a0e94a3601",
           "https://app.buildbuddy.io/invocation/5c62d45a-5e3e-482b-a221-5ab6260067af",
           "https://app.buildbuddy.io/invocation/3773cc55-b8ad-4042-97e6-1fffa541871f",
           "https://app.buildbuddy.io/invocation/17da6ffa-e42d-4195-8f9e-ca827280acf2"
