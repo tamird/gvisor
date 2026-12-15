@@ -58571,10 +58571,13 @@
       "followup": {
         "owner": "approved_rebase_queue / root",
         "sourceHead": "93203ee3c725896c1d1e329692a1da37bc1ab235",
-        "observedAt": "2026-11-21T06:54:13.036908+00:00",
-        "disposition": "Exact #16663 93203ee3c7 recovered FirstPass4061 SUCCESS after equivalent rebase. Existing reviewers and independent full declared-source inventory/import holds remain. Old quota-only2283 failure stays historical; no duplicate outreach.",
-        "nextAction": "Root follows retained reviewers/import and independent full declared-source inventory hold. Recovered FirstPass4061 is green; no retry or repeated rebase.",
+        "observedAt": "2026-12-15T02:53:07.408861+00:00",
+        "disposition": "Use BCR Cpplint 1.6.1 to preserve the existing C++11 header checks. Upstream deliberately removed seven restrictions in 2.0.0. The C++11 header lists are identical in 1.4.0 and 1.6.1. The Linux source inventory, lint caller tests and license tests passed. The warning filter is scoped to the deprecated sre_compile import.",
+        "nextAction": "Tamir to review the exact amendment. Then publish and reply to Ryan on the current revision.",
         "evidence": [
+          "https://github.com/gvisor/gvisor/pull/16663#discussion_r4923538351",
+          "https://app.buildbuddy.io/invocation/828138a3-d187-498b-b438-820506f3a760",
+          "https://github.com/cpplint/cpplint/commit/751798f03",
           "https://github.com/google/gvisor/pull/16663",
           "https://github.com/google/gvisor/pull/17612",
           "https://github.com/tamird/gvisor/commit/cfb38adfa3c60dbfd6f4f234cae63f03c76477bf",
@@ -58596,7 +58599,7 @@
         "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
         "providerHead": "93203ee3c725896c1d1e329692a1da37bc1ab235",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Changed exact-head CI/review or actual import/merge.",
+        "recheckCondition": "Tamir decides or the public head changes.",
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
         "curatedAt": "2026-12-05T13:39:58.811349+00:00",
         "attentionDispositions": [
@@ -58656,7 +58659,19 @@
           }
         }
       },
-      "recheckCondition": "Actual current-head CI/admission, reviewer response, source revision or import event; no amendment answer remains due."
+      "recheckCondition": "Actual current-head CI/admission, reviewer response, source revision or import event; no amendment answer remains due.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "ffb193aa92885a8f7e61c87c102d3be4865fdbf9",
+        "baseHead": "93203ee3c725896c1d1e329692a1da37bc1ab235",
+        "url": "https://github.com/tamird/gvisor/commit/ffb193aa92885a8f7e61c87c102d3be4865fdbf9",
+        "title": "Amend #16663 to preserve the C++11 header checks",
+        "summary": "Use BCR Cpplint 1.6.1 to preserve the existing C++11 header checks. Upstream deliberately removed seven restrictions in 2.0.0.",
+        "body": "The C++11 header lists are identical in 1.4.0 and 1.6.1. The Linux source inventory, lint caller tests and license tests passed. The warning filter is scoped to the deprecated sre_compile import.",
+        "reviewCommand": "git range-diff 93203ee3c7^! ffb193aa92^!",
+        "requestedAt": "2026-12-15T02:53:07.408861+00:00"
+      }
     },
     {
       "id": "pr:16664",
@@ -82720,14 +82735,13 @@
           "url": "https://github.com/tamird/gvisor/actions/runs/41726017655/artifacts/13273977360"
         }
       ],
-      "inactive": true,
       "followup": {
         "sourceHead": "5612368efd74420ec03ae912a243104030330b91",
-        "observedAt": "2026-12-15T02:38:18.692215+00:00",
+        "observedAt": "2026-12-15T02:53:07.408861+00:00",
         "owner": "root",
-        "disposition": "Full remote unit suites passed on c28676085b on both architectures: ARM64 executed and passed all 380 targets; AMD64 lockdep passed all 380 with 379 executed. Public Buildkite native cgroup v1/v2 remains separate evidence. The related NoGo builder migration is staged at c936166a5e and is under qualification on 02d9dc1c8d.",
-        "nextAction": "Collect the direct NoGo qualification through retained session 93791, and reconcile the public LLVM prerequisite and native Buildkite evidence.",
-        "recheckCondition": "The direct NoGo invocation terminates, or the public LLVM prerequisite changes.",
+        "disposition": "Full combined remote unit suites passed all 380 targets on Linux AMD64 lockdep and ARM64. The direct NoGo overlay 02d9dc1c8d passed 907 targets with shared RBE and caching. Publication still requires the LLVM and native Buildkite prerequisites.",
+        "nextAction": "Follow the LLVM prerequisite and prepare qualified unit and NoGo migration review in dependency order.",
+        "recheckCondition": "The LLVM prerequisite, the native Buildkite evidence, or the migration review changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/944e166a-4078-48c7-bfee-65551345b6f2",
           "https://github.com/tamird/gvisor/commit/c936166a5e",
@@ -152602,9 +152616,10 @@
       "followup": {
         "owner": "root",
         "sourceHead": "8ffca9920a3f20c6f963f9f4f7c26aaef730df78",
-        "nextAction": "Review the exact amendment while the existing TLDK build runs on session 77131. Publish after both gates are satisfied.",
-        "recheckCondition": "The TLDK build terminates, Tamir decides, or the public head changes.",
+        "nextAction": "Tamir to review the exact amendment. Publish after approval.",
+        "recheckCondition": "Tamir decides or the public head changes.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/bedc6bf7-3a5f-49d0-81fd-06fd1237f504",
           "https://app.buildbuddy.io/invocation/e5b0a779-80ca-4e36-a37d-ee6a1b2f9d10",
           "https://app.buildbuddy.io/invocation/7a50d2c0-5876-4dd6-b53f-a4c47ce64b46",
           "https://github.com/tamird/gvisor/commit/f1278f0f28",
@@ -152613,8 +152628,8 @@
           "https://app.buildbuddy.io/invocation/862a3e52-8c03-4098-94f4-9404d7f061d2",
           "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7711937928"
         ],
-        "observedAt": "2026-12-15T02:47:55.079024+00:00",
-        "disposition": "Carry the landed TLDK transition through the package move and preserve the upstream vDSO readelf import. Buildifier passed on Linux using a cached result. The configured dependency query reaches the relocated TLDK flag, and both independent reviews found no blocking issue. The full TLDK target build is in flight and gates publication.",
+        "observedAt": "2026-12-15T02:53:07.408861+00:00",
+        "disposition": "The full Linux AMD64 TLDK target build now passes on 705e468a57. Formatting and configured dependency analysis also passed.",
         "mergeable": "CONFLICTING"
       },
       "contributorReview": {
@@ -152625,7 +152640,7 @@
         "url": "https://github.com/tamird/gvisor/commit/705e468a57dd01474fac91d7f4a9dd9b29a5cb40",
         "title": "Amend #18342 after the TLDK build configuration landed",
         "summary": "Carry the landed TLDK transition through the package move and preserve the upstream vDSO readelf import.",
-        "body": "Buildifier passed on Linux using a cached result. The configured dependency query reaches the relocated TLDK flag, and both independent reviews found no blocking issue. The full TLDK target build is in flight and gates publication.",
+        "body": "Buildifier passed on Linux using a cached result. The configured query reaches the relocated TLDK flag, the full TLDK binary target built successfully on Linux AMD64, and two independent reviews found no blocking issue.",
         "reviewCommand": "git range-diff 8ffca9920a^! 705e468a57^!",
         "requestedAt": "2026-12-15T02:47:55.079024+00:00"
       }
