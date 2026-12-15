@@ -867,9 +867,26 @@ func TestSystemdCgroupJoinTwice(t *testing.T) {
 	if err != nil {
 		t.Fatalf("cgroup.NewFromPath: %v", err)
 	}
+	// On cgroup v2, Join returns scope cleanup rather than the move back.
+	// Restore the test process before Docker removes the scope it joined.
+	if cgroup.IsOnlyV2() {
+		original, err := pidCgroupPath(os.Getpid(), "" /* controller */)
+		if err != nil {
+			t.Fatalf("Finding the test process cgroup: %v", err)
+		}
+		defer func() {
+			if err := os.WriteFile(filepath.Join(original, "cgroup.procs"), []byte("0"), 0); err != nil {
+				t.Errorf("Restoring the test process cgroup: %v", err)
+			}
+		}()
+	}
 	// Joining a cgroup twice should not produce an error.
-	if _, err := cgroups.Join(); err != nil {
+	restore, err := cgroups.Join()
+	if err != nil {
 		t.Fatalf("Join(): got error rejoining cgroup: %v", err)
+	}
+	if !cgroup.IsOnlyV2() {
+		defer restore()
 	}
 }
 
