@@ -65,34 +65,21 @@ cc_flags_supplier = rule(
 def cc_grpc_library(name, **kwargs):
     _cc_grpc_library(name = name, grpc_only = True, **kwargs)
 
-def cc_binary(name, static = False, tcmalloc = False, **kwargs):
+def cc_binary(name, tcmalloc = False, **kwargs):
     """Run cc_binary.
 
     Args:
         name: name of the target.
-        static: make a static binary if True
         tcmalloc: use TCMalloc if True (not implemented)
         **kwargs: the rest of the args.
     """
-    if static:
-        # How to statically link a c++ program that uses threads, like for gRPC:
-        # https://gcc.gnu.org/legacy-ml/gcc-help/2010-05/msg00029.html
-        if "linkopts" not in kwargs:
-            kwargs["linkopts"] = []
-        kwargs["linkopts"] += [
-            "-static",
-            "-lstdc++",
-            "-Wl,--whole-archive",
-            "-lpthread",
-            "-Wl,--no-whole-archive",
-        ]
     if tcmalloc:
         # buildifier: disable=print
         print("Warning: tcmalloc can't be enabled")
 
     _cc_binary(
         name = name,
-        **kwargs
+        **kwargs,
     )
 
 def _sidecar_options(settings, _attr):
@@ -152,7 +139,7 @@ def freestanding_executable(name, out, libc_headers = False, visibility = None, 
         name = "_linked/" + out,
         tags = ["manual"],
         visibility = ["//visibility:private"],
-        **kwargs
+        **kwargs,
     )
     _freestanding_executable(
         name = name,

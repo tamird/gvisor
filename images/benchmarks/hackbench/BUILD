@@ -26,6 +26,7 @@ cc_binary(
         "-static",
         "-lrt",
     ],
+    tags = ["manual"],
     # The executable uses Linux IPC and scheduling interfaces.
     target_compatible_with = ["@platforms//os:linux"],
 )
