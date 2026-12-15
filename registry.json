@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T16:28:27.648034+00:00",
+    "updatedAt": "2026-12-15T16:28:49.246142+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -437,7 +437,7 @@
       "group": "bazel",
       "status": "First Pass blocked by master passt build regression",
       "summary": "Rebased onto the shared lint fix and notified reviewers.",
-      "updatedAt": "2026-12-15T16:28:27.648034+00:00",
+      "updatedAt": "2026-12-15T16:28:49.246142+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "9c15ec5e383685f4e508edff6f49331ccd190a89",
@@ -448,7 +448,18 @@
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5938",
           "https://github.com/gvisor/gvisor/actions/runs/49583734189",
-          "https://github.com/tamird/gvisor/commit/eda671d92"
+          "https://github.com/tamird/gvisor/commit/eda671d92",
+          "https://github.com/tamird/gvisor/commit/9c15ec5e3",
+          "https://github.com/gvisor/gvisor/pull/18676#issuecomment-7741352712",
+          "https://github.com/gvisor/gvisor/pull/18676",
+          "https://app.buildbuddy.io/invocation/78708be4-a3aa-460f-a66a-25a0e94a3601",
+          "https://app.buildbuddy.io/invocation/ca99ed82-c54d-4083-9009-45101b510d87",
+          "https://app.buildbuddy.io/invocation/1b3ba9d3-4a84-40df-90e4-5322925bbb65",
+          "https://github.com/hermeticbuild/hermetic-llvm/commit/c2688aeec",
+          "https://app.buildbuddy.io/invocation/aed8c707-4a6d-4fc9-b406-8d37730aeff1",
+          "https://buildkite.com/gvisor/first-pass/builds/5888",
+          "https://github.com/gvisor/gvisor/pull/18681",
+          "https://buildkite.com/gvisor/first-pass/builds/5896"
         ]
       }
     },
@@ -463,7 +474,7 @@
       "group": "bazel",
       "status": "First Pass blocked by master passt build regression",
       "summary": "Rebased onto the shared lint fix and notified reviewers.",
-      "updatedAt": "2026-12-15T16:28:27.648034+00:00",
+      "updatedAt": "2026-12-15T16:28:49.246142+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "4273a69d19aab4b9f3084619a5074a563e5f5ac9",
@@ -474,7 +485,16 @@
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5935",
           "https://github.com/gvisor/gvisor/actions/runs/49583734189",
-          "https://github.com/tamird/gvisor/commit/eda671d92"
+          "https://github.com/tamird/gvisor/commit/eda671d92",
+          "https://github.com/tamird/gvisor/commit/4273a69d1",
+          "https://github.com/gvisor/gvisor/pull/18677#issuecomment-7741352719",
+          "https://github.com/gvisor/gvisor/pull/18677",
+          "https://app.buildbuddy.io/invocation/55dd7357-81ba-49c7-b492-10f488bae73f",
+          "https://app.buildbuddy.io/invocation/d224a1de-6b77-4fe8-80aa-84c08cf23f6f",
+          "https://app.buildbuddy.io/invocation/ba8c37b3-45ac-461e-97b7-08847c563970",
+          "https://app.buildbuddy.io/invocation/7e3f3298-dfbb-4609-ad62-764459dd5a0e",
+          "https://buildkite.com/gvisor/first-pass/builds/5887#01a27969-8f3d-4e4f-8ad5-421e8cb24e1a",
+          "https://github.com/gvisor/gvisor/pull/18681"
         ]
       }
     },
@@ -120812,7 +120832,7 @@
       "ref": "review/wrk2-upstream-build-file",
       "head": "1ada932a408c6e87abb28182a2c1e79ef0b7df12",
       "status": "First Pass blocked by master passt build regression",
-      "updatedAt": "2026-12-15T16:28:27.648034+00:00",
+      "updatedAt": "2026-12-15T16:28:49.246142+00:00",
       "summary": "Rebased onto the shared lint fix and notified reviewers.",
       "evidence": [
         {
@@ -120864,13 +120884,46 @@
         "owner": "root",
         "sourceHead": "1ada932a408c6e87abb28182a2c1e79ef0b7df12",
         "observedAt": "2026-12-15T16:28:27.417265+00:00",
-        "disposition": "First Pass smoke tests on this exact head hit the same passt/netip compiler error as the post-merge Do workflow. The approved PR patch is separate from the master break.",
-        "nextAction": "Follow the shared passt build repair. Once it lands, restore required checks on this PR and continue its existing review.",
+        "disposition": "First Pass smoke tests on this exact head hit the same passt/netip compiler error as the post-merge Do workflow. The approved PR patch is separate from the master break. The previously enabled auto-merge request was preserved during the rebase.",
+        "nextAction": "Follow the shared passt build repair. Once it lands, restore required checks on this PR and continue its existing review. The separate HTTPS timing hold still needs a benchmark origin that passes rate admission.",
         "mergeable": "MERGEABLE",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5936",
           "https://github.com/gvisor/gvisor/actions/runs/49583734189",
-          "https://github.com/tamird/gvisor/commit/eda671d92"
+          "https://github.com/tamird/gvisor/commit/eda671d92",
+          "https://github.com/tamird/gvisor/commit/1ada932a4",
+          "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7741352657",
+          "https://github.com/tamird/gvisor/commit/fa3d27991",
+          "https://github.com/gvisor/gvisor/pull/17376",
+          "https://github.com/tamird/gvisor/commit/fa3d2799126d2db7d489319ddaa6abd84adf19cf",
+          "https://github.com/tamird/gvisor/commit/cbb641db5450412e7137c46f05ba464b2ab5386a",
+          "https://buildkite.com/gvisor/first-pass/builds/1583",
+          "https://buildkite.com/gvisor/first-pass/builds/1583#01a1eae1-b324-4140-9556-46166ee21064",
+          "https://buildkite.com/gvisor/pipeline/builds/55965",
+          "https://github.com/tamird/gvisor/commit/b57013d8abd255b013ab99c924139853eb3b3e7a",
+          "https://github.com/tamird/gvisor/actions/runs/45712747888",
+          "https://github.com/tamird/gvisor/actions/runs/45712751040",
+          "https://github.com/tamird/gvisor/actions/runs/45712754333",
+          "https://github.com/tamird/gvisor/actions/runs/45712758031",
+          "https://github.com/tamird/gvisor/actions/runs/45712762297",
+          "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7177892142",
+          "https://buildkite.com/gvisor/first-pass/builds/2928",
+          "https://github.com/google/gvisor/pull/17376#issuecomment-7527856435",
+          "https://buildkite.com/gvisor/first-pass/builds/4508#01a25709-fcdb-41fe-bc13-cbb9764eb54d",
+          "https://buildkite.com/gvisor/first-pass/builds/4508#01a25712-231e-476f-8106-9c620a36751b",
+          "https://github.com/tamird/gvisor/commit/3649637fd36ae119561ba9b274599247009f51e3",
+          "https://app.buildbuddy.io/invocation/afd67cb3-5dab-4b5c-916b-6ba833207428",
+          "https://github.com/tamird/gvisor/actions/runs/48220471119",
+          "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7539238755",
+          "https://github.com/tamird/gvisor/commit/e766aa642",
+          "https://app.buildbuddy.io/invocation/c00e6d66-e124-4774-9360-309161396f26",
+          "https://app.buildbuddy.io/invocation/5f2937a8-45b4-4e69-bf53-f84044af6f73",
+          "https://app.buildbuddy.io/invocation/9d68203d-ff6b-437f-b54b-d57aa50a2862",
+          "https://app.buildbuddy.io/invocation/18c883e7-5e99-4bf0-b1f8-b533b4748067",
+          "https://github.com/tamird/gvisor/commit/3167d70031fc35288fa7511525947f3b39e8dfc9",
+          "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7728820886",
+          "https://buildkite.com/gvisor/first-pass/builds/5874#01a278ee-d82a-459b-a224-a318789e1d03",
+          "https://github.com/gvisor/gvisor/pull/18681"
         ],
         "recheckCondition": "Passt build repair lands, or new independent source review feedback.",
         "attentionDispositions": [
@@ -142790,7 +142843,7 @@
       "head": "00ba24f8a8ce8ff7d5cf2df8d3854cecd6811ec7",
       "status": "First Pass blocked by master passt build regression",
       "summary": "Rebased onto the shared lint fix and notified reviewers.",
-      "updatedAt": "2026-12-15T16:28:27.648034+00:00",
+      "updatedAt": "2026-12-15T16:28:49.246142+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "00ba24f8a8ce8ff7d5cf2df8d3854cecd6811ec7",
@@ -142918,7 +142971,16 @@
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5937",
           "https://github.com/gvisor/gvisor/actions/runs/49583734189",
-          "https://github.com/tamird/gvisor/commit/eda671d92"
+          "https://github.com/tamird/gvisor/commit/eda671d92",
+          "https://github.com/tamird/gvisor/commit/00ba24f8a",
+          "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7741352757",
+          "https://buildkite.com/gvisor/first-pass/builds/5893#01a2798f-69fc-48ff-885e-bd63c05fd657",
+          "https://github.com/tamird/gvisor/commit/d2d390048",
+          "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7733608006",
+          "https://buildkite.com/gvisor/pipeline/builds/57261#01a27906-ea92-4842-a5df-d1ff1edc8a78",
+          "https://github.com/google/gvisor/pull/18050#issuecomment-7246125520",
+          "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7287845126",
+          "https://github.com/gvisor/gvisor/pull/18050#issuecomment-7513933082"
         ],
         "crossPrCacheAssessment": {
           "result": "Default-branch caches are shared across pull requests; PR-created caches are merge-ref scoped.",
