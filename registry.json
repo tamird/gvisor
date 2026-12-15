@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T20:34:59.949528+00:00",
+    "updatedAt": "2026-12-15T20:35:49.084563+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -6962,7 +6962,7 @@
       "url": "https://github.com/tamird/hermetic-llvm/commit/13be0035d",
       "group": "release",
       "status": "Merged as hermeticbuild/hermetic-llvm#1036",
-      "updatedAt": "2026-12-08T11:41:52.131Z",
+      "updatedAt": "2026-12-15T20:35:49.084563+00:00",
       "summary": "Bazel fetched the identical musl archive from Debian with the primary host blocked and repository cache disabled. The fallback uses the existing integrity pin.",
       "evidence": [
         {
@@ -6978,9 +6978,9 @@
         "owner": "root",
         "sourceHead": "13be0035db78a0fac90fc0793f8c7bdcca535c8c",
         "observedAt": "2026-12-14T16:47:11.845157+00:00",
-        "disposition": "Bazel fetched the identical musl archive from Debian with the primary host blocked and repository cache disabled. The fallback uses the existing integrity pin.",
-        "nextAction": "Branch delivery complete. Follow the module release on the canonical #1036 item.",
-        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
+        "disposition": "Merged as c2688aeec. Track adoption under hermetic-llvm #1036.",
+        "nextAction": "Branch delivery complete.",
+        "recheckCondition": "New regression or independent adoption work.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/a6bf52a1-4ee6-4cbf-9e21-57d7a5585e80",
           "https://app.buildbuddy.io/invocation/f60b949e-ac74-4ec9-a6db-71fb3c1fa6f4"
@@ -6992,7 +6992,8 @@
           "note": "Opened supplier #1036. The hermetic LLVM musl backend still consumes the source archive. Follow native CI and the supplier release.",
           "publishedHead": "13be0035db78a0fac90fc0793f8c7bdcca535c8c"
         }
-      }
+      },
+      "inactive": true
     },
     {
       "id": "pr:15307",
@@ -10680,9 +10681,9 @@
         "owner": "root",
         "observedAt": "2026-12-07T20:21:29.592+00:00",
         "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
-        "disposition": "The exact DCO commit was published after the execution override; GitHub verified it is mergeable.",
-        "nextAction": "Delivered in #18276. Fork ref is absent.",
-        "recheckCondition": "A demonstrated regression or a new downstream dependency issue.",
+        "disposition": "Merged as 7c86aa6cd in #18276. The recurring matrix uses the landed suite.",
+        "nextAction": "Branch delivery complete.",
+        "recheckCondition": "New regression or independent adoption work.",
         "priorIntegration": "https://github.com/tamird/gvisor/commit/8ce3e97d0",
         "selection": "https://app.buildbuddy.io/invocation/6f6bfd3a-117c-4995-a79f-6fa95eaefbb4",
         "combinedAnalysis": "https://app.buildbuddy.io/invocation/dc7854d9-ff36-479a-9537-b426dbd7c255",
@@ -10695,8 +10696,9 @@
           "observedAt": "2026-12-15T17:27:10.487Z"
         }
       },
-      "updatedAt": "2026-12-15T17:27:10.803639+00:00",
-      "head": "c322f088ac2d05856653664ef88993cb943bd324"
+      "updatedAt": "2026-12-15T20:35:49.084563+00:00",
+      "head": "c322f088ac2d05856653664ef88993cb943bd324",
+      "inactive": true
     },
     {
       "id": "branch:rbe-nogo-test-selection",
@@ -72565,7 +72567,7 @@
       "head": "b79fa85f739884e7544fb47a248640073f22d8c2",
       "title": "Check the instance lock when changing inotify watch indexes",
       "url": "https://github.com/tamird/gvisor/commit/b79fa85f7",
-      "updatedAt": "2026-11-09T18:07:34+00:00",
+      "updatedAt": "2026-12-15T20:35:49.084563+00:00",
       "status": "Merged",
       "summary": "The inotify lock annotations landed as 738ede495 through #16882. Their patch matches the reviewed b79fa85f7. The separate removal of Watch.OwnerID is tracked on #17044.",
       "evidence": [
@@ -72605,7 +72607,13 @@
           "outcome": "approved",
           "at": "2026-11-02T16:31:46.423209+00:00"
         }
-      ]
+      ],
+      "inactive": true,
+      "followup": {
+        "disposition": "Landed with the same patch in 738ede495 as #16812.",
+        "nextAction": "Branch delivery complete.",
+        "recheckCondition": "New regression or independent adoption work."
+      }
     },
     {
       "id": "branch:host-testlogs",
@@ -81036,7 +81044,7 @@
       "url": "https://go-review.googlesource.com/c/tools/+/858482",
       "group": "analysis",
       "status": "Merged",
-      "updatedAt": "2026-11-09T22:10:43+00:00",
+      "updatedAt": "2026-12-15T20:35:49.084563+00:00",
       "summary": "goimports -d now computes unified diffs in process. Its parent fixes hunk line counts. Both changes landed in x/tools on November 9.",
       "evidence": [
         {
@@ -81104,13 +81112,15 @@
         "owner": "root",
         "sourceHead": "588ada3c4d4d6d24ab1758e86bd2768beba5946d",
         "observedAt": "2026-11-09T22:10:43+00:00",
-        "disposition": "Both x/tools CLs merged. The gVisor lint proposal tracks adoption.",
-        "nextAction": "No further upstream action.",
+        "disposition": "Gerrit reports CL 858482 merged.",
+        "nextAction": "Branch delivery complete.",
         "evidence": [
           "https://go-review.googlesource.com/c/tools/+/858481",
           "https://go-review.googlesource.com/c/tools/+/858482"
-        ]
-      }
+        ],
+        "recheckCondition": "New regression or independent adoption work."
+      },
+      "inactive": true
     },
     {
       "id": "branch:tcp-idle-restart-data",
