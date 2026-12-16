@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:49:35.235549+00:00",
+    "updatedAt": "2026-12-16T22:51:06.931154+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143440,13 +143440,13 @@
       "url": "https://github.com/google/gvisor/pull/18043",
       "ref": "review/first-pass-smoke-budgets-20261127",
       "head": "920c19c849699fb79b6158f32cea994b3d8277c1",
-      "status": "Rebased with approvals preserved; CI pending",
+      "status": "Public CI passed; one maintainer approval",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
-      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "updatedAt": "2026-12-16T22:51:06.931154+00:00",
       "followup": {
         "owner": "root",
         "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
-        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
+        "nextAction": "First Pass 5967 and main pipeline 57316 passed on the current head. Follow the maintainer-approval gate. Ayush’s description feedback was answered.",
         "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
         "curatedAt": "2026-12-04T02:11:25.040730+00:00",
         "sourceHead": "920c19c849699fb79b6158f32cea994b3d8277c1",
@@ -143496,7 +143496,11 @@
           "remainingGate": "Licensing prerequisites and existing source/publication boundaries remain; follow the owning Node26 record.",
           "provenance": "Root verified supersession/current license gate; native upgrade/backport records remain unchanged."
         },
-        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18043#issuecomment-7743987945"
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18043#issuecomment-7743987945",
+        "admissionBudgetReview": {
+          "reply": "https://github.com/gvisor/gvisor/pull/18043#issuecomment-7788355410",
+          "result": "The PR description now distinguishes 85 versus 120 minutes of admission quota from unused whole-minute refunds after confirmed deletion or the next VM assignment. Public source head and approval were verified."
+        }
       },
       "settledReviews": [
         {
