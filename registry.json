@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:28:37.943040+00:00",
+    "updatedAt": "2026-12-16T05:33:09.714879+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -91139,7 +91139,7 @@
       "url": "https://github.com/tamird/gvisor/commit/199cf1558",
       "group": "analysis",
       "status": "Merged as #17047",
-      "updatedAt": "2026-11-09T18:07:34+00:00",
+      "updatedAt": "2026-12-16T05:33:09.714879+00:00",
       "summary": "The ordered-child lock annotations landed on master through #17047 and its Copybara import #17071.",
       "evidence": [
         {
@@ -91191,7 +91191,19 @@
           "postedURL": "https://github.com/google/gvisor/pull/17047"
         }
       ],
-      "inactive": true
+      "inactive": true,
+      "followup": {
+        "branchRefObservation": {
+          "repo": "tamird/gvisor",
+          "ref": "review/kernfs-ordered-child-locks",
+          "head": "199cf1558d95b4e029b3e52ff13e92e63e1a3d34",
+          "state": "absent",
+          "observedAt": "2026-12-16T05:33:09.466912+00:00",
+          "recoveryManifest": "1febdbcf15ac3c02d3ef5bcb35a2bf5406f5d5e4:refs.tsv",
+          "nextAction": "Use the merged source for future references.",
+          "recheckCondition": "Check if the source branch is reopened or recreated."
+        }
+      }
     },
     {
       "id": "branch:review/runsc-lifecycle-fixtures",
@@ -97109,7 +97121,7 @@
       "head": "1de5b54a98a37c10fc0e71f7340df386ffaea4c3",
       "ref": "proposal/stateify-generic-receivers",
       "status": "Merged as #17123",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-16T05:33:09.714879+00:00",
       "title": "Recognize instantiated method receivers in stateify",
       "summary": "Stateify panics while scanning a generic method receiver, even if the type has no stateify annotation. The same one-file correction on the shutdown-flags integration recognized receivers with one or two type parameters. Its standalone patch applies directly to master.",
       "url": "https://github.com/tamird/gvisor/commit/1de5b54a9",
@@ -97154,8 +97166,8 @@
           "repo": "tamird/gvisor",
           "ref": "proposal/stateify-generic-receivers",
           "head": "1de5b54a98a37c10fc0e71f7340df386ffaea4c3",
-          "observedAt": "2026-11-17T19:58:28.668363+00:00",
-          "state": "present",
+          "observedAt": "2026-12-16T05:33:09.466912+00:00",
+          "state": "absent",
           "canonicalPRs": [
             {
               "number": 17123,
@@ -97164,9 +97176,10 @@
               "url": "https://github.com/google/gvisor/pull/17123"
             }
           ],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
+          "nextAction": "Use the merged source for future references.",
+          "recheckCondition": "Check if the source branch is reopened or recreated.",
+          "owner": "root",
+          "recoveryManifest": "1febdbcf15ac3c02d3ef5bcb35a2bf5406f5d5e4:refs.tsv"
         },
         "technicalOwner": "Maintainer",
         "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
@@ -105582,7 +105595,7 @@
       "url": "https://github.com/tamird/gvisor/commit/e89aa6319a4dca2dcafeeca7a09bfb2cbfd633cf",
       "group": "bazel",
       "status": "Merged",
-      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "updatedAt": "2026-12-16T05:33:09.714879+00:00",
       "summary": "The published change merged as #17224.",
       "evidence": [
         {
@@ -105675,8 +105688,8 @@
           "repo": "tamird/gvisor",
           "ref": "research/yamltest-native-validator",
           "head": "e89aa6319a4dca2dcafeeca7a09bfb2cbfd633cf",
-          "observedAt": "2026-11-17T19:58:28.668591+00:00",
-          "state": "present",
+          "observedAt": "2026-12-16T05:33:09.466912+00:00",
+          "state": "absent",
           "canonicalPRs": [
             {
               "number": 17224,
@@ -105685,9 +105698,10 @@
               "url": "https://github.com/google/gvisor/pull/17224"
             }
           ],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
+          "nextAction": "Use the merged source for future references.",
+          "recheckCondition": "Check if the source branch is reopened or recreated.",
+          "owner": "root",
+          "recoveryManifest": "1febdbcf15ac3c02d3ef5bcb35a2bf5406f5d5e4:refs.tsv"
         },
         "technicalOwner": "Upstream review",
         "recheckCondition": "A new obligation is recorded on this item."
@@ -107650,7 +107664,7 @@
           "url": "https://github.com/google/gvisor/pull/17223"
         }
       ],
-      "updatedAt": "2026-12-03T18:18:27.940494+00:00",
+      "updatedAt": "2026-12-16T05:33:09.714879+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -107680,8 +107694,8 @@
           "repo": "tamird/gvisor",
           "ref": "research/gazelle-presubmit-diagnostics",
           "head": "c036b73386d3824c4926b86d44b15d79efbbc3a8",
-          "observedAt": "2026-11-17T19:58:29.901401+00:00",
-          "state": "present",
+          "observedAt": "2026-12-16T05:33:09.466912+00:00",
+          "state": "absent",
           "canonicalPRs": [
             {
               "number": 17223,
@@ -107690,9 +107704,10 @@
               "url": "https://github.com/google/gvisor/pull/17223"
             }
           ],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
+          "nextAction": "Use the merged source for future references.",
+          "recheckCondition": "Check if the source branch is reopened or recreated.",
+          "owner": "root",
+          "recoveryManifest": "1febdbcf15ac3c02d3ef5bcb35a2bf5406f5d5e4:refs.tsv"
         },
         "technicalOwner": "Upstream review",
         "recheckCondition": "New downstream feedback.",
@@ -108482,7 +108497,7 @@
           "url": "https://github.com/google/gvisor/pull/17237"
         }
       ],
-      "updatedAt": "2026-12-03T18:18:27.940494+00:00",
+      "updatedAt": "2026-12-16T05:33:09.714879+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "957b1bd2d6fdb4b244cab3a649ab5d8566cb6a67",
@@ -108497,8 +108512,8 @@
           "repo": "tamird/gvisor",
           "ref": "fixes/go-generics-go-comparison",
           "head": "957b1bd2d6fdb4b244cab3a649ab5d8566cb6a67",
-          "observedAt": "2026-11-17T19:58:29.901715+00:00",
-          "state": "present",
+          "observedAt": "2026-12-16T05:33:09.466912+00:00",
+          "state": "absent",
           "canonicalPRs": [
             {
               "number": 17237,
@@ -108507,9 +108522,10 @@
               "url": "https://github.com/google/gvisor/pull/17237"
             }
           ],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
+          "nextAction": "Use the merged source for future references.",
+          "recheckCondition": "Check if the source branch is reopened or recreated.",
+          "owner": "root",
+          "recoveryManifest": "1febdbcf15ac3c02d3ef5bcb35a2bf5406f5d5e4:refs.tsv"
         },
         "technicalOwner": "Upstream review",
         "recheckCondition": "New downstream feedback.",
@@ -108631,7 +108647,7 @@
           "url": "https://github.com/google/gvisor/pull/17227"
         }
       ],
-      "updatedAt": "2026-12-15T00:35:56.387226+00:00",
+      "updatedAt": "2026-12-16T05:33:09.714879+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -108661,8 +108677,8 @@
           "repo": "tamird/gvisor",
           "ref": "research/sandbox-wait-status-lock",
           "head": "1d1cc9d5559d6ffbd1a174b95e0658cce2487a74",
-          "observedAt": "2026-11-17T19:58:29.901732+00:00",
-          "state": "present",
+          "observedAt": "2026-12-16T05:33:09.466912+00:00",
+          "state": "absent",
           "canonicalPRs": [
             {
               "number": 17227,
@@ -108671,9 +108687,10 @@
               "url": "https://github.com/google/gvisor/pull/17227"
             }
           ],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
+          "nextAction": "Use the merged source for future references.",
+          "recheckCondition": "Check if the source branch is reopened or recreated.",
+          "owner": "root",
+          "recoveryManifest": "1febdbcf15ac3c02d3ef5bcb35a2bf5406f5d5e4:refs.tsv"
         },
         "technicalOwner": "Upstream review",
         "recheckCondition": "A new obligation is recorded on this item."
@@ -112746,7 +112763,7 @@
       "url": "https://github.com/tamird/gvisor/commit/bf7b1290b",
       "group": "release",
       "status": "Merged as #17238",
-      "updatedAt": "2026-12-03T18:18:27.940494+00:00",
+      "updatedAt": "2026-12-16T05:33:09.714879+00:00",
       "summary": "The published Go branch at 849c51487 could not build ./runsc/cmd/netgofer because that directory was absent. The ordinary exporter on bf7b1290b included the command and 14 proxy source files. Go 1.27.3 built the static Linux AMD64 sidecar from the generated module and ran its help netgofer command, including the -uds-fd option. The check covered the executable and command registration.",
       "evidence": [
         {
@@ -112776,8 +112793,8 @@
           "repo": "tamird/gvisor",
           "ref": "research/go-branch-netgofer",
           "head": "bf7b1290b9d9d087f1a26e1a5a9248a6990095a7",
-          "observedAt": "2026-11-17T19:58:29.901800+00:00",
-          "state": "present",
+          "observedAt": "2026-12-16T05:33:09.466912+00:00",
+          "state": "absent",
           "canonicalPRs": [
             {
               "number": 17238,
@@ -112786,9 +112803,10 @@
               "url": "https://github.com/google/gvisor/pull/17238"
             }
           ],
-          "nextAction": "Reverify this exact ref before delivery; follow the canonical PR alias where present.",
-          "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
-          "owner": "root"
+          "nextAction": "Use the merged source for future references.",
+          "recheckCondition": "Check if the source branch is reopened or recreated.",
+          "owner": "root",
+          "recoveryManifest": "1febdbcf15ac3c02d3ef5bcb35a2bf5406f5d5e4:refs.tsv"
         },
         "technicalOwner": "Upstream review",
         "recheckCondition": "New downstream feedback.",
