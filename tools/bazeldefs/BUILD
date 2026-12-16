@@ -80,10 +80,18 @@ bzl_library(
 )
 
 bzl_library(
+    name = "cgroup_test_bzl",
+    srcs = ["cgroup_test.bzl"],
+)
+
+bzl_library(
     name = "go_bzl",
     srcs = ["go.bzl"],
     visibility = ["//visibility:private"],
-    deps = [":defs_bzl"],
+    deps = [
+        ":cgroup_test_bzl",
+        ":defs_bzl",
+    ],
 )
 
 # Keep Go's pure/cgo mode in its build settings, not the target platform:
