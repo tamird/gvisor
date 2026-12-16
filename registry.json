@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T09:52:33.847929+00:00",
+    "updatedAt": "2026-12-16T10:06:04.874920+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -9780,15 +9780,18 @@
         },
         "rootTestRBE": {
           "sourceHead": "023c868405731c961958ddaae14f0ebaf9f6c2f3",
-          "disposition": "BuildBuddy built the root test and declared Alpine archive in one invocation. An earlier network-off VM run proved native runc, Alpine loading, bind mounts and owned daemon teardown. gVisor execution remains to be qualified.",
-          "nextAction": "Reuse the owned daemon and register the declared gVisor release with runsc install before qualifying the root test.",
+          "disposition": "The task-owned daemon started and loaded declared Alpine and Ubuntu. Full prototype: 14 pass, six fail, one skip. Explicit cgroupfs made the focused memory test pass. Swap and block I/O settings and parent cgroup setup still fail, and the full run could not resolve the Docker namespace handle for two posture tests. The Firecracker guest uses goinit, so First Pass retains the systemd-specific coverage.",
+          "nextAction": "Qualify the full suite on a systemd-capable Docker worker with visible namespace handles and the required kernel controllers. Preserve the existing First Pass path until that coverage is demonstrated.",
           "evidence": [
             "https://app.buildbuddy.io/invocation/b298c7cf-38c9-45ce-8346-d18900eb8d89",
-            "https://github.com/tamird/gvisor/actions/runs/44514481247"
-          ]
+            "https://github.com/tamird/gvisor/actions/runs/44514481247",
+            "https://app.buildbuddy.io/invocation/771cd886-4220-4c14-a8f9-5f6c5fed0f76",
+            "https://app.buildbuddy.io/invocation/0227e99c-8d53-403b-a800-12413bfe74ba"
+          ],
+          "prototypeHead": "5c81858d5da42efe2a09f6b50cf539ac84d09c01"
         }
       },
-      "updatedAt": "2026-12-16T09:52:33.847929+00:00"
+      "updatedAt": "2026-12-16T10:06:04.874920+00:00"
     },
     {
       "id": "branch:lockdep-syscall-matrix",
