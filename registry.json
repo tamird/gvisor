@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T10:57:23.540025+00:00",
+    "updatedAt": "2026-12-16T11:06:35.067615+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -11072,10 +11072,18 @@
             "source": "https://github.com/tamird/gvisor/compare/0c69ace109ad21184bf64b6cde00cd9f5faa43ac...688df5f94f0c651a1971c97d1be89debfe00f354",
             "evidence": "https://app.buildbuddy.io/invocation/c77e9862-da93-46ee-bc02-6064635a80be",
             "disposition": "One Bazel test invocation built both Debian architectures, the signing image and Python distributions and passed all 1653 test targets: 908 NoGo, 742 mixed-cgroup unit selection, offline signing and two checkpoint smoke tests. Bazel executed 935 targets and reused 718 results. This includes the unchanged SDK objdump supplier patch and qualifies the combined fork graph."
-          }
+          },
+          "nogoArchitectures": "Each legacy NoGo test uses the architecture split transition to generate an AMD64 and an ARM64 findings file. The test consumes both files, so the 908 passing tests in the combined graph cover both configurations."
+        },
+        "dualArchitectureSmoke": {
+          "head": "7c2ec0d9fb04acccf94c52e81109254c0d00ac39",
+          "source": "https://github.com/tamird/gvisor/compare/688df5f94f0c651a1971c97d1be89debfe00f354...7c2ec0d9fb04acccf94c52e81109254c0d00ac39",
+          "evidence": "https://app.buildbuddy.io/invocation/8e80069f-1be8-4e95-ad61-be65c32799d7",
+          "placement": "https://app.buildbuddy.io/invocation/8f70fc2f-150b-4cbe-8570-69a1e9aa62e4",
+          "disposition": "Six fresh tests passed. Bazel configured sync and vDSO ordinary and cgroup v1 TestRunner actions for AMD64 and their ARM64 companions for ARM64. Full combined runtime coverage is still unqualified."
         }
       },
-      "updatedAt": "2026-12-16T10:57:23.540025+00:00",
+      "updatedAt": "2026-12-16T11:06:35.067615+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
