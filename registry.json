@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:17:36.781838+00:00",
+    "updatedAt": "2026-12-16T20:20:48.760039+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1539,7 +1539,7 @@
         "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
         "observedAt": "2026-12-08T02:01:34.313Z",
         "disposition": "GitHub confirms the squash merge at 7c86aa6cd.",
-        "nextAction": "Use the passing ordinary RBE suites as qualification evidence. Adopt the target resources and remaining source prerequisites through their tracked changes before switching recurring checkpoint execution. The lockdep selection was verified separately and its full execution remains unqualified.",
+        "nextAction": "The checkpoint selector and bounded readv allocation are merged. Reuse the combined AMD64 and ARM64 results. Complete the remote affinity config and descriptor limits (#18728) before changing recurring suite execution.",
         "recheckCondition": "Dependent source qualification or a new upstream change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/commit/7c86aa6cd"
@@ -1584,7 +1584,8 @@
           "source": "e6c769c351748ecbc94f7dc2d6e98995c19133e9",
           "invocation": "https://app.buildbuddy.io/invocation/a603a3c7-7984-42c7-ba4b-4b363a507b20",
           "providerNote": "https://github.com/buildbuddy-io/buildbuddy/issues/14558#issuecomment-7758996515",
-          "disposition": "The four ARM64 save/resume readv targets passed uncached with the exact bounded allocation patch from #18682. TruncatedAtMax passed in all four variants. No control-socket or EOF error recurred in this run."
+          "disposition": "The four ARM64 save/resume readv targets passed uncached with the exact bounded allocation patch from #18682. TruncatedAtMax passed in all four variants. No control-socket or EOF error recurred in this run.",
+          "mergedCommit": "https://github.com/gvisor/gvisor/commit/1cea34fb0616eceddd1a33cb7e04a66c79d11548"
         },
         "descriptorReview": "https://github.com/tamird/gvisor/commit/226c01b51",
         "buildkiteTiming": {
@@ -1624,7 +1625,7 @@
           "disposition": "Two AMD64 checkpoint tests ran and passed in the same Bazel invocation as the release artifact targets and the offline signing test. The earlier full suite results are retained separately."
         }
       },
-      "updatedAt": "2026-12-16T06:29:29.065450+00:00",
+      "updatedAt": "2026-12-16T20:20:48.760039+00:00",
       "summary": "GitHub confirms the squash merge at 7c86aa6cd.",
       "mergedAt": "2026-12-07T20:05:20Z"
     },
@@ -7929,9 +7930,16 @@
           "url": "https://github.com/tamird/gvisor/commit/3148581ed3dbd7c7edea029a557c56fdec6ef449",
           "invocation": "https://app.buildbuddy.io/invocation/8f02bd89-a9a2-4c49-a9fe-8c9442120614",
           "disposition": "Both uncached ARM64 systrap save/resume affinity targets passed on the exact stack, including directfs and shared. The two-CPU request carries the existing Firecracker test settings through the older launcher."
+        },
+        "consolidatedAffinityCandidate": {
+          "source": "b1749455c3c0b5ba052d17910fad22c7d57602da",
+          "base": "2dcfe35b3b8e03216307fdfa6a70626267e36a51",
+          "url": "https://github.com/tamird/gvisor/commit/b1749455c3c0b5ba052d17910fad22c7d57602da",
+          "invocation": "https://app.buildbuddy.io/invocation/e03f36ca-6f7a-481a-a962-55323fc741de",
+          "disposition": "Fold the two-CPU affinity request and property merging into the RBE proposal and keep the landed Bash-free launcher. Buildifier and git diff --check passed. Both ARM64 affinity save/resume variants are under exact-source qualification."
         }
       },
-      "updatedAt": "2026-12-16T04:36:35.740176+00:00",
+      "updatedAt": "2026-12-16T20:20:48.760039+00:00",
       "head": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
       "contributorReview": {
         "kind": "proposal",
