@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:59:13.163017+00:00",
+    "updatedAt": "2026-12-16T22:01:15.479651+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156163,7 +156163,7 @@
         "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The current caller shares ordinary and coverage analysis in one AMD64 build. The public LLVM prerequisite still has a red First Pass and requests changes. The coverage prerequisite passed public checks and has three outstanding requests. Neither prerequisite has landed.",
-        "nextAction": "Prepare the next combined run with rebased #16597, its LLVM runtime prerequisite and a larger Bazel heap. Keep the same wildcard and coverage targets, and include the TLDK wrapper whose selection was verified.",
+        "nextAction": "Collect the terminal one-invocation build after adding the RSEQ C++ fixture and its LLVM runtime prerequisite, the explicit TLDK wrapper, and the expanded coordinator heap. Then verify the production caller on landed prerequisites.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
@@ -156205,9 +156205,16 @@
           "run": "https://github.com/tamird/gvisor/actions/runs/49914305216",
           "scope": "Carry the existing builderless TLDK caller into the same AMD64 continuous invocation as the coverage binaries. The dedicated TLDK lane remains on presubmits. The configured-target preflight checks that the manual, transition-backed plugin wrapper is selected with the existing network_plugins filter.",
           "result": "AMD64 cquery passed on the exact source. The configured-target artifact contained both //runsc:runsc-plugin-stack-build and //runsc:runsc_coverage with --build_tag_filters=-network_plugins. This proves target selection."
+        },
+        "combinedWildcardRetry": {
+          "head": "3d93576b75387660dffc53d00e378cc1219aaed0",
+          "url": "https://github.com/tamird/gvisor/commit/3d93576b75387660dffc53d00e378cc1219aaed0",
+          "run": "https://app.buildbuddy.io/invocation/9381ccf4-ef7b-422a-8b76-34f7a8a920f9",
+          "runner": "https://app.buildbuddy.io/invocation/2a835c91-c74c-461a-9199-9a57836ce118",
+          "scope": "One invocation includes //..., the AMD64 TLDK wrapper, and all four coverage binaries. Rebased #16597 and pending hermetic-llvm #909 are carried for qualification. BuildBuddy coordinator requested 12 GB with an 8 GB JVM heap."
         }
       },
-      "updatedAt": "2026-12-16T21:59:13.163017+00:00"
+      "updatedAt": "2026-12-16T22:01:15.479651+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
