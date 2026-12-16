@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T19:22:19.628604+00:00",
+    "updatedAt": "2026-12-16T19:26:25.700666+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -571,14 +571,14 @@
       "group": "bazel",
       "status": "Restacked on landed launcher",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T19:19:48.656970+00:00",
+      "updatedAt": "2026-12-16T19:26:25.700666+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
         "observedAt": "2026-12-15T11:33:31.867Z",
         "disposition": "Public First Pass 6067 remains red on missing standard C++ headers. The replacement declared clang-tidy entry point passed on AMD64 and ARM64 on its qualification stack. The lockdep PR still needs #17049, whose public First Pass 6084 passed and whose reviewer has been re-requested.",
-        "nextAction": "Use the exact-source build result for the ordinary and lockdep uname targets. Then review the restacked amendment before updating the PR.",
+        "nextAction": "Review the ordinary and lockdep uname build on the declared LLVM overlay before surfacing the launcher amendment. The hosted Coral build failed before it could qualify either variant.",
         "recheckCondition": "#17049 lands or the full clang-tidy qualification completes.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6067",
@@ -672,7 +672,10 @@
         "launcherRestack": {
           "base": "ffa68f3957d9fa63035ada52e104f048681dbc84",
           "head": "fbda0aa2eb5c04fc40da63ad73cbd9fce27a533b",
-          "run": "https://github.com/tamird/gvisor/actions/runs/49882942658"
+          "run": "https://github.com/tamird/gvisor/actions/runs/49882942658",
+          "hostedCoralResult": "Failed in C++ compilation because Coral reported undeclared absolute include paths. No launcher result.",
+          "llvmOverlay": "483ec0be9482d5c55244efe5d58faf042cea85ee",
+          "llvmBuild": "https://github.com/tamird/gvisor/actions/runs/49884344828"
         }
       },
       "settledReviews": [
