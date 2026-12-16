@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:00:59.689943+00:00",
+    "updatedAt": "2026-12-16T21:02:42.439119+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -152795,7 +152795,7 @@
       "title": "Scope builder environment settings to child commands",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4824",
       "group": "rbe",
-      "status": "Open; CI pending; reviewer request denied",
+      "status": "open",
       "evidence": [
         {
           "label": "Review finding",
@@ -152835,17 +152835,24 @@
         "sourceHead": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
         "observedAt": "2026-12-14T11:29:51.034295Z",
         "curatedAt": "2026-12-06T21:16:06.527Z",
-        "nextAction": "Address maintainer feedback when it arrives.",
+        "nextAction": "Await upstream maintainer review. The exact head is mergeable, Buildkite passed, and GitHub has no unresolved review threads. The existing native request permission denial still applies.",
         "recheckCondition": "A maintainer review or PR state change.",
         "stage": "Awaiting CI and review",
         "disposition": "Approved rules_go amendment published with DCO on landed #4774. Buildkite #9474 is running. GitHub denied the fmeum review request because the author lacks RequestReviewsByLogin permission.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4824",
           "https://buildkite.com/bazel/rules-go-golang/builds/9474"
-        ]
+        ],
+        "publicQualification": {
+          "head": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9474",
+          "result": "SUCCESS",
+          "mergeable": "MERGEABLE",
+          "unresolvedThreads": 0
+        }
       },
       "head": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
-      "updatedAt": "2026-12-14T11:29:51.034295Z",
+      "updatedAt": "2026-12-16T21:02:42.439119+00:00",
       "summary": "Approved rules_go amendment published with DCO on landed #4774. Buildkite #9474 passed. GitHub denied the fmeum review request because the author lacks RequestReviewsByLogin permission."
     },
     {
