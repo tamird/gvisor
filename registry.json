@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:48:26.467026+00:00",
+    "updatedAt": "2026-12-16T05:54:25.027994+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155586,9 +155586,16 @@
           "https://github.com/bazel-contrib/rules_go/pull/4825#issuecomment-7756597618",
           "https://github.com/bazel-contrib/rules_go/pull/4825#pullrequestreview-6362966044",
           "https://github.com/bazel-contrib/rules_go/pull/4774#pullrequestreview-6323320381"
-        ]
+        ],
+        "windowsCI": {
+          "source": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
+          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9485",
+          "baseline": "https://buildkite.com/bazel/rules-go-golang/builds/9471",
+          "disposition": "Windows Bazel 8 and 9 both report Access is denied in the external golang.org/x/sys eventlog and registry tests. Build 9471 used a tree identical to the candidate's parent and passed both exact targets using cached results. Build 9483 canceled the scheduled parent runs. Neither run is a fresh matched control.",
+          "nextAction": "Obtain a matched Windows control before treating the failure as caused by the amendment."
+        }
       },
-      "updatedAt": "2026-12-16T03:36:58.295112+00:00",
+      "updatedAt": "2026-12-16T05:54:25.027994+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
