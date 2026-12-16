@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T02:03:16.160271+00:00",
+    "updatedAt": "2026-12-16T02:08:45.214240+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154954,18 +154954,18 @@
       "id": "branch:rules-go-nogo-package-archive",
       "type": "branch",
       "repo": "tamird/rules_go",
-      "ref": "proposal/nogo-package-archive",
-      "head": "2f75cf9443a0471d6d4e0858e5ecb52272243357",
-      "url": "https://github.com/tamird/rules_go/commit/2f75cf94",
+      "ref": "review/nogo-package-archive-inputs",
+      "head": "950b7e443af9c67af39fa54897eecb92bedc8c08",
+      "url": "https://github.com/tamird/rules_go/commit/950b7e443",
       "group": "analysis",
       "title": "Allow NoGo analyzers to inspect the compiled package archive",
       "status": "Approved with documentation clarified; waiting for rules_go #4825",
       "summary": "Checkescape needs machine code from the package under analysis. NoGo can request its archive as a declared input, while source-only analysis still runs independently of compilation.",
       "followup": {
         "owner": "root",
-        "sourceHead": "2f75cf9443a0471d6d4e0858e5ecb52272243357",
+        "sourceHead": "950b7e443af9c67af39fa54897eecb92bedc8c08",
         "stage": "Approved; prerequisite pending",
-        "nextAction": "When #4825 lands, verify a patch-equivalent rebase and open the upstream PR.",
+        "nextAction": "When #4825 lands, verify the restack and open the upstream PR.",
         "recheckCondition": "rules_go #4825 merges.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4825",
@@ -154990,7 +154990,7 @@
           "url": "https://github.com/bazel-contrib/rules_go/pull/4772"
         }
       ],
-      "updatedAt": "2026-12-15T22:53:40.580401+00:00"
+      "updatedAt": "2026-12-16T02:08:45.214240+00:00"
     },
     {
       "id": "branch:first-pass-unit-build-tests-only",
@@ -155296,33 +155296,38 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4825",
       "group": "analysis",
       "status": "open",
-      "head": "bafb89ac827cd6fb802a06c1e71d2dca4b39d57a",
+      "head": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
       "title": "Expose target SDK archives through nogo analyzer flags",
       "summary": "Allow nogo analyzers to resolve the declared SDK archive directory.",
       "followup": {
         "owner": "root",
-        "sourceHead": "bafb89ac827cd6fb802a06c1e71d2dca4b39d57a",
+        "sourceHead": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
         "observedAt": "2026-12-16T00:45:17.134Z",
-        "disposition": "Rebased onto rules_go master including the landed declared standard-library sources change #4774. Range-diff confirms the patch is unchanged apart from applying the documentation hunk above the new wording. GitHub accepted the exact renewed head.",
-        "nextAction": "Publish the documentation-only amendment on source approval. Native package archive delivery remains gated on #4825 landing.",
+        "disposition": "Published the approved documentation clarification with common analyzer flag input resolution. The existing custom NoGo fixture passed.",
+        "nextAction": "Follow native CI and review. The package archive follow-up waits for this PR to land.",
         "recheckCondition": "Native CI, review, or merge.",
         "evidence": [
-          "https://github.com/bazel-contrib/rules_go/pull/4774",
-          "https://github.com/tamird/rules_go/commit/bafb89ac8"
+          "https://github.com/tamird/rules_go/commit/a0fb6b1d5",
+          "https://github.com/bazel-contrib/rules_go/pull/4825#issuecomment-7756597618"
         ]
       },
-      "updatedAt": "2026-12-16T01:56:28.369860+00:00",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "bafb89ac827cd6fb802a06c1e71d2dca4b39d57a",
-        "head": "19408909215d75eea911dbeb4f1a2c3d840ce256",
-        "url": "https://github.com/tamird/rules_go/commit/194089092",
-        "title": "Clarify per-analyzer NoGo flags in rules_go #4825",
-        "summary": "Document that _base supplies default file filters and analyzer_flags must be set per analyzer.",
-        "body": "This amendment changes two lines in go/nogo.rst. The runner reads flags from configs[a.Name] and uses _base when filtering diagnostics. Existing code and tests are identical.",
-        "reviewCommand": "git range-diff bafb89ac8^! 194089092^!"
-      }
+      "updatedAt": "2026-12-16T02:08:45.214240+00:00",
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "baseHead": "bafb89ac827cd6fb802a06c1e71d2dca4b39d57a",
+          "head": "19408909215d75eea911dbeb4f1a2c3d840ce256",
+          "url": "https://github.com/tamird/rules_go/commit/194089092",
+          "title": "Clarify per-analyzer NoGo flags in rules_go #4825",
+          "summary": "Document that _base supplies default file filters and analyzer_flags must be set per analyzer.",
+          "body": "This amendment changes two lines in go/nogo.rst. The runner reads flags from configs[a.Name] and uses _base when filtering diagnostics. Existing code and tests are identical.",
+          "reviewCommand": "git range-diff bafb89ac8^! 194089092^!",
+          "outcome": "posted",
+          "at": "2026-12-16T02:08:45.214240+00:00",
+          "postedURL": "https://github.com/bazel-contrib/rules_go/pull/4825#issuecomment-7756597618"
+        }
+      ]
     },
     {
       "id": "pr:18701",
