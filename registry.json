@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:26:07.804210+00:00",
+    "updatedAt": "2026-12-16T20:27:40.987225+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7893,9 +7893,9 @@
       "id": "branch:rbe-execution-config",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "review/rbe-execution-current",
+      "ref": "review/rbe-execution-combined",
       "title": "Configure remote builds and syscall tests",
-      "url": "https://github.com/tamird/gvisor/commit/b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
+      "url": "https://github.com/tamird/gvisor/commit/040b898143b2be9f7bf5aef86783029b3f0d2358",
       "group": "rbe",
       "status": "Approved implementation; awaiting LLVM prerequisite",
       "summary": "Opt-in BuildBuddy execution platforms, explicit AMD64 and ARM64 action placement, and Firecracker properties for native, ptrace and systrap syscall tests. The current fork commit preserves the approved execution patch and fixes the documented coordinator flags.",
@@ -7912,7 +7912,7 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Review the README examples now. When #18648 lands, verify the approved patch against the landed LLVM source and publish.",
+        "nextAction": "Review the combined proposal. After LLVM #18648 lands, verify the reviewed patch against the landed LLVM source and publish. Use explicit supported syscall targets until the local-only nftables and specialized-worker gaps are closed.",
         "recheckCondition": "Contributor review or #18648 lands.",
         "observedAt": "2026-12-15T03:04:24.203666+00:00",
         "curatedAt": "2026-11-26T03:23:27.234261+00:00",
@@ -7925,7 +7925,7 @@
           "https://app.buildbuddy.io/invocation/f079d58b-357b-4f14-90b3-76d2bf360196",
           "https://app.buildbuddy.io/invocation/944e166a-4078-48c7-bfee-65551345b6f2"
         ],
-        "sourceHead": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
+        "sourceHead": "040b898143b2be9f7bf5aef86783029b3f0d2358",
         "affinityCapacity": {
           "url": "https://github.com/tamird/gvisor/commit/3148581ed3dbd7c7edea029a557c56fdec6ef449",
           "invocation": "https://app.buildbuddy.io/invocation/8f02bd89-a9a2-4c49-a9fe-8c9442120614",
@@ -7941,22 +7941,33 @@
         "sharedRemoteDiagnostics": {
           "source": "f1a336d242822ae12b9207fdb18b93e9dd7ad419",
           "url": "https://github.com/tamird/gvisor/commit/f1a336d242822ae12b9207fdb18b93e9dd7ad419",
-          "disposition": "The README explains how to collect coordinator log artifacts and why broad syscall selections still need additional workers and removal of local-only dependencies. The AMD64 diagnostic smoke was dispatched on the same flags before the README-only amendment.",
+          "disposition": "The AMD64 atomicbitops test ran uncached and passed with 19 remote actions. The hosted script verified both logs were nonempty and removed them. The smoke did not force a large-blob transfer or upload the logs. The final source differs only in documentation from the diagnostic test source, and the squashed review tree matches the final reviewed tree.",
           "nextAction": "Verify the AMD64 smoke and both nonempty logs, then replace the older source review card with the combined proposal.",
-          "run": "https://app.buildbuddy.io/invocation/d3c8c067-8a3f-4ad7-b1d0-a0d769b162f1"
+          "run": "https://app.buildbuddy.io/invocation/d3c8c067-8a3f-4ad7-b1d0-a0d769b162f1",
+          "invocation": "https://app.buildbuddy.io/invocation/b5990f71-a7e4-4d32-a844-94b427493a74"
         }
       },
-      "updatedAt": "2026-12-16T20:26:07.804210+00:00",
-      "head": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
+      "updatedAt": "2026-12-16T20:27:40.987225+00:00",
+      "head": "040b898143b2be9f7bf5aef86783029b3f0d2358",
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
-        "url": "https://github.com/tamird/gvisor/commit/b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
-        "title": "Review the remote Bazel invocation examples",
-        "summary": "Both examples explicitly select a Linux AMD64 Bazel coordinator. The Bazel configuration selects the execution and target architectures.",
-        "body": "Review the README adjustment against the previously qualified execution patch. Publication follows the LLVM toolchain PR (#18648).\n\n```sh\ngit range-diff 0be5c425a^! b9e7708f7^!\n```",
-        "requestedAt": "2026-12-16T04:03:20Z"
+        "head": "040b898143b2be9f7bf5aef86783029b3f0d2358",
+        "baseHead": "2dcfe35b3b8e03216307fdfa6a70626267e36a51",
+        "url": "https://github.com/tamird/gvisor/commit/040b898143b2be9f7bf5aef86783029b3f0d2358",
+        "title": "Configure remote builds and syscall tests",
+        "body": "Declare pinned Linux execution platforms for AMD64 and ARM64. The BuildBuddy coordinator supplies connection settings and authentication. Keep failed remote actions from falling back to local execution.\n\nRun native, ptrace and systrap syscall tests as root in Firecracker with IPv6 enabled. Apply the requirements to test actions so their compilation uses ordinary OCI workers. Merge target requirements with the defaults and request two CPUs for the affinity tests.\n\nUse chunked cache transfers and record gRPC requests, execution logs and detailed timing profiles in the shared remote configuration. Document how to retrieve coordinator logs and select syscall tests supported by the available workers.\n\nAllow 400 concurrent actions independently of the coordinator’s CPU count. Disable the preparation throttle that holds its semaphore during input uploads [1].\n\n[1]: https://github.com/bazelbuild/bazel/issues/28734\n\nAssisted-by: Codex",
+        "summary": "Review the combined remote config with the landed Bash-free launcher, target-declared affinity CPU capacity, and shared diagnostic flags. Both ARM64 affinity variants and the AMD64 diagnostic smoke passed."
+      },
+      "refinement": {
+        "before": {
+          "base": "6049be7371cb1a19e560d6fa82ad448498562422",
+          "head": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c"
+        },
+        "after": {
+          "base": "2dcfe35b3b8e03216307fdfa6a70626267e36a51",
+          "head": "040b898143b2be9f7bf5aef86783029b3f0d2358"
+        }
       }
     },
     {
