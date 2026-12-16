@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:33:09.714879+00:00",
+    "updatedAt": "2026-12-16T05:34:54.191992+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -37150,7 +37150,7 @@
       "url": "https://github.com/tamird/gvisor/commit/768579797",
       "group": "bazel",
       "status": "Waiting for the package release and #17168",
-      "updatedAt": "2026-12-07T14:39:45+00:00",
+      "updatedAt": "2026-12-16T05:34:54.191992+00:00",
       "summary": "Tcpdump image and package qualification is retained. The distro-backed revision still requires #17168 and a release of rules_distroless with #294. The proposed 0.11.1 registry update was abandoned by its maintainer; released 0.11.2 does not include the inventory fix.",
       "links": [
         {
@@ -37230,6 +37230,19 @@
             "v0.11.2 apt/private/translate_dependency_set.bzl dpkg_status still uses root _PACKAGES control targets; package_controls.bzl absent"
           ],
           "noNewDelivery": true
+        },
+        "dependencyReadback": {
+          "packetReserve": {
+            "url": "https://github.com/gvisor/gvisor/pull/17168",
+            "head": "d24c65521cdb5fdd2faea93658b12f5199e23f82",
+            "disposition": "Open and mergeable. Carzh and manninglucas are requested. Exact-head First Pass 1543 returned exit 80 across lint, NoGo, unit and syscall jobs, with empty job logs. No source failure was identified from these records.",
+            "firstPass": "https://buildkite.com/gvisor/first-pass/builds/1543"
+          },
+          "rulesDistroless": {
+            "url": "https://github.com/bazel-contrib/rules_distroless/pull/294",
+            "head": "de96229a741569cc12ee6ecf06598dc5c80176c8",
+            "disposition": "Open. The two review findings have exact revision replies. thesayyn is already requested."
+          }
         }
       },
       "evidence": [
