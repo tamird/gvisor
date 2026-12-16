@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:08:12.795755+00:00",
+    "updatedAt": "2026-12-16T03:13:44.555467+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155628,6 +155628,38 @@
         "disposition": "BuildBuddy assembled all twelve compatibility image contexts on AMD64 and ARM64. The tested tree is identical to the published head with its DCO trailer. The earlier Mosquitto checks verified archive tags and architecture metadata."
       },
       "updatedAt": "2026-12-16T03:08:12.795755+00:00"
+    },
+    {
+      "id": "branch:bazel-ubi10-init-image",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/bazel-ubi10-init-image",
+      "head": "b898ee184fb230862b89f0e6f9ad294d404971a7",
+      "url": "https://github.com/tamird/gvisor/commit/b898ee184",
+      "group": "bazel",
+      "title": "Build the UBI 10 init test image with Bazel",
+      "status": "Ready for source review",
+      "summary": "Assemble the pinned UBI 10 init fixture in Bazel for AMD64 and ARM64.",
+      "contributorReview": {
+        "title": "Review the Bazel UBI 10 init fixture",
+        "summary": "Move the existing pinned UBI 10 init image into the Bazel graph.",
+        "body": "Both archives built on BuildBuddy. Each archive retained the original platform manifest’s exact config digest and the gvisor.dev/images/ubi10-init:latest tag. Buildifier passed and the Make image inventory retained the fixture for both architectures. The systemd boot test remains unrun.",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "b898ee184fb230862b89f0e6f9ad294d404971a7",
+        "url": "https://github.com/tamird/gvisor/commit/b898ee184",
+        "requestedAt": "2026-12-16T03:13:44.555467+00:00"
+      },
+      "followup": {
+        "sourceHead": "b898ee184fb230862b89f0e6f9ad294d404971a7",
+        "owner": "root",
+        "nextAction": "Open the one-commit PR after exact source approval.",
+        "recheckCondition": "Contributor source review.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/09285d38-5573-44f5-bd83-e2d66f9fad4c"
+        ]
+      },
+      "updatedAt": "2026-12-16T03:13:44.555467+00:00"
     }
   ],
   "edges": [
