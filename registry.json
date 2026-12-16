@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:54:04.878746+00:00",
+    "updatedAt": "2026-12-16T21:57:00.533600+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156201,10 +156201,11 @@
           "head": "60f27c08700cd6fe942416e4ff4cc14a40442727",
           "url": "https://github.com/tamird/gvisor/commit/60f27c08700cd6fe942416e4ff4cc14a40442727",
           "run": "https://github.com/tamird/gvisor/actions/runs/49914305216",
-          "scope": "Carry the existing builderless TLDK caller into the same AMD64 continuous invocation as the coverage binaries. The dedicated TLDK lane remains on presubmits. The configured-target preflight checks that the manual, transition-backed plugin wrapper is selected with the existing network_plugins filter."
+          "scope": "Carry the existing builderless TLDK caller into the same AMD64 continuous invocation as the coverage binaries. The dedicated TLDK lane remains on presubmits. The configured-target preflight checks that the manual, transition-backed plugin wrapper is selected with the existing network_plugins filter.",
+          "result": "AMD64 cquery passed on the exact source. The configured-target artifact contained both //runsc:runsc-plugin-stack-build and //runsc:runsc_coverage with --build_tag_filters=-network_plugins. This proves target selection."
         }
       },
-      "updatedAt": "2026-12-16T21:54:04.878746+00:00"
+      "updatedAt": "2026-12-16T21:57:00.533600+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
