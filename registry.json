@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:39:01.222381+00:00",
+    "updatedAt": "2026-12-16T21:39:58.375435+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156268,7 +156268,7 @@
         "observedAt": "2026-12-16T00:25:09.145Z",
         "owner": "root",
         "disposition": "First Pass 6090 passed on the published head with all 379 selected tests retained. The isolated cgroup-v2 lane used the existing compiler. LLVM First Pass time remains unmeasured with this selection.",
-        "nextAction": "Two exact-head approvals and both Buildkite checks passed. Existing auto-merge waits for maintainer-approval/master. After landing, incorporate the test-only selector into the existing builderless unit migration.",
+        "nextAction": "GitHub counts one of two required maintainer approvals. Jing and Ryan are both requested. Existing auto-merge is waiting on maintainer-approval/master. After landing, incorporate the test-only selector into the builderless unit migration.",
         "recheckCondition": "Review or merge of #18697.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6090"
@@ -156284,9 +156284,13 @@
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6237",
           "pipeline": "https://buildkite.com/gvisor/pipeline/builds/57465",
           "statusRun": "https://github.com/gvisor/gvisor/actions/runs/49901227574"
-        }
+        },
+        "verifiedReviewRequests": [
+          "milantracy",
+          "relkochta"
+        ]
       },
-      "updatedAt": "2026-12-16T21:23:56.303299+00:00"
+      "updatedAt": "2026-12-16T21:39:58.375435+00:00"
     },
     {
       "id": "branch:buildkite-testlogs-without-make",
@@ -156512,7 +156516,7 @@
       "head": "85b7195004d74cc9ec72d5e065ab8707fb07ef67",
       "followup": {
         "owner": "root",
-        "nextAction": "Two exact-head approvals and both Buildkite checks passed. Existing auto-merge waits for maintainer-approval/master. After landing, reuse the declared GPU sniffer inputs in the LLVM qualification stack.",
+        "nextAction": "GitHub counts one of two required maintainer approvals. Jing and Ryan are already requested. Both Buildkite checks passed and existing auto-merge is waiting on maintainer-approval/master.",
         "disposition": "Three CPU tests passed on the LLVM overlay. Configured runfiles include the executable in sniffer, NCCL and vLLM on the published head. GPU runtime has not been exercised.",
         "publicFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6100",
         "relatedChange": {
@@ -156529,7 +156533,7 @@
           "statusRun": "https://github.com/gvisor/gvisor/actions/runs/49902237438"
         }
       },
-      "updatedAt": "2026-12-16T21:23:56.303299+00:00"
+      "updatedAt": "2026-12-16T21:39:58.375435+00:00"
     },
     {
       "id": "branch:buildbuddy-count-long-eventlog-lines",
