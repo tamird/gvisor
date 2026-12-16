@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:18:44.061848+00:00",
+    "updatedAt": "2026-12-16T03:23:31.891928+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154006,19 +154006,19 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass timed out in unit tests and NoGo",
-      "updatedAt": "2026-12-16T02:45:35.117228+00:00",
+      "updatedAt": "2026-12-16T03:23:31.891928+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
         "observedAt": "2026-12-16T01:12:36.449Z",
-        "disposition": "The same RBE capability worker now passed the sandbox target after adjusting only the three explicit default-route expectations. The five other targets passed on the prior capability overlay. The result isolates the sandbox assertion mismatch and is neither public First Pass nor qualification of the route-selection behavior in #15866.",
-        "nextAction": "Reuse the sandbox result for LLVM. Follow the author’s remaining #15866 route work and the independent public First Pass and review gates.",
-        "recheckCondition": "A prerequisite merges or the six worker/configuration differences are addressed.",
+        "disposition": "The complete AMD64 cgroup-v2 run found 379 targets. It passed 377, including sandbox, and failed two. Nvproxy checksums tried to download drivers from a network-disabled worker. Boot reported a gofer-disconnect timeout and four fixture failures because FD 253 was already occupied. The overlay already contains #18294, so its stdin fix alone does not explain this recurrence.",
+        "nextAction": "Use the existing declared NVIDIA inputs work in #18332 for nvproxy. Investigate boot fixture ownership independently before repeating the combined selection.",
+        "recheckCondition": "A changed NVIDIA input path or boot test fixture with focused qualification.",
         "evidence": [
+          "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
           "https://app.buildbuddy.io/invocation/bff8280e-a51f-4b02-9f30-28d41675edf5",
-          "https://app.buildbuddy.io/invocation/f0ff39e4-7d4b-4923-bfd5-ebd9d71d09b3",
-          "https://github.com/tamird/gvisor/commit/1cfe34440",
-          "https://github.com/gvisor/gvisor/pull/15866"
+          "https://github.com/gvisor/gvisor/pull/18332",
+          "https://github.com/gvisor/gvisor/pull/18294"
         ],
         "firstPass": {
           "head": "2f15e25b528d9863043c14549d0655772f8b7439",
