@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:20:48.760039+00:00",
+    "updatedAt": "2026-12-16T20:22:08.058056+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154710,13 +154710,13 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T20:13:23.319679+00:00",
+      "updatedAt": "2026-12-16T20:22:08.058056+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "Let First Pass 6215 finish on the published head so it records cold-build duration. Then verify the live head and base and publish the prepared formatting-only rebase under the exact lease if still current. The timeout rollback remains separate.",
+        "nextAction": "Let existing First Pass retries use the cache populated by the cancelled attempts. If they also stop near 60 minutes, the upstream Buildkite operator needs to identify the cancellation source. Retain the prepared formatting-only rebase and hold the timeout rollback.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -154852,6 +154852,14 @@
           "elapsedMinutes": 55.5,
           "disposition": "NoGo was still running past the original 55-minute limit. Keep the rollback staged. Completion of one cold attempt alone will not show that the shorter limit is safe.",
           "existingUnitDependency": "The parent already builds the Clang AST parser as runfiles for nvproxy_driver_parity_test. This required test dependency survives --build_tests_only. Reuse previous BuildBuddy parity qualification and keep the parity test in the graph."
+        },
+        "firstPassCancellation": {
+          "head": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
+          "disposition": "Both first attempts received a cancellation signal at 60m29s on different workers and exited -1 despite the 440-minute YAML settings. NoGo had reached 419/905. Units had reached 377/379 and reported one FD-parking failure. Both were still doing work. The logs and public metadata do not identify the cancellation source. Buildkite started automatic retries.",
+          "nogo": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28049-15c1-4da6-a902-b2ed4dc739ba",
+          "units": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28049-15c2-4db1-a7e9-d50c015cfa0b",
+          "nogoRetry": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28081-5fdd-437f-83cd-8f7c1b618bdb",
+          "unitRetry": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28082-1056-42da-b481-ba78efdac2f9"
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
