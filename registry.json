@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:44:41.540915+00:00",
+    "updatedAt": "2026-12-16T01:45:09.923565+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155062,16 +155062,16 @@
           "https://github.com/tamird/gvisor/commit/16bc04058"
         ],
         "remainingReleaseWorkflow": {
-          "disposition": "The current Release tests use Make and tools/make_apt.sh, which installs missing host tools. The old release-archives-signing experiment already verified the Bazel-driven release repository fixture on a remote worker in 99.5 seconds at eea5baa2c1 using a pinned Ubuntu tool image and fixture key. Its archive layout and Make bridge predate the current release-archives rule. APT must index the signed package bytes because dpkg-sig modifies the files before apt-ftparchive hashes them.",
-          "nextAction": "Port the verified fixture to current debian:release-archives and invoke the repository assembly directly with declared tools and fixture key. Preserve the signing-to-index order and keep production signing material with the publishing job.",
+          "disposition": "Optimized //debian:release-archives built successfully for AMD64 and ARM64 on the declared LLVM overlay. Bazel reported runsc.deb, gvisor.tar.bz2 and gvisor.tar.zstd per architecture. The wrapper exited 1 because its assertion incorrectly expected runsc.changes as a default output. The prior repository fixture passed with pinned tools and a fixture key on its original source. APT indexes must hash the signed .deb bytes.",
+          "nextAction": "Port the repository fixture using the three declared outputs of the current archive target, preserve signing before indexing, and keep production signing material with the publishing job.",
           "evidence": [
+            "https://app.buildbuddy.io/invocation/f59c6c77-0369-4637-87f3-bca7199c42a9",
             "https://github.com/tamird/gvisor/actions/runs/40902546567/job/123548464694",
-            "https://github.com/tamird/gvisor/blob/eea5baa2c1/test/release/BUILD",
             "https://github.com/gvisor/gvisor/blob/de8dd3a808/tools/make_apt.sh#L93-L140"
           ]
         }
       },
-      "updatedAt": "2026-12-16T01:23:30.415783+00:00"
+      "updatedAt": "2026-12-16T01:45:09.923565+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
