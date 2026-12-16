@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T06:29:29.065450+00:00",
+    "updatedAt": "2026-12-16T06:30:19.711492+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -102886,7 +102886,7 @@
       "url": "https://github.com/tamird/gvisor/commit/6cbcb14d9",
       "group": "release",
       "status": "Contributor review requested",
-      "updatedAt": "2026-12-16T06:29:29.065450+00:00",
+      "updatedAt": "2026-12-16T06:30:19.711492+00:00",
       "summary": "Buildkite uses one make release for both presubmit and publication. Bazel stages both Debian packages and all four download archives, plus their checkfiles and the manifest the signing host reads. Compared with the earlier proposal, combining each tarball’s copy and checksum cuts native staging from ten actions to six. Each Debian package takes one copy. Make drops its list of six pathnames and the host checksum pass. Tagged releases stage the wheel and sdist selected for that run.",
       "evidence": [
         {
@@ -103102,6 +103102,12 @@
             "invocation": "https://app.buildbuddy.io/invocation/ba8b8a85-fa96-48ff-8624-e54574902039",
             "disposition": "Five of six top-level targets built. The affinity save and readv save/resume tests passed. The signing action never started because the Firecracker guest panicked after init exited. Bazel reported remote workspace sync failure and exit 34. The post-build artifact file check was skipped."
           }
+        },
+        "standalonePublisher": {
+          "source": "edd7f7be863062ddaa54ba796e012b08228ac7ed",
+          "url": "https://github.com/tamird/gvisor/compare/d22e9c6cd0d2b83bc6afa97b4767b6c15712a00e...edd7f7be863062ddaa54ba796e012b08228ac7ed",
+          "disposition": "The standalone publisher carries the Docker test image pin that passed on the integrated graph. Its signing BUILD and fixture match the tested integration exactly, and range-diff confirms the port of the image pin is unchanged.",
+          "nextAction": "Prepare upstream source on the landed LLVM and reviewed APT license requirements. The Python producer migration is a separate review range."
         }
       },
       "contributorReview": {
