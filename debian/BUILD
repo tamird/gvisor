@@ -208,6 +208,10 @@ sh_test(
         "@jq//:jq",
     ],
     exec_properties = {
+        # Firecracker starts Docker from the test image. Use the same image as
+        # BuildBuddy's Docker fixture.
+        # https://github.com/buildbuddy-io/buildbuddy/blob/e90ce9821/enterprise/server/remote_execution/containers/docker/BUILD
+        "test.container-image": "docker://gcr.io/flame-public/rbe-ubuntu20-04@sha256:09261f2019e9baa7482f7742cdee8e9972a3971b08af27363a61816b2968f622",
         "test.dockerUser": "root",
         "test.init-dockerd": "true",
         "test.workload-isolation-type": "firecracker",
