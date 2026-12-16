@@ -35,9 +35,25 @@ func TestDoSmoke(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	cmd := exec.CommandContext(t.Context(), runsc, "--root="+t.TempDir(),
-		"--alsologtostderr", "--network=none", "--debug", "--TESTONLY-unsafe-nonroot=true",
-		"--gvisor-marker-file", "--rootless", "do", "--cwd=/", app, "gvisor-detect")
+	args := []string{"--root=" + t.TempDir(), "--alsologtostderr", "--debug", "--gvisor-marker-file"}
+	switch mode := os.Getenv("GVISOR_SMOKE_MODE"); mode {
+	case "rootless", "rootless-no-network":
+		if mode == "rootless" && os.Geteuid() == 0 {
+			t.Skip("default-network rootless startup requires an unprivileged test user")
+		}
+		args = append(args, "--TESTONLY-unsafe-nonroot=true", "--rootless")
+		if mode == "rootless-no-network" {
+			args = append(args, "--network=none")
+		}
+	case "root":
+		if os.Geteuid() != 0 {
+			t.Skip("root startup requires a root test user")
+		}
+	default:
+		t.Fatalf("unknown GVISOR_SMOKE_MODE %q", mode)
+	}
+	args = append(args, "do", "--cwd=/", app, "gvisor-detect")
+	cmd := exec.CommandContext(t.Context(), runsc, args...)
 	if output, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("runsc do failed: %v\n%s", err, output)
 	}

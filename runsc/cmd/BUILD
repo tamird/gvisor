@@ -14,20 +14,27 @@ package(
             "//:" + release,
             "//test/cmd/test_app",
         ],
-        env = {"GVISOR_SMOKE_RELEASE": release} | extra_env,
-        # The rootless smoke needs a worker that supports nested user namespaces.
+        env = {
+            "GVISOR_SMOKE_MODE": mode,
+            "GVISOR_SMOKE_RELEASE": release,
+        } | extra_env,
+        # Firecracker supports the namespaces needed by runsc do.
         exec_properties = {
-            "test.dockerUser": "nobody",
+            "test.dockerUser": user,
             "test.workload-isolation-type": "firecracker",
         } | extra_exec_properties,
         tags = ["no-sandbox"],
         deps = ["//pkg/test/testutil"],
     )
-    for name, release, extra_env, extra_exec_properties in [
-        ("do_smoke_test", "release", {}, {}),
+    for name, release, mode, user, extra_env, extra_exec_properties in [
+        ("do_smoke_test", "release", "rootless-no-network", "nobody", {}, {}),
+        ("do_rootless_smoke_test", "release", "rootless", "nobody", {}, {}),
+        ("do_root_smoke_test", "release", "root", "root", {}, {}),
         (
             "do_race_smoke_test",
             "release-race",
+            "rootless-no-network",
+            "nobody",
             {
                 "GLIBC_TUNABLES": "glibc.pthread.rseq=0",
                 "GORACE": "halt_on_error=1",
