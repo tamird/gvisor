@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:34:54.191992+00:00",
+    "updatedAt": "2026-12-16T05:36:36.351272+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -37150,7 +37150,7 @@
       "url": "https://github.com/tamird/gvisor/commit/768579797",
       "group": "bazel",
       "status": "Waiting for the package release and #17168",
-      "updatedAt": "2026-12-16T05:34:54.191992+00:00",
+      "updatedAt": "2026-12-16T05:36:36.351272+00:00",
       "summary": "Tcpdump image and package qualification is retained. The distro-backed revision still requires #17168 and a release of rules_distroless with #294. The proposed 0.11.1 registry update was abandoned by its maintainer; released 0.11.2 does not include the inventory fix.",
       "links": [
         {
@@ -37234,9 +37234,9 @@
         "dependencyReadback": {
           "packetReserve": {
             "url": "https://github.com/gvisor/gvisor/pull/17168",
-            "head": "d24c65521cdb5fdd2faea93658b12f5199e23f82",
-            "disposition": "Open and mergeable. Carzh and manninglucas are requested. Exact-head First Pass 1543 returned exit 80 across lint, NoGo, unit and syscall jobs, with empty job logs. No source failure was identified from these records.",
-            "firstPass": "https://buildkite.com/gvisor/first-pass/builds/1543"
+            "head": "df46c9b6b14e32e31bc191ab85aaef701c3652dd",
+            "disposition": "Rebased unchanged after Buildkite confirmed the previous matrix hit the daily compute quota before an agent started. The new First Pass is pending.",
+            "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6129"
           },
           "rulesDistroless": {
             "url": "https://github.com/bazel-contrib/rules_distroless/pull/294",
@@ -100742,9 +100742,9 @@
       "title": "Support reading PACKET_RESERVE on packet sockets",
       "group": "runtime",
       "ref": "proposal/packet-socket-reserve-readback",
-      "head": "d24c65521cdb5fdd2faea93658b12f5199e23f82",
-      "summary": "Ubuntu tcpdump on gVisor could capture on loopback, but its default capture on all interfaces failed because libpcap could not read PACKET_RESERVE. The existing syscall test read 0 and then 20 on Linux and corrected gVisor. Stock returned ENOPROTOOPT twice with the same test binary.",
-      "updatedAt": "2026-11-17T19:04:53.479529+00:00",
+      "head": "df46c9b6b14e32e31bc191ab85aaef701c3652dd",
+      "summary": "The previous First Pass hit the daily compute quota before any of its 29 failed jobs started. The patch-equivalent rebase onto current master has a new First Pass.",
+      "updatedAt": "2026-12-16T05:36:36.351272+00:00",
       "evidence": [
         {
           "label": "The three original syscall XML files, test binary and Sentry hashes",
@@ -100792,49 +100792,16 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "d24c65521cdb5fdd2faea93658b12f5199e23f82",
+        "sourceHead": "df46c9b6b14e32e31bc191ab85aaef701c3652dd",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Applied the canonical clang-format output to the syscall assertions.",
-        "nextAction": "Follow the corrected head through upstream checks and review. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source d24c65521cdb5fdd2faea93658b12f5199e23f82; observed 2026-11-17T19:29:29.454062+00:00): build 1543 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "disposition": "Native head verified. The range-diff matched exactly, and the existing DCO trailer and both review requests were retained.",
+        "nextAction": "Use First Pass 6129 to determine whether the source is ready for review.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/5de0b08c4",
-          "https://github.com/tamird/gvisor/actions/runs/42302837517/artifacts/13546671407",
-          "https://github.com/gvisor/gvisor/pull/17168",
-          "https://github.com/tamird/gvisor/commit/54a5bc3ea49374472e6f9c0fea69ab409ca184d7",
-          "https://github.com/tamird/gvisor/commit/d24c65521cdb5fdd2faea93658b12f5199e23f82",
           "https://buildkite.com/gvisor/first-pass/builds/1543",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32dc-495e-9cc9-e59bdd6c8cc4",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32dd-4124-84c3-468aa134d081",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32de-4737-a026-e805dd896a9f",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32df-48ee-886d-3580011088d7",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32df-4d4a-b968-c95ac4fd3a26",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e0-4acd-bd42-720cb447655f",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e1-4b3c-aa52-1c5de314e196",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e1-4603-a1dc-ce4770f9af73",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e1-4d4f-ab10-b7d6a8f951a7",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e2-490f-9095-7f21f6d18daf",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e2-47b5-a412-36dffdb493bd",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e2-4a95-b379-cc4ccae6522d",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e2-4365-be94-20d394e2ae73",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e3-4c1e-a21e-798c23b3d9d0",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e3-43bb-9dd6-ef258839b6bd",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e3-41aa-bc65-0d25e43e71f4",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e3-4e74-b0bd-b5863c62a531",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e3-4d6f-b44b-570b5af5c595",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e3-429e-9c6d-12bb00e6b182",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e4-4d37-ac2d-854ccb1fe17d",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e4-4c82-bcfd-c532c99c93fb",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e4-446e-b05f-ba547263e805",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e4-4a27-bfda-6aab8a207a96",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e5-4b41-a8ce-b66803ec705d",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e5-456f-8f5e-d754278874b3",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e5-4315-ba90-320c2b2fd463",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e5-4fa6-905f-a8413fb019bd",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e5-4927-8bcd-1ade15881394",
-          "https://buildkite.com/gvisor/first-pass/builds/1543#01a1eadb-32e6-48bd-bffc-b8606df63afd"
+          "https://buildkite.com/gvisor/first-pass/builds/6129"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "First Pass 6129 completes or native review changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -100892,7 +100859,7 @@
       "repo": "google/gvisor",
       "number": 17168,
       "url": "https://github.com/google/gvisor/pull/17168",
-      "status": "open",
+      "status": "Rebased unchanged; First Pass running",
       "dcoAmendment": {
         "oldHead": "54a5bc3ea49374472e6f9c0fea69ab409ca184d7",
         "newHead": "d24c65521cdb5fdd2faea93658b12f5199e23f82",
