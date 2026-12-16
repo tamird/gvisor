@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T08:04:02.253844+00:00",
+    "updatedAt": "2026-12-16T08:15:56.725758+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10977,9 +10977,16 @@
           "https://app.buildbuddy.io/invocation/36cf5dbd-1a0e-4655-85a1-d6cdd6c9cac1",
           "https://app.buildbuddy.io/invocation/563bc49c-7f60-418c-9159-f6505d1b03b3",
           "https://app.buildbuddy.io/invocation/c78c7adb-7912-48fc-a01c-619258942a21"
-        ]
+        ],
+        "currentLLVMMixedFrontend": {
+          "head": "cef4c9717310c5fc1df5cd52df61e7d7de08d721",
+          "source": "https://github.com/tamird/gvisor/commit/cef4c9717310c5fc1df5cd52df61e7d7de08d721",
+          "disposition": "A single Bazel command ran both AMD64 sync test targets uncached on the current LLVM overlay. The cgroup-v1 frontend overrode the caller's test environment, selected the v1 fixture, and the test log recorded six legacy controller bindings. Both test targets passed.",
+          "nextAction": "Move this routing into shared test declarations and qualify the complete mixed graph. Retain the supplier dependency until the frontend is released.",
+          "evidence": "https://app.buildbuddy.io/invocation/45d11f62-b71d-49ea-bdb4-5cf07fe0db5c"
+        }
       },
-      "updatedAt": "2026-12-16T08:04:02.253844+00:00",
+      "updatedAt": "2026-12-16T08:15:56.725758+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
