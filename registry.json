@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T19:26:25.700666+00:00",
+    "updatedAt": "2026-12-16T19:38:23.227939+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -569,16 +569,16 @@
       "title": "Select lockdep syscall variants from Bazel",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Restacked on landed launcher",
+      "status": "Restack qualified for review",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T19:26:25.700666+00:00",
+      "updatedAt": "2026-12-16T19:33:18.887465+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
         "observedAt": "2026-12-15T11:33:31.867Z",
         "disposition": "Public First Pass 6067 remains red on missing standard C++ headers. The replacement declared clang-tidy entry point passed on AMD64 and ARM64 on its qualification stack. The lockdep PR still needs #17049, whose public First Pass 6084 passed and whose reviewer has been re-requested.",
-        "nextAction": "Review the ordinary and lockdep uname build on the declared LLVM overlay before surfacing the launcher amendment. The hosted Coral build failed before it could qualify either variant.",
+        "nextAction": "Review the restacked lockdep amendment. Use a namespace-capable worker for exact-source execution of both targets when available.",
         "recheckCondition": "#17049 lands or the full clang-tidy qualification completes.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6067",
@@ -675,7 +675,10 @@
           "run": "https://github.com/tamird/gvisor/actions/runs/49882942658",
           "hostedCoralResult": "Failed in C++ compilation because Coral reported undeclared absolute include paths. No launcher result.",
           "llvmOverlay": "483ec0be9482d5c55244efe5d58faf042cea85ee",
-          "llvmBuild": "https://github.com/tamird/gvisor/actions/runs/49884344828"
+          "llvmBuild": "https://github.com/tamird/gvisor/actions/runs/49884344828",
+          "reviewHead": "5e8b77942a3e94938174240c7501e28e6d0d0ac4",
+          "llvmBuildResult": "Both AMD64 uname targets built on overlay 483ec0be9. The review head differs from the tested lockdep input only by one blank line removed by Buildifier.",
+          "independentReview": "No blocking findings."
         }
       },
       "settledReviews": [
@@ -694,7 +697,27 @@
           "at": "2026-12-15T22:23:31.440029+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18680#issuecomment-7751821320"
         }
-      ]
+      ],
+      "refinement": {
+        "before": {
+          "head": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
+          "base": "e00ad4662a414f9d24e0e42564f43e193d24d6e0"
+        },
+        "after": {
+          "head": "5e8b77942a3e94938174240c7501e28e6d0d0ac4",
+          "base": "ffa68f3957d9fa63035ada52e104f048681dbc84"
+        }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "5e8b77942a3e94938174240c7501e28e6d0d0ac4",
+        "baseHead": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
+        "url": "https://github.com/tamird/gvisor/commit/5e8b77942a3e94938174240c7501e28e6d0d0ac4",
+        "title": "Select lockdep syscall variants from Bazel",
+        "body": "Instantiate a lockdep variant alongside each gVisor syscall correctness\ntest so one Bazel invocation exercises both modes. Native syscall tests\nexercise the host kernel. Benchmarks use an uninstrumented runtime.\n\nUse the same native launcher for both variants. A lockdep invocation\nselects the instrumented executable from runfiles, even when the caller\npasses a runtime override.\n\nUse the ordinary syscall selection in the main AMD64 Buildkite job, with\nboth variants selected by default. Exclude lockdep from First Pass to\navoid adding another execution of each gVisor case to the PR and staged\nrelease jobs.\n\nAssisted-by: Codex",
+        "summary": "Restack onto the landed Bash-free launcher and apply Buildifier formatting. The declared LLVM overlay built both ordinary and lockdep uname targets. Buildifier and clang-format passed. Runtime behavior on the restacked source remains unverified."
+      }
     },
     {
       "id": "branch:root-restore-systemd-scope",
@@ -64488,10 +64511,10 @@
       "summary": "Linux and stock gVisor agree when two ACKs establish reordering. On one ACK with cumulative and selective credit, stock gVisor also reported reordering; Linux did not. Compare each delivery with the FACK from before that ACK.",
       "group": "runtime",
       "ref": "review/rack-delivery-per-ack",
-      "head": "cd04fef8fe3cb87a1889347a2902959291dd6824",
+      "head": "e7027c3206d0f17d771384c96b471ede43e6a45e",
       "url": "https://github.com/google/gvisor/pull/16738",
       "status": "open",
-      "updatedAt": "2026-12-16T19:21:56.339632+00:00",
+      "updatedAt": "2026-12-16T19:38:23.227939+00:00",
       "evidence": [
         {
           "label": "One-ACK negative and two-ACK positive Linux/gVisor controls",
@@ -64507,9 +64530,9 @@
         }
       ],
       "followup": {
-        "sourceHead": "cd04fef8fe3cb87a1889347a2902959291dd6824",
+        "sourceHead": "e7027c3206d0f17d771384c96b471ede43e6a45e",
         "owner": "root",
-        "nextAction": "Review the rebased RACK amendment with the wraparound fixture, then publish and reply to the reviewer.",
+        "nextAction": "Follow required checks and native review requests on the published amendment.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:04:46.312467+00:00",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
@@ -64523,7 +64546,8 @@
           "base": "ffa68f3957d9fa63035ada52e104f048681dbc84",
           "run": "https://github.com/tamird/gvisor/actions/runs/49882633242",
           "result": "TCP unit and end-to-end RACK targets passed on exact AMD64 source. Independent review found no issues."
-        }
+        },
+        "reviewReply": "https://github.com/gvisor/gvisor/pull/16738#discussion_r4951974238"
       },
       "dcoAmendment": {
         "oldHead": "715df78ea05a1b292331a746d50ddeee0690403d",
@@ -64557,16 +64581,21 @@
           "base": "ffa68f3957d9fa63035ada52e104f048681dbc84"
         }
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "dff5bd4c9353f214f9f0a1182b20c8929b1e78b9",
-        "baseHead": "cd04fef8fe3cb87a1889347a2902959291dd6824",
-        "url": "https://github.com/tamird/gvisor/commit/dff5bd4c9353f214f9f0a1182b20c8929b1e78b9",
-        "title": "Measure RACK delivery across the whole ACK",
-        "body": "An ACK can advance SND.UNA and report data above a hole in the same\npacket. gVisor visits the SACK range first, then mistakes the earlier\nbytes in the same ACK for a later report of packet reordering. It also\ntakes the RTT of the older transmission. In the packet test the sender\nrecords 110 ms instead of the 100 ms since the latest transmission.\n\nCompare each delivery with the highest sequence reported before this\nACK. Use the latest eligible transmission for the RTT, as RFC 8985\nsection 6.2 specifies. A later ACK filling the hole still establishes\nreordering.",
-        "summary": "Rebase onto the landed wraparound test and give that test the ACK accumulator required by rackControl.update. The production diff is patch-equivalent. Exact-source AMD64 TCP unit and end-to-end RACK tests passed."
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "dff5bd4c9353f214f9f0a1182b20c8929b1e78b9",
+          "baseHead": "cd04fef8fe3cb87a1889347a2902959291dd6824",
+          "url": "https://github.com/tamird/gvisor/commit/dff5bd4c9353f214f9f0a1182b20c8929b1e78b9",
+          "title": "Measure RACK delivery across the whole ACK",
+          "body": "An ACK can advance SND.UNA and report data above a hole in the same\npacket. gVisor visits the SACK range first, then mistakes the earlier\nbytes in the same ACK for a later report of packet reordering. It also\ntakes the RTT of the older transmission. In the packet test the sender\nrecords 110 ms instead of the 100 ms since the latest transmission.\n\nCompare each delivery with the highest sequence reported before this\nACK. Use the latest eligible transmission for the RTT, as RFC 8985\nsection 6.2 specifies. A later ACK filling the hole still establishes\nreordering.",
+          "summary": "Rebase onto the landed wraparound test and give that test the ACK accumulator required by rackControl.update. The production diff is patch-equivalent. Exact-source AMD64 TCP unit and end-to-end RACK tests passed.",
+          "outcome": "posted",
+          "at": "2026-12-16T19:38:23.227939+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/16738"
+        }
+      ]
     },
     {
       "id": "pr:16739",
@@ -88606,13 +88635,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
+      "updatedAt": "2026-12-16T19:38:23.227939+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
         "observedAt": "2026-12-09T10:53:22.960Z",
         "disposition": "One-commit fork amendment is functionally qualified and independently reviewed; corrected forwarding performance remains inconclusive.",
-        "nextAction": "Reply to Jing’s three inline findings with the exact qualified changes and the remaining benchmark gate.\n\nSource is approved. Preserve the performance hold; obtain stable representative forwarding evidence on a concrete changed control before public amendment.",
+        "nextAction": "Jing has replies on the implicit peer and MTU enforcement. Prepare missing syscall coverage and replace the oversized fixture MTU. Keep publication held pending the forwarding benchmark gate.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -123861,7 +123890,7 @@
       "url": "https://github.com/google/gvisor/pull/17457",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-07T14:39:45+00:00",
+      "updatedAt": "2026-12-16T19:38:23.227939+00:00",
       "summary": "First Pass 4242, DCO and all applicable GitHub checks passed after the patch-equivalent refresh. Milan’s review on recommending native Bazel remains open.",
       "evidence": [
         {
@@ -123951,7 +123980,8 @@
         "latestRefresh": {
           "notice": "https://github.com/gvisor/gvisor/pull/17457#issuecomment-7703079909",
           "rangeDiff": "git range-diff 09939ef410^! d383856d9c^!"
-        }
+        },
+        "reviewReply": "https://github.com/gvisor/gvisor/pull/17457#issuecomment-7783268001"
       },
       "settledReviews": [
         {
@@ -136346,7 +136376,7 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "f74dd224bcb9d6d7f610c187fab7eaad141e0f23",
         "disposition": "Equivalent recovery f74dd224bc and its notice are delivered. Twenty selected lifecycle/helper cases passed on each ISA. First Pass 3939 passed after automatic checkpoint retry; native reviewer and broader platform/performance limits remain separate.",
-        "nextAction": "Review the EINTR amendment, then publish and reply to Trantoji.",
+        "nextAction": "Review the shared EINTR helper amendment, then publish and reply to Trantoji.",
         "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17336#issuecomment-7043294523",
@@ -136628,9 +136658,9 @@
           "provenance": "Root verified exact-build terminal success; no duplicate provider poll or job retry by tracker owner.",
           "limits": "Terminal pass after automatic checkpoint retry; no attribution of a transient failure or claim of flake elimination."
         },
-        "pollQualification": "https://github.com/tamird/gvisor/actions/runs/49878656901"
+        "pollQualification": "https://github.com/tamird/gvisor/actions/runs/49886215663"
       },
-      "updatedAt": "2026-12-16T19:15:45.750325+00:00",
+      "updatedAt": "2026-12-16T19:38:23.227939+00:00",
       "evidence": [
         {
           "label": "Current-base native candidate, not PR-delivered",
@@ -136664,19 +136694,19 @@
           "base": "bb243555048b4e23c210ea59abcdd285da755bb8"
         },
         "after": {
-          "head": "c86240993327d858aeb5eeb836f2e3b2c7b7daf7",
+          "head": "07fbd037c482a939aac094c737332df5307b4921",
           "base": "bb243555048b4e23c210ea59abcdd285da755bb8"
         }
       },
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "c86240993327d858aeb5eeb836f2e3b2c7b7daf7",
+        "head": "07fbd037c482a939aac094c737332df5307b4921",
         "baseHead": "f74dd224bcb9d6d7f610c187fab7eaad141e0f23",
-        "url": "https://github.com/tamird/gvisor/commit/c86240993327d858aeb5eeb836f2e3b2c7b7daf7",
+        "url": "https://github.com/tamird/gvisor/commit/07fbd037c482a939aac094c737332df5307b4921",
         "title": "Share test processes across lifecycle tests",
         "body": "The shim deadline tests run a fake runtime through /bin/sh and sleep.\nOn a worker without those programs, some tests accept the launch error\nbefore the watchdog has a chance to terminate a running command.\n\nLet the five test binaries opt in from TestMain to run as a child that\nexits or waits for a signal. The shim can select the child by executable\nname while passing its ordinary runtime arguments. Check that the shim\nactually killed that process. The runsc and systrap tests use the same\nchild for process identity, readiness, and an unresponsive sandbox.\n\nGive child commands their owning test context. In the systrap tests,\nleave the child's exit status available to thread.wait until cleanup.",
-        "summary": "Retry interrupted pidfd polling against one two-second deadline. Exact-source AMD64 proc_test passed on hosted Ubuntu. Independent review found no issues."
+        "summary": "Use the existing specutils.RetryEintr helper and preserve one two-second deadline. Exact-source AMD64 proc_test and independent review passed."
       }
     },
     {
@@ -136689,14 +136719,14 @@
       "title": "Run coverage builds on their required CPU",
       "url": "https://github.com/google/gvisor/pull/17853",
       "status": "open",
-      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
+      "updatedAt": "2026-12-16T19:38:23.227939+00:00",
       "summary": "Equivalent #17853 rebase cca395c8f is MERGEABLE with DCO and First Pass 4051 SUCCESS. Milan old approval was dismissed and a new native request verified alongside xinzhong. Main coverage lanes are outside First Pass; older coverage evidence stays bound to 3e39c3a0c. Factual notice is posted; no duplicate source/review action.",
       "followup": {
         "owner": "root",
         "sourceHead": "cca395c8f555c16f22736fde3443838442418551",
         "mergeable": "MERGEABLE",
         "disposition": "Equivalent #17853 rebase cca395c8f is MERGEABLE with DCO and First Pass 4051 SUCCESS. Milan old approval was dismissed and a new native request verified alongside xinzhong. Main coverage lanes are outside First Pass; older coverage evidence stays bound to 3e39c3a0c. Factual notice is posted; no duplicate source/review action.",
-        "nextAction": "Check execution-platform Go SDK selection and the Linux toolchain constraints on the published head, then reply to both findings.\n\nRoot follows Milan/xinzhong review and actual required main-pipeline coverage on exact cca395c8f. Retain earlier coverage on its tested old head, no repeated rebase, manual retry or notification.",
+        "nextAction": "Follow #16507, which removes the patched SDK and its shell script. Recheck whether #17853 is superseded when #16507 lands.",
         "recheckCondition": "New exact-head review or required main-pipeline/coverage outcome.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17853",
@@ -136898,7 +136928,8 @@
           "autoMerge": "Milan request remained visible immediately after push; no merge/auto-merge mutation",
           "publication": "Exact lease verified; ordinary connector comment403 recovered through authorized same-principal gh fallback, tamird author verified",
           "qualificationScope": "Old source coverage remains exact old-head evidence; main coverage lanes not run in First Pass"
-        }
+        },
+        "reviewReply": "https://github.com/gvisor/gvisor/pull/17853#issuecomment-7783294232"
       },
       "reviewDecision": "APPROVED",
       "recheckCondition": "Exact-head CI/review/mergeability/landing event or the existing independent blocker changes; preserve decisions/denials and avoid duplicate actions.",
@@ -156667,6 +156698,30 @@
           "at": "2026-12-16T13:30:58.655Z"
         }
       ]
+    },
+    {
+      "id": "branch:buildifier-obsolete-suppression",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/buildifier-obsolete-suppression",
+      "head": "0b8eedcf9cd75366070d8683ebdb4f40cfe4ba6c",
+      "url": "https://github.com/tamird/gvisor/commit/0b8eedcf9",
+      "title": "Remove the obsolete Buildifier repository warning suppression",
+      "status": "Awaiting review",
+      "group": "bazel",
+      "summary": "Follow-up to merged #18702.",
+      "contributorReview": {
+        "title": "Remove the obsolete Buildifier repository warning suppression",
+        "body": "Buildifier 10.3 removed the canonical-repository warning. Drop the\nsuppression left behind by the upgrade [1].\n\n[1]: https://github.com/gvisor/gvisor/pull/18702#pullrequestreview-6376798994\n\nAssisted-by: Codex",
+        "baseHead": "50f75de3fd6d064a4448a8c01c3de6d08028e5bb",
+        "summary": "Pinned Buildifier 10.3.0.2 accepted MODULE.bazel with the obsolete directive removed.",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "0b8eedcf9cd75366070d8683ebdb4f40cfe4ba6c",
+        "url": "https://github.com/tamird/gvisor/commit/0b8eedcf9",
+        "requestedAt": "2026-12-16T19:38:23.227939+00:00"
+      },
+      "updatedAt": "2026-12-16T19:38:23.227939+00:00"
     }
   ],
   "edges": [
