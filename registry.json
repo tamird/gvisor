@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:34:43.074959+00:00",
+    "updatedAt": "2026-12-16T03:35:36.072113+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -75286,8 +75286,8 @@
       "head": "cf9d2e26369d531d159c54c90ed6ac82f5d7d8c1",
       "url": "https://github.com/tamird/hermetic-llvm/commit/cf9d2e263",
       "title": "Run the Linux toolchain helpers without a host libc",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "status": "Delivered",
+      "updatedAt": "2026-12-16T03:35:36.072113+00:00",
+      "status": "Superseded by the musl execution platform",
       "summary": "Five toolchain helpers could not start on Linux workers without glibc. All six, including the module-map generator from #899, now run there. Both native architectures produced the expected module map, DEF/VFS outputs, header and archive checks, and invoked clang++ through the Rust link wrapper.",
       "evidence": [
         {
@@ -75363,9 +75363,15 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Reconcile delivered branch with terminal PR; preserve branch history and approval.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "nextAction": "History only.",
+        "recheckCondition": "A new obligation is recorded on this item.",
+        "disposition": "LLVM #908 closed after stock LLVM ran all six helpers with the musl libc constraint on the execution platform. The glibc target binary was byte-identical. LLVM #927 kept libc selection with the execution platform.",
+        "evidence": [
+          "https://github.com/hermeticbuild/hermetic-llvm/pull/908#issuecomment-6721806969",
+          "https://github.com/hermeticbuild/hermetic-llvm/pull/927"
+        ]
+      },
+      "inactive": true
     },
     {
       "id": "branch:state-decoder-used-tables",
