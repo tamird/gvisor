@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T10:28:27.859723+00:00",
+    "updatedAt": "2026-12-16T10:30:36.238215+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154431,7 +154431,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass NoGo and cgroup-v2 jobs timed out during compilation",
-      "updatedAt": "2026-12-16T07:28:07.293960+00:00",
+      "updatedAt": "2026-12-16T10:30:36.238215+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
@@ -154518,6 +154518,17 @@
             "https://app.buildbuddy.io/invocation/465011ba-8766-49b4-bcb2-c8023dd78e65"
           ],
           "nextAction": "Reuse the passing ARM64 and AMD64 results for the LLVM and builderless unit migrations."
+        },
+        "unitSelectorIntegration": {
+          "pr": "https://github.com/gvisor/gvisor/pull/18697",
+          "publicHead": "fe21bb25dce578c020452f4a3bdf9e7660fcb71a",
+          "overlayHead": "5684e3cc26501aeaeeb1ef17ba0b49fbb2d76110",
+          "disposition": "The public First Pass selector has the same stable Buildkite patch ID as f2268bfd43 in the qualified LLVM overlay. Both architecture unit runs already used test-only selection. The public selector changes only the unit lane and cannot resolve the separate NoGo timeout. The combined remote results do not measure wall-clock time on the public Buildkite worker.",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/563bc49c-7f60-418c-9159-f6505d1b03b3",
+            "https://app.buildbuddy.io/invocation/c78c7adb-7912-48fc-a01c-619258942a21",
+            "https://buildkite.com/gvisor/first-pass/builds/6090"
+          ]
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
