@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T06:38:24.780872+00:00",
+    "updatedAt": "2026-12-16T06:38:59.309679+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143213,7 +143213,7 @@
       "head": "36e78035abacfb34efa99f36d149289d77e74ee4",
       "status": "First Pass green; reviewer decision pending",
       "summary": "GitHub rebased the unchanged patch to pick up the #18686 passt build repair.",
-      "updatedAt": "2026-12-15T18:48:59.018094+00:00",
+      "updatedAt": "2026-12-16T06:38:59.309679+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "36e78035abacfb34efa99f36d149289d77e74ee4",
@@ -143226,7 +143226,8 @@
           "worktreeReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-cache-worktree-receipt.json",
           "cacheReceipt": "/private/tmp/gvisor-owner-20261117.knEPWo/actions-bazel-cache-revision-receipt.json",
           "sourceCorrespondence": "Published 4eee differs from qualified e62 only approved comments/spacing; root verified parsed-YAML equality.",
-          "limits": "Immutable shared cache is first-writer subset; no cumulative outputs, full reuse or speedup claim. Future repair requires changed-input qualification."
+          "limits": "Immutable shared cache is first-writer subset; no cumulative outputs, full reuse or speedup claim. Future repair requires changed-input qualification.",
+          "workflowKeyAudit": "At 36e78035a, save and restore keys include workflow, runner OS and runner architecture. The two Go branch jobs run on mutually exclusive pull_request and push events. The do-tests matrix separates its jobs by runner architecture. The source therefore addresses the reported cross-workflow collision without a job key for the current caller set."
         },
         "workflowPolicyFailure": {
           "sourceHead": "4eee7d5b3430ee461d63ce41667205db1487b970",
