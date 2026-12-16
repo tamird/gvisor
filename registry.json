@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:35:58.704289+00:00",
+    "updatedAt": "2026-12-16T22:36:41.117311+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -58662,7 +58662,7 @@
       "title": "Build the Go branch archive without the builder image",
       "url": "https://github.com/tamird/gvisor/commit/b8f989fe3",
       "group": "release",
-      "updatedAt": "2026-12-15T22:13:28.530976+00:00",
+      "updatedAt": "2026-12-16T22:36:41.117311+00:00",
       "summary": "Use the landed Bazel Go archive, stage it with Git, and opt all six Buildkite callers into native Bazelisk with their existing cache flags.",
       "evidence": [
         {
@@ -58711,6 +58711,11 @@
           "url": "https://github.com/tamird/gvisor/commit/b5b1881f80",
           "goArchive": "https://app.buildbuddy.io/invocation/3b2d38d3-6a7f-45bd-9579-1b0aca5ee840",
           "disposition": "The patch-equivalent integrated exporter built its Go archive and passed ZIP integrity on the current LLVM stack."
+        },
+        "bootstrapRsync": {
+          "source": "The shared Buildkite pre-command hook installs rsync for every job. The only tracked invocation on master is tools/go_branch.sh. Approved exporter b8f989fe3 deletes that invocation but leaves the hook package entry.",
+          "evidence": "https://buildkite.com/gvisor/first-pass/builds/6266#01a280fa-dcc6-4e1c-880e-0b4fb67f6ab7",
+          "nextAction": "When the exporter lands, remove rsync from the shared pre-command package array after a repository-wide consumer check. This removes the package download that blocked lockdep First Pass before tests."
         }
       },
       "refinement": {
