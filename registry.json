@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:00:34.264915+00:00",
+    "updatedAt": "2026-12-16T04:01:30.176660+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -83677,7 +83677,7 @@
       "url": "https://github.com/tamird/gvisor/commit/d9f20819d",
       "group": "analysis",
       "status": "Ordinary unit selection passed on both ISAs; review and LLVM prerequisite pending",
-      "updatedAt": "2026-12-15T22:13:28.530976+00:00",
+      "updatedAt": "2026-12-16T04:01:30.176660+00:00",
       "summary": "Remove the builder image from these CI jobs using the existing native Bazel launcher. This removes image bootstrap and tests the host execution path without changing unrelated Make callers.",
       "evidence": [
         {
@@ -83801,7 +83801,7 @@
         "sourceHead": "d9f20819de952080ed4eba7cd505ddcc74953475",
         "observedAt": "2026-12-15T10:56:39.086Z",
         "owner": "root",
-        "disposition": "The public-go_cross_binary integration built the Go export and passed 373 of 379 unit targets. The six affected targets all ran and passed separately after carrying the declared NVIDIA archives, capability routing and explicit default-route fix.",
+        "disposition": "The current LLVM integration at b5b1881f8 ran and passed all 380 ordinary unit targets on AMD64 and ARM64. The previous 373-of-379 run and six isolated recoveries are earlier integration evidence. The complete lockdep matrix and cgroup-v1 Buildkite worker remain open.",
         "nextAction": "Obtain review of the unchanged unit patch and verify landed LLVM and worker prerequisites before public delivery.",
         "recheckCondition": "Contributor decision, #18648 merge, or availability of the remaining worker gates.",
         "evidence": [
@@ -83840,7 +83840,7 @@
         "title": "Run Buildkite unit and NoGo jobs without the builder image",
         "reviewCommand": "git range-diff c936166a5^! d9f20819d^!",
         "summary": "Remove the builder image from these CI jobs using the existing native Bazel launcher. This removes image bootstrap and tests the host execution path without changing unrelated Make callers.",
-        "body": "The combined qualification passed all 380 unit targets on AMD64 lockdep and ARM64, and all 907 NoGo targets. The unit action cache distinguishes host cgroup modes. Independent review confirmed the existing worker routing, cache options and event output. Buildkite native worker bootstrap, cgroup v1/v2 and cleanup remain for public CI.",
+        "body": "BuildBuddy ran all 380 ordinary unit targets on each architecture on the LLVM integration. The recorded NoGo qualification passed 907 targets. Cgroup-v1 Buildkite admission and the complete lockdep unit matrix remain open.\n\nAMD64 https://app.buildbuddy.io/invocation/c923d32b-4d84-4408-ac0c-3fea1e21023e\nARM64 https://app.buildbuddy.io/invocation/c745ea7b-2419-4c28-a383-180e97e0320c",
         "requestedAt": "2026-12-15T10:56:39.086Z"
       },
       "refinement": {
