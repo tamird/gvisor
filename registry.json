@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:06:50.309452+00:00",
+    "updatedAt": "2026-12-16T00:18:08.043456+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -55532,7 +55532,7 @@
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-15T23:58:12.130881+00:00",
+      "updatedAt": "2026-12-16T00:18:08.043456+00:00",
       "summary": "The published RSEQ helper disables implicit C++ runtime linkage. GNU linked the static helpers for AMD64 and ARM64, and the amended source passed all 14 AMD64 native cases. The earlier LLVM build linked both helpers with the hermetic-llvm #909 backport. With unmodified BCR LLVM 0.8.24, both fresh links failed to find dl and pthread before either syscall test started.\n\nApplying only the #909 backport to that release, with the published gVisor BUILD file unchanged, produced both static helpers on AMD64 LLVM workers. The ARM64 helper was cross-linked. Each linked ELF matched the digest of the helper used by its native syscall test. All 14 AMD64 and 13 ARM64 RSEQ cases passed with zero skips. Bazel exited zero. The reporting step missed the compact TestRunner rows, so this run did not verify the per-test worker image.\n\nOn export #17474, clang-tidy parsed both AMD64 assembly files as C. Skipping assembly exposed nine missing-header diagnostics in rseq.cc. With the lint filter, a direct integer header and Linux UAPI error constants, clang-tidy passed the C++ source. Removing the integer header brought back four diagnostics. The stock and revised static AMD64 binaries had byte-identical .text and .rodata sections and each passed registration, duplicate registration and unregistration.",
       "evidence": [
         {
@@ -55620,45 +55620,15 @@
         "owner": "root",
         "sourceHead": "4d4abb4ea65fb009a837a3e29efb07d75810d694",
         "observedAt": "2026-12-07T04:56:36.185Z",
-        "disposition": "The full ARM64 LLVM build confirms the current rseq genrule uses an x86 assembler for ARM64 input on an AMD64 driver. The PR replaces that genrule with a configured C++ fixture. Focused cross-build qualification is running on e7003911c5.",
-        "nextAction": "Verify the focused fixture and failed dependent targets. Ryan, Ayush and the existing reviewers are requested.",
+        "disposition": "The ordinary RSEQ C++ rule with the pending LLVM runtime fix linked the ARM64 fixture and built the native test target. Link arguments omitted pthread and dl; the AArch64 ELF had no interpreter or shared-library dependencies.",
+        "nextAction": "Verify native ARM64 runtime on the pinned worker, then attach the exact result and keep the LLVM supplier prerequisite visible.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/bd2b7f27-b2a1-49b7-942d-3bb960dfe277",
-          "https://github.com/google/gvisor/pull/16597",
-          "https://github.com/tamird/gvisor/commit/e46a1e757",
-          "https://github.com/tamird/gvisor/actions/runs/43037553668/artifacts/13864580728",
-          "https://github.com/google/gvisor/pull/17474",
-          "https://github.com/gvisor/gvisor/pull/16597",
-          "https://github.com/tamird/gvisor/commit/e46a1e757f8a1fe00e04d8c854139fbc7e189ebf",
-          "https://github.com/tamird/gvisor/commit/ebd4fe7f691f7903c0efaeab5f0113958b4193e3",
-          "https://buildkite.com/gvisor/first-pass/builds/1475",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-0986-49b6-9beb-ac8538dfbdd0",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1eae5-1be9-4f6f-9388-575ae8454e58",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-0989-4945-934c-0d2fe4cdd180",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-0989-4539-a6c6-9835a564f64d",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098a-4b70-b18d-23bd1c1fa415",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098b-4659-b1c2-dc1303db3b9a",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098b-42b4-ba9a-d80ccb7c203b",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098b-453d-b0c3-f10ff13103a4",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098b-445d-a21d-8cc2c2ba22d7",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098b-4add-ab1e-9ce8f3ec88c6",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098c-472a-a132-cfd9006e1f33",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098c-4fee-992e-edde4705d541",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098c-4405-9d68-422321104d6c",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098c-49f9-b833-481925da52c9",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098c-4f51-8636-a78d5ff04b56",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098d-4fd2-8ce8-b805a93550a8",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098d-47fb-b410-33d174d7b62a",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-098d-4178-ba41-7de24279d6c4",
-          "https://buildkite.com/gvisor/first-pass/builds/1475#01a1ead4-0988-4a4f-8f71-7256581a6612",
-          "https://storage.googleapis.com/gvisor-buildkite/01a1ead1-7a40-48b4-87a5-02f5e6b59d12/01a1ead4-0988-4a4f-8f71-7256581a6612/home/agent-111726-185446/.cache/bazel/_bazel_agent-111726-185446/1189817af69d6d8b7cbd167a6e8b43ff/execroot/_main/bazel-out/k8-fastbuild/testlogs/runsc/container/container_test/shard_5_of_8/test.log",
-          "https://buildkite.com/gvisor/first-pass/builds/4187",
-          "https://github.com/gvisor/gvisor/pull/16597#issuecomment-7471440660",
-          "https://buildkite.com/gvisor/first-pass/builds/4187#01a24eb2-cc3c-40da-8245-fe0881a141e1",
-          "https://buildkite.com/gvisor/first-pass/builds/4187#01a24eb2-cc41-42b3-ac32-27f8eeb8b537"
+          "https://app.buildbuddy.io/invocation/e33a9e1d-f355-4be8-8742-f32688b35970",
+          "https://app.buildbuddy.io/invocation/05133d89-d987-41f3-a920-0fff3daa16d0",
+          "https://github.com/hermeticbuild/hermetic-llvm/pull/909"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Terminal ARM64 qualification, review or merge.",
+        "recheckCondition": "Native ARM64 runtime, reviewer feedback or supplier change.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -74690,12 +74660,12 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/buildkite-native-packages",
-      "head": "8544ca1c67ce15df529adf06d5054d8bf177dac8",
+      "head": "789920f087e6b52c9b02152cabf8eceea4683002",
       "title": "Build pkg and runsc without the builder image",
-      "url": "https://github.com/tamird/gvisor/commit/8544ca1c6",
+      "url": "https://github.com/tamird/gvisor/commit/789920f08",
       "group": "bazel",
       "status": "One invocation verified on both architectures; LLVM prerequisite open",
-      "updatedAt": "2026-12-15T23:24:51.839676+00:00",
+      "updatedAt": "2026-12-16T00:18:08.043456+00:00",
       "summary": "Build pkg and runsc without the builder image in one Bazel invocation.",
       "evidence": [
         {
@@ -74774,11 +74744,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "8544ca1c67ce15df529adf06d5054d8bf177dac8",
+        "sourceHead": "789920f087e6b52c9b02152cabf8eceea4683002",
         "observedAt": "2026-12-15T23:24:51.476245+00:00",
-        "disposition": "Exact LLVM configured comparison retained all 1,716 compiler roots and only omitted 119 dedicated NoGo wrappers on each ISA.",
-        "nextAction": "After contributor approval and #18648 landing, recheck the compiler inputs and open the compile-lane PR.",
-        "recheckCondition": "Contributor decision or #18648 merges.",
+        "disposition": "Canonical Buildkite validation and independent review passed after fixing YAML anchor expansion. The Bazel command is unchanged from the dual-ISA analysis comparison.",
+        "nextAction": "Review the exact updated source. Follow #18648 before publication.",
+        "recheckCondition": "Tamir’s decision or #18648 lands.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/12d4dabe-353d-46ab-bd08-f2ec69b92039",
           "https://app.buildbuddy.io/invocation/ad239739-e202-44cd-a600-6206d0000695",
@@ -74793,21 +74763,19 @@
           "base": "b0425522ace67cf450fed3636ee9b21ac6896a7e"
         },
         "after": {
-          "head": "8544ca1c67ce15df529adf06d5054d8bf177dac8",
+          "head": "789920f087e6b52c9b02152cabf8eceea4683002",
           "base": "b0425522ace67cf450fed3636ee9b21ac6896a7e"
         }
       },
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "8544ca1c67ce15df529adf06d5054d8bf177dac8",
+        "head": "789920f087e6b52c9b02152cabf8eceea4683002",
         "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
-        "url": "https://github.com/tamird/gvisor/commit/8544ca1c6",
+        "url": "https://github.com/tamird/gvisor/commit/789920f08",
         "title": "Build pkg and runsc without the builder image",
-        "summary": "Run pkg and runsc in one native Bazel build with --keep_going. Dedicated NoGo jobs retain the excluded wrappers.",
-        "body": "Both LLVM configurations retain 1,716 compiler roots and omit 119 wrappers covered by the dedicated NoGo job. YAML and independent review passed. Earlier separate builds passed on both architectures. The combined invocation was checked through analysis.",
-        "requestedAt": "2026-12-15T23:24:51.476245+00:00",
-        "reviewCommand": "git range-diff cf985b65d^! 8544ca1c6^!"
+        "summary": "Use one native Bazel invocation and preserve the presubmit condition through YAML merge sequences.",
+        "body": "Both configurations retain 1,716 compiler roots and omit 119 dedicated NoGo wrappers. The combined invocation was checked through analysis. The amended YAML preserves presubmit selection, timeout and retries, and passes the canonical Buildkite schema test and independent review."
       }
     },
     {
@@ -154950,17 +154918,17 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "qualification/build-everything-without-builder-image",
-      "head": "1e458f58772fde195fd2d76a482031cc24592c51",
-      "url": "https://github.com/tamird/gvisor/commit/1e458f587",
+      "head": "5e373e918520d151125448352513c51db02bfac6",
+      "url": "https://github.com/tamird/gvisor/commit/5e373e918",
       "group": "bazel",
-      "title": "Run the continuous full build without the builder image",
-      "status": "Caller reviewed; needs native coverage, LLVM, and NoGo inputs",
+      "title": "Build continuous and coverage targets without the builder image",
+      "status": "Native caller reviewed; waits for LLVM, coverage, and NoGo inputs",
       "summary": "Fold the manual AMD64 coverage targets into the continuous full build with one native Bazel invocation.",
       "followup": {
         "owner": "root",
-        "sourceHead": "1e458f58772fde195fd2d76a482031cc24592c51",
+        "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-15T23:49:39.605Z",
-        "disposition": "Independent review verified job selection, native Bazel setup, and presubmit coverage parity. The passing 7,416-target AMD64 build also carried the legacy NoGo SDK objdump patch, since the wildcard selects NoGo. Public Buildkite’s 55-minute budget is unverified.",
+        "disposition": "The continuous job folds in manual AMD64 coverage and the remaining coverage jobs use native Bazel. Canonical Buildkite schema and independent review passed, preserving all job conditions, host routing, timeout and retries. The running full ARM64 check is independent of this AMD64 continuous caller.",
         "nextAction": "Verify the full target set on the intended landing stack once #18648, #16507, and the legacy SDK objdump dependency are available. Then queue approval.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
@@ -154971,7 +154939,7 @@
           "https://github.com/gvisor/gvisor/commit/1d7583fc6"
         ]
       },
-      "updatedAt": "2026-12-15T23:59:49.064211+00:00"
+      "updatedAt": "2026-12-16T00:18:08.043456+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
