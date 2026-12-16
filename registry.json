@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:30:19.635093+00:00",
+    "updatedAt": "2026-12-16T01:32:06.606835+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155411,16 +155411,26 @@
       "url": "https://github.com/tamird/gvisor/commit/d550ffc9b",
       "group": "bazel",
       "title": "Restore the test network namespace only after unshare succeeds",
-      "status": "Isolated qualification running",
+      "status": "Ready for source review",
       "followup": {
         "owner": "root",
-        "nextAction": "Consume the targeted LLVM overlay receipt and queue source review. Independent source review found no issues.",
+        "nextAction": "Publish standalone on source approval.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/c62d4d82-5789-4a75-9e66-1e0d60db448e",
-          "https://github.com/tamird/gvisor/commit/fb1aaf84e"
+          "https://app.buildbuddy.io/invocation/b314ec5e-5d9d-4505-ac48-30741cfb5023"
         ]
       },
-      "updatedAt": "2026-12-16T01:30:19.635093+00:00"
+      "updatedAt": "2026-12-16T01:32:06.606835+00:00",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "d550ffc9b67954bfb4049f4f478845df896cb673",
+        "url": "https://github.com/tamird/gvisor/commit/d550ffc9b",
+        "title": "Open the namespace test cleanup PR",
+        "summary": "Register the restore defer only after unshare succeeds, so a capability-denied skip cannot attempt setns and fail.",
+        "body": "The exact changed file was tested on the same LLVM overlay and remote worker class. Before the fix the denied unshare was followed by a failing setns. After it, the namespace case skipped cleanly and specutils_test passed. Independent source review found no issues.",
+        "requestedAt": "2026-12-16T01:32:00Z"
+      }
     }
   ],
   "edges": [
