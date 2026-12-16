@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:02:13.357024+00:00",
+    "updatedAt": "2026-12-16T03:07:33.477362+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155574,18 +155574,8 @@
       "url": "https://github.com/tamird/gvisor/commit/229ab1337",
       "group": "bazel",
       "title": "Pin compatibility test images in Bazel",
-      "status": "Ready for source review",
+      "status": "Published as #18714",
       "summary": "Replace twelve FROM-only Dockerfiles with architecture-specific image manifests in the Bazel graph.",
-      "contributorReview": {
-        "title": "Review the Bazel compatibility images",
-        "summary": "Pin the existing image versions and preserve all compatibility-test image names.",
-        "body": "All twelve targets analyzed on AMD64 and ARM64. Both Mosquitto Docker archives built and contained the expected architecture and image tag. Independent review found two cleanup items, now fixed. Buildifier passed, and Bazel query confirmed that the generic Docker build contexts no longer depend on the compatibility image package. The remaining eleven archives were analyzed, and the compatibility test suites have yet to run.",
-        "kind": "proposal",
-        "status": "pending",
-        "head": "229ab1337f41e0c931569bf9bc35a6cdfb68204d",
-        "url": "https://github.com/tamird/gvisor/commit/229ab1337",
-        "requestedAt": "2026-12-16T02:33:54.258836+00:00"
-      },
       "followup": {
         "sourceHead": "229ab1337f41e0c931569bf9bc35a6cdfb68204d",
         "owner": "root",
@@ -155596,7 +155586,46 @@
           "https://github.com/tamird/gvisor/commit/0a6c1248d"
         ]
       },
-      "updatedAt": "2026-12-16T02:33:54.258836+00:00"
+      "updatedAt": "2026-12-16T03:07:33.477362+00:00",
+      "inactive": true,
+      "settledReviews": [
+        {
+          "title": "Review the Bazel compatibility images",
+          "summary": "Pin the existing image versions and preserve all compatibility-test image names.",
+          "body": "All twelve targets analyzed on AMD64 and ARM64. Both Mosquitto Docker archives built and contained the expected architecture and image tag. Independent review found two cleanup items, now fixed. Buildifier passed, and Bazel query confirmed that the generic Docker build contexts no longer depend on the compatibility image package. The remaining eleven archives were analyzed, and the compatibility test suites have yet to run.",
+          "kind": "proposal",
+          "status": "settled",
+          "head": "229ab1337f41e0c931569bf9bc35a6cdfb68204d",
+          "url": "https://github.com/tamird/gvisor/commit/229ab1337",
+          "requestedAt": "2026-12-16T02:33:54.258836+00:00",
+          "outcome": "posted",
+          "at": "2026-12-16T03:07:33.477362+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18714"
+        }
+      ]
+    },
+    {
+      "id": "pr:18714",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18714,
+      "url": "https://github.com/google/gvisor/pull/18714",
+      "group": "bazel",
+      "status": "open",
+      "title": "Pin compatibility test images in Bazel",
+      "head": "91036e03c4474a3f017bcb9945e192483598ec45",
+      "summary": "Replace twelve FROM-only Dockerfiles with digest-pinned Docker archives in the Bazel graph.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "91036e03c4474a3f017bcb9945e192483598ec45",
+        "nextAction": "Follow exact-head CI and the native review requests to relkochta and aaltinaydev. Reuse the full archive qualification when its receipt arrives.",
+        "recheckCondition": "Terminal archive qualification, public CI, or native review.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/5ea42ea7-b3a2-4960-8f65-858bba75d8f9",
+          "https://github.com/tamird/gvisor/commit/229ab1337"
+        ]
+      },
+      "updatedAt": "2026-12-16T03:07:33.477362+00:00"
     }
   ],
   "edges": [
