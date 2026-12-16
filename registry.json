@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:05:13.259701+00:00",
+    "updatedAt": "2026-12-16T04:12:45.687644+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1450,9 +1450,16 @@
           "invocation": "https://app.buildbuddy.io/invocation/4acaf280-d1bb-4471-b442-7d9dda9d001c",
           "elapsed": 358.838,
           "summary": "595 passed of 609, 602 executed, 2 RSEQ targets could not build (asm/signal.h), 7 reported remote failures. Firecracker refused VM pause for readv. Test failures in affinity, pipe descriptor counts and host-network UDP exhaustion; readv variants and packet-socket tests without a final verdict. 5 skips reported."
+        },
+        "affinityQualification": {
+          "source": "https://github.com/tamird/gvisor/commit/cfa004409",
+          "invocation": "https://app.buildbuddy.io/invocation/59437daf-746e-4630-8999-a5deec2d2df2",
+          "formatting": "https://app.buildbuddy.io/invocation/ea6265e3-0283-42c0-bccc-09b7cab3de00",
+          "disposition": "Buildifier passed. Both uncached ARM64 save/resume affinity targets passed with 14 cases each and no skips, using only the target-declared test.EstimatedCPU property. Independent review found no blocker. The merged execution properties require a concrete dict. No maintained caller uses a select-valued override.",
+          "nextAction": "Fold the affinity declaration into the RBE configuration before the checkpoint suites switch workers."
         }
       },
-      "updatedAt": "2026-12-16T04:05:13.259701+00:00",
+      "updatedAt": "2026-12-16T04:12:45.687644+00:00",
       "summary": "GitHub confirms the squash merge at 7c86aa6cd.",
       "mergedAt": "2026-12-07T20:05:20Z"
     },
