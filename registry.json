@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:00:15.261224+00:00",
+    "updatedAt": "2026-12-16T20:05:11.702385+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44391,14 +44391,14 @@
       "url": "https://github.com/google/gvisor/pull/16419",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
+      "updatedAt": "2026-12-16T20:05:11.702385+00:00",
       "summary": "Ayush reports a second ssthresh cut during RACK repair without cumulative ACK progress and lost threshold on TCP_CONGESTION reselection. Reproduce both cases; repair the congestion-control state contract and targeted wire tests, then qualify affected performance before amending.",
       "followup": {
         "owner": "root",
         "sourceHead": "4fcc431aa6a5cb6312869424a4164f9f51b0907b",
         "observedAt": "2026-12-09T10:24:16.891Z",
         "disposition": "Ayush reports a second ssthresh cut during RACK repair without cumulative ACK progress and lost threshold on TCP_CONGESTION reselection.",
-        "nextAction": "Verify Ayush’s latest Reno reselection finding before preparing the amendment.\n\nReproduce both cases; repair the congestion-control state contract and targeted wire tests, then qualify affected performance before amending.",
+        "nextAction": "Verify repeated timeouts after congestion-control reselection. Establish stable measurements for the affected TCP loss-recovery workload before publication.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16419",
           "https://github.com/google/gvisor/pull/16419#discussion_r4504268180",
@@ -44667,6 +44667,11 @@
           "url": "https://github.com/gvisor/gvisor/pull/16419#discussion_r4832190154",
           "head": "4fcc431aa6a5cb6312869424a4164f9f51b0907b",
           "observedAt": "2026-12-07T21:24:16.883+00:00"
+        },
+        "reselectionQualification": {
+          "head": "a144c9e679",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49892326303",
+          "review": "https://github.com/gvisor/gvisor/pull/16419#discussion_r4851230859"
         }
       },
       "evidence": [
@@ -88705,7 +88710,7 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-16T20:00:15.261224+00:00",
+      "updatedAt": "2026-12-16T20:05:11.702385+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
@@ -89016,7 +89021,9 @@
           "head": "a5b1ba7bbc4399b24bf7f765f6802c59243ed1df",
           "overlay": "e3acd15814b873737f1ab2a8f1b4abab37c8a09f",
           "native": "https://github.com/tamird/gvisor/actions/runs/49891350359",
-          "scope": "Adds a peer-MTU receive boundary netlink syscall fixture and uses MTU 9000 for endpoint independence. Native Linux must execute this fixture before interpreting a gVisor result."
+          "scope": "Adds a peer-MTU receive boundary netlink syscall fixture and uses MTU 9000 for endpoint independence. Native Linux must execute this fixture before interpreting a gVisor result.",
+          "nativeRetry": "https://github.com/tamird/gvisor/actions/runs/49892304337",
+          "nativeFirstFailure": "The test runner rejected the GoogleTest flag before executing any test. Retry the native target without that flag."
         }
       },
       "refinement": {
