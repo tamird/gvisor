@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T08:02:34.144384+00:00",
+    "updatedAt": "2026-12-16T08:04:02.253844+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10955,7 +10955,7 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Follow the with_cfg supplier decision and a compatible released version before replacing the local dependency patch. Keep the existing worker routing and CGROUPV2 cache key.",
+        "nextAction": "Reuse the passing independent cgroup-v1 and cgroup-v2 unit lanes. The mixed invocation still needs the test frontend from with_cfg.bzl #281. GitHub denied a native request for the repository maintainer, so the supplier is awaiting maintainer review.",
         "recheckCondition": "Recheck after the standalone suite preserves the current target inventory and passes one fresh cgroup-v1 test with placement and cleanup evidence, or an upstream outer test frontend becomes available.",
         "observedAt": "2026-11-17T19:58:24.544967+00:00",
         "curatedAt": "2026-12-06T10:08:35.286975+00:00",
@@ -10967,9 +10967,20 @@
           "formatting": "https://app.buildbuddy.io/invocation/54fe44d5-ad69-4b00-b73f-33138460985e",
           "consumer": "https://app.buildbuddy.io/invocation/fa590d41-c0e6-4696-a738-7cf28ed6ab83",
           "consumerResult": "The actual gVisor cgroup v1 sync test passed uncached and remotely with the supplier override. Retained fixture outputs verify mount and subtree restoration. The amended supplier only sorts a load and declares the frontend library dependency."
-        }
+        },
+        "supplierReview": {
+          "head": "2ce6333e78d28bc81481e669dcc73fe62b08e4fa",
+          "url": "https://github.com/fmeum/with_cfg.bzl/pull/281",
+          "disposition": "Open, mergeable, and behind its base. No submitted reviews or pending requests at the native read. RequestReviewsByLogin denied for tamird."
+        },
+        "ordinaryUnitEvidence": [
+          "https://app.buildbuddy.io/invocation/36cf5dbd-1a0e-4655-85a1-d6cdd6c9cac1",
+          "https://app.buildbuddy.io/invocation/563bc49c-7f60-418c-9159-f6505d1b03b3",
+          "https://app.buildbuddy.io/invocation/c78c7adb-7912-48fc-a01c-619258942a21"
+        ]
       },
-      "updatedAt": "2026-12-06T10:08:35.286975+00:00"
+      "updatedAt": "2026-12-16T08:04:02.253844+00:00",
+      "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
       "id": "branch:rbe-artifact-selection",
