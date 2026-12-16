@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T14:00:35.756273+00:00",
+    "updatedAt": "2026-12-16T14:01:25.168577+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154486,13 +154486,13 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T14:00:35.756273+00:00",
+      "updatedAt": "2026-12-16T14:01:25.168577+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "6cf72c5a1a9d6f3e4bde97f667b29cd13e2612fa",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "Review the YAML amendment, then publish with DCO. Keep the rollback pending until the amended pipeline records usable runtimes. Investigate the separate state timeout and sandbox FD-parking test failure from the exact-head run.",
+        "nextAction": "Review the YAML amendment, then publish with DCO. Keep the rollback pending until the amended pipeline records usable runtimes. If either runtime failure recurs, compare the focused test on the LLVM revision and its parent using the same worker configuration.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -154586,7 +154586,14 @@
           ]
         },
         "timeoutFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6173",
-        "timeoutRestoration": "https://github.com/tamird/gvisor/commit/4ba600ebac6b5eefe5834b5d614b13450889212b"
+        "timeoutRestoration": "https://github.com/tamird/gvisor/commit/4ba600ebac6b5eefe5834b5d614b13450889212b",
+        "firstPassRuntimeDiagnostics": {
+          "head": "6cf72c5a1a9d6f3e4bde97f667b29cd13e2612fa",
+          "attempt": "https://buildkite.com/gvisor/first-pass/builds/6173#01a27ee9-c603-4a7f-a13f-133b89e7ae6a",
+          "stateTest": "The Go test binary reached its one-minute timeout while TestTruncatedStreams/wire had been running for 18 seconds. This is independent of the outer Buildkite timeout.",
+          "fdParking": "The CPU idle state cap subtest started the sidecar and logged its PID, then observed zero matching sidecars in /proc. The attempt does not establish why it disappeared or whether the toolchain change caused it.",
+          "sourceScope": "No source files under pkg/state, runsc/sandbox or runsc/fdparking changed in this revision. The C toolchain still changes the built sidecar, so a same-worker parent control is needed before attributing the failure."
+        }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
       "settledReviews": [
