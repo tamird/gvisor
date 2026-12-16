@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:24:07.872212+00:00",
+    "updatedAt": "2026-12-16T01:30:19.635093+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155371,6 +155371,56 @@
         "disposition": "Three CPU tests passed on the LLVM overlay. Configured runfiles include the executable in sniffer, NCCL and vLLM on the published head. GPU runtime has not been exercised."
       },
       "updatedAt": "2026-12-16T01:18:58.428807+00:00"
+    },
+    {
+      "id": "branch:buildbuddy-count-long-eventlog-lines",
+      "type": "branch",
+      "repo": "tamird/buildbuddy",
+      "ref": "review/count-long-eventlog-lines",
+      "head": "e90ce982166eb8910761bf0543cd1fca01ded38f",
+      "url": "https://github.com/tamird/buildbuddy/commit/e90ce9821",
+      "group": "bazel",
+      "title": "Count long lines in event log chunks",
+      "status": "Ready for source review",
+      "contributorReview": {
+        "title": "Open the BuildBuddy event log fix",
+        "summary": "Count newlines without a scanner token limit. A long test-output line currently interrupts bb remote and causes the client to cancel the qualification.",
+        "body": "The existing response-size fixture now uses 80 KiB lines in both read directions. The eventlog Bazel test passed. Both changed source files are byte-identical to the validated checkout after rebasing onto current master.",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "e90ce982166eb8910761bf0543cd1fca01ded38f",
+        "url": "https://github.com/tamird/buildbuddy/commit/e90ce9821",
+        "requestedAt": "2026-12-16T01:30:19.635093+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "nextAction": "Publish upstream on source approval.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/6963f875-b9ba-4981-8d5a-a3a67ad2c750",
+          "https://app.buildbuddy.io/invocation/2897a7ce-7fa2-44f8-9c41-2ea37bd7a100"
+        ]
+      },
+      "updatedAt": "2026-12-16T01:30:19.635093+00:00"
+    },
+    {
+      "id": "branch:specutils-restore-after-unshare",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/specutils-restore-after-unshare",
+      "head": "d550ffc9b67954bfb4049f4f478845df896cb673",
+      "url": "https://github.com/tamird/gvisor/commit/d550ffc9b",
+      "group": "bazel",
+      "title": "Restore the test network namespace only after unshare succeeds",
+      "status": "Isolated qualification running",
+      "followup": {
+        "owner": "root",
+        "nextAction": "Consume the targeted LLVM overlay receipt and queue source review. Independent source review found no issues.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/c62d4d82-5789-4a75-9e66-1e0d60db448e",
+          "https://github.com/tamird/gvisor/commit/fb1aaf84e"
+        ]
+      },
+      "updatedAt": "2026-12-16T01:30:19.635093+00:00"
     }
   ],
   "edges": [
