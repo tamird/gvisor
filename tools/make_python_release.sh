@@ -23,134 +23,9 @@ declare -r MANIFEST_BUCKET="gs://oss-exit-gate-prod-projects-bucket/gvisor/pypi/
 usage() {
   echo "usage: $0 <command> [args...]" >&2
   echo "Commands:" >&2
-  echo "  build <dest-dir> [release-name]" >&2
-  echo "  stage <archive-dir> <dest-dir>" >&2
-  echo "  version [release-name]" >&2
   echo "  upload-wheel <target-dir>" >&2
   echo "  publish-manifest <release-root>" >&2
-  echo "  all <dest-dir> <target-dir> [release-name]" >&2
   exit 1
-}
-
-# get_next_ar_version queries Artifact Registry for today's gvisor versions
-# and returns YYYY.MM.DD.<max_rev + 1>, or YYYY.MM.DD.0 if none exist.
-get_next_ar_version() {
-  local -r today="$(date +%Y.%m.%d)"
-  local versions=""
-
-  echo "=== [Version Discovery] Checking Artifact Registry for today's versions (${today}) ===" >&2
-
-  # Query AR via gcloud CLI
-  if command -v gcloud >/dev/null 2>&1; then
-    echo "Querying versions via: gcloud artifacts versions list --package=gvisor --repository=gvisor--pypi --location=us --project=oss-exit-gate-prod" >&2
-    versions=$(gcloud artifacts versions list \
-      --package=gvisor \
-      --repository=gvisor--pypi \
-      --location=us \
-      --project=oss-exit-gate-prod \
-      --format="value(version)" 2>/dev/null || true)
-  fi
-
-  if [[ -n "${versions}" ]]; then
-    echo "Found existing versions in Artifact Registry:" >&2
-    echo "${versions}" >&2
-  else
-    echo "No existing versions found in Artifact Registry for today (${today})." >&2
-  fi
-
-  # Find the highest revision for today
-  local max_rev=""
-  if [[ -n "${versions}" ]]; then
-    max_rev=$(echo "${versions}" | grep -E "^${today}\.[0-9]+$" | sed "s/^${today}\.//" | sort -n | tail -n 1)
-  fi
-
-  if [[ -n "${max_rev}" ]]; then
-    local -r next_rev=$((max_rev + 1))
-    echo "Highest existing revision: ${max_rev}. Next revision: ${next_rev}." >&2
-    echo "${today}.${next_rev}"
-  else
-    echo "Starting at revision 0 for today: ${today}.0" >&2
-    echo "${today}.0"
-  fi
-}
-
-# resolve_version prints the PEP 440 version passed to the build backend.
-resolve_version() {
-  local -r name="${1:-}"
-  if [[ -z "${name}" || "${name}" == "auto" ]]; then
-    get_next_ar_version
-  elif [[ "${name}" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}\. ]]; then
-    printf '%s\n' "${name}"
-  else
-    printf '%s\n' "${name#release-}" | sed -E 's/^([0-9]{4})([0-9]{2})([0-9]{2})\.(.*)$/\1.\2.\3.\4/'
-  fi
-}
-
-update_version() {
-  local version
-  version=$(resolve_version "${1:-}")
-  sed -i "s/^version = \".*\"/version = \"${version}\"/" pyproject.toml
-}
-
-# make release collects every staged archive. Keep only this build's
-# gvisor distributions, even if two builds finish together.
-stage_archives() (
-  local -r src_dir="$1" dest_dir="$2"
-  local dest_lock archive
-  exec {dest_lock}<"${dest_dir}"
-  flock "${dest_lock}"
-  cp -f "${src_dir}"/*.whl "${src_dir}"/*.tar.gz "${dest_dir}/"
-  for archive in "${dest_dir}/${PACKAGE_NAME}-"[0-9]*.{whl,tar.gz}; do
-    if [[ -f "${archive}" && ! -f "${src_dir}/${archive##*/}" ]]; then
-      rm -f -- "${archive}"
-    fi
-  done
-)
-
-# build_wheel_sdist builds Python SandboxExec wheel and sdist archives and copies them to dest-dir.
-build_wheel_sdist() {
-  local -r dest_dir="$1"
-  local -r release_name="${2:-}"
-
-  echo "=== [Build] Building Python SandboxExec Wheel & SDist ==="
-  mkdir -p "${dest_dir}"
-  local -r abs_dest_dir="$(cd "${dest_dir}" && pwd)"
-  (
-    local workdir
-    workdir=$(mktemp -d)
-    trap 'rm -rf -- "$workdir"' EXIT
-    cp -R "$(dirname "$0")/../sandboxexec/sandbox/python" "$workdir/project"
-    cd "$workdir/project"
-    # An older setuptools source list may name obsolete release files.
-    rm -f gvisor.egg-info/SOURCES.txt
-    echo "Working directory: $(pwd)"
-    echo "Target destination directory: ${abs_dest_dir}"
-
-    update_version "${release_name}"
-
-    # ZIP timestamps start in 1980. Give both archives the same source timestamp.
-    export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-315532800}"
-
-    # Build wheel and sdist (with fallback to --no-isolation or uv build)
-    echo "Building distribution packages..."
-    if python3 -m build --outdir ../dist 2>/dev/null; then
-      echo "Successfully built wheel and sdist with python3 -m build."
-    elif python3 -m build --no-isolation --outdir ../dist 2>/dev/null; then
-      echo "Successfully built wheel and sdist with python3 -m build --no-isolation."
-    elif command -v uv >/dev/null 2>&1; then
-      echo "python3 -m build not available, building with uv build..."
-      uv build --out-dir ../dist
-    else
-      echo "ERROR: Neither python3 -m build nor uv build found to build Python artifacts." >&2
-      return 1
-    fi
-
-    stage_archives ../dist "${abs_dest_dir}"
-  )
-
-  echo "Staged Python artifacts in ${abs_dest_dir}:"
-  ls -lh "${abs_dest_dir}"
-  echo "=== [Build] Python build complete! ==="
 }
 
 # ensure_twine_prerequisites checks if twine is available on the system.
@@ -326,21 +201,6 @@ main() {
   shift
 
   case "${cmd}" in
-    build)
-      if [[ "$#" -lt 1 ]]; then
-        usage
-      fi
-      build_wheel_sdist "$1" "${2:-}"
-      ;;
-    stage)
-      if [[ "$#" -ne 2 ]]; then
-        usage
-      fi
-      stage_archives "$1" "$2"
-      ;;
-    version)
-      resolve_version "${1:-}"
-      ;;
     upload-wheel)
       if [[ "$#" -lt 1 ]]; then
         usage
@@ -352,13 +212,6 @@ main() {
         usage
       fi
       publish_manifest "$1"
-      ;;
-    all)
-      if [[ "$#" -lt 2 ]]; then
-        usage
-      fi
-      build_wheel_sdist "$1" "${3:-}"
-      upload_to_ar "$2"
       ;;
     *)
       usage

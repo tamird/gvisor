@@ -992,13 +992,6 @@ RELEASE_COMMIT    :=
 RELEASE_NAME      :=
 RELEASE_NOTES     :=
 
-PYTHON_RELEASE_DEST ?= $(RELEASE_ARTIFACTS)/python
-artifacts-python: ensure-bazel-server ## Builds Python SandboxExec distributions into $(PYTHON_RELEASE_DEST).
-	@mkdir -p "$(PYTHON_RELEASE_DEST)"
-	@set -e; \
-	python_release_version=$$($(call wrapper,tools/make_python_release.sh version "$(RELEASE_NAME)")); \
-	$(call build_paths,--//sandboxexec/sandbox/python:dist_version="$$python_release_version" //sandboxexec/sandbox/python:dist,tools/make_python_release.sh stage "$$0" "$(PYTHON_RELEASE_DEST)")
-.PHONY: artifacts-python
 
 release-tarball: DESTINATION ?= .
 release-tarball: ## Builds optimized release tarballs (gvisor.tar.bz2, gvisor.tar.zstd) and copies them to $(DESTINATION). E.g. make release-tarball DESTINATION=bin/

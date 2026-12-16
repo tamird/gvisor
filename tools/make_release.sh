@@ -60,12 +60,17 @@ install_raw() {
   local -r include_python="${2:-true}"
   local binary arch directory name
   for binary in "${binaries[@]}"; do
-    # The Bazel archive target groups each archive by architecture.
-    directory=${binary%/*}
-    arch=${directory##*/}
-    case "$arch" in
-      x86_64|aarch64|python) ;;
-      *) echo "Unexpected release artifact directory: $binary" >&2; return 1 ;;
+    case "$binary" in
+      *.whl|*.tar.gz) arch=python ;;
+      *)
+        # The Bazel archive target groups native archives by architecture.
+        directory=${binary%/*}
+        arch=${directory##*/}
+        case "$arch" in
+          x86_64|aarch64) ;;
+          *) echo "Unexpected release artifact directory: $binary" >&2; return 1 ;;
+        esac
+        ;;
     esac
     if [[ "${arch}" == "python" ]] && [[ "${include_python}" != "true" ]]; then
       continue
