@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T07:18:05.028716+00:00",
+    "updatedAt": "2026-12-16T07:28:07.293960+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154294,12 +154294,12 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass NoGo and cgroup-v2 jobs timed out during compilation",
-      "updatedAt": "2026-12-16T07:18:05.028716+00:00",
+      "updatedAt": "2026-12-16T07:28:07.293960+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
         "observedAt": "2026-12-16T01:12:36.449Z",
-        "disposition": "The combined AMD64 cgroup-v2 unit lane passed all 380 targets on 5684e3cc26 with declared NVIDIA archives. Bazel executed 11 targets, including the previously failing boot test, and reused 369 cached results. NVIDIA parity also passed in a fresh isolated run on the same source. The cause of the earlier boot failure remains unknown.",
+        "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
         "nextAction": "Reuse the combined RBE result in the LLVM review. First Pass 6083 remains a separate exact-head Buildkite timeout. Follow outstanding upstream review and prerequisites.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
@@ -154375,11 +154375,12 @@
         },
         "arm64UnitQualification": {
           "head": "5684e3cc26501aeaeeb1ef17ba0b49fbb2d76110",
-          "disposition": "The 20-minute runner timed out at 287 of 380 targets while still compiling LLVM and linking Go. One recorded failure was a BuildBuddy PubSub execution update error in linux_arm64_state_autogen. No final test summary was produced.",
+          "disposition": "The same-source retry with a 40-minute runner deadline passed all 380 ARM64 targets, executing 88 and reusing 292 cached results. Boot and NVIDIA parity both executed. The previous runner stopped at 20 minutes after one BuildBuddy PubSub error in state generation.",
           "evidence": [
+            "https://app.buildbuddy.io/invocation/c78c7adb-7912-48fc-a01c-619258942a21",
             "https://app.buildbuddy.io/invocation/465011ba-8766-49b4-bcb2-c8023dd78e65"
           ],
-          "nextAction": "Reuse cached actions on a single same-source retry with a longer runner deadline. If an execution-stream error recurs, retain its exact action and isolate the provider failure."
+          "nextAction": "Reuse the passing ARM64 and AMD64 results for the LLVM and builderless unit migrations."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
