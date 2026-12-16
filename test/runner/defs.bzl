@@ -1,7 +1,7 @@
 """Defines a rule for syscall test targets."""
 
 load("@bazel_skylib//rules:native_binary.bzl", "native_test")
-load("//tools:defs.bzl", "default_platform", "platform_capabilities", "platforms", "save_restore_platforms")
+load("//tools:defs.bzl", "default_platform", "platform_capabilities", "platforms", "save_restore_platforms", "syscall_test_exec_properties")
 
 # Maps platform names to a GVISOR_PLATFORM_SUPPORT environment variable consumed by platform_util.cc
 _platform_support_env_vars = {
@@ -151,6 +151,8 @@ def _syscall_test(
     # Trace points are platform agnostic, so enable them for ptrace only.
     if platform == "ptrace":
         runner_args.append("--trace")
+
+    kwargs["exec_properties"] = syscall_test_exec_properties(platform, kwargs.get("exec_properties", {}))
 
     runner = Label("//test/runner:runner")
     launch_args = ["--syscall-test", "$(rootpath %s)" % runner, "$(rootpath %s)" % test]

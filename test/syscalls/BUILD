@@ -47,6 +47,8 @@ syscall_test(
 )
 
 syscall_test(
+    # The affinity tests require more than one visible CPU.
+    exec_properties = {"test.EstimatedCPU": "2"},
     test = "//test/syscalls/linux:affinity_test",
 )
 
