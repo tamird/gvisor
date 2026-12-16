@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:08:14.436190+00:00",
+    "updatedAt": "2026-12-16T20:09:37.327644+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -88711,13 +88711,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-16T20:08:14.436190+00:00",
+      "updatedAt": "2026-12-16T20:09:37.327644+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
         "observedAt": "2026-12-09T10:53:22.960Z",
         "disposition": "One-commit fork amendment is functionally qualified and independently reviewed; corrected forwarding performance remains inconclusive.",
-        "nextAction": "Verify the focused veth fixture on native Linux. The wrapped target failed at setup_container before any GoogleTest case could execute. Use the direct fixture result, then test under gVisor if native actually passes. Keep the performance hold.",
+        "nextAction": "The direct Linux fixture executed and returned ENOBUFS on the 1519-byte oversize raw frame. Compare that send result and peer delivery with the proposed gVisor behavior before changing the test expectation. The forwarding performance hold remains.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -89026,7 +89026,8 @@
           "nativeRetry": "https://github.com/tamird/gvisor/actions/runs/49892304337",
           "nativeFirstFailure": "The test runner rejected the GoogleTest flag before executing any test. Retry the native target without that flag.",
           "nativeRetryOutcome": "The runner hit EACCES launching setup_container before executing a test case.",
-          "nativeDirect": "https://github.com/tamird/gvisor/actions/runs/49892963219"
+          "nativeDirect": "https://github.com/tamird/gvisor/actions/runs/49892963219",
+          "nativeDirectOutcome": "Linux executed the focused fixture and returned ENOBUFS instead of the assumed successful 1519-byte send."
         }
       },
       "refinement": {
@@ -154673,13 +154674,13 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T20:06:48.147368+00:00",
+      "updatedAt": "2026-12-16T20:09:37.327644+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "Review the matched parent and LLVM-head FD-parking results and the terminal NoGo and cgroup-v2 First Pass results before restoring the timeout.",
+        "nextAction": "The timeout rollback is prepared on the current LLVM head. Measure terminal NoGo and cgroup-v2 durations before publication. The FD-parking failure did not reproduce in 20 hosted AMD64 repetitions per revision. If it recurs, compare on the affected Buildkite worker.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -154773,7 +154774,7 @@
           ]
         },
         "timeoutFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6173",
-        "timeoutRestoration": "https://github.com/tamird/gvisor/commit/4ba600ebac6b5eefe5834b5d614b13450889212b",
+        "timeoutRestoration": "https://github.com/tamird/gvisor/commit/3774fd7c4904cbd3f62aeec26a3d612a8614c428",
         "firstPassRuntimeDiagnostics": {
           "head": "6cf72c5a1a9d6f3e4bde97f667b29cd13e2612fa",
           "attempt": "https://buildkite.com/gvisor/first-pass/builds/6173#01a27ee9-c603-4a7f-a13f-133b89e7ae6a",
@@ -154800,7 +154801,8 @@
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28049-15c2-4db1-a7e9-d50c015cfa0b",
           "parent": "https://github.com/tamird/gvisor/actions/runs/49892736219",
           "llvm": "https://github.com/tamird/gvisor/actions/runs/49892740378",
-          "scope": "Same hosted AMD64 workflow and test filter at the exact public head and its parent. Buildkite placement may differ."
+          "scope": "Same hosted AMD64 workflow and test filter at the exact public head and its parent. Buildkite placement may differ.",
+          "result": "20 passes and zero skips on the exact parent and 20 passes and zero skips on the LLVM head. The hosted worker does not reproduce the Buildkite failure."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
