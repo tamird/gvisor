@@ -58,6 +58,5 @@ go_test(
         "rwmutex_test.go",
         "seqcount_test.go",
     ],
-    cgroup_v1 = True,
     embed = [":sync"],
 )

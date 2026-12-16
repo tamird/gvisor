@@ -215,7 +215,12 @@ def go_library(name, bazel_cgo = False, bazel_cdeps = [], bazel_clinkopts = [], 
 
 _cgroup_v1_go_test, cgroup_v1_go_test_alias = with_cgroup_v1(_go_test).build()
 
-def go_test(name, static = False, pure = False, library = None, cgroup_v1 = False, **kwargs):
+_cgroup_v1_static_go_test, cgroup_v1_static_go_test_alias = with_cgroup_v1(_go_test).set(
+    "platforms",
+    select({arch: [platform] for arch, platform in MUSL_PLATFORM_BY_ARCH.items()}),
+).build()
+
+def go_test(name, static = False, pure = False, library = None, **kwargs):
     """Build a go test.
 
     Args:
@@ -223,7 +228,6 @@ def go_test(name, static = False, pure = False, library = None, cgroup_v1 = Fals
         static: build a static binary.
         pure: should it be built without cgo.
         library: the library to embed.
-        cgroup_v1: declare an AMD64 RBE companion using legacy cgroups.
         **kwargs: rest of the arguments to pass to _go_test.
     """
     if pure:
@@ -245,10 +249,8 @@ def go_test(name, static = False, pure = False, library = None, cgroup_v1 = Fals
         name = name,
         **kwargs,
     )
-    if cgroup_v1:
-        if static and not pure:
-            fail("cgroup_v1 is not supported for static cgo tests")
-        cgroup_v1_variant(_cgroup_v1_go_test, name, kwargs)
+    cgroup_v1_test = _cgroup_v1_static_go_test if static and not pure else _cgroup_v1_go_test
+    cgroup_v1_variant(cgroup_v1_test, name, kwargs)
 
 def go_rule(rule, implementation, **kwargs):
     """Wraps a rule definition with Go attributes.

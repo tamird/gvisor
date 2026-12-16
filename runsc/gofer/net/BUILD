@@ -47,7 +47,6 @@ go_test(
         "netgofer_test.go",
         "passt_test.go",
     ],
-    cgroup_v1 = True,
     embed = [":net"],
     pure = True,
     tags = ["nogotsan"],
