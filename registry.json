@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:36:10.710920+00:00",
+    "updatedAt": "2026-12-16T04:36:35.740176+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7800,11 +7800,12 @@
         ],
         "sourceHead": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
         "affinityCapacity": {
-          "url": "https://github.com/tamird/gvisor/commit/3148581ed3",
-          "disposition": "The two-CPU declaration is stacked on the reviewed configuration as a fork commit. Range-diff shows the same three-file edits as the checkpoint-qualified change. The runner call is at a different location because the review base predates the launcher migration. Validate the final integration against the landed base before delivering."
+          "url": "https://github.com/tamird/gvisor/commit/3148581ed3dbd7c7edea029a557c56fdec6ef449",
+          "invocation": "https://app.buildbuddy.io/invocation/8f02bd89-a9a2-4c49-a9fe-8c9442120614",
+          "disposition": "Both uncached ARM64 systrap save/resume affinity targets passed on the exact stack, including directfs and shared. The two-CPU request carries the existing Firecracker test settings through the older launcher."
         }
       },
-      "updatedAt": "2026-12-16T04:32:51.460293+00:00",
+      "updatedAt": "2026-12-16T04:36:35.740176+00:00",
       "head": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
       "contributorReview": {
         "kind": "proposal",
