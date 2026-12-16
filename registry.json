@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:13:37.158843+00:00",
+    "updatedAt": "2026-12-16T21:15:53.895866+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156882,22 +156882,31 @@
       "number": 18728,
       "url": "https://github.com/google/gvisor/pull/18728",
       "group": "rbe",
-      "status": "Descriptor limit deduplicated; First Pass pending",
+      "status": "Review feedback amendment in qualification",
       "head": "bb84af4d418a989ff557e1f9619a4d555f0d2a8f",
       "title": "Declare descriptor limits for pipe and UDP syscall tests",
       "summary": "Raise the host descriptor limit for the pipe count and host-network UDP tests.",
       "followup": {
         "owner": "root",
-        "nextAction": "Await Ayush’s existing native review request. GitHub reports the exact head mergeable and no failing or pending checks in its check rollup.",
+        "nextAction": "Verify the native pipe and UDP tests and systrap host-network UDP tests. Surface the amendment for source review once qualification finishes, then reply to Ayush on the public PR.",
         "recheckCondition": "Native CI or review.",
         "sourceHead": "bb84af4d418a989ff557e1f9619a4d555f0d2a8f",
         "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6172",
         "checkpointDependency": {
           "disposition": "The public patch deduplicates the high nofile argument across pipe, UDP, and the existing ping socket test. The recurring RBE checkpoint suites still need this reviewed change.",
           "suitePR": "https://github.com/gvisor/gvisor/pull/18276"
+        },
+        "descriptorExhaustion": {
+          "head": "a7c2f44594c52d18085d5abfafffa809e8f58a49",
+          "url": "https://github.com/tamird/gvisor/commit/a7c2f44594c52d18085d5abfafffa809e8f58a49",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49906766328",
+          "evidence": [
+            "https://github.com/gvisor/gvisor/pull/18728#discussion_r4953141831",
+            "https://github.com/gvisor/gvisor/pull/18728#discussion_r4953141845"
+          ]
         }
       },
-      "updatedAt": "2026-12-16T20:29:08.337281+00:00"
+      "updatedAt": "2026-12-16T21:15:53.895866+00:00"
     },
     {
       "id": "pr:18729",
