@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:12:37.308257+00:00",
+    "updatedAt": "2026-12-16T01:18:58.428807+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155206,25 +155206,31 @@
       "url": "https://github.com/tamird/gvisor/commit/e880186cf",
       "group": "bazel",
       "title": "Check staged release archives with a Bazel tool",
-      "status": "Ready for source review",
+      "status": "Published as #18704",
       "summary": "Replace the staged archive job’s Make recipe with a Bazel-built checker.",
-      "contributorReview": {
-        "title": "Check staged release archives with a Bazel tool",
-        "summary": "Buildkite streams the GCS download into a checker with the release manifest in its runfiles.",
-        "body": "The Bazel entry point accepted a complete archive and rejected a missing member and a bad gzip checksum. Buildkite schema, NoGo, Gazelle and Buildifier passed. The authenticated download and checker execution run on the CI worker.",
-        "kind": "proposal",
-        "status": "pending",
-        "head": "e880186cf97612deda739c80da9f7b61f8922b2a",
-        "url": "https://github.com/tamird/gvisor/commit/e880186cf",
-        "requestedAt": "2026-12-16T00:41:08.330856+00:00"
-      },
       "followup": {
         "sourceHead": "e880186cf97612deda739c80da9f7b61f8922b2a",
         "owner": "root",
         "nextAction": "Review the staged archive check.",
         "recheckCondition": "Tamir’s source decision."
       },
-      "updatedAt": "2026-12-16T00:41:08.330856+00:00"
+      "updatedAt": "2026-12-16T01:18:58.428807+00:00",
+      "inactive": true,
+      "settledReviews": [
+        {
+          "title": "Check staged release archives with a Bazel tool",
+          "summary": "Buildkite streams the GCS download into a checker with the release manifest in its runfiles.",
+          "body": "The Bazel entry point accepted a complete archive and rejected a missing member and a bad gzip checksum. Buildkite schema, NoGo, Gazelle and Buildifier passed. The authenticated download and checker execution run on the CI worker.",
+          "kind": "proposal",
+          "status": "settled",
+          "head": "e880186cf97612deda739c80da9f7b61f8922b2a",
+          "url": "https://github.com/tamird/gvisor/commit/e880186cf",
+          "requestedAt": "2026-12-16T00:41:08.330856+00:00",
+          "outcome": "posted",
+          "at": "2026-12-16T01:18:58.428807+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18704"
+        }
+      ]
     },
     {
       "id": "pr:bazel-contrib/rules_go:4825",
@@ -155300,7 +155306,7 @@
       "url": "https://github.com/tamird/gvisor/commit/579c01098",
       "group": "bazel",
       "title": "Load the ioctl sniffer from GPU test runfiles",
-      "status": "CPU NoGo and GPU runfiles qualification running",
+      "status": "Published as #18703",
       "summary": "Remove the compile edge from dockerutil to the GPU sniffer. Declare it as data on tests that actually use it.",
       "followup": {
         "sourceHead": "579c01098a0b75a7a556badb1053acc01c8fea2d",
@@ -155310,7 +155316,41 @@
         "nextAction": "Consume the terminal result for CPU NoGo, the CPU unit test and GPU runfiles materialization.",
         "recheckCondition": "Queued BuildBuddy terminal result."
       },
-      "updatedAt": "2026-12-16T01:12:37.308257+00:00"
+      "updatedAt": "2026-12-16T01:18:58.428807+00:00",
+      "inactive": true
+    },
+    {
+      "id": "pr:18704",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18704,
+      "url": "https://github.com/google/gvisor/pull/18704",
+      "group": "bazel",
+      "status": "open",
+      "title": "Check staged release archives with a Bazel tool",
+      "head": "598b22f74474932a690565738791fe9161af2727",
+      "followup": {
+        "owner": "root",
+        "nextAction": "Check CI and reviewer feedback."
+      },
+      "updatedAt": "2026-12-16T01:18:58.428807+00:00"
+    },
+    {
+      "id": "pr:18703",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18703,
+      "url": "https://github.com/google/gvisor/pull/18703",
+      "group": "bazel",
+      "status": "open",
+      "title": "Load the ioctl sniffer from GPU test runfiles",
+      "head": "85b7195004d74cc9ec72d5e065ab8707fb07ef67",
+      "followup": {
+        "owner": "root",
+        "nextAction": "Check CI and reviewer feedback.",
+        "disposition": "Three CPU tests passed on the LLVM overlay. Configured runfiles include the executable in sniffer, NCCL and vLLM on the published head. GPU runtime has not been exercised."
+      },
+      "updatedAt": "2026-12-16T01:18:58.428807+00:00"
     }
   ],
   "edges": [
