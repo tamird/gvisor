@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T02:02:22.607563+00:00",
+    "updatedAt": "2026-12-16T02:03:16.160271+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143864,15 +143864,15 @@
       "group": "runtime",
       "status": "open",
       "head": "054e7f2501c190872aff78d85535792ac04351e8",
-      "updatedAt": "2026-12-16T01:59:09.711567+00:00",
+      "updatedAt": "2026-12-16T02:03:16.160271+00:00",
       "summary": "Exact #17930 4ee0c3653a has a delivered COMMENTED follow-up6200525367. Attach/mmap/GRO fixes are acknowledged; kerumeto owns the requested failure-cleanup and redundant stack-move test disposition. The earlier proposed APPROVE card is superseded, no source/merge approval is granted and no Tamir decision remains.",
       "followup": {
         "owner": "root",
         "sourceHead": "054e7f2501c190872aff78d85535792ac04351e8",
         "observedAt": "2026-12-14T01:25:15.105498+00:00",
         "curatedAt": "2026-12-05T04:47:58.721531+00:00",
-        "disposition": "The current range adds detach-before-Close cleanup, removes the redundant stack-move test, and includes further receive-buffer and EOF changes. The old author-action note is superseded.",
-        "nextAction": "Review the current receive-buffer and EOF delta before deciding whether the remaining threads are resolved.",
+        "disposition": "Reviewable has six open Tamir-authored comments on this exact head. They cover the detaching flag wording and check placement, timeout synchronization and resource cleanup in endpoint tests, and an optional WaitGroup simplification. No draft review actions are pending.",
+        "nextAction": "Await the author's response or revision to Tamir’s current-head Reviewable findings, then assess the exact delta.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17930",
           "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797",
@@ -143890,7 +143890,8 @@
         },
         "externalOwner": "kerumeto",
         "stage": "COMMENTED follow-up delivered; author response/source revision next",
-        "recheckCondition": "Actual author source revision or substantive reply."
+        "recheckCondition": "New author reply or revision in Reviewable.",
+        "reviewableURL": "https://reviewable.io/reviews/gvisor/gvisor/17930"
       },
       "settledReviews": [
         {
