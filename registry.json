@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T13:55:30.166830+00:00",
+    "updatedAt": "2026-12-16T13:56:31.493280+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -148236,7 +148236,7 @@
       "url": "https://github.com/google/gvisor/pull/18229",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
+      "updatedAt": "2026-12-16T13:56:31.493280+00:00",
       "summary": "Exact #18229 6476c37da7 has13successful checks, including both Do/DCO/FirstPass, and only Go build/push skipped. Native MERGEABLE/REVIEW_REQUIRED; existing reviewer requests remain. Approved opening is delivered; historical hardware/current strict/default-lint scopes stay separate.",
       "followup": {
         "owner": "root",
@@ -148244,7 +148244,7 @@
         "curatedAt": "2026-12-05T04:16:33.804352+00:00",
         "stage": "Published; collected native checks passed; review pending",
         "disposition": "Exact #18229 6476c37da7 has13successful checks, including both Do/DCO/FirstPass, and only Go build/push skipped. Native MERGEABLE/REVIEW_REQUIRED; existing reviewer requests remain. Approved opening is delivered; historical hardware/current strict/default-lint scopes stay separate.",
-        "nextAction": "Respond to the request for a VFIO hardware result with verified evidence or the exact worker blocker.\n\nRoot follows existing #18229 reviewer feedback on this exact head. No renewed source decision, duplicate outreach/qualification, source refresh or merge.",
+        "nextAction": "The reviewer has the earlier AMD64 VFIO hardware comparison, including the failing gVisor baseline. Current-head hardware evidence requires a provisioned VFIO worker. Keep this request with the existing PR review.",
         "recheckCondition": "Substantive reviewer/source change or actual new native failure.",
         "publication": {
           "url": "https://github.com/gvisor/gvisor/pull/18229",
@@ -148452,7 +148452,8 @@
         "providerObservationPending": false,
         "providerPairing": "Exact native row now present in fresh collector",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18229"
+          "https://github.com/gvisor/gvisor/pull/18229",
+          "https://github.com/gvisor/gvisor/pull/18229#issuecomment-7773108992"
         ],
         "latestNativeMilestone": {
           "head": "6476c37da78b8d9ce3656ef147c2ffe249735644",
