@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:01:46.459321+00:00",
+    "updatedAt": "2026-12-16T05:05:21.371495+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -102854,7 +102854,7 @@
       "url": "https://github.com/tamird/gvisor/commit/6cbcb14d9",
       "group": "release",
       "status": "Contributor review requested",
-      "updatedAt": "2026-12-16T05:01:46.459321+00:00",
+      "updatedAt": "2026-12-16T05:05:21.371495+00:00",
       "summary": "Buildkite uses one make release for both presubmit and publication. Bazel stages both Debian packages and all four download archives, plus their checkfiles and the manifest the signing host reads. Compared with the earlier proposal, combining each tarball’s copy and checksum cuts native staging from ten actions to six. Each Debian package takes one copy. Make drops its list of six pathnames and the host checksum pass. Tagged releases stage the wheel and sdist selected for that run.",
       "evidence": [
         {
@@ -103047,6 +103047,12 @@
           "invocation": "https://app.buildbuddy.io/invocation/8b1222c5-f9a1-41a7-8926-a54e4031a1f5",
           "disposition": "The offline package and repository signing test passed as UID and GID 65534. The host stat check verified that InRelease was owned by UID 65534.",
           "nextAction": "Use the release caller's numeric UID and GID when invoking the signing image. Qualify the caller and the preserved release channel routing."
+        },
+        "nativeReleasePublisher": {
+          "source": "7d7898fc6900dc47651b2841d5e160f060e71cd0",
+          "url": "https://github.com/tamird/gvisor/commit/7d7898fc69",
+          "disposition": "The fork release caller builds the native archives and signing image together, and invokes the signer locally as the worker UID/GID with read-only key and package inputs and networking disabled. The fork presubmit invokes the same nightly publisher using a disposable key. Shell and YAML checks passed. The Python producer remains separate.",
+          "nextAction": "Consume the exact nightly caller test. Verify master and tagged routing without uploads, and carry the complete change on the landed LLVM and reviewed APT integration."
         }
       },
       "contributorReview": {
