@@ -596,8 +596,15 @@ void SetupTimeWaitClose(const TestAddress* listener,
                         bool accept_close, sockaddr_storage* listen_addr,
                         sockaddr_storage* conn_bound_addr);
 
+// The largest result of MaybeLimitEphemeralPorts for a range that is narrow
+// enough for a test to use every port in it.
+constexpr int kMaxNarrowEphemeralPorts = 1000;
+
 // MaybeLimitEphemeralPorts attempts to reduce the number of ephemeral ports and
-// returns the number of ephemeral ports.
+// returns the difference between the inclusive range endpoints. Some hosts do
+// not let tests change the range, so the result can be larger than
+// kMaxNarrowEphemeralPorts. That is an error if the environment variable
+// TEST_REQUIRE_NARROW_PORT_RANGE is set.
 PosixErrorOr<int> MaybeLimitEphemeralPorts();
 
 // AllowMartianPacketsOnLoopback tells the kernel to not drop martian packets,

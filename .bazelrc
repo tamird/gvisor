@@ -73,6 +73,13 @@ test:syscalls-arm64 --test_tag_filters=-allsave,runsc_ptrace,runsc_systrap
 # binaries as 4K page hosts; only the selected platforms differ.
 test:syscalls-arm64-64k --test_tag_filters=-allsave,runsc_systrap
 
+# CI workers let tests narrow the ephemeral port range. Fail the port exhaustion
+# tests, instead of skipping them, if that stops working.
+test:syscalls-amd64 --test_env=TEST_REQUIRE_NARROW_PORT_RANGE=1
+test:syscalls-amd64-lockdep --test_env=TEST_REQUIRE_NARROW_PORT_RANGE=1
+test:syscalls-arm64 --test_env=TEST_REQUIRE_NARROW_PORT_RANGE=1
+test:syscalls-arm64-64k --test_env=TEST_REQUIRE_NARROW_PORT_RANGE=1
+
 # Set flags for x86_64.
 build:x86_64 --cpu=k8
 build:x86_64 --platforms=//tools/bazeldefs:linux_amd64
@@ -108,6 +115,10 @@ common:remote --experimental_remote_cache_chunking
 # downloading the outputs of many test runs can fill a coordinator's disk.
 common:remote --remote_download_outputs=toplevel
 test:remote --remote_download_outputs=minimal
+
+# BuildBuddy executors let tests narrow the ephemeral port range. Fail the port
+# exhaustion tests, instead of skipping them, if that stops working.
+test:remote --test_env=TEST_REQUIRE_NARROW_PORT_RANGE=1
 
 # Record remote builds for cache and execution diagnostics.
 common:remote --remote_grpc_log=bazel-remote-grpc.log

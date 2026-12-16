@@ -141,7 +141,7 @@ void AutobindAvoidsOtherBoundPorts(int type, int optname, Autobind autobind) {
   // (gVisor sandbox) because the sandbox setup has privileges to write to its
   // own virtual /proc, successfully limiting ports to ~50. We skip native cases
   // since port exhaust tests are intended for constrained ranges anyway.
-  SKIP_IF(nports > 1000);
+  SKIP_IF(nports > kMaxNarrowEphemeralPorts);
 
   // Exhaust all ephemeral ports.
   while (true) {

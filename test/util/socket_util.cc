@@ -1219,6 +1219,12 @@ PosixErrorOr<int> MaybeLimitEphemeralPorts() {
       max = newMax;
     }
   }
+  if (max - min > kMaxNarrowEphemeralPorts &&
+      getenv("TEST_REQUIRE_NARROW_PORT_RANGE") != nullptr) {
+    return PosixError(ERANGE, absl::StrFormat("ephemeral port range %d-%d is "
+                                              "not narrow",
+                                              min, max));
+  }
   return max - min;
 }
 
