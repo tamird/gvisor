@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:42:46.499775+00:00",
+    "updatedAt": "2026-12-16T22:46:09.568860+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153721,13 +153721,13 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "35eb3ea399adab1d5b9cf7c4c9150ba5bbae3e00",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-16T22:25:14.311066+00:00",
-      "status": "First Pass blocked by master compile failure",
+      "updatedAt": "2026-12-16T22:46:09.568860+00:00",
+      "status": "Qualified module-fragment amendment ready for review",
       "summary": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "35eb3ea399adab1d5b9cf7c4c9150ba5bbae3e00",
-        "nextAction": "First Pass 6250 reproduced the master licensecheck compile failure fixed by #18748. Pick up the fix when it lands. Ayush’s review request remains active.",
+        "nextAction": "Review the module-fragment amendment. After publication, notify Etienne in the existing review and recheck First Pass when #18748 lands.",
         "recheckCondition": "A substantive reviewer response or change to the PR head.",
         "stage": "Amendment delivered",
         "curatedAt": "2026-12-14T22:10:52.779179+00:00",
@@ -153749,6 +153749,12 @@
             "https://buildkite.com/gvisor/first-pass/builds/6250#01a280c5-fc63-4b05-a2ab-f72b972f62e8",
             "https://buildkite.com/gvisor/first-pass/builds/6250#01a280bd-a95b-4422-a5ab-d506365774cf"
           ]
+        },
+        "moduleFragment": {
+          "head": "221bb3aeb1f025740d7b8c746777f526b39179bd",
+          "review": "https://github.com/gvisor/gvisor/pull/18332#pullrequestreview-6380206755",
+          "repoLookup": "https://app.buildbuddy.io/invocation/99748798-2dbc-4e65-82d8-a9bee4cb6ebf",
+          "result": "The repository imports are identical and remain development-only. The existing mod tidy mechanism restored a deliberately removed import in drivers.MODULE.bazel. The license checker's exact mod graph query returned all 33 repositories. The ABI test was not rerun for this module-file amendment."
         }
       },
       "evidence": [
@@ -153850,7 +153856,17 @@
           "at": "2026-12-14T22:10:52.779179+00:00",
           "postedURL": "https://github.com/gvisor/gvisor/pull/18332#issuecomment-7715575816"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "221bb3aeb1f025740d7b8c746777f526b39179bd",
+        "baseHead": "35eb3ea399adab1d5b9cf7c4c9150ba5bbae3e00",
+        "url": "https://github.com/tamird/gvisor/commit/221bb3aeb1f025740d7b8c746777f526b39179bd",
+        "title": "Compare NVIDIA driver ABIs using declared sources",
+        "body": "The NVIDIA ABI test cloned a driver repository during each comparison.\nWithout Git or network access, it failed before Clang could compare\nioctl definitions with nvproxy types. Give the test and driver differ\npinned header archives as Bazel runfiles. Record versions without a\npublic source tag so missing inputs remain distinct.\n\nPin public source for every supported version and audit its licenses.\nKeep the imports next to the driver pins so bazel mod tidy can import\nnew driver archives without editing the root module. Developers can pin\na candidate version before nvproxy adopts it.\n\nThe old parity test fetched NVIDIA installers to compare registered\nhashes against live downloads. Drop that 20 GB network check from the\ntest suite. Production installation rejects a hash mismatch, and\noffline downloader tests cover that behavior. Keep the checksum command\navailable when adding a driver version and the parity target name for\nthe ABI test.\n\nAssisted-by: Codex",
+        "summary": "Bazel 9.3.3 restored a deliberately removed import in the driver module fragment after mod tidy without editing the root module. The license checker's graph query still returns all 33 repositories under the same extension key. Buildifier and Bash syntax checks passed."
+      }
     },
     {
       "id": "branch:packet-ring-standard-atomics",
