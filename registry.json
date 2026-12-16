@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T08:29:04.926118+00:00",
+    "updatedAt": "2026-12-16T08:57:19.771851+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -11004,10 +11004,19 @@
               "_diff_test": 2
             },
             "scope": "Compared label sets against all 380 executed cgroup-v1 targets, then recovered three ordinary root-package targets excluded by the query path filter. The query also includes three newly declared v1 companion targets."
+          },
+          "testOnlyRouting": {
+            "head": "0a43848ea66d5ffe078f148ded57cb6c24ff8b8b",
+            "source": "https://github.com/tamird/gvisor/commit/0a43848ea66d5ffe078f148ded57cb6c24ff8b8b",
+            "disposition": "Both sync tests executed and passed. The action graph shows the v1 Go compile actions and the ordinary test on the normal AMD64 OCI image, while the v1 TestRunner alone uses disposable Firecracker with external networking off and IPv6 enabled. The v1 test printed legacy controller bindings.",
+            "evidence": [
+              "https://app.buildbuddy.io/invocation/9783682b-e567-41d0-ad4a-6417ba83ffaa",
+              "https://app.buildbuddy.io/invocation/e952c138-fa89-43a2-affc-196f778e0e0f"
+            ]
           }
         }
       },
-      "updatedAt": "2026-12-16T08:29:04.926118+00:00",
+      "updatedAt": "2026-12-16T08:57:19.771851+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
