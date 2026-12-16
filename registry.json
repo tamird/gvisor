@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:27:15.182981+00:00",
+    "updatedAt": "2026-12-16T21:32:52.573987+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -56617,8 +56617,8 @@
       "title": "Generate bounded secfuzz coverage without a shell",
       "url": "https://github.com/google/gvisor/pull/16604",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
+      "status": "Template simplification in qualification",
+      "updatedAt": "2026-12-16T21:32:52.573987+00:00",
       "summary": "Rebased on master and migrated the existing coverage test selection to Bazel’s unit-test configuration. The focused regression passed. The PR is mergeable and four maintainer requests remain active.",
       "evidence": [
         {
@@ -56665,7 +56665,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "848594cb2e5fe120438e27e5a5d8089ce02a6779",
-        "nextAction": "Reply to Ryan with the qualified generator simplification.\n\nCompare generated fuzz coverage and compile cost using ordinary project checks, then prepare the reduced revision.",
+        "nextAction": "Verify the existing instruction-coverage test and tagged filter seed tests on the simplified generator, then present the amendment for source review and reply to Ryan.",
         "recheckCondition": "Focused source and qualification results are available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16604#discussion_r4922863861",
@@ -56676,7 +56676,14 @@
         ],
         "observedAt": "2026-12-15T02:21:20.128002+00:00",
         "mergeable": "MERGEABLE",
-        "disposition": "Ryan tested a smaller expand_template-based coverage generator and requested simplifying the implementation."
+        "disposition": "Ryan tested a smaller expand_template-based coverage generator and requested simplifying the implementation.",
+        "templateSimplification": {
+          "head": "057a6cf79e56729d615f19a78569125fbc97829e",
+          "url": "https://github.com/tamird/gvisor/commit/057a6cf79e56729d615f19a78569125fbc97829e",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49910128214",
+          "review": "https://github.com/gvisor/gvisor/pull/16604#discussion_r4922863861",
+          "result": "Buildifier, gofmt, and whitespace checks passed. Bazel test result pending."
+        }
       },
       "number": 16604,
       "outreachReviewClock": {
