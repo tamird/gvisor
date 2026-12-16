@@ -39,6 +39,12 @@ config_setting(
     define_values = {"rbe": "true"},
 )
 
+config_setting(
+    name = "rbe_amd64",
+    constraint_values = ["@platforms//cpu:x86_64"],
+    define_values = {"rbe": "true"},
+)
+
 bzl_library(
     name = "platforms_bzl",
     srcs = ["platforms.bzl"],
@@ -62,10 +68,19 @@ bzl_library(
 )
 
 bzl_library(
+    name = "cgroup_test_bzl",
+    srcs = ["cgroup_test.bzl"],
+    deps = [":defs_bzl"],
+)
+
+bzl_library(
     name = "go_bzl",
     srcs = ["go.bzl"],
     visibility = ["//visibility:private"],
-    deps = [":defs_bzl"],
+    deps = [
+        ":cgroup_test_bzl",
+        ":defs_bzl",
+    ],
 )
 
 # Keep Go's pure/cgo mode in its build settings, not the target platform:

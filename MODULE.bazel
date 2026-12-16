@@ -1192,3 +1192,10 @@ use_repo(
     "nvidia_driver_620_70_06",
     "nvidia_driver_620_70_10",
 )
+
+# Carry fmeum/with_cfg.bzl#281 for the mixed cgroup qualification.
+git_override(
+    module_name = "with_cfg.bzl",
+    commit = "2ce6333e78d28bc81481e669dcc73fe62b08e4fa",
+    remote = "https://github.com/tamird/with_cfg.bzl.git",
+)

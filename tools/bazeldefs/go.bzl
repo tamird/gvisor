@@ -5,6 +5,7 @@ load("@bazel_lib//lib:run_binary.bzl", _run_binary = "run_binary")
 load("@io_bazel_rules_go//go:def.bzl", "GoArchive", "GoInfo", "GoLibrary", _go_binary = "go_binary", _go_context = "go_context", _go_cross_binary = "go_cross_binary", _go_library = "go_library", _go_path = "go_path", _go_reset_target = "go_reset_target", _go_rule = "go_rule", _go_test = "go_test")
 load("@io_bazel_rules_go//proto:def.bzl", _go_grpc_library = "go_grpc_library", _go_proto_library = "go_proto_library")
 load("@with_cfg.bzl//:with_cfg.bzl", "with_cfg")
+load("//tools/bazeldefs:cgroup_test.bzl", "cgroup_v1_variant", "with_cgroup_v1")
 load("//tools/bazeldefs:defs.bzl", "MUSL_PLATFORM_BY_ARCH", "select_arch", "select_system")
 
 gazelle = _gazelle
@@ -58,7 +59,7 @@ def _go_proto_or_grpc_library(go_library_func, name, **kwargs):
         importpath = "gvisor.dev/gvisor/" + native.package_name() + "/" + name + "_go_proto",
         proto = ":" + name + "_proto",
         deps = deps,
-        **kwargs
+        **kwargs,
     )
 
 def go_proto_library(name, **kwargs):
@@ -113,7 +114,7 @@ def go_binary(name, static = False, pure = None, x_defs = None, **kwargs):
             # Wildcard builds must enter through the musl transition.
             tags = target_tags + ["manual"],
             visibility = ["//visibility:private"],
-            **kwargs
+            **kwargs,
         )
         _go_cross_binary(
             name = name,
@@ -129,7 +130,7 @@ def go_binary(name, static = False, pure = None, x_defs = None, **kwargs):
             name = name,
             x_defs = x_defs,
             gc_goopts = gc_goopts,
-            **kwargs
+            **kwargs,
         )
 
 def go_importpath(target):
@@ -209,8 +210,15 @@ def go_library(name, bazel_cgo = False, bazel_cdeps = [], bazel_clinkopts = [], 
         copts = bazel_copts,
         clinkopts = bazel_clinkopts,
         importpath = importpath,
-        **kwargs
+        **kwargs,
     )
+
+_cgroup_v1_go_test, cgroup_v1_go_test_alias = with_cgroup_v1(_go_test).build()
+
+_cgroup_v1_static_go_test, cgroup_v1_static_go_test_alias = with_cgroup_v1(_go_test).set(
+    "platforms",
+    select({arch: [platform] for arch, platform in MUSL_PLATFORM_BY_ARCH.items()}),
+).build()
 
 def go_test(name, static = False, pure = False, library = None, **kwargs):
     """Build a go test.
@@ -239,8 +247,10 @@ def go_test(name, static = False, pure = False, library = None, **kwargs):
     test_rule = _static_go_test if static and not pure else _go_test
     test_rule(
         name = name,
-        **kwargs
+        **kwargs,
     )
+    cgroup_v1_test = _cgroup_v1_static_go_test if static and not pure else _cgroup_v1_go_test
+    cgroup_v1_variant(cgroup_v1_test, name, kwargs)
 
 def go_rule(rule, implementation, **kwargs):
     """Wraps a rule definition with Go attributes.
