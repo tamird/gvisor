@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:57:00.533600+00:00",
+    "updatedAt": "2026-12-16T21:59:13.163017+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -56047,12 +56047,12 @@
       "repo": "google/gvisor",
       "number": 16597,
       "ref": "review/rseq-native-cc",
-      "head": "4d4abb4ea65fb009a837a3e29efb07d75810d694",
+      "head": "80d98b6e85e5dc84bf7d1103ab48a33ca3e076b0",
       "title": "Build the RSEQ fixture with the C++ toolchain",
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-16T00:26:43.422979+00:00",
+      "status": "Equivalent rebase published; First Pass pending",
+      "updatedAt": "2026-12-16T21:59:13.163017+00:00",
       "summary": "The published RSEQ helper disables implicit C++ runtime linkage. GNU linked the static helpers for AMD64 and ARM64, and the amended source passed all 14 AMD64 native cases. The earlier LLVM build linked both helpers with the hermetic-llvm #909 backport. With unmodified BCR LLVM 0.8.24, both fresh links failed to find dl and pthread before either syscall test started.\n\nApplying only the #909 backport to that release, with the published gVisor BUILD file unchanged, produced both static helpers on AMD64 LLVM workers. The ARM64 helper was cross-linked. Each linked ELF matched the digest of the helper used by its native syscall test. All 14 AMD64 and 13 ARM64 RSEQ cases passed with zero skips. Bazel exited zero. The reporting step missed the compact TestRunner rows, so this run did not verify the per-test worker image.\n\nOn export #17474, clang-tidy parsed both AMD64 assembly files as C. Skipping assembly exposed nine missing-header diagnostics in rseq.cc. With the lint filter, a direct integer header and Linux UAPI error constants, clang-tidy passed the C++ source. Removing the integer header brought back four diagnostics. The stock and revised static AMD64 binaries had byte-identical .text and .rodata sections and each passed registration, duplicate registration and unregistration.",
       "evidence": [
         {
@@ -56138,10 +56138,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "4d4abb4ea65fb009a837a3e29efb07d75810d694",
+        "sourceHead": "80d98b6e85e5dc84bf7d1103ab48a33ca3e076b0",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The LLVM integration overlay 34066f004 ran all 13 native ARM64 RSEQ cases on pinned Ubuntu without skips or cached test results. The full ARM64 build also passed at d22e9c6cd with the LLVM runtime fix. These runs qualify the integration overlays; the public PR still has its GNU-era head.",
-        "nextAction": "Use the native result for the LLVM integration and track hermetic-llvm #909 before adopting LLVM for this target.",
+        "nextAction": "Follow First Pass 6255 and existing native review requests. Reuse this C++ rule in the integrated wildcard build with the tracked LLVM runtime prerequisite.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/388ec1f2-bc88-4f28-8d42-bd3fae383e55",
           "https://app.buildbuddy.io/invocation/b4636904-9e9f-4e74-8bc0-4f26a8827478",
@@ -56189,7 +56189,8 @@
               ]
             }
           }
-        ]
+        ],
+        "rebaseEvidence": "The conflicting execpath lines were part of the deleted genrule. The assembly skip is already on master via #18330. DCO and Buildifier passed."
       },
       "settledReviews": [
         {
@@ -156162,7 +156163,7 @@
         "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The current caller shares ordinary and coverage analysis in one AMD64 build. The public LLVM prerequisite still has a red First Pass and requests changes. The coverage prerequisite passed public checks and has three outstanding requests. Neither prerequisite has landed.",
-        "nextAction": "Collect the terminal combined wildcard build result. Replay the unchanged caller after the prerequisites land and surface it for source review.",
+        "nextAction": "Prepare the next combined run with rebased #16597, its LLVM runtime prerequisite and a larger Bazel heap. Keep the same wildcard and coverage targets, and include the TLDK wrapper whose selection was verified.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
@@ -156195,7 +156196,8 @@
           "url": "https://github.com/tamird/gvisor/commit/2088857dc7a9f693db954d6e4f14045350bda6db",
           "run": "https://app.buildbuddy.io/invocation/13db2301-fd4f-48bf-bb3b-e593f785ec3a",
           "runner": "https://app.buildbuddy.io/invocation/9acba5e1-fc6b-4bd5-9e46-a905903d35a4",
-          "scope": "One AMD64 invocation of //... plus the four explicit coverage targets, excluding network_plugins exactly as the candidate pipeline does. Includes the standalone master license-test fix and existing RBE platform overlay."
+          "scope": "One AMD64 invocation of //... plus the four explicit coverage targets, excluding network_plugins exactly as the candidate pipeline does. Includes the standalone master license-test fix and existing RBE platform overlay.",
+          "result": "Exit 33. Bazel ran out of Java heap after analyzing 7,418 targets and 1,244,532 configurations. An earlier RSEQ genrule failed on undeclared asm/signal.h. A libc++ compile also lost its remote execution status connection; that is separate from the source failure and coordinator OOM."
         },
         "continuousTLDK": {
           "head": "60f27c08700cd6fe942416e4ff4cc14a40442727",
@@ -156205,7 +156207,7 @@
           "result": "AMD64 cquery passed on the exact source. The configured-target artifact contained both //runsc:runsc-plugin-stack-build and //runsc:runsc_coverage with --build_tag_filters=-network_plugins. This proves target selection."
         }
       },
-      "updatedAt": "2026-12-16T21:57:00.533600+00:00"
+      "updatedAt": "2026-12-16T21:59:13.163017+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
