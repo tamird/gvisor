@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:31:10.559198+00:00",
+    "updatedAt": "2026-12-16T22:34:21.447024+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -573,14 +573,14 @@
       "group": "bazel",
       "status": "Approved amendment published",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T22:31:10.559198+00:00",
+      "updatedAt": "2026-12-16T22:34:21.447024+00:00",
       "summary": "Published approved 5e8b77942a as ca4393f506 with DCO. The source trees match.",
       "followup": {
         "owner": "root",
         "sourceHead": "ca4393f50694f9fa14a1d7104050f7d7a8f390b5",
         "observedAt": "2026-12-15T11:33:31.867Z",
         "disposition": "The Bash-free launcher prerequisite #17049 landed as ffa68f3957. The approved lockdep amendment is published on that base, DCO passed, and current-head First Pass 6266 is pending.",
-        "nextAction": "Collect First Pass 6266 at https://buildkite.com/gvisor/first-pass/builds/6266 and follow Etienne and Ryan’s native review requests. Preserve the LLVM build evidence for both AMD64 uname targets. Exact-source execution requires a namespace-capable worker.",
+        "nextAction": "Collect First Pass 6266 and follow Etienne and Ryan’s review requests. Retry both uname test variants on the declared RBE qualification overlay once BuildBuddy can reliably create task-status streams.",
         "recheckCondition": "First Pass 6266 completes, a reviewer responds, or an admitted namespace-capable worker becomes available.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6067",
@@ -681,6 +681,12 @@
           "reviewHead": "5e8b77942a3e94938174240c7501e28e6d0d0ac4",
           "llvmBuildResult": "Both AMD64 uname targets built on overlay 483ec0be9. The review head differs from the tested lockdep input only by one blank line removed by Buildifier.",
           "independentReview": "No blocking findings."
+        },
+        "rbeUnameSmoke": {
+          "head": "49e98f17f6efa651e1d87c76ce3605d0a4594bb1",
+          "url": "https://github.com/tamird/gvisor/commit/49e98f17f6",
+          "run": "https://app.buildbuddy.io/invocation/01c07314-1794-44f3-9d64-c91bba9b657b",
+          "result": "Exit 34. BuildBuddy rejected the PubSub connection at runner startup, retried automatically, then hit the same max-clients limit compiling glibc. Zero of two tests executed."
         }
       },
       "settledReviews": [
