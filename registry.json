@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:59:41.736565+00:00",
+    "updatedAt": "2026-12-16T02:00:32.419803+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153966,7 +153966,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass timed out in unit tests and NoGo",
-      "updatedAt": "2026-12-16T01:59:41.736565+00:00",
+      "updatedAt": "2026-12-16T02:00:32.419803+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
@@ -154027,6 +154027,12 @@
           "invocation": "https://app.buildbuddy.io/invocation/f0ff39e4-7d4b-4923-bfd5-ebd9d71d09b3",
           "disposition": "The pinned Ubuntu platform and per-test capability declarations passed five of the six formerly failing targets uncached. runsc/sandbox:sandbox_test reached the route assertions and failed IPv6Disabled, MultipleInterfaces and SingleInterface. This source has no changes to route handling and does not carry the retired route patch.",
           "related": "https://github.com/gvisor/gvisor/pull/17861"
+        },
+        "routeDisposition": {
+          "owner": "eren23 (upstream #15866)",
+          "source": "https://github.com/gvisor/gvisor/pull/15866",
+          "disposition": "The current #15866 diff already corrects all three failing collection assertions for explicit /0 routes in the per-link list and selects the proxy link in route installation order. Restoring the old separate-default shape merely to satisfy those tests would also lose accepted gatewayless and multiple-default behavior. #15866 remains author-owned and its review requests a netip rebase.",
+          "nextAction": "Reuse #15866 for the route issue. When its author posts the rebase, compare the exact three cases and preserve the separate worker capability and First Pass prerequisites. No competing default-route patch."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
