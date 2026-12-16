@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:34:36.558659+00:00",
+    "updatedAt": "2026-12-16T21:37:50.297363+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -157099,15 +157099,26 @@
       "url": "https://github.com/tamird/gvisor/commit/fb8dc5b45",
       "title": "Fix the license checker pip-extension test call",
       "group": "bazel",
-      "status": "In qualification",
+      "status": "Qualified and ready for source review",
       "summary": "Fix the stale repoRefs call on master after #16589 changed the Go API.",
       "followup": {
         "owner": "root",
-        "nextAction": "Verify the Bazel licensecheck test and its NoGo target, then request review of the standalone master fix.",
+        "nextAction": "Review the standalone master compile fix. After publication and landing, pick it up in the affected builderless changes by equivalent rebases.",
         "run": "https://github.com/tamird/gvisor/actions/runs/49910396268",
-        "failure": "https://buildkite.com/gvisor/first-pass/builds/6247#01a280bc-0f55-4e74-8c90-100832156920"
+        "failure": "https://buildkite.com/gvisor/first-pass/builds/6247#01a280bc-0f55-4e74-8c90-100832156920",
+        "result": "Executed two tests on the exact source. licensecheck_test and licensecheck_test_nogo both passed. Independent review found no issues."
       },
-      "updatedAt": "2026-12-16T21:34:36.558659+00:00"
+      "updatedAt": "2026-12-16T21:37:50.297363+00:00",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "fb8dc5b45f2ff6ce3063666738aff68d94e988f0",
+        "baseHead": "b126d06a75dbb0a7a00654e2b19a9299ec9615f5",
+        "url": "https://github.com/tamird/gvisor/commit/fb8dc5b45",
+        "title": "Fix the license checker pip-extension test call",
+        "body": "Pass a nil module query to repoRefs in the pip extension test. The\nfixture rejects unsupported wheel license auditing before it queries\nBazel. This updates the call for the API introduced in 61609d51f.\n\nAssisted-by: Codex",
+        "summary": "The exact source passed both the Bazel licensecheck test and its NoGo target on AMD64. First Pass 6247 identified the stale call on master."
+      }
     }
   ],
   "edges": [
