@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T23:25:42.412214+00:00",
+    "updatedAt": "2026-12-16T23:32:15.134640+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -98926,7 +98926,7 @@
       "url": "https://github.com/google/gvisor/pull/17128",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:53.479529+00:00",
+      "updatedAt": "2026-12-16T23:32:15.134640+00:00",
       "summary": "The sender can time out new data at the old flight’s deadline and give its next retransmission the shortened timer. The sender now tracks the last byte of the old flight and keeps the backed-off retransmission interval for the next send. Linux and gVisor agreed on all four socket outcomes, with backed-off RTOs of 1.64 s and 1.60 s. Their exact retransmitted byte ranges differed in the partial-ACK case.",
       "evidence": [
         {
@@ -99008,8 +99008,8 @@
         "owner": "root",
         "sourceHead": "015e1d9e783219bb253df4184d89b981d9208bba",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "The reviewed change is on #17128 at 6c97901f7.",
-        "nextAction": "Follow #17128 for maintainer review and import. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 015e1d9e783219bb253df4184d89b981d9208bba; observed 2026-11-17T19:29:29.454062+00:00): build 1541 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "disposition": "GitHub reports changes requested on the published head. Both TCP_USER_TIMEOUT findings remain unanswered.",
+        "nextAction": "Verify Linux timer behavior during loss recovery, revise the implementation as warranted, and reply to both review threads.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17128",
           "https://github.com/tamird/gvisor/commit/6c97901f7",
@@ -99099,7 +99099,15 @@
               ]
             }
           }
-        ]
+        ],
+        "timerReview": {
+          "head": "015e1d9e783219bb253df4184d89b981d9208bba",
+          "evidence": [
+            "https://github.com/gvisor/gvisor/pull/17128#discussion_r4688782642",
+            "https://github.com/gvisor/gvisor/pull/17128#discussion_r4688782648"
+          ],
+          "sourceReadback": "The exact head advances the recorded flight at its ACK boundary, can extend it on retransmission, and has plain RTO rearms in zero-window probing and SACK fast recovery. Linux behavior remains to be verified."
+        }
       },
       "dcoAmendment": {
         "oldHead": "6c97901f75134c9f00493736db035f840f513331",
