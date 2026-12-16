@@ -1,3 +1,4 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("//tools:defs.bzl", "go_library", "go_test")
 
 package(
@@ -117,5 +118,38 @@ go_test(
         "//runsc/specutils",
         "@com_github_moby_sys_capability//:go_default_library",
         "@org_golang_x_sync//errgroup:go_default_library",
+    ],
+)
+
+sh_test(
+    name = "root_test_rbe",
+    size = "large",
+    srcs = ["root_test_rbe.sh"],
+    args = [
+        "$(rootpath :root_test)",
+        "$(rootpath //images/basic:alpine_archive)",
+        "$(rootpath //images/basic:ubuntu_archive)",
+    ],
+    data = [
+        ":root_test",
+        "//:release",
+        "//images/basic:alpine_archive",
+        "//images/basic:ubuntu_archive",
+    ],
+    exec_properties = {
+        "test.container-image": "docker://gcr.io/flame-public/rbe-ubuntu20-04@sha256:09261f2019e9baa7482f7742cdee8e9972a3971b08af27363a61816b2968f622",
+        "test.dockerUser": "root",
+        "test.init-dockerd": "false",
+        "test.network": "off",
+        "test.recycle-runner": "false",
+        "test.workload-isolation-type": "firecracker",
+    },
+    tags = [
+        "manual",
+        "no-local",
+    ],
+    target_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
     ],
 )

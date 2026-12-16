@@ -21,6 +21,7 @@ image_manifest(
 
 image_outputs(
     name = "alpine",
+    archive_visibility = ["//test/root:__pkg__"],
     image = ":alpine",
     image_name = "basic/alpine",
 )
@@ -33,6 +34,7 @@ image_manifest(
 
 image_outputs(
     name = "ubuntu",
+    archive_visibility = ["//test/root:__pkg__"],
     image = ":ubuntu",
     image_name = "basic/ubuntu",
 )
