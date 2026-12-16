@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:39:43.346763+00:00",
+    "updatedAt": "2026-12-16T20:49:29.893197+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -891,16 +891,16 @@
       "title": "Update rules_go for native NoGo",
       "url": "https://github.com/google/gvisor/pull/18258",
       "group": "rbe",
-      "status": "CI green; one exact-head approval",
+      "status": "merged",
       "head": "16549867ed77588e862acfadc0acb1892f8b8492",
-      "updatedAt": "2026-12-16T20:17:36.781838+00:00",
+      "updatedAt": "2026-12-16T20:49:29.893197+00:00",
       "summary": "Approved rules_go 0.66.0 amendment published with DCO. Rebase request answered; Trantoji and Parth requested. Required checks are running.",
       "followup": {
         "owner": "root",
         "sourceHead": "16549867ed77588e862acfadc0acb1892f8b8492",
         "observedAt": "2026-12-14T11:29:51.034295Z",
         "disposition": "Ryan approved the exact rules_go 0.66.0 head. First Pass 6102 is green. Parth, Trantoji, Jing, and Ayush are already requested.",
-        "nextAction": "Wait for the remaining qualifying maintainer approval. GitHub shows two approvals at the current head, but the required maintainer check reports one of two. Jing and Ayush already have native requests.",
+        "nextAction": "The rules_go 0.66.0 bump is on master. Continue the remaining NoGo migration through its existing track, including the separate Tricorder and analyzer input scope prerequisites.",
         "recheckCondition": "Reviewer response, required-check change, or merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18258",
@@ -921,7 +921,8 @@
             "milantracy",
             "ayushr2"
           ]
-        }
+        },
+        "mergeCommit": "https://github.com/gvisor/gvisor/commit/1956c9a9a59af77e52234fc502ba97ad47d0e4dd"
       }
     },
     {
@@ -48877,13 +48878,13 @@
       "group": "bazel",
       "status": "First Pass and DCO passed; maintainer review pending",
       "summary": "Rebased onto master using its existing with_cfg.bzl version instead of adding the older pin. All four coverage binaries linked for both target architectures on RBE with the LLVM prerequisite.",
-      "updatedAt": "2026-12-15T22:45:59.170679+00:00",
+      "updatedAt": "2026-12-16T20:49:29.893197+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b796849b025a95b3c62ec674bb59baaeed4376a7",
         "observedAt": "2026-12-15T22:45:58.854201+00:00",
         "disposition": "First Pass 5820, both architecture smoke checks, lint and DCO passed at the current head. Prior LLVM qualification linked all four coverage binaries for both ISAs. This PR removes build_cover.sh and its toolchain script.",
-        "nextAction": "Use the existing native review requests. Preserve this PR as the coverage build migration before changing Buildkite coverage callers.",
+        "nextAction": "The rebase on current master is staged. Verify that the unchanged coverage patch applies to landed rules_go 0.66.0 and all four coverage targets analyze before updating this PR.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -50472,7 +50473,14 @@
         "integrationEvidence": [
           "https://github.com/tamird/gvisor/commit/dcacb03101",
           "https://app.buildbuddy.io/invocation/b9918c92-8526-4ed7-b4d3-cbc7cfd6c581"
-        ]
+        ],
+        "preparedRebase": {
+          "head": "8b3417cfe2a67630b0739a43d202bac816d82f5c",
+          "base": "1956c9a9a59af77e52234fc502ba97ad47d0e4dd",
+          "url": "https://github.com/tamird/gvisor/commit/8b3417cfe2a67630b0739a43d202bac816d82f5c",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49901436388",
+          "disposition": "Resolved the runsc/BUILD conflict in favor of the approved Bazel coverage rules, which replace the shell rules changed by master. Kept the new profiler dependency. The range-diff shows base changes only. Buildifier passed."
+        }
       },
       "evidence": [
         {
