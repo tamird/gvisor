@@ -766,6 +766,14 @@ func (x *mapDirectHookNode) StateSave(s Sink) {
 	s.SaveValue(3, x.toArr)
 }
 func (x *mapDirectHookNode) StateLoad(_ context.Context, s Source) {
+	s.AfterLoad(func() {
+		// The enclosing hook must see the array element after its inline
+		// loader has run and LoadValue has published the finished array.
+		v, ok := x.arrVal[0].(mapDirectHookVal)
+		if !ok || v.p == nil || *v.p != 107 {
+			Failf("enclosing AfterLoad saw unfinished array: %#v", x.arrVal)
+		}
+	})
 	s.LoadValue(0, new(any), func(y any) { x.anyVal = y })
 	s.LoadValue(1, new([1]any), func(y any) { x.arrVal = y.([1]any) })
 	s.LoadValueTo(2, new(any), x)
