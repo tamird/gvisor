@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T08:22:24.717550+00:00",
+    "updatedAt": "2026-12-16T08:26:31.965655+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10982,15 +10982,18 @@
           "head": "cef4c9717310c5fc1df5cd52df61e7d7de08d721",
           "source": "https://github.com/tamird/gvisor/commit/cef4c9717310c5fc1df5cd52df61e7d7de08d721",
           "disposition": "A single Bazel command ran both AMD64 sync test targets uncached on the current LLVM overlay. The cgroup-v1 frontend overrode the caller's test environment, selected the v1 fixture, and the test log recorded six legacy controller bindings. Both test targets passed.",
-          "nextAction": "Qualify the whole mixed unit graph, including non-Go test owners and static Go tests, using the shared frontend. Keep the supplier prerequisite visible.",
+          "nextAction": "Audit remaining unit test rule classes and qualify the complete mixed selection. Keep the supplier prerequisite visible.",
           "evidence": "https://app.buildbuddy.io/invocation/45d11f62-b71d-49ea-bdb4-5cf07fe0db5c",
           "sharedRuleHead": "68e21c9d101ddcd14da53f9347288499059a29aa",
           "sharedRuleSource": "https://github.com/tamird/gvisor/commit/68e21c9d101ddcd14da53f9347288499059a29aa",
           "sharedRuleEvidence": "https://app.buildbuddy.io/invocation/ea2112f8-e54f-4a43-954a-a96c23e01de8",
-          "sharedRuleDisposition": "One Bazel invocation ran sync and netgofer with both AMD64 cgroup profiles. All four tests executed and passed. Both v1 test logs recorded legacy controller bindings. Buildifier passed on the shared rule and callers."
+          "sharedRuleDisposition": "One Bazel invocation ran sync and netgofer with both AMD64 cgroup profiles. All four tests executed and passed. Both v1 test logs recorded legacy controller bindings. Buildifier passed on the shared rule and callers.",
+          "goAndPythonHead": "a3aae2c46a66a375735145814535ed37ad3fff43",
+          "goAndPythonEvidence": "https://app.buildbuddy.io/invocation/e9fa15ab-5736-49d5-8991-9a2bee52ff1d",
+          "goAndPythonDisposition": "A common frontend ran the Go sync and the Python vDSO tests in both AMD64 cgroup profiles in one command. All four executed and passed. Both v1 tests recorded legacy controller bindings. The Python test exercised forwarded runfiles arguments and the declared readelf binary."
         }
       },
-      "updatedAt": "2026-12-16T08:22:24.717550+00:00",
+      "updatedAt": "2026-12-16T08:26:31.965655+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
