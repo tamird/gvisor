@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:13:23.319679+00:00",
+    "updatedAt": "2026-12-16T20:14:52.034666+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156707,10 +156707,21 @@
       "summary": "Report the pre-assignment failure reason from Buildkite job metadata.",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow Ryan’s review and required checks.",
-        "recheckCondition": "Native CI or review."
+        "nextAction": "Ryan approved this head. Etienne has a verified native review request. The remaining red pipeline needs a same-head Buildkite retry by an operator with retry access. First Pass and DCO passed.",
+        "recheckCondition": "Native CI or review.",
+        "publicPipelineDiagnosis": {
+          "head": "2ee1da0d44d13babdd706bd8b6108ff803b274e9",
+          "job": "https://buildkite.com/gvisor/pipeline/builds/57440#01a27ff4-da30-42a8-a4fb-12cfab4298c2",
+          "disposition": "The final failed job exited 100 in the pre-command hook. The Ubuntu jammy-security mirror returned HTTP 404 for rsync 3.2.8-0ubuntu0.22.04.2 before the test ran. No authenticated same-head retry path is configured in this session."
+        },
+        "additionalNativeRequest": {
+          "reviewer": "EtiennePerot",
+          "head": "2ee1da0d44d13babdd706bd8b6108ff803b274e9",
+          "status": "verified",
+          "relatedReview": "https://github.com/gvisor/gvisor/pull/17854"
+        }
       },
-      "updatedAt": "2026-12-16T11:14:35.672869+00:00"
+      "updatedAt": "2026-12-16T20:14:52.034666+00:00"
     },
     {
       "id": "pr:18728",
