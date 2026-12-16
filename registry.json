@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:25:14.311066+00:00",
+    "updatedAt": "2026-12-16T22:30:19.108844+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156195,7 +156195,7 @@
         "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The current caller shares ordinary and coverage analysis in one AMD64 build. The public LLVM prerequisite still has a red First Pass and requests changes. The coverage prerequisite passed public checks and has three outstanding requests. Neither prerequisite has landed.",
-        "nextAction": "Collect the same-source retry of the AMD64 wildcard graph. The previous run on 3d93576b75 analyzed 7,418 targets and exited 34 after BuildBuddy lost task-status streams. If the retry passes, verify the production caller on landed prerequisites.",
+        "nextAction": "Restore reliable BuildBuddy task-status delivery before rerunning the identical AMD64 wildcard graph. Two attempts completed analysis and then exited 34. The second run reports both missing PubSub streams and a Redis connection timeout. No source diagnostic was identified. Continue independent review and delivery while the wildcard gate is outstanding.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
@@ -156244,10 +156244,15 @@
           "run": "https://app.buildbuddy.io/invocation/9381ccf4-ef7b-422a-8b76-34f7a8a920f9",
           "runner": "https://app.buildbuddy.io/invocation/2a835c91-c74c-461a-9199-9a57836ce118",
           "scope": "One invocation includes //..., the AMD64 TLDK wrapper, and all four coverage binaries. Rebased #16597 and pending hermetic-llvm #909 are carried for qualification. BuildBuddy coordinator requested 12 GB with an 8 GB JVM heap.",
-          "result": "Terminal exit 34 at 22:18:08Z. Analysis completed for 7,418 targets and 1,525,414 configured targets. BuildBuddy remote execution failures interrupted compilation; no source diagnostic was identified. Same-source retry submitted."
+          "result": "Terminal exit 34 at 22:18:08Z. Analysis completed for 7,418 targets and 1,525,414 configured targets. BuildBuddy remote execution failures interrupted compilation; no source diagnostic was identified.",
+          "sameSourceRetry": {
+            "run": "https://app.buildbuddy.io/invocation/a1285ee6-d855-4b90-b4e5-eaae6144d35c",
+            "runner": "https://app.buildbuddy.io/invocation/7467495d-df08-4392-a629-883e0b4cc80c",
+            "result": "Terminal exit 34 at 22:29:41Z after the same 7,418 targets completed analysis. BuildBuddy reports missing task status streams for compile actions and a Redis TCP timeout while creating a status stream."
+          }
         }
       },
-      "updatedAt": "2026-12-16T22:19:45.217919+00:00"
+      "updatedAt": "2026-12-16T22:30:19.108844+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
