@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:17:17.736081+00:00",
+    "updatedAt": "2026-12-16T05:20:38.982703+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -102863,7 +102863,7 @@
       "url": "https://github.com/tamird/gvisor/commit/6cbcb14d9",
       "group": "release",
       "status": "Contributor review requested",
-      "updatedAt": "2026-12-16T05:05:21.371495+00:00",
+      "updatedAt": "2026-12-16T05:20:38.982703+00:00",
       "summary": "Buildkite uses one make release for both presubmit and publication. Bazel stages both Debian packages and all four download archives, plus their checkfiles and the manifest the signing host reads. Compared with the earlier proposal, combining each tarball’s copy and checksum cuts native staging from ten actions to six. Each Debian package takes one copy. Make drops its list of six pathnames and the host checksum pass. Tagged releases stage the wheel and sdist selected for that run.",
       "evidence": [
         {
@@ -103062,6 +103062,13 @@
           "url": "https://github.com/tamird/gvisor/commit/7d7898fc69",
           "disposition": "The fork release caller builds the native archives and signing image together, and invokes the signer locally as the worker UID/GID with read-only key and package inputs and networking disabled. The fork presubmit invokes the same nightly publisher using a disposable key. Shell and YAML checks passed. The Python producer remains separate.",
           "nextAction": "Consume the exact nightly caller test. Verify master and tagged routing without uploads, and carry the complete change on the landed LLVM and reviewed APT integration."
+        },
+        "nightlyPublisherQualification": {
+          "source": "eaf038186d1eb3fa4da12b31a746380c393e196f",
+          "url": "https://github.com/tamird/gvisor/commit/eaf038186d1eb3fa4da12b31a746380c393e196f",
+          "invocation": "https://app.buildbuddy.io/invocation/b7411045-930f-4c7c-90b3-16f44e9f9f23",
+          "disposition": "The actual nightly publisher passed with Bazel-declared jq and a disposable signing key. Verified signatures and APT index/package hashes for both architectures and the SHA512 checksums of all four native release archives.",
+          "nextAction": "Verify the tagged Python output handoff offline on the integrated caller. LLVM #18648 and the existing license work still govern source delivery."
         }
       },
       "contributorReview": {
