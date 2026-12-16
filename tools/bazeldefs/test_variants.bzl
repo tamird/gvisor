@@ -77,17 +77,19 @@ def _arm64_settings(_settings, _attr):
         "//command_line_option:platforms": [Label("//tools/bazeldefs:linux_arm64")],
     }
 
+arm64_transition = transition(
+    implementation = _arm64_settings,
+    inputs = [],
+    outputs = [
+        "//command_line_option:cpu",
+        "//command_line_option:platforms",
+    ],
+)
+
 _arm64_frontend_test = rule(
     implementation = lambda ctx: ctx.super(),
     parent = frontend_test,
-    cfg = transition(
-        implementation = _arm64_settings,
-        inputs = [],
-        outputs = [
-            "//command_line_option:cpu",
-            "//command_line_option:platforms",
-        ],
-    ),
+    cfg = arm64_transition,
 )
 
 def with_arm64(test_rule):

@@ -1,5 +1,7 @@
 """Rules for dependency checking."""
 
+load("//tools/bazeldefs:test_variants.bzl", "arm64_transition")
+
 # DepsInfo provides a list of dependencies found when building a target.
 DepsInfo = provider(
     "lists dependencies encountered while building",
@@ -104,7 +106,7 @@ def _deps_test_impl(ctx):
     _check_definitely_not_allowed(ctx)
 
     nodes = {}
-    for target in ctx.attr.targets:
+    for target in ctx.attr.targets + ctx.attr.arm64_targets:
         for (node_target, node_deps) in target[DepsInfo].nodes.items():
             # Ignore any disallowed targets. This generates more useful error
             # messages. Consider the case where A dependes on B and B depends
@@ -139,12 +141,19 @@ def _deps_test_impl(ctx):
 # This recursively checks the "deps" attribute of each target, dependencies
 # expressed other ways are not checked. For example, protobuf targets pull in
 # protobuf code, but aren't analyzed by deps_test.
-deps_test = rule(
+_deps_test = rule(
     implementation = _deps_test_impl,
     attrs = {
         "targets": attr.label_list(
             doc = "The targets to check the transitive dependencies of.",
             aspects = [_deps_check],
+        ),
+        "arm64_targets": attr.label_list(
+            aspects = [_deps_check],
+            cfg = arm64_transition,
+        ),
+        "_allowlist_function_transition": attr.label(
+            default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
         ),
         "allowed": attr.label_list(
             doc = "The allowed dependency targets.",
@@ -166,3 +175,15 @@ deps_test = rule(
     },
     analysis_test = True,
 )
+
+def deps_test(name, targets, **kwargs):
+    """Checks dependency policy in each selected architecture."""
+    _deps_test(
+        name = name,
+        targets = targets,
+        arm64_targets = select({
+            Label("//tools/bazeldefs:rbe_arm64_test_variants"): targets,
+            "//conditions:default": [],
+        }),
+        **kwargs,
+    )
