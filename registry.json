@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:23:38.221710+00:00",
+    "updatedAt": "2026-12-16T00:25:09.579251+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154613,7 +154613,7 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "Go export fixed; waits for replacement license audit",
+      "status": "Ready for amendment review",
       "head": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
@@ -154621,13 +154621,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
-        "nextAction": "Land the replacement audit, then review and publish the manifest amendment. Preserve this PR’s BigQuery rationale and #16834 dependency.",
-        "recheckCondition": "Replacement audit lands or review changes.",
+        "nextAction": "Review the combined amendment.",
+        "recheckCondition": "Tamir’s source decision.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
         ],
-        "disposition": "Milan requested a fix for the Go export manifest. Amendment 8b37052fd passes read-only exported Go resolution with unchanged manifest bytes. The 229-entry catalog passes with separate precursor 474ea050b, which audits the BigQuery v1.44.0 replacement used by both Bazel and Go.",
+        "disposition": "The combined amendment replaces the separate license proposal. Its tree matches the verified integration.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8b37052fd",
           "https://app.buildbuddy.io/invocation/3df66a3e-43e6-4172-b4e0-5ccc3097ef1b",
@@ -154637,9 +154637,10 @@
           "head": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
           "url": "https://github.com/gvisor/gvisor/pull/18689#discussion_r4938102870",
           "reply": "https://github.com/gvisor/gvisor/pull/18689#discussion_r4938305388"
-        }
+        },
+        "observedAt": "2026-12-16T00:25:09.145Z"
       },
-      "updatedAt": "2026-12-16T00:05:32.429577+00:00",
+      "updatedAt": "2026-12-16T00:25:09.579251+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -154656,7 +154657,28 @@
           "at": "2026-12-15T20:46:08.775287+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18689#issuecomment-7749038420"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "e8908781b4f8f6fb10f6585c6016d0c89958155e",
+        "baseHead": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
+        "url": "https://github.com/tamird/gvisor/commit/e8908781b",
+        "title": "Review the Gazelle upgrade with its license audit fix",
+        "summary": "Fold replacement-aware license verification into the Gazelle upgrade.",
+        "body": "BigQuery v1.86.5 still requires Arrow. Keep the existing v1.44.0 artifact for this upgrade and audit the version both Go and Bazel fetch. The exact combined tree verified all 229 license records. The Go export also passed its read-only module check on the amendment before the checker-only change.",
+        "requestedAt": "2026-12-16T00:25:09.145Z",
+        "refinement": {
+          "before": {
+            "head": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
+            "base": "e00ad4662a414f9d24e0e42564f43e193d24d6e0"
+          },
+          "after": {
+            "head": "e8908781b4f8f6fb10f6585c6016d0c89958155e",
+            "base": "e00ad4662a414f9d24e0e42564f43e193d24d6e0"
+          }
+        }
+      }
     },
     {
       "id": "pr:bazel-contrib/rules_ruby:475",
@@ -154841,18 +154863,8 @@
       "url": "https://github.com/tamird/gvisor/commit/826bab076",
       "group": "bazel",
       "title": "Build only test dependencies in First Pass unit tests",
-      "status": "Ready for source review",
+      "status": "Published as #18697",
       "summary": "Append --build_tests_only to the existing cgroup-v2 unit command. Keep direct compiler coverage in the existing continuous wildcard build.",
-      "contributorReview": {
-        "title": "Review the First Pass unit build scope",
-        "summary": "One-line change. Both selections include all 379 executed-test candidates on the LLVM trial; build roots drop from 1,976 to 379.",
-        "body": "Three KVM test binaries were built but excluded from execution before the change. Their test jobs and the continuous compiler lane are unchanged. Make dry-run and YAML checks passed. Independent review found no blocker. The First Pass runtime effect remains unmeasured.",
-        "kind": "proposal",
-        "status": "pending",
-        "head": "826bab076d3d5794c96b8a2e802da55cc931afe8",
-        "url": "https://github.com/tamird/gvisor/commit/826bab076",
-        "requestedAt": "2026-12-15T23:14:38.678781+00:00"
-      },
       "links": [
         {
           "label": "Configured target comparison",
@@ -154874,7 +154886,23 @@
           "https://buildkite.com/gvisor/first-pass/builds/6064"
         ]
       },
-      "updatedAt": "2026-12-15T23:14:38.678781+00:00"
+      "updatedAt": "2026-12-16T00:25:09.579251+00:00",
+      "settledReviews": [
+        {
+          "title": "Review the First Pass unit build scope",
+          "summary": "One-line change. Both selections include all 379 executed-test candidates on the LLVM trial; build roots drop from 1,976 to 379.",
+          "body": "Three KVM test binaries were built but excluded from execution before the change. Their test jobs and the continuous compiler lane are unchanged. Make dry-run and YAML checks passed. Independent review found no blocker. The First Pass runtime effect remains unmeasured.",
+          "kind": "proposal",
+          "status": "settled",
+          "head": "826bab076d3d5794c96b8a2e802da55cc931afe8",
+          "url": "https://github.com/tamird/gvisor/commit/826bab076",
+          "requestedAt": "2026-12-15T23:14:38.678781+00:00",
+          "outcome": "posted",
+          "at": "2026-12-16T00:25:09.579251+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18697"
+        }
+      ],
+      "inactive": true
     },
     {
       "id": "branch:tldk-without-builder-image",
@@ -154986,18 +155014,8 @@
       "url": "https://github.com/tamird/gvisor/commit/474ea050b",
       "group": "bazel",
       "title": "Audit replaced Go module versions",
-      "status": "Ready for source review",
+      "status": "Folded into #18689",
       "summary": "Audit BigQuery’s replacement artifact and require matching Go and Bazel source versions.",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "474ea050b4a482e6aedfc8f6ac0b579e2a606ee2",
-        "url": "https://github.com/tamird/gvisor/commit/474ea050b",
-        "title": "Audit replaced Go module versions",
-        "summary": "Apply same-path wildcard Go replacements to the source version audited.",
-        "body": "The old checker rejected #18689 at BigQuery v1.74.0 despite both resolvers using the replacement v1.44.0. With this change the real 229-entry catalog passes. Existing tests and independent review passed.",
-        "requestedAt": "2026-12-16T00:05:32.429577+00:00"
-      },
       "followup": {
         "owner": "root",
         "sourceHead": "474ea050b4a482e6aedfc8f6ac0b579e2a606ee2",
@@ -155010,7 +155028,29 @@
           "https://github.com/tamird/gvisor/commit/5200244aa"
         ]
       },
-      "updatedAt": "2026-12-16T00:05:32.429577+00:00"
+      "updatedAt": "2026-12-16T00:25:09.579251+00:00",
+      "inactive": true
+    },
+    {
+      "id": "pr:18697",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18697,
+      "url": "https://github.com/google/gvisor/pull/18697",
+      "group": "bazel",
+      "status": "open",
+      "head": "fe21bb25dce578c020452f4a3bdf9e7660fcb71a",
+      "title": "Build only test dependencies in First Pass unit tests",
+      "summary": "Restrict the cgroup-v2 unit build to the selected tests and their dependencies.",
+      "followup": {
+        "sourceHead": "fe21bb25dce578c020452f4a3bdf9e7660fcb71a",
+        "observedAt": "2026-12-16T00:25:09.145Z",
+        "owner": "root",
+        "disposition": "Published with a description naming and linking LLVM PR #18648 and the observed First Pass timeout. GitHub shows Ryan and Etienne requested.",
+        "nextAction": "Await native CI and review.",
+        "recheckCondition": "CI or review event."
+      },
+      "updatedAt": "2026-12-16T00:25:09.579251+00:00"
     }
   ],
   "edges": [
