@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-15T23:59:49.064211+00:00",
+    "updatedAt": "2026-12-16T00:05:32.429577+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154658,7 +154658,7 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "Go export fails module resolution",
+      "status": "Go export fixed; waits for replacement license audit",
       "head": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
@@ -154666,16 +154666,17 @@
       "followup": {
         "owner": "root",
         "sourceHead": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
-        "nextAction": "Identify the module edit triggered by exported source and validate the smallest fix. Keep #16834 stacked behind this change.",
-        "recheckCondition": "Export resolution result, new reviewer feedback or merge.",
+        "nextAction": "Land the replacement audit, then review and publish the manifest amendment. Preserve this PR’s BigQuery rationale and #16834 dependency.",
+        "recheckCondition": "Replacement audit lands or review changes.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
         ],
-        "disposition": "The generated Go branch reports that go.mod requires updates. Resolving the exact manifest alone leaves it unchanged, so the actual export is being checked. The public description explains the Arrow license audit. Milan is already requested and Tamir replied on the original thread.",
+        "disposition": "Milan requested a fix for the Go export manifest. Amendment 8b37052fd passes read-only exported Go resolution with unchanged manifest bytes. The 229-entry catalog passes with separate precursor 474ea050b, which audits the BigQuery v1.44.0 replacement used by both Bazel and Go.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/actions/runs/49641557105/job/152889558009",
-          "https://app.buildbuddy.io/invocation/f3ccbb2c-01d6-4bf6-9db7-3e09a18fde87"
+          "https://github.com/tamird/gvisor/commit/8b37052fd",
+          "https://app.buildbuddy.io/invocation/3df66a3e-43e6-4172-b4e0-5ccc3097ef1b",
+          "https://github.com/tamird/gvisor/commit/5200244aa"
         ],
         "latestReviewFeedback": {
           "head": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
@@ -154683,7 +154684,7 @@
           "reply": "https://github.com/gvisor/gvisor/pull/18689#discussion_r4938305388"
         }
       },
-      "updatedAt": "2026-12-15T23:48:15.964614+00:00",
+      "updatedAt": "2026-12-16T00:05:32.429577+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -155010,6 +155011,41 @@
         ]
       },
       "updatedAt": "2026-12-15T23:56:08.737472+00:00"
+    },
+    {
+      "id": "branch:license-go-module-replacements",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "proposal/license-go-module-replacements",
+      "head": "474ea050b4a482e6aedfc8f6ac0b579e2a606ee2",
+      "url": "https://github.com/tamird/gvisor/commit/474ea050b",
+      "group": "bazel",
+      "title": "Audit replaced Go module versions",
+      "status": "Ready for source review",
+      "summary": "Audit BigQuery’s replacement artifact and require matching Go and Bazel source versions.",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "474ea050b4a482e6aedfc8f6ac0b579e2a606ee2",
+        "url": "https://github.com/tamird/gvisor/commit/474ea050b",
+        "title": "Audit replaced Go module versions",
+        "summary": "Apply same-path wildcard Go replacements to the source version audited.",
+        "body": "The old checker rejected #18689 at BigQuery v1.74.0 despite both resolvers using the replacement v1.44.0. With this change the real 229-entry catalog passes. Existing tests and independent review passed.",
+        "requestedAt": "2026-12-16T00:05:32.429577+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "474ea050b4a482e6aedfc8f6ac0b579e2a606ee2",
+        "observedAt": "2026-12-16T00:05:31.654Z",
+        "disposition": "Confirmed Bazel selects BigQuery v1.44.0. The real #18689 catalog passed with this patch; existing tests pass. Version-specific, local, and renamed Go sources fail explicitly.",
+        "nextAction": "Review this precursor for upstream publication.",
+        "recheckCondition": "Tamir’s source decision.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/32d4442d-f354-453b-81e2-51bc543f4b1d",
+          "https://github.com/tamird/gvisor/commit/5200244aa"
+        ]
+      },
+      "updatedAt": "2026-12-16T00:05:32.429577+00:00"
     }
   ],
   "edges": [
