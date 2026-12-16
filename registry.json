@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T02:33:54.258836+00:00",
+    "updatedAt": "2026-12-16T02:40:28.395480+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -113983,8 +113983,8 @@
       "title": "Load the Go environment when analyzing a runner",
       "url": "https://github.com/bazel-contrib/bazel-gazelle/pull/2510",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-08T03:47:34.190Z",
+      "status": "merged",
+      "updatedAt": "2026-12-16T02:40:28.395480+00:00",
       "summary": "On Gazelle master including #2520, the downstream ARM64 vDSO fails at the non-root Go override before C++ analysis. The exact PR head compiles and links the expected ELF. Replied to Jay; native reviewer assignment returned HTTP 404.",
       "evidence": [
         {
@@ -114136,8 +114136,8 @@
         "owner": "root",
         "sourceHead": "72344b0ad086945bddddf30bba40da10664415e3",
         "observedAt": "2026-12-08T19:05:59.814959+00:00",
-        "disposition": "Jay’s requested documentation is published and acknowledged in his thread. GitHub retained Jay and Fabian’s approvals.",
-        "nextAction": "Follow supplier CI and maintainer landing.",
+        "disposition": "Gazelle merged 0594368f3. The v0.55.0 tag contains it, and gVisor #18689 already uses that release.",
+        "nextAction": "Follow downstream adoption in #18689.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/025526f8-7f19-4643-a4d8-746bbcb2e245",
           "https://github.com/bazel-contrib/bazel-gazelle/pull/2510#issuecomment-7505114406",
@@ -114146,7 +114146,7 @@
         "currentStateObservedAt": "2026-12-07T17:07:22+00:00",
         "providerHead": "c534b7cb8ce6ebcb424527c99bd1213e5f626645",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "CI or supplier PR state changes.",
+        "recheckCondition": "None for the merged supplier PR.",
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00",
         "nativeReviewRequest": {
           "reviewer": "jayconrod",
@@ -114164,7 +114164,8 @@
         "after": {
           "head": "c534b7cb8ce6ebcb424527c99bd1213e5f626645"
         }
-      }
+      },
+      "inactive": true
     },
     {
       "id": "pr:17241",
@@ -124203,14 +124204,14 @@
           "url": "https://bcr.bazel.build/modules/gazelle/metadata.json"
         }
       ],
-      "updatedAt": "2026-12-04T02:21:00.877799+00:00",
+      "updatedAt": "2026-12-16T02:40:28.395480+00:00",
       "number": 2513,
       "followup": {
         "owner": "Agent",
         "sourceHead": "8912f160eaaea6f434f6b63a6b835a7196d20783",
         "observedAt": "2026-11-12T16:23:52+00:00",
-        "disposition": "Gazelle #2513 merged as 45c5eebc1, but its separate BCR adoption gate remains. Stable v0.54.0 is 53 commits behind the fix and v2.0.0-beta.2 is 18 behind; neither contains it. gVisor declares Gazelle 0.51.3. Existing integration qualification retains its exact unreleased source scope; no compatible released adoption is established.",
-        "nextAction": "Watch for a supported Gazelle BCR release containing 45c5eebc1, then review the minimum-version update from 0.51.3 and validate its downstream integration. This release gate is separate from the declared-inventory and formatter holds.",
+        "disposition": "Gazelle merged 45c5eebc1. The v0.55.0 tag contains it, and gVisor #18689 already uses that release.",
+        "nextAction": "Follow downstream adoption in #18689.",
         "evidence": [
           "https://github.com/bazel-contrib/bazel-gazelle/pull/2513",
           "https://github.com/bazel-contrib/bazel-gazelle/commit/45c5eebc1",
@@ -124218,7 +124219,7 @@
           "https://github.com/tamird/gvisor/actions/runs/43255315077/artifacts/13959994561"
         ],
         "curatedAt": "2026-12-04T02:21:00.877799+00:00",
-        "recheckCondition": "Actual supported BCR release containing the merge and reviewed downstream adoption; no source or CI work is initiated here.",
+        "recheckCondition": "None for the merged supplier PR.",
         "releaseGate": {
           "fixReference": "45c5eebc1",
           "stable": {
@@ -124236,7 +124237,8 @@
           "provenance": "Root verified BCR release ancestry and gVisor declaration; no new upstream read/outreach or CI by metadata writer."
         }
       },
-      "recheckCondition": "Actual supported BCR release containing the merge and reviewed downstream adoption; no source or CI work is initiated here."
+      "recheckCondition": "Actual supported BCR release containing the merge and reviewed downstream adoption; no source or CI work is initiated here.",
+      "inactive": true
     },
     {
       "id": "pr:nodejs/node:67411",
@@ -144664,19 +144666,19 @@
       "url": "https://github.com/google/gvisor/pull/18218",
       "group": "runtime",
       "status": "open",
-      "head": "39e9c9ff670069d9bc76a4fccc6a00469eee6bcf",
-      "updatedAt": "2026-12-05T03:24:39.589094+00:00",
+      "head": "bd0419ed6d02689fb6a933839a6a92d5a8296cc0",
+      "updatedAt": "2026-12-16T02:40:28.395480+00:00",
       "summary": "Exact #18218 remains39e9c9ff67 and CHANGES_REQUESTED. Allocator #15368 is merged, and required declarations are present on master1354d36585. Milan replied done only to the merge request. Await the author source revision removing the duplicated allocator change and addressing the remaining review; no concern is resolved merely from that acknowledgement.",
       "followup": {
         "owner": "root",
-        "sourceHead": "39e9c9ff670069d9bc76a4fccc6a00469eee6bcf",
+        "sourceHead": "bd0419ed6d02689fb6a933839a6a92d5a8296cc0",
         "curatedAt": "2026-12-05T03:24:39.589094+00:00",
-        "stage": "Allocator dependency resolved; author source revision pending",
-        "disposition": "Exact #18218 remains39e9c9ff67 and CHANGES_REQUESTED. Allocator #15368 is merged, and required declarations are present on master1354d36585. Milan replied done only to the merge request. Await the author source revision removing the duplicated allocator change and addressing the remaining review; no concern is resolved merely from that acknowledgement.",
-        "nextAction": "Wait for milantracy to revise exact39e9 source, remove the now-duplicated allocator change and address the remaining submitted review findings. No duplicate reply, review, tests or outreach.",
-        "recheckCondition": "Actual author source revision or substantive response to remaining review findings.",
+        "stage": "Awaiting the author’s response to the build-graph request",
+        "disposition": "Milan posted a new head and narrowed the transition to the GCC-only warning option. Tamir asked to express the syscall test configuration in the Bazel graph so a wildcard invocation can include it.",
+        "nextAction": "Follow Milan’s response to the inline build-graph request and the outstanding dual-ISA qualification.",
+        "recheckCondition": "Author reply or new head.",
         "reviewTaskScope": "User-requested review of milantracy-owned PR, not a Tamir-owned source/import delivery.",
-        "providerObservationPending": true,
+        "providerObservationPending": false,
         "submittedReview": {
           "head": "39e9c9ff670069d9bc76a4fccc6a00469eee6bcf",
           "state": "CHANGES_REQUESTED",
@@ -154882,23 +154884,24 @@
       "number": 18682,
       "url": "https://github.com/google/gvisor/pull/18682",
       "group": "bazel",
-      "status": "Patch-equivalent rebase published; CI pending",
+      "status": "First Pass and continuous CI passed; one approval",
       "title": "Bound memory in the readv truncation test",
       "head": "faa8ba08a049c43c3cf48badee97474d8ed66e20",
       "summary": "Reuse the shared GenerateIovecs helper in the existing bounded-memory test.",
       "followup": {
         "owner": "root",
         "sourceHead": "faa8ba08a049c43c3cf48badee97474d8ed66e20",
-        "disposition": "First Pass 6041 and pipeline 57374 both failed lint on missing IN_MASK_CREATE in inotify.cc. Rebased to include e54ea04350, the landed header fix. Range-diff equals the approved readv patch. Native readback preserved Ryan’s approval and Ayush’s existing request.",
-        "nextAction": "Check new-head Buildkite results and Ayush’s review.",
-        "recheckCondition": "New-head CI completion or reviewer event.",
+        "disposition": "The rebased head passed First Pass 6108 and continuous pipeline 57404. Ryan approved. One additional maintainer approval is required.",
+        "nextAction": "Follow Ayush’s active review request.",
+        "recheckCondition": "Native review or head change.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18682#discussion_r4934978986",
-          "https://github.com/tamird/gvisor/commit/cb27d7060"
+          "https://buildkite.com/gvisor/first-pass/builds/6108",
+          "https://buildkite.com/gvisor/pipeline/builds/57404",
+          "https://github.com/gvisor/gvisor/pull/18682#pullrequestreview-6359725261"
         ],
         "rebaseNotice": "https://github.com/gvisor/gvisor/pull/18682#issuecomment-7756217081"
       },
-      "updatedAt": "2026-12-16T01:48:57.140102+00:00",
+      "updatedAt": "2026-12-16T02:40:28.395480+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
