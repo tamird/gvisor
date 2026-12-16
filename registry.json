@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:02:42.439119+00:00",
+    "updatedAt": "2026-12-16T21:05:49.505219+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154785,18 +154785,18 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18648,
-      "head": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
+      "head": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T21:00:59.689943+00:00",
+      "updatedAt": "2026-12-16T21:05:49.505219+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
+        "sourceHead": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "Verify the rebased LLVM head with the landed FD-parking fix and preserved systrap linker settings, then update #18648 once the public source and CI transition are safe. Keep the 55-minute timeout rollback staged.",
+        "nextAction": "Follow First Pass 6246 and Ryan’s existing review request at the new head. The focused FD-parking suite passed, and GitHub confirms mergeability and DCO. Keep the timeout rollback staged until CI shows a safe runtime budget.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -154941,6 +154941,20 @@
           "units": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28049-15c2-4db1-a7e9-d50c015cfa0b",
           "nogoRetry": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28081-5fdd-437f-83cd-8f7c1b618bdb",
           "unitRetry": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28082-1056-42da-b481-ba78efdac2f9"
+        },
+        "publication": {
+          "head": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
+          "base": "f03fb5bb06f954859bc2457ab73b461de789431d",
+          "previousHead": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
+          "dco": "SUCCESS",
+          "mergeable": "MERGEABLE",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6246",
+          "descriptionMatches": true
+        },
+        "fdParkingWithLandedFix": {
+          "head": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49903524179",
+          "disposition": "Every TestStartFDParking subcase passed uncached, including CPU_idle_state_cap. The tested head retains the upstream systrap linker settings."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
