@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:30:19.108844+00:00",
+    "updatedAt": "2026-12-16T22:31:10.559198+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -573,15 +573,15 @@
       "group": "bazel",
       "status": "Approved amendment published",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T22:24:29.738537+00:00",
+      "updatedAt": "2026-12-16T22:31:10.559198+00:00",
       "summary": "Published approved 5e8b77942a as ca4393f506 with DCO. The source trees match.",
       "followup": {
         "owner": "root",
         "sourceHead": "ca4393f50694f9fa14a1d7104050f7d7a8f390b5",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Public First Pass 6067 remains red on missing standard C++ headers. The replacement declared clang-tidy entry point passed on AMD64 and ARM64 on its qualification stack. The lockdep PR still needs #17049, whose public First Pass 6084 passed and whose reviewer has been re-requested.",
-        "nextAction": "Follow exact-head First Pass and existing native reviews. Run both lockdep variants on a namespace-capable worker when available.",
-        "recheckCondition": "#17049 lands or the full clang-tidy qualification completes.",
+        "disposition": "The Bash-free launcher prerequisite #17049 landed as ffa68f3957. The approved lockdep amendment is published on that base, DCO passed, and current-head First Pass 6266 is pending.",
+        "nextAction": "Collect First Pass 6266 at https://buildkite.com/gvisor/first-pass/builds/6266 and follow Etienne and Ryan’s native review requests. Preserve the LLVM build evidence for both AMD64 uname targets. Exact-source execution requires a namespace-capable worker.",
+        "recheckCondition": "First Pass 6266 completes, a reviewer responds, or an admitted namespace-capable worker becomes available.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6067",
           "https://buildkite.com/gvisor/first-pass/builds/6084",

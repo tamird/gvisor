@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-16T20:46:28.257256+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-16T22:30:19.108844+00:00",
+  "registryDate": "2026-12-16T22:31:10.559198+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -583706,8 +583706,8 @@
       "recordedFollowup": {
         "owner": "root",
         "sourceHead": "ca4393f50694f9fa14a1d7104050f7d7a8f390b5",
-        "disposition": "Public First Pass 6067 remains red on missing standard C++ headers. The replacement declared clang-tidy entry point passed on AMD64 and ARM64 on its qualification stack. The lockdep PR still needs #17049, whose public First Pass 6084 passed and whose reviewer has been re-requested.",
-        "nextAction": "Follow exact-head First Pass and existing native reviews. Run both lockdep variants on a namespace-capable worker when available."
+        "disposition": "The Bash-free launcher prerequisite #17049 landed as ffa68f3957. The approved lockdep amendment is published on that base, DCO passed, and current-head First Pass 6266 is pending.",
+        "nextAction": "Collect First Pass 6266 at https://buildkite.com/gvisor/first-pass/builds/6266 and follow Etienne and Ryan’s native review requests. Preserve the LLVM build evidence for both AMD64 uname targets. Exact-source execution requires a namespace-capable worker."
       },
       "conflictObservedSince": "2026-12-16T20:46:26.871475+00:00"
     },
@@ -595072,7 +595072,7 @@
         "since": "2026-12-09T10:53:22.960Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:30:19.108844+00:00"
+        "observedAt": "2026-12-16T22:31:10.559198+00:00"
       }
     },
     "pr:hermeticbuild/hermetic-llvm:768": {
@@ -595512,7 +595512,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:30:19.108844+00:00"
+        "observedAt": "2026-12-16T22:31:10.559198+00:00"
       }
     },
     "branch:rbe-execution-config": {
@@ -595521,7 +595521,7 @@
         "since": "2026-12-16T20:27:40.987225+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:30:19.108844+00:00"
+        "observedAt": "2026-12-16T22:31:10.559198+00:00"
       }
     },
     "branch:apt-license-enumeration-upstream": {
@@ -595530,7 +595530,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:30:19.108844+00:00"
+        "observedAt": "2026-12-16T22:31:10.559198+00:00"
       }
     },
     "branch:rules-img-libacl": {
@@ -595539,7 +595539,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:30:19.108844+00:00"
+        "observedAt": "2026-12-16T22:31:10.559198+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -595548,7 +595548,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:30:19.108844+00:00"
+        "observedAt": "2026-12-16T22:31:10.559198+00:00"
       }
     },
     "branch:nogo-sandbox-actions": {
@@ -595557,7 +595557,7 @@
         "since": "2026-12-16T21:00:59.689943+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:30:19.108844+00:00"
+        "observedAt": "2026-12-16T22:31:10.559198+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -595566,7 +595566,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:30:19.108844+00:00"
+        "observedAt": "2026-12-16T22:31:10.559198+00:00"
       }
     },
     "branch:buildkite-native-packages": {
@@ -595575,7 +595575,7 @@
         "since": "2026-12-16T00:18:08.043456+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:30:19.108844+00:00"
+        "observedAt": "2026-12-16T22:31:10.559198+00:00"
       }
     },
     "branch:buildkite-native-unit-tests": {
@@ -595584,7 +595584,7 @@
         "since": "2026-12-09T10:53:22.960Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:30:19.108844+00:00"
+        "observedAt": "2026-12-16T22:31:10.559198+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -595593,7 +595593,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:30:19.108844+00:00"
+        "observedAt": "2026-12-16T22:31:10.559198+00:00"
       }
     },
     "branch:foreign-cc-external-toolchain-flags": {
@@ -595602,7 +595602,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:30:19.108844+00:00"
+        "observedAt": "2026-12-16T22:31:10.559198+00:00"
       }
     },
     "branch:native-governance-suite": {
@@ -595611,7 +595611,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:30:19.108844+00:00"
+        "observedAt": "2026-12-16T22:31:10.559198+00:00"
       }
     }
   },
