@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:32:03.718376+00:00",
+    "updatedAt": "2026-12-16T20:35:08.730188+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7954,9 +7954,14 @@
             "status": "Exact public head passed First Pass and has Ryan’s pending review. The patch removes the local tag."
           },
           "specialized": "VFIO remains local and manual. KVM and slimvm still require separately qualified worker contracts. Keep the ARM64 KVM pilot out of recurring selection."
+        },
+        "nativeSyscallArtifactSmoke": {
+          "head": "040b898143b2be9f7bf5aef86783029b3f0d2358",
+          "run": "https://app.buildbuddy.io/invocation/ac890279-b75b-4740-a24c-32a5628598ab",
+          "scope": "Exercise the documented AMD64 native syscall target and verify explicit log output paths in the coordinator artifact directory. Delete the captured logs after checking them; the qualification will not upload their contents."
         }
       },
-      "updatedAt": "2026-12-16T20:32:03.718376+00:00",
+      "updatedAt": "2026-12-16T20:35:08.730188+00:00",
       "head": "040b898143b2be9f7bf5aef86783029b3f0d2358",
       "contributorReview": {
         "kind": "proposal",
@@ -154737,7 +154742,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T20:22:08.058056+00:00",
+      "updatedAt": "2026-12-16T20:35:08.730188+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
@@ -154871,7 +154876,10 @@
           "base": "ffa68f3957d9fa63035ada52e104f048681dbc84",
           "head": "2dcfe35b3b8e03216307fdfa6a70626267e36a51",
           "url": "https://github.com/tamird/gvisor/commit/2dcfe35b3b8e03216307fdfa6a70626267e36a51",
-          "disposition": "GitHub reports a merge conflict. Conflict simulation isolated tools/bazeldefs/go.bzl. The range-diff against the approved patch shows only trailing commas in Starlark call sites, consistent with the new base. Buildifier and git diff --check passed."
+          "disposition": "GitHub reports a merge conflict. Conflict simulation isolated tools/bazeldefs/go.bzl. The range-diff against the approved patch shows only trailing commas in Starlark call sites, consistent with the new base. Buildifier and git diff --check passed.",
+          "latestMaster": "f2074258e12f9afead9eadf6c85ba5571bff9313",
+          "latestMasterMergeTree": "7ef9cf3a456f1b87acc989041d4196ed6fc8f718",
+          "baseObservation": "The prepared rebase merges cleanly with master after #18338 and #18717. Keep it staged while the exact-head First Pass retries run. Verify the base again only at delivery."
         },
         "firstPassTimeoutObservation": {
           "head": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
