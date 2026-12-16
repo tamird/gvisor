@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:26:45.240710+00:00",
+    "updatedAt": "2026-12-16T04:27:36.783028+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -25595,15 +25595,15 @@
       "title": "Fix shared-library linking in the C++ toolchain",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/15772",
-      "status": "Published as #15772",
-      "updatedAt": "2026-10-14T11:06:01.686863+00:00",
+      "status": "Merged as #15772",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "The qualified GNU toolchain correction puts the linker control flag before dependency libraries while leaving runtime libraries in place. Paired hosted GCC12 checks fail before and pass afterward under shared linking. The approved patch and commit message are preserved in independent PR #15772 at 928823b75. Current-head public CI and maintainer review are tracked separately from the preceding qualification.",
       "followup": {
-        "disposition": "Delivered; following CI and review",
+        "disposition": "Upstream PR #15772 merged on 2026-10-15.",
         "owner": "external_sweeps",
         "sourceHead": "928823b75a0f7c72de98da966416c489057e4b24",
         "observedAt": "2026-10-14T11:06:01.686863+00:00",
-        "nextAction": "Follow PR #15772 current-head checks and maintainer feedback. The approved standalone delivery is complete.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/1fe65e0636d3842eaecff007ca1d6051fcce6595",
           "https://github.com/google/gvisor/pull/15772"
@@ -27538,15 +27538,15 @@
       "title": "Use rules_qemu for cross-architecture generators",
       "url": "https://github.com/tamird/gvisor/commit/284970814f9f46b0afe9dd2a9d6f6e1161c99ccb",
       "group": "bazel",
-      "status": "Delivered as #15929",
+      "status": "Merged as #15929",
       "summary": "The revised proposal at 284970814f uses Bazel Central Registry rules_qemu 0.3.0 and its public user-toolchain API. Canonical Fetch and Verify audit all twenty user-mode archives with pinned GPL-2.0-only notices; the rules module is Apache-2.0. The complete license checker passes. The AMD64 and ARM64 usage tests each report three cached passes, while separate fresh opposite-host generator actions execute x86_64 QEMU on ARM64 and aarch64 QEMU on AMD64 and produce byte-identical previously qualified outputs. Other audited architectures, including RISC-V, have no runtime claim. Buildifier and gofmt pass. The final proposal adds only the required blank line and a reviewed current-master rebase to the qualified source; upstream's existing license metadata preservation remains intact. The contributor approved 284970814f. Its unchanged patch is now delivered as #15929 at 5f964e3829 on current master. Original #15187 is closed; its source/review evidence and the earlier custom-archive proposal remain preserved. No contributor decision is pending.",
-      "updatedAt": "2026-10-17T19:27:40.059532+00:00",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "followup": {
         "owner": "hostinet_delivery",
-        "disposition": "Approved change delivered as #15929",
+        "disposition": "Upstream PR #15929 merged on 2026-10-28.",
         "sourceHead": "5f964e3829c23ded8bb0167a02823f97ffbe66f8",
         "observedAt": "2026-10-17T19:27:40.059532+00:00",
-        "nextAction": "Follow #15929 current-head checks, maintainer feedback and import lifecycle.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/ce9a1c3bdfa1b341bdf7eede059f24e32e6963c9",
           "https://app.buildbuddy.io/invocation/3e511359-6043-4e1b-bf33-f2272fb1b112",
@@ -37022,8 +37022,8 @@
       "title": "Build the resolver fixture on the official BusyBox image",
       "url": "https://github.com/tamird/gvisor/commit/e4d530d2aa5499b279d08a1c88abc17c99abf933",
       "group": "bazel",
-      "status": "Published as #16549",
-      "updatedAt": "2026-10-28T01:18:31.935784+00:00",
+      "status": "Merged as #16549",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "Declare the relative /etc/resolv.conf symlink as a layer on the pinned BusyBox image. #16549 preserves the approved resolver edits and the merged fsstress target. Earlier qualification covered both architecture archives, Make loading and AMD64 containerd mount-over-symlink tests.\n\nPreviously reviewed source:\n\nThe approved official-image resolver is rebased and published to review/resolver-official-image-current at deeab667e2 on fb7341a1ad. The exact range-diff from 06a1ac32a3 is equal: the same pinned official BusyBox base and one relative /etc/resolv.conf symlink remain. Its prior contributor approval is retained; no new decision or runtime result is claimed.\n\nPublish after #16401 lands through its import. The two proposals currently conflict in images/basic/BUILD and tools/images.mk, so this order keeps one live rebasing surface. This is coordinated edit sequencing, not a base-image, compiler or local-utility dependency. Root owns the subsequent rebase/publication. Original e4b77e91 archive, Make and containerd evidence keeps its exact source and AMD64-runtime scope.\n\nCopyable patch comparison:\ngit range-diff --creation-factor=999 06a1ac32a39a557612731961754132d5b07d2d76^! deeab667e259802ce059b9964378a471ebe85018^!\n\nPreserved source-specific official-image record:\n\nThe retained approved resolver source is 06a1ac32a3 at rules-img-symlink-resolv. It uses the pinned official @test_busybox base and adds only the declared relative /etc/resolv.conf symlink to ../tmp/resolv.conf. The later local-BusyBox descendant e6ee9af099 is superseded and will not be shipped. The existing resolver approval remains; root owns current-base integration and upstream delivery review, with no new contributor decision.\n\nThe basic-image foundation landed through #16307, satisfying the old #16097 condition. There is no need for the scratch-leaf or local-BusyBox source stack. Earlier e4b77e91 validation covers the two architecture archives/contexts, AMD64 Make identity and existing containerd mount-over-symlink cases on the recorded official-image source. No new runtime result or ARM runtime is claimed.\n\nHistorical local-utility refinement and original official-image evidence:\n\nThe final resolver commit e6ee preserves the relative /etc/resolv.conf symlink and per-image cat/readlink/sleep links using the shared source-built BusyBox. Its complete child patch is unchanged from the reviewed split. Both-CPU archives and existing AMD64 containerd grouping cases are qualified in the separate root result; exact common config and BusyBox identities bind that result to the final union tree. The prior conditional child grant remains; there is no duplicate contributor question or ARM runtime claim.\n\nPreserved earlier source-specific record:\n\nThe requested scratch refinement builds BusyBox cat, readlink and sleep, preserves the relative resolver symlink and Make image name, and adds explicit BusyBox/musl notices. Complete source and existing containerd consumer review found that ordinary image targets also need native musl platform selection; the shared two-BUILD correction is independently accepted and being integrated. Resolver both-CPU archives and TestMountOverSymlinks grouping cases remain unexecuted for this refinement. Root owns shared source integration and resolver qualification remains queued while WorkMap handles the Rust refinement; Node shares the exact BusyBox input checks with other scratch leaf images. The prior 06a source approval and results remain preserved below.\n\nContributor approved this exact source for opening after #16097 actually lands. Preserve the conditional grant through an equivalent rebase; do not ask again.\n\nReplace the opaque resolver tar/Docker build with the declared relative /etc/resolv.conf → ../tmp/resolv.conf symlink and the existing BusyBox base. Both architecture archives and contexts, AMD64 Make rebuild/reload identity, and both existing containerd TestMountOverSymlinks grouping cases passed. No ARM runtime claim. Opening waits for basic-image #16097.",
       "links": [
         {
@@ -37059,8 +37059,8 @@
         "owner": "root",
         "sourceHead": "e4d530d2aa5499b279d08a1c88abc17c99abf933",
         "observedAt": "2026-10-28T01:18:31.935784+00:00",
-        "disposition": "Published as #16549",
-        "nextAction": "Follow #16549.",
+        "disposition": "Upstream PR #16549 merged on 2026-11-07.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/deeab667e259802ce059b9964378a471ebe85018",
           "https://github.com/google/gvisor/pull/16401",
@@ -39171,15 +39171,15 @@
       "title": "Use official Nginx and Redis images in port-forward tests",
       "url": "https://github.com/google/gvisor/pull/16551",
       "group": "bazel",
-      "status": "Delivered as PR #16551",
-      "updatedAt": "2026-10-28T02:29:44.806571+00:00",
+      "status": "Merged as #16551",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "Upstream PR #16551 uses the official Nginx and Redis images unchanged. The port-forward tests use their existing clients to wait for HTTP 200 or Redis PONG, eliminating the net-tools installation. The approved change is open at 149bb94456e2 on 05154faacf50, where #16250 landed through #16527. The shared mirror prerequisite had already landed through #16430. The executable changes match the previously qualified proposal at 97c92ed7353d; an independent peer checked that comparison. No runtime tests were rerun for the delivery.\n\nAll eight AMD64/ARM64 archive and Make-context artifacts were built from combined source 97c92ed7353d in invocation caea451c and were byte-identical to the independent builds. Four selected runtime cases also passed in the original 94558fe7 run, but that run remains FAIL/producer INCOMPLETE because the required-case manifest used unqualified names. A separate retained-only recovery uses the exact configured Go helper and canonical reporter; it reproduces all four original misses and then verifies four classname/name positives from the same authenticated CAS outputs. The recovery did not rerun the runtime cases. Canonical license Verify on the exact combined source passed for all 200 source entries without changing the catalog or policy. That catalog does not enumerate OCI image pulls, so it is not a new catalog audit of the upstream image contents.\n\nCompare the earlier proposals with the combined source:\nNginx: git -C ~/code/gvisor range-diff --creation-factor=999 0d29bd346^! 97c92ed735^!\nRedis: git -C ~/code/gvisor range-diff --creation-factor=999 e3f204357^! 97c92ed735^!\n\nEarlier Nginx proposal and validation:\n\nThe fork-only mirror amendment is 0d29bd34650d, replacing proposal source e2b318ab2eec. Independent source review passed: only the shared registry selection and its README guidance change; image digest, repository, tag, platform and other product files are preserved. The original refs and qualification remain retained; no new runtime is claimed. Existing contributor grants remain in force. Delivery also requires the shared Docker Hub mirror policy, now delivered as #16379 at c3174eb917aa. That prerequisite is now satisfied by #16430.\n\nHistorical proposal and validation:\n\nThe contributor approved the revised e2b318ab2e proposal: use the pinned official Nginx 1.31.7 multi-platform image and add only static netstat and its notices. Both target-CPU archive/context outputs and appended executable identities passed; four uncached AMD64 consumer cases passed. The selected netstat build actions were cache hits, and no ARM runtime or comparative performance is claimed. Hostinet owns delivery after the shared utility/compiler prerequisites. Preserve the separate PR #16058 version grant. The user also requested continued reassessment of other image ports that duplicate upstream packaging.\n\nEarlier source-specific proposal and revision request:\n\nThe contributor did not approve 7c5f96976 and requested reconsidering a pinned maintained upstream Nginx image with a small Bazel layer, extending that packaging review to other third-party images. Hostinet owns the bounded image audit. Prior source-build qualification remains historical evidence, not approval of this approach.\n\nEarlier source-specific record:\n\nBuild pinned Nginx 1.31.7 with declared LLVM/musl inputs and package its static executable in scratch. Both target-CPU image/context outputs and 22 program joins passed; five uncached AMD64 consumer cases and the canonical 252-record Fetch/Verify audit passed. The nested PIDFD kcmp skip remains; no ARM runtime is claimed. The contributor question is now pending for this expanded source migration. Preserve the separate existing PR #16058 image-version grant and history. Benchmark Nginx is unchanged by this proposal.\n\nEarlier Redis proposal and validation:\n\nThe fork-only mirror amendment is e3f204357353, replacing proposal source d16b540dc2e9. Independent source review passed: only the shared registry selection and its README guidance change; image digest, repository, tag, platform and other product files are preserved. The original refs and qualification remain retained; no new runtime is claimed. Existing contributor grants remain in force. Delivery also requires the shared Docker Hub mirror policy, now delivered as #16379 at c3174eb917aa. That prerequisite is now satisfied by #16430.\n\nHistorical proposal and validation:\n\nThe contributor approved exact d16b540dc2 for delivery after #16097. Its only change from qualified b6c753270a is deleting one extra import-group separator; executable source and the existing qualification remain applicable. The proposal uses official Redis 7.0.12 images without an added utility layer, and readiness requires the existing redis-cli to return PONG successfully. Both CPU image assembly checks, two uncached AMD64 port-forward modes (netstack and host networking), and the owning Nogo analysis for both CPUs passed and were independently reviewed. This is functional coverage, with no ARM runtime or performance claim. Only the image_outputs/Make context prerequisite remains; no shared BusyBox/compiler source dependency is required.",
       "followup": {
         "owner": "root",
         "sourceHead": "149bb94456e2889ffa2e72ef44acd03fe5ac3215",
         "observedAt": "2026-10-28T02:29:44.806571+00:00",
-        "disposition": "Approved combined change delivered as #16551",
-        "nextAction": "Follow review, CI and import on #16551. The earlier runtime receipt remains attached to its qualified source.",
+        "disposition": "Upstream PR #16551 merged on 2026-11-11.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16551",
           "https://github.com/google/gvisor/commit/05154faacf50471f5e5bdfd19de09ae6f983ddf1",
@@ -39839,15 +39839,15 @@
       "title": "Use pinned official Apache images with fixture layers",
       "url": "https://github.com/google/gvisor/pull/16466",
       "group": "bazel",
-      "status": "Delivered as #16466",
-      "updatedAt": "2026-10-26T23:54:30.014199+00:00",
+      "status": "Merged as #16466",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "Delivered Apache prerequisite #16466 is merged as e3dcc5af. This predecessor branch has no remaining open-PR/import wait; historical source/runtime evidence retains its original scope.",
       "followup": {
         "owner": "root",
         "sourceHead": "0be1230abf0abfa919f815b9d7f8a610aaa727e8",
         "observedAt": "2026-11-24T04:47:08.376554+00:00",
-        "disposition": "Delivered Apache prerequisite #16466 is merged as e3dcc5af. This predecessor branch has no remaining open-PR/import wait; historical source/runtime evidence retains its original scope.",
-        "nextAction": "No separate branch action remains; follow only an actual merge/source discrepancy.",
+        "disposition": "Upstream PR #16466 merged on 2026-11-24.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/eab6a14ae890cae1a6e827b0235c44c2ead6ef0d",
           "https://github.com/google/gvisor/pull/16097",
@@ -40348,15 +40348,15 @@
       "title": "Use pinned upstream MySQL images",
       "url": "https://github.com/google/gvisor/pull/16458",
       "group": "bazel",
-      "status": "Published as #16458",
-      "updatedAt": "2026-10-26T23:09:42.124781+00:00",
+      "status": "Merged as #16458",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "This approved proposal is published as #16458 at 48f06c611. Follow the linked PR for current checks and review. Earlier proposal heads and validation remain below.\n\nThe independently reviewed mirror amendment preserves image digests, repositories, tags, platforms and runtime inputs. Existing qualification applies to its recorded source; this prerequisite update does not claim a new runtime execution.\n\nSource-specific qualification and prior approval:\n\nThis proposal pins the existing mysql/mysql-server:8.0.19 image by architecture, preserves both complete upstream configurations and their inherited layers, exposes the normal archive and Make contexts, and removes the FROM-only Dockerfile. Native qualification passed nine phases and four image outputs, plus one uncached AMD64 TestMysql using the separately authenticated retained runtime. The loaded Healthcheck configuration matches upstream; health status was not separately tested. Cleanup passed. ARM64 coverage is image/config inspection only, with no comparative performance claim. The original local projection-import failure is retained; the accepted result used the unchanged reviewed adapter without replaying the workload. The MySQL approval is separate from the Redis proposal.",
       "followup": {
         "owner": "native_runtime",
         "sourceHead": "85033b2dc96550a21eff4b3587e5536b5efa8f76",
         "observedAt": "2026-10-26T23:09:42.124781+00:00",
-        "disposition": "Published as #16458; historical proposal record",
-        "nextAction": "No action is needed on this historical branch record. Follow #16458.",
+        "disposition": "Upstream PR #16458 merged on 2026-12-02.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/7cf4bb53140ed7b1f533da9c7b91efa1d15bcd0a",
           "https://github.com/google/gvisor/pull/16097",
@@ -40509,15 +40509,15 @@
       "title": "Use pinned upstream Python images",
       "url": "https://github.com/google/gvisor/pull/16459",
       "group": "bazel",
-      "status": "Published as #16459",
-      "updatedAt": "2026-10-26T23:09:42.124781+00:00",
+      "status": "Merged as #16459",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "This approved proposal is published as #16459 at 2e4cf26a2. Follow the linked PR for current checks and review. Earlier proposal heads and validation remain below.\n\nThe independently reviewed mirror amendment preserves image digests, repositories, tags, platforms and runtime inputs. Existing qualification applies to its recorded source; this prerequisite update does not claim a new runtime execution.\n\nSource-specific qualification and prior approval:\n\nThis proposal pins the observed official Python 3.15.1 image for both architectures, keeps all seven inherited layers with no added layer, preserves the HTTP entrypoint and explicitly clears the upstream command. Nine native phases and four archive/context outputs pass, with one uncached AMD64 owner running both pause/resume and checkpoint/restore without skips using the separately authenticated retained runtime. Image configuration, runtime cleanup and daemon restoration passed independent review; the authenticated verdict followed native completion by 8.765376 seconds. ARM64 coverage is image/config inspection, with no warmed-checkpoint or performance claim. The contributor subsequently approved this exact proposal.",
       "followup": {
         "owner": "root",
         "sourceHead": "05a50fb8f99369a1bbe3755bc881f3cf2607b903",
         "observedAt": "2026-10-26T23:09:42.124781+00:00",
-        "disposition": "Published as #16459; historical proposal record",
-        "nextAction": "No action is needed on this historical branch record. Follow #16459.",
+        "disposition": "Upstream PR #16459 merged on 2026-11-09.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/fd67c097cb74bd48eeb68a9954a0c3ec4998ce00",
           "https://github.com/google/gvisor/pull/16097",
@@ -40559,15 +40559,15 @@
       "title": "Use pinned upstream PostgreSQL images",
       "url": "https://github.com/google/gvisor/pull/16460",
       "group": "bazel",
-      "status": "Published as #16460",
-      "updatedAt": "2026-10-26T23:09:42.124781+00:00",
+      "status": "Merged as #16460",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "This approved proposal is published as #16460 at 50a6f3c30. Follow the linked PR for current checks and review. Earlier proposal heads and validation remain below.\n\nThe independently reviewed mirror amendment preserves image digests, repositories, tags, platforms and runtime inputs. Existing qualification applies to its recorded source; this prerequisite update does not claim a new runtime execution.\n\nSource-specific qualification and prior approval:\n\nThis proposal pins the existing official PostgreSQL 18.4 manifests for both architectures, preserves both complete upstream configs and all 13 inherited layers without adding layers, exposes the Make contexts and removes the FROM-only Dockerfile. Eleven native phases and four archive/context outputs pass, including two uncached AMD64 TestPostgreSQL cases: native runc and the separately authenticated retained systrap runtime. Runtime identity and cleanup passed independent review. The authenticated consumer followed the last inner native phase by 3.623012 seconds; owner verification took a further 5.559069 seconds, with no manual collection. ARM64 coverage is image/config inspection only; no server rebuild, database upgrade or comparative performance is claimed. The contributor subsequently approved this exact proposal.",
       "followup": {
         "owner": "native_runtime",
         "sourceHead": "ce20befb2e4e54a21d600f35b72c39f3822f6157",
         "observedAt": "2026-10-26T23:09:42.124781+00:00",
-        "disposition": "Published as #16460; historical proposal record",
-        "nextAction": "No action is needed on this historical branch record. Follow #16460.",
+        "disposition": "Upstream PR #16460 merged on 2026-11-06.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/e485bb2b079ca2d94c55955e66c5c86a388eb9be",
           "https://github.com/google/gvisor/pull/16097",
@@ -41483,15 +41483,15 @@
       "title": "Pin the existing Tomcat fixture images",
       "url": "https://github.com/google/gvisor/pull/16462",
       "group": "bazel",
-      "status": "Published as #16462",
-      "updatedAt": "2026-10-26T23:13:19.855537+00:00",
+      "status": "Merged as #16462",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "This approved proposal is published as #16462 at 235ec4262. Follow the linked PR for current checks and review. Earlier proposal heads and validation remain below.\n\nThe independently reviewed mirror amendment preserves image digests, repositories, tags, platforms and runtime inputs. Existing qualification applies to its recorded source; this prerequisite update does not claim a new runtime execution.\n\nSource-specific qualification and prior approval:\n\nPins the original AMD64 Tomcat 8.0.53 and ARM64 Tomcat 8.0.52 manifests. The five-file change removes two FROM-only Dockerfiles and exposes existing archive/Make interfaces, preserving all eleven upstream layers and complete configs without added layers or a server/Java upgrade. Both architecture archive/context checks pass. The unchanged TestTomcat executes once each on AMD64 runc and the authenticated retained systrap runtime, with two positive uncached cases and cleanup. ARM64 coverage is image construction and config/layer identity, not runtime execution. The contributor approved this exact head; no contributor decision remains pending.",
       "followup": {
         "owner": "work_map_current",
         "sourceHead": "c96b1ceb4b6f327edb0032cfb0178bca28e724bf",
         "observedAt": "2026-10-26T23:13:19.855537+00:00",
-        "disposition": "Published as #16462; historical proposal record",
-        "nextAction": "No action is needed on this historical branch record. Follow #16462.",
+        "disposition": "Upstream PR #16462 merged on 2026-12-02.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/728c76fdcd6a7947176e015c8259f386270b7177",
           "https://app.buildbuddy.io/invocation/ce5443d5-8e5c-49f8-8118-49e69e50599d",
@@ -42336,15 +42336,15 @@
       "title": "Pin the existing MariaDB fixture image",
       "url": "https://github.com/google/gvisor/pull/17092",
       "group": "bazel",
-      "status": "Published as #17092",
-      "updatedAt": "2026-11-06T07:46:49.356Z",
+      "status": "Merged as #17092",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "The approved MariaDB image was published as #17092 after PostgreSQL merged.",
       "followup": {
         "owner": "native_runtime",
         "sourceHead": "35eb15359d6d6ca384c3a68ac07be1adc8daad6d",
         "observedAt": "2026-11-06T07:46:49.356Z",
-        "disposition": "Delivered as #17092",
-        "nextAction": "Follow the upstream PR.",
+        "disposition": "Upstream PR #17092 merged on 2026-12-03.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/6840a53eaae2a153d23843c2e28023143a03bf00",
           "https://github.com/tamird/gvisor/compare/781d64d84443b4bfffaa5cbdcf75e748d4d826d7...6840a53eaae2a153d23843c2e28023143a03bf00",
@@ -45267,15 +45267,15 @@
       "title": "Simplify the GNU plugin build inputs",
       "url": "https://github.com/google/gvisor/pull/15153",
       "group": "bazel",
-      "status": "Delivered on PR #15153",
-      "updatedAt": "2026-10-26T17:59:15.185212+00:00",
+      "status": "Merged as #15153",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "Delivered through open PR #15153 at a3bcae16a after contributor approval. This fork record retains tested source 7d549676b; the published commit has exactly the same source tree and parent, with clarified libnuma-dev wording. No contributor action remains on this historical proposal. Current checks and maintainer review belong to #15153.\n\nPreserved source-specific qualification:\n\nGNU-only amendment 7d549676b is ready for contributor review on the existing #15153 decision. The ordinary GNU build passed both static consumers on this exact source. Native completion was 17:48:02.537 UTC and the bundled verdict followed at 17:48:04.255 UTC (+1.718 seconds). The 203-record license audit is separately linked and remains tied to its identical license inputs. No GNU runtime traffic is claimed. Public #15153 remains a3818d179 until approval and publication.\n\nPreserved prior validation record:\n\nGNU-only amendment candidate 7d549676b is published on qualification/plugin-gnu-source; public PR #15153 remains at a3818d179. The candidate removes the inadequate forced parallelism setting, with exact-source GNU build validation still in progress. It remains agent work, not ready for a contributor decision, and makes no GNU runtime traffic claim.\n\nThe 203-record license Fetch/Verify audit passed on preceding product 807910cbb. Its only difference from the current candidate is the removed resource_size line; license inputs are identical. The earlier build attempt did not qualify the source because the builder’s ENTRYPOINT prevented the intended command. The LLVM/musl follow-up remains separate.\n\nPreserved preliminary source record:\n\nPreliminary GNU-only refinement of open #15153. DPDK patches shrink from 380 to 31 lines and total patches from 616 to 132 lines. The published source PR remains a3818d179; this fork has not amended it. Original GNU builds must pass before the refinement is ready for contributor review. Keep the later LLVM unwind experiment separate.",
       "followup": {
         "owner": "root",
         "sourceHead": "7d549676be357bd0829fa863a174091953e34be0",
         "observedAt": "2026-10-26T17:59:15.185212+00:00",
-        "disposition": "Delivered; no contributor action remains",
-        "nextAction": "Use the live #15153 record for current checks and maintainer review; retain this tested fork as historical evidence.",
+        "disposition": "Upstream PR #15153 merged on 2026-11-06.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/google/gvisor/pull/15153",
           "https://github.com/tamird/gvisor/commit/a3bcae16addb51562d351e2f45b2cf083fa82a15"
@@ -50495,15 +50495,15 @@
       "title": "Generate systrap stub offsets from the linked ELF",
       "url": "https://github.com/tamird/gvisor/commit/353fb5556844a9b683887f432cb19c123b3e4168",
       "group": "bazel",
-      "status": "Published as #16516",
+      "status": "Merged as #16516",
       "summary": "Published the contributor-approved systrap generator as #16516 at the exact qualified 353fb55568 head. A declared Go executable replaces the worker nm/grep/tr/awk pipeline and preserves generated declarations for AMD64 and ARM64 objects. The isolated native AMD64 tool and installed AMD64 systrap smoke passed. This is not ARM runtime coverage. The contributor decision is consumed; follow the live PR for review and checks.",
-      "updatedAt": "2026-10-27T18:06:12+00:00",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "followup": {
         "owner": "pinring_source_scope",
         "sourceHead": "353fb5556844a9b683887f432cb19c123b3e4168",
         "observedAt": "2026-10-27T18:06:12+00:00",
-        "disposition": "Contributor-approved generator published as #16516",
-        "nextAction": "Follow maintainer review, public checks and import on #16516; no contributor decision remains.",
+        "disposition": "Upstream PR #16516 merged on 2026-11-25.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16516",
           "https://github.com/tamird/gvisor/commit/353fb5556844a9b683887f432cb19c123b3e4168",
@@ -53213,15 +53213,15 @@
       "url": "https://github.com/tamird/gvisor/commit/1b96205bdc8a21a33681fd2f2742253aca2c4a51",
       "title": "Embed the ioctl sniffer without copying it through a shell",
       "group": "bazel",
-      "status": "Published as #16592",
-      "updatedAt": "2026-10-28T14:12:46.344996+00:00",
+      "status": "Merged as #16592",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "Published after contributor approval as #16592. Bazel staged the existing ioctl sniffer with a Symlink action and no shell. On Linux AMD64, the Docker test library extracted exactly the producer’s 32,822,413-byte executable with mode 0555 for its read-only container mount. The original Docker API unit tests passed, including all three exec-status subcases. This check did not start Docker or run a GPU workload.",
       "followup": {
         "owner": "pinring_source_scope",
         "sourceHead": "1b96205bdc8a21a33681fd2f2742253aca2c4a51",
         "observedAt": "2026-10-28T14:12:46.344996+00:00",
-        "disposition": "Delivered as #16592",
-        "nextAction": "Follow review, checks and import on #16592.",
+        "disposition": "Upstream PR #16592 merged on 2026-11-11.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16592",
           "https://github.com/tamird/gvisor/commit/cdf08d52a9bfb6287b3921c2883c3a253cc6e7b5",
@@ -57942,8 +57942,8 @@
       "title": "Build generated Go inputs only for the requested architecture",
       "url": "https://github.com/tamird/gvisor/commit/08a25f981",
       "group": "bazel",
-      "status": "Published as #16753",
-      "updatedAt": "2026-10-30T18:24:04.695422+00:00",
+      "status": "Merged as #16753",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "Delivered as #16753 after #16518 landed. The earlier reviewed fork ref remains available.",
       "evidence": [
         {
@@ -57967,7 +57967,11 @@
           "at": "2026-10-29T18:56:07.113045+00:00"
         }
       ],
-      "inactive": true
+      "inactive": true,
+      "followup": {
+        "disposition": "Upstream PR #16753 merged on 2026-11-11.",
+        "nextAction": "Delivery complete."
+      }
     },
     {
       "id": "branch:ci-bazel-release",
@@ -58287,8 +58291,8 @@
       "title": "Run the issue reviver without the Docker builder",
       "url": "https://github.com/tamird/gvisor/commit/664c5e58b6f64e14df82020d1e9e29bafa5963af",
       "group": "bazel",
-      "status": "Published as #16662",
-      "updatedAt": "2026-10-29T13:07:09.135795+00:00",
+      "status": "Merged as #16662",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "Build the native launcher without passing it the issue token. The nightly run uses checkout-relative paths so its source links point to the right line. Six named Go test rows passed; a dry run opened one loopback connection and made no writes.",
       "evidence": [
         {
@@ -58308,8 +58312,8 @@
         "owner": "root",
         "observedAt": "2026-10-29T13:07:09.135795+00:00",
         "sourceHead": "664c5e58b6f64e14df82020d1e9e29bafa5963af",
-        "disposition": "Published as #16662",
-        "nextAction": "Follow maintainer review, checks and import on #16662.",
+        "disposition": "Upstream PR #16662 merged on 2026-11-09.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16662",
           "https://github.com/tamird/gvisor/commit/664c5e58b6f64e14df82020d1e9e29bafa5963af"
@@ -58980,8 +58984,8 @@
       "title": "Link host-run benchmarks and the container test app statically",
       "url": "https://github.com/tamird/gvisor/commit/b9193eed0d34d1ad1aa0a5da5603c82871052e2e",
       "group": "bazel",
-      "status": "Published as #16669",
-      "updatedAt": "2026-10-29T13:22:09.757150+00:00",
+      "status": "Merged as #16669",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "The benchmark binaries and container test app requested static linking, but the Go rules ignored their C++ feature. With the Go rule’s static setting, the two binaries no longer require a host loader or shared libraries on AMD64 or ARM64. TestRootNotMount now runs on AMD64 instead of skipping.",
       "evidence": [
         {
@@ -59013,8 +59017,8 @@
         "owner": "root",
         "sourceHead": "b9193eed0d34d1ad1aa0a5da5603c82871052e2e",
         "observedAt": "2026-10-29T13:22:09.757150+00:00",
-        "disposition": "Published as #16669",
-        "nextAction": "Follow checks and maintainer review on #16669.",
+        "disposition": "Upstream PR #16669 merged on 2026-10-31.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/b9193eed0d34d1ad1aa0a5da5603c82871052e2e"
         ]
@@ -63818,9 +63822,9 @@
       "title": "Select the governance tool without a host uname",
       "url": "https://github.com/tamird/gvisor/commit/6e1caeba7",
       "group": "bazel",
-      "status": "Published as #16736",
+      "status": "Merged as #16736",
       "summary": "Without uname, the governance extension asks yq for the invalid platform linux_. Updating bazel_lib to 3.4.0 lets the same fresh coordinator read the repository’s actual areas file. The canonical license check changed one row and verified all 220 dependencies.",
-      "updatedAt": "2026-10-30T10:22:03.833397+00:00",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "evidence": [
         {
           "label": "Stock and fixed governance query; exact areas.yaml bytes",
@@ -63848,8 +63852,8 @@
         "owner": "root",
         "sourceHead": "6e1caeba747c9dcaa533bd9fe1a4232895ac04c2",
         "observedAt": "2026-10-30T10:22:03.833397+00:00",
-        "disposition": "Published as #16736",
-        "nextAction": "Follow upstream review and checks on #16736.",
+        "disposition": "Upstream PR #16736 merged on 2026-11-04.",
+        "nextAction": "Delivery complete.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16736"
         ]
@@ -79198,9 +79202,9 @@
       "title": "Build gVisor with Bazel 9.3.1",
       "url": "https://github.com/tamird/gvisor/commit/375b2c570",
       "group": "bazel",
-      "status": "Delivered as #16801",
+      "status": "Merged as #16801",
       "summary": "Upgrade the shared Bazel pin to 9.3.1. Two compatibility patches keep gVisor’s existing Coral compiler and LLVM parser. The upgrade includes the directory-watch fix needed by the lint migration.",
-      "updatedAt": "2026-11-02T14:59:52.193384+00:00",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "evidence": [
         {
           "label": "Final upgrade commit",
@@ -79251,7 +79255,11 @@
           "head": "375b2c57032fa910447d4b81217fde2171303a9b"
         }
       },
-      "inactive": true
+      "inactive": true,
+      "followup": {
+        "disposition": "Upstream PR #16801 merged on 2026-11-03.",
+        "nextAction": "Delivery complete."
+      }
     },
     {
       "id": "pr:16793",
@@ -89813,8 +89821,8 @@
       "title": "Keep the x86 vDSO gettimeofday alias independent of libc headers",
       "url": "https://github.com/tamird/gvisor/commit/cf2264788a7cfe5302a96311d314bf715d50de9a",
       "group": "bazel",
-      "status": "Delivered as #16955",
-      "updatedAt": "2026-11-04T14:42:09.216096+00:00",
+      "status": "Merged as #16955",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "Give the weak gettimeofday alias a separate C++ identifier while preserving its ELF name and kernel signature. The AMD64 vDSO checks passed with old and current glibc headers and byte-identical outputs. This is independent of #16586, which changes the BUILD file and leaves the declaration unchanged. The receipt’s separate protected-FD link failed before any test; that result does not qualify FD behavior.",
       "evidence": [
         {
@@ -89853,7 +89861,11 @@
           "url": "https://github.com/google/gvisor/pull/16955"
         }
       ],
-      "inactive": true
+      "inactive": true,
+      "followup": {
+        "disposition": "Upstream PR #16955 merged on 2026-11-04.",
+        "nextAction": "Delivery complete."
+      }
     },
     {
       "id": "pr:16953",
@@ -99113,9 +99125,9 @@
       "head": "bcf1effec72eea3108446dd635bf75266ec9b2af",
       "title": "Declare golang.org/x/text as a direct dependency",
       "group": "bazel",
-      "status": "Published as #17151",
+      "status": "Merged as #17151",
       "url": "https://github.com/tamird/gvisor/commit/bcf1effec",
-      "updatedAt": "2026-11-06T23:37:40.578Z",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "On current master, bazel mod tidy removed org_golang_x_text and the go_marshal build then failed to resolve its language package. Moving the existing v0.42.0 requirement to the direct block let tidy preserve all tracked files and the generator build produced a 2,695,328-byte executable.",
       "evidence": [
         {
@@ -99144,7 +99156,11 @@
           "note": "Published at the exact approved commit."
         }
       ],
-      "inactive": true
+      "inactive": true,
+      "followup": {
+        "disposition": "Upstream PR #17151 merged on 2026-11-11.",
+        "nextAction": "Delivery complete."
+      }
     },
     {
       "id": "branch:packet-socket-reserve-readback",
@@ -141700,9 +141716,9 @@
       "head": "1be6fd5097fe1b433d5b5db0df2891fb291d6d26",
       "url": "https://github.com/tamird/gvisor/commit/1be6fd5097fe1b433d5b5db0df2891fb291d6d26",
       "title": "Fix invalid nesting in website HTML",
-      "status": "Published as google/gvisor#18044",
+      "status": "Merged as #18044",
       "summary": "Approved three-file HTML fix 1be6fd509 is delivered as #18044 at equivalent signed/DCO 0c9379fb0. Renderer dependency work remains separate and held.",
-      "updatedAt": "2026-11-28T12:30:29.204554+00:00",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "evidence": [
         {
           "label": "Exact standalone markup source",
@@ -141732,8 +141748,8 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1be6fd5097fe1b433d5b5db0df2891fb291d6d26",
-        "disposition": "Approved three-file HTML fix 1be6fd509 is delivered as #18044 at equivalent signed/DCO 0c9379fb0. Renderer dependency work remains separate and held.",
-        "nextAction": "No separate branch action; current review and CI live on pr:18044.",
+        "disposition": "Upstream PR #18044 merged on 2026-12-07.",
+        "nextAction": "Delivery complete.",
         "recheckCondition": "New source, review, provider-admission evidence or the next normal canonical sweep.",
         "curatedAt": "2026-11-28T12:30:29.204554+00:00",
         "qualification": {
@@ -144416,14 +144432,14 @@
       "title": "Build only the archive installed by source CI",
       "url": "https://github.com/tamird/gvisor/commit/2b6647d61990c525e62f432095e733667d1f5d56",
       "group": "bazel",
-      "status": "Delivered as #18188",
-      "updatedAt": "2026-12-05T20:05:06.603220+00:00",
+      "status": "Merged as #18188",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "The approved archive-only change is delivered in #18188 at f3712d4fe4. This standalone proposal alias is retired; the native PR owns review and landing.",
       "followup": {
         "owner": "root",
         "sourceHead": "f3712d4fe4e0b72d5e1b117cd1190be03b1134b3",
-        "disposition": "The approved archive-only change is delivered in #18188 at f3712d4fe4. This standalone proposal alias is retired; the native PR owns review and landing.",
-        "nextAction": "Follow canonical #18188 native review and landing with the existing reviewer requests.",
+        "disposition": "Upstream PR #18188 merged on 2026-12-08.",
+        "nextAction": "Delivery complete.",
         "recheckCondition": "Actual native #18188 CI/review or terminal lifecycle event.",
         "qualificationRun": 47223386899,
         "qualificationScope": "Clean AMD64 actual Docker Make copy/canonical hook extraction and installed runtime identity; no ARM, statistical wall-time or quota-savings claim.",
@@ -154396,15 +154412,15 @@
       "title": "Remove the builder image’s duplicate Buildifier",
       "group": "bazel",
       "url": "https://github.com/tamird/gvisor/commit/bfc3293e7",
-      "status": "Published as #18658",
-      "updatedAt": "2026-12-14T22:04:31.932974+00:00",
+      "status": "Merged as #18658",
+      "updatedAt": "2026-12-16T04:27:36.783028+00:00",
       "summary": "Drop the separate GitHub download now that source lint resolves the pinned Buildifier through Bazel.",
       "followup": {
         "owner": "root",
         "sourceHead": "bfc3293e7836767ebe14c6ed40531a6f6c584bbb",
         "observedAt": "2026-12-14T22:04:31.932974+00:00",
-        "disposition": "Published the approved source. DCO passed and native GitHub review requests were verified.",
-        "nextAction": "Delivery complete. Follow #18658 for CI and maintainer review.",
+        "disposition": "Upstream PR #18658 merged on 2026-12-15.",
+        "nextAction": "Delivery complete.",
         "recheckCondition": "Public head, review or required check changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/bfc3293e7",
