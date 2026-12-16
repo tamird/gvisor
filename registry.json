@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T11:22:38.374429+00:00",
+    "updatedAt": "2026-12-16T11:27:00.063229+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -11091,9 +11091,16 @@
           "head": "018ffbc58482cdcdcabc769821519c1640ba91c8",
           "evidence": "https://app.buildbuddy.io/invocation/594c3201-4a2b-4636-9338-e5194627a616",
           "disposition": "All three dependency-policy tests passed with ARM64 disabled and enabled. Enabling ARM64 increased dependency aspect applications from 1796 to 3273."
+        },
+        "dualArchitectureCombined": {
+          "head": "018ffbc58482cdcdcabc769821519c1640ba91c8",
+          "source": "https://github.com/tamird/gvisor/compare/688df5f94f0c651a1971c97d1be89debfe00f354...018ffbc58482cdcdcabc769821519c1640ba91c8",
+          "evidence": "https://app.buildbuddy.io/invocation/8782a80f-62d0-4ec4-a322-7081313eb6e4",
+          "disposition": "One Bazel invocation built the dual-architecture release archives, signing-tools archive and Python distributions, and passed all 2015 selected tests: 380 ordinary unit tests, 362 AMD64 cgroup v1 variants, 362 ARM64 variants, 908 legacy NoGo tests covering both architectures, one offline signing test and two checkpoint affinity smokes. 379 executed and 1636 reused results. Bazel analyzed 3620 top-level targets and 1487622 configured targets in a run that took 726.480 seconds.",
+          "limits": "This invocation covers the selected release, unit, NoGo and smoke graph. It does not include the full syscall and checkpoint matrices, specialized GPU and KVM workers, or production publication."
         }
       },
-      "updatedAt": "2026-12-16T11:12:30.535357+00:00",
+      "updatedAt": "2026-12-16T11:27:00.063229+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
