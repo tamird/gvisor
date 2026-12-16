@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:28:39.618739+00:00",
+    "updatedAt": "2026-12-16T04:31:02.097790+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155194,14 +155194,14 @@
         "owner": "root",
         "sourceHead": "826bab076d3d5794c96b8a2e802da55cc931afe8",
         "stage": "Publication review",
-        "nextAction": "Review the exact one-line patch and its compile-coverage tradeoff.",
+        "nextAction": "Follow public checks and maintainer review on #18697.",
         "recheckCondition": "Source approval.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/a35ea294-06e7-46d6-9399-5f35d1a1398c",
           "https://buildkite.com/gvisor/first-pass/builds/6064"
         ]
       },
-      "updatedAt": "2026-12-16T00:25:09.579251+00:00",
+      "updatedAt": "2026-12-16T04:31:02.097790+00:00",
       "settledReviews": [
         {
           "title": "Review the First Pass unit build scope",
@@ -155298,14 +155298,14 @@
         "owner": "root",
         "observedAt": "2026-12-16T00:23:37.758Z",
         "disposition": "Buildifier lint and configured AMD64 action analysis passed. Independent source review found no blockers.",
-        "nextAction": "Review the revised commit for upstream publication.",
+        "nextAction": "Follow the second maintainer approval on #18702. GitHub records approval on 6d452734f.",
         "recheckCondition": "Tamir’s source decision.",
         "evidence": [
           "https://registry.bazel.build/modules/buildifier_prebuilt/10.3.0.2",
           "https://github.com/bazel-contrib/buildtools/commit/9361c679a"
         ]
       },
-      "updatedAt": "2026-12-16T01:06:53.499759+00:00",
+      "updatedAt": "2026-12-16T04:31:02.097790+00:00",
       "refinement": {
         "before": {
           "head": "a177d1f61f7646cc4716f01a55d5eb6ca19801e6",
@@ -155407,10 +155407,10 @@
       "followup": {
         "sourceHead": "9b84005c253b91447ad2367b2201d03df53a277e",
         "owner": "root",
-        "nextAction": "Review the hook change.",
+        "nextAction": "Follow public checks and maintainer review on #18701.",
         "recheckCondition": "Tamir’s source decision."
       },
-      "updatedAt": "2026-12-16T01:06:53.499759+00:00",
+      "updatedAt": "2026-12-16T04:31:02.097790+00:00",
       "settledReviews": [
         {
           "title": "Read Bazel failure logs directly in Buildkite",
@@ -155442,10 +155442,10 @@
       "followup": {
         "sourceHead": "e880186cf97612deda739c80da9f7b61f8922b2a",
         "owner": "root",
-        "nextAction": "Review the staged archive check.",
+        "nextAction": "Follow maintainer review on #18704. Checks passed at 598b22f74, and Etienne and Ryan are requested.",
         "recheckCondition": "Tamir’s source decision."
       },
-      "updatedAt": "2026-12-16T01:18:58.428807+00:00",
+      "updatedAt": "2026-12-16T04:31:02.097790+00:00",
       "inactive": true,
       "settledReviews": [
         {
@@ -155568,10 +155568,10 @@
         "owner": "root",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "Bazel dependency queries show the CPU NoGo target no longer reaches the sniffer hook while the GPU smoke target does.",
-        "nextAction": "Consume the terminal result for CPU NoGo, the CPU unit test and GPU runfiles materialization.",
+        "nextAction": "Follow public checks and maintainer review on #18703. Keep existing qualification linked to its tested source.",
         "recheckCondition": "Queued BuildBuddy terminal result."
       },
-      "updatedAt": "2026-12-16T01:18:58.428807+00:00",
+      "updatedAt": "2026-12-16T04:31:02.097790+00:00",
       "inactive": true
     },
     {
