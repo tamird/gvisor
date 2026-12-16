@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:28:16.463744+00:00",
+    "updatedAt": "2026-12-16T05:28:37.943040+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -139294,19 +139294,19 @@
       "url": "https://github.com/google/gvisor/pull/17963",
       "group": "analysis",
       "status": "Checks pass; second maintainer review requested",
-      "updatedAt": "2026-12-16T05:28:16.463744+00:00",
+      "updatedAt": "2026-12-16T05:28:37.943040+00:00",
       "evidence": [
         {
           "label": "Published source",
           "url": "https://github.com/tamird/gvisor/commit/24a0f1e19e4b6a08caf252df986e70ae3f469ab6"
         }
       ],
-      "summary": "The rebase picked up merged #18314. First Pass 6049 and continuous build 57379 pass on the current head. Riverafernando approved that head. Ryan and Jing have outstanding native review requests.",
+      "summary": "The rebase picked up merged #18314. First Pass 6049 and continuous build 57379 pass on the current head. Riverafernando approved that head. Native requests are pending for relkochta and trantoji.",
       "recheckCondition": "The current exact-head CI diagnosis or actual source/review/provider event.",
       "followup": {
         "owner": "root",
         "disposition": "The previous GCC-only flag failure is superseded by passing exact-head Buildkite checks. Ryan reviewed the same clang-tidy driver in #18314 and was requested on this update.",
-        "nextAction": "Wait for the second maintainer review. Ryan and Jing are requested.",
+        "nextAction": "Wait for the second maintainer review. relkochta and trantoji are requested.",
         "recheckCondition": "Native review or exact-head CI change.",
         "observedAt": "2026-12-14T16:58:19.405274+00:00",
         "evidence": [
