@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T10:30:36.238215+00:00",
+    "updatedAt": "2026-12-16T10:45:15.898598+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -11060,9 +11060,16 @@
             "disposition": "Independent correctness, fixture and adoption follow-up found no remaining source blocker. The eventual PR description should explain that the companion owns run_under and verifies outer mount and cgroup v2 subtree state. Worker disposal clears remaining VM-wide bindings. The positive-path tests do not cover rejected worker admission, partial mount failure or cancellation.",
             "invocation": "bazel test --lockfile_mode=off --config=rbe --config=unit-tests --//tools/bazeldefs:mixed_cgroup_tests --build_tests_only --jobs=100 --test_env=CGROUPV2=true --test_output=errors"
           }
+        },
+        "releaseIntegration": {
+          "head": "0c69ace109ad21184bf64b6cde00cd9f5faa43ac",
+          "source": "https://github.com/tamird/gvisor/compare/023c868405731c961958ddaae14f0ebaf9f6c2f3...0c69ace109ad21184bf64b6cde00cd9f5faa43ac",
+          "evidence": "https://app.buildbuddy.io/invocation/a8c4e7e1-4e1b-4b3f-8feb-0cbd09b9b425",
+          "disposition": "One Bazel test invocation built the dual-architecture Debian archives, signing image and Python distributions alongside the AMD64 mixed cgroup unit selection. All 745 test targets passed, including 362 cgroup v1 companions. Twenty tests executed, including offline signing and affinity save and save/resume. Bazel analyzed 2,348 top-level targets and 1,127,577 configured targets. Retry used a 6 GiB heap, four loading threads, and an estimated 12 GB coordinator request; guest allocation was not independently observed.",
+          "limits": "This qualifies the combined fork graph. It does not qualify production publication, all specialized workers, or the full checkpoint corpus."
         }
       },
-      "updatedAt": "2026-12-16T09:47:25.446320+00:00",
+      "updatedAt": "2026-12-16T10:45:15.898598+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
