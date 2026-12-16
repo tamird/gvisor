@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:03:21.087287+00:00",
+    "updatedAt": "2026-12-16T04:05:13.259701+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1429,7 +1429,7 @@
         "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
         "observedAt": "2026-12-08T02:01:34.313Z",
         "disposition": "GitHub confirms the squash merge at 7c86aa6cd.",
-        "nextAction": "On the native syscall launcher, qualify each existing checkpoint suite on its corresponding architecture in one Bazel invocation. Compare complete results and wall time with the existing Buildkite partitions before changing CI.",
+        "nextAction": "Use the existing RSEQ toolchain fix for the two compile failures. Compare the failed runtime targets against the matching Buildkite baseline and diagnose the Firecracker pause error separately before changing CI. Consume the AMD64 suite result through its existing completion handoff.",
         "recheckCondition": "Dependent source qualification or a new upstream change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/commit/7c86aa6cd"
@@ -1444,9 +1444,15 @@
             "https://app.buildbuddy.io/invocation/039b45d6-9874-47bd-995c-523bda4e3ffb",
             "https://buildkite.com/gvisor/pipeline/builds/57402"
           ]
+        },
+        "arm64SaveResume": {
+          "source": "2523c2dc8410e171415a6e69adafddf59ac84955",
+          "invocation": "https://app.buildbuddy.io/invocation/4acaf280-d1bb-4471-b442-7d9dda9d001c",
+          "elapsed": 358.838,
+          "summary": "595 passed of 609, 602 executed, 2 RSEQ targets could not build (asm/signal.h), 7 reported remote failures. Firecracker refused VM pause for readv. Test failures in affinity, pipe descriptor counts and host-network UDP exhaustion; readv variants and packet-socket tests without a final verdict. 5 skips reported."
         }
       },
-      "updatedAt": "2026-12-16T03:52:05.633277+00:00",
+      "updatedAt": "2026-12-16T04:05:13.259701+00:00",
       "summary": "GitHub confirms the squash merge at 7c86aa6cd.",
       "mergedAt": "2026-12-07T20:05:20Z"
     },
@@ -155769,13 +155775,20 @@
         "sourceHead": "a19bc77da3cbeefbdff2f34e92786fe38d227143",
         "nextAction": "Follow public CI and the native review requests to shailend-g and relkochta.",
         "recheckCondition": "Public CI, a native review, or a new PR head.",
-        "disposition": "BuildBuddy built the AMD64 and ARM64 archives and verified their original config digests and image tag. The systemd boot test remains unrun.",
+        "disposition": "Both Bazel archives retained their image config digests and tag. The existing TestSystemdUBI10Init passed on the published AMD64 source against a Docker host with cgroup v2. The ARM64 archive was verified without a boot test.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/09285d38-5573-44f5-bd83-e2d66f9fad4c",
-          "https://github.com/gvisor/gvisor/pull/18717"
-        ]
+          "https://github.com/tamird/gvisor/actions/runs/49714082037",
+          "https://github.com/gvisor/gvisor/pull/18717#issuecomment-7758797100"
+        ],
+        "qualification": {
+          "source": "a19bc77da3cbeefbdff2f34e92786fe38d227143",
+          "plan": "2554863aee7914c4d7beaddf3b796d618f0e475e",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49714082037",
+          "notice": "https://github.com/gvisor/gvisor/pull/18717#issuecomment-7758797100"
+        }
       },
-      "updatedAt": "2026-12-16T03:44:40.448699+00:00"
+      "updatedAt": "2026-12-16T04:05:13.259701+00:00"
     }
   ],
   "edges": [
