@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:47:02.943530+00:00",
+    "updatedAt": "2026-12-16T03:48:05.084847+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154377,15 +154377,15 @@
       "url": "https://github.com/google/gvisor/pull/18658",
       "head": "f98f849a420bf3a7b0cdc39a7e7b6e61a8a57d26",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-15T18:58:09.087705+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-16T03:48:05.084847+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "f98f849a420bf3a7b0cdc39a7e7b6e61a8a57d26",
         "observedAt": "2026-12-15T02:36:17.338279+00:00",
-        "disposition": "First Pass 5846 passed on the amended head. The released extension’s exact formatter command also passed on macOS and Linux. The interactive devcontainer command still needs a Docker-backed editor host.",
-        "nextAction": "Follow the existing second-review requests and exact-head checks.",
-        "recheckCondition": "Maintainer review, required CI, or head change.",
+        "disposition": "GitHub verified the upstream merge at 6724f06a0. VS Code now selects the Bazel-built formatter.",
+        "nextAction": "History only.",
+        "recheckCondition": "A formatter regression.",
         "nativeReviewRequests": [
           "manninglucas",
           "relkochta"
@@ -154397,10 +154397,12 @@
           "https://github.com/bazel-contrib/vscode-bazel/blob/v0.15.2/src/buildifier/buildifier.ts#L150",
           "https://github.com/gvisor/gvisor/pull/18658#discussion_r4923186577",
           "https://buildkite.com/gvisor/first-pass/builds/5776",
-          "https://buildkite.com/gvisor/first-pass/builds/5846"
+          "https://buildkite.com/gvisor/first-pass/builds/5846",
+          "https://github.com/gvisor/gvisor/commit/6724f06a0"
         ],
         "approvalObservation": "Ryan approved the exact current head. Existing second-review requests: Lucas.",
-        "currentApprovalUrl": "https://github.com/gvisor/gvisor/pull/18658#pullrequestreview-6357693998"
+        "currentApprovalUrl": "https://github.com/gvisor/gvisor/pull/18658#pullrequestreview-6357693998",
+        "stage": "Merged"
       },
       "summary": "First Pass 5846 passed at f98f849a42 after the VS Code setting was added. Lucas and Ryan have outstanding native review requests."
     },
