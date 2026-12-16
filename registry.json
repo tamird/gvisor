@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T02:08:45.214240+00:00",
+    "updatedAt": "2026-12-16T02:14:21.601008+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153305,20 +153305,21 @@
       "title": "Replace the remaining uses of net.IP with netip",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Approved netip amendment published",
-      "updatedAt": "2026-12-15T21:18:43.316858+00:00",
+      "status": "Conflict resolution ready for source review",
+      "updatedAt": "2026-12-16T02:14:21.601008+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "c3bae1b33f7035bb7ceb05670b31f7a62a67e70a",
-        "nextAction": "Follow native CI and reviewer feedback for the published head.",
-        "recheckCondition": "Exact-head CI or reviewer feedback.",
+        "nextAction": "Tamir reviews the exact conflict resolution before the public PR is amended.",
+        "recheckCondition": "Source review decision for 6ca280e1f7.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18343#issuecomment-7750151104",
-          "https://app.buildbuddy.io/invocation/c8ac0151-0787-406c-9465-28fed027a6e8"
+          "https://github.com/tamird/gvisor/commit/6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
+          "https://github.com/gvisor/gvisor/pull/14916",
+          "https://app.buildbuddy.io/invocation/e87a37da-0e89-4495-804e-df91988a418f"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "The signed amendment, updated title and description are published. Route tests passed, both matching NoGo results passed from cache, and Ayush and Ryan are requested.",
+        "disposition": "GitHub reports a conflict. The fork revision preserves the route family check landed in #14916, the short-header regression cases, and typed address decoding. Independent source review is clear.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
       },
       "evidence": [
@@ -153349,7 +153350,18 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
+        "baseHead": "c3bae1b33f7035bb7ceb05670b31f7a62a67e70a",
+        "url": "https://github.com/tamird/gvisor/commit/6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
+        "title": "Review #18343 on current master",
+        "summary": "Keep #14916’s route-family error ordering while removing net.IP.",
+        "body": "The route lookup checks the family byte before reading the full header. This preserves EOPNOTSUPP for an unsupported family and EINVAL for a short IPv4 or IPv6 header. The lookup still returns netip.Addr and preserves IPv4-mapped IPv6. The existing route test passed on BuildBuddy, and the independent source review found no issues.",
+        "reviewCommand": "git range-diff c3bae1b33f7035bb7ceb05670b31f7a62a67e70a^! 6ca280e1f7c633cf1caba51ee7c879bddf9ee996^!"
+      }
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
