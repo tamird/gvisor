@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T09:19:48.750410+00:00",
+    "updatedAt": "2026-12-16T09:23:53.932697+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10955,7 +10955,7 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Extract the qualified worker routing and unit graph for source review. Public delivery still depends on the test frontend supplier. Docker and KVM cgroup-v1 lanes remain separate.",
+        "nextAction": "Complete independent source review of the two-commit stack. Public delivery depends on the test frontend supplier and the LLVM base.",
         "recheckCondition": "Recheck after the standalone suite preserves the current target inventory and passes one fresh cgroup-v1 test with placement and cleanup evidence, or an upstream outer test frontend becomes available.",
         "observedAt": "2026-11-17T19:58:24.544967+00:00",
         "curatedAt": "2026-12-06T10:08:35.286975+00:00",
@@ -11027,10 +11027,17 @@
             "disposition": "One Bazel invocation passed all 742 AMD64 ordinary unit targets. All 362 v1 companions and seven baseline targets executed, with 373 baseline results cached. Compiler actions use the ordinary worker profile. The routing sample verifies that only the v1 TestRunner requests disposable Firecracker.",
             "elapsedSeconds": 790.008,
             "timingScope": "Observed qualification time with the available cache state. No matched speed comparison."
+          },
+          "reviewStack": {
+            "head": "050ce2b2545bb28b85dbfbdde84735df2160c494",
+            "base": "5684e3cc26501aeaeeb1ef17ba0b49fbb2d76110",
+            "compare": "https://github.com/tamird/gvisor/compare/5684e3cc26501aeaeeb1ef17ba0b49fbb2d76110...050ce2b2545bb28b85dbfbdde84735df2160c494",
+            "disposition": "The two-commit extraction removes the redundant cgroup-v1 platform and command-line config. Buildifier passed, and all four sync and vDSO unit variants executed and passed on this exact source. Both v1 logs showed the legacy bindings. The full 742-target receipt applies to the predecessor overlay.",
+            "invocation": "https://app.buildbuddy.io/invocation/d3d38fb2-da75-4c9e-961e-6d007fa71f62"
           }
         }
       },
-      "updatedAt": "2026-12-16T09:19:48.750410+00:00",
+      "updatedAt": "2026-12-16T09:23:53.932697+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
