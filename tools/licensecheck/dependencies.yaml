@@ -135,10 +135,10 @@
   sha256: 4cd64264bafc4dd05f645452d6e1485adf92309130bd82b4c595db10cd534963
   license: Apache-2.0
 - dependency: cloud.google.com/go/bigquery
-  version: v1.44.0
-  retrieved: "2026-08-27"
-  commit: 83f12d52faf6e642fd000c382d45a39915ba9cd5
-  sha256: 8e51f2435212440dd7de4aac1064a9e14f197a0f6ded53fe5e4c87e5cadfb1e8
+  version: v1.74.0
+  retrieved: "2026-12-15"
+  commit: 736b9850ad487e66ed0cab3ef4899e0a92809976
+  sha256: 2a8e6af14522371b6fdc148283fb8a8b8af3784e7eb80c7deac29cc4fd3ce63d
   license: Apache-2.0
 - dependency: cloud.google.com/go/compute/metadata
   version: v0.9.0
@@ -236,6 +236,15 @@
   commit: 7084bd2fa445d83629a67a91ff4e072517a11f04
   sha256: 77c127afa2d239d7163c969642fa6015f8d0236672394e3304e5ab41dd8d706c
   license: MIT
+- dependency: github.com/apache/arrow/go/v15
+  version: v15.0.2
+  retrieved: "2026-12-15"
+  commit: e03105efc38edca4ca429bf967a17b4d0fbebe40
+  sha256: 87b75aac27b395f651f232b4b89c184a6ab23a65596acc46b4efacb116f98adf
+  license:
+    - Apache-2.0
+    - BSD-4-Clause
+    - MIT
 - dependency: github.com/cenkalti/backoff
   version: v2.2.1+incompatible
   retrieved: "2026-08-27"
@@ -452,6 +461,12 @@
   commit: 53e32e82f758c8e884819330a87aef294ff10c1f
   sha256: a604425d0d3ff6936ffd056e86cd776c80e06874ef026e53da528208a986df94
   license: Apache-2.0
+- dependency: github.com/goccy/go-json
+  version: v0.10.2
+  retrieved: "2026-12-15"
+  commit: 8e8cdeacf2f2faef082f32848138f0f9af7cfb66
+  sha256: ed9043ee01cc46557c74bcecc625db37ffe3a5c7af219f390a287f44a40c2520
+  license: MIT
 - dependency: github.com/godbus/dbus/v5
   version: v5.1.0
   retrieved: "2026-08-27"
@@ -487,6 +502,12 @@
   retrieved: "2026-12-15"
   commit: aeba20f7a1e1315badec4eca4fdc9f754f5f880a
   sha256: 11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2
+  license: Apache-2.0
+- dependency: github.com/google/flatbuffers
+  version: v23.5.26+incompatible
+  retrieved: "2026-12-15"
+  commit: 0100f6a5779831fa7a651e4b67ef389a8752bd9b
+  sha256: facb94fc951fbe2aa3b70789e72a25c3a16612e5531ffaeb3d6178c48d1eb7b1
   license: Apache-2.0
 - dependency: github.com/google/gnostic-models
   version: v0.6.8
@@ -595,6 +616,21 @@
   retrieved: "2026-08-27"
   commit: 024077e996b048517130b21ea6bf12aa23055d3d
   sha256: d001ea57081afd0e378467c8f4a9b6a51259996bb8bb763f78107eaf12f99501
+  license: MIT
+- dependency: github.com/klauspost/compress
+  version: v1.18.0
+  retrieved: "2026-12-15"
+  commit: 8e79dc4b98d4c5a09c62a2546b79c14edf7c3e38
+  sha256: c4679e4cbc820a21758199d985be754abf5eb2a38e6f1de95cd70b2e7ef06905
+  license:
+    - Apache-2.0
+    - BSD-3-Clause
+    - MIT
+- dependency: github.com/klauspost/cpuid/v2
+  version: v2.2.5
+  retrieved: "2026-12-15"
+  commit: 1af2d99c24e60b21f4c8e8ea63ed69523ebbbb16
+  sha256: 47d1be8934e0df4b670694305fba671729f79670487f80b8dce00622db66d85d
   license: MIT
 - dependency: github.com/mailru/easyjson
   version: v0.7.7
@@ -718,6 +754,12 @@
   commit: 524fc0e1b8ab0180e2fc9abd31837a0f4ed1fd6b
   sha256: 847dfbbec37aef7d1e14caebacb0ea036ecd22fa84bca96a0da3dfebfc16ef31
   license: Apache-2.0
+- dependency: github.com/pierrec/lz4/v4
+  version: v4.1.18
+  retrieved: "2026-12-15"
+  commit: ef495ee7d4516ddb9b31019170c8c3eb311caeb5
+  sha256: b397db34ff05610125e7c9de6de067a174a70ba3ba7dac81ba8ce4f22b1c0933
+  license: BSD-3-Clause
 - dependency: github.com/pkg/errors
   version: v0.9.1
   retrieved: "2026-08-27"
@@ -802,6 +844,12 @@
   commit: 82fcdeb203eb6ab2a67d0a623d9c19e5e5a64927
   sha256: 55c8ce068257aa0d263aad7470113dafcd50f955ee754fc853c2fdcd31ad096f
   license: Apache-2.0
+- dependency: github.com/zeebo/xxh3
+  version: v1.0.2
+  retrieved: "2026-12-15"
+  commit: ""
+  sha256: 190e5ef1f672e9321a1580bdd31c6440fde6044ca8168d2b489cf50cdc4f58a6
+  license: BSD-2-Clause
 - dependency: github_workflow_schema
   version: https://raw.githubusercontent.com/SchemaStore/schemastore/498a42a4f41f467d8cdc36a5b5c546605a8935c3/src/schemas/json/github-workflow.json
   retrieved: "2026-11-19"
@@ -981,10 +1029,10 @@
   sha256: 8709a234f7409f076fe077d6ff68952202a7a238b7212d094458efe988e7861c
   license: BSD-3-Clause
 - dependency: golang.org/x/xerrors
-  version: v0.0.0-20220907171357-04be3eba64a2
-  retrieved: "2026-08-27"
-  commit: 04be3eba64a22a838cdb17b8dca15a52871c08b4
-  sha256: b9c481db33c4b682ba8ba348018ddbd2155bd227cc38ff9f6b4cb2b74bbc3c14
+  version: v0.0.0-20240903120638-7835f813f4da
+  retrieved: "2026-12-15"
+  commit: 7835f813f4da395c9a1f7c0fe732a63d1c79d331
+  sha256: 07ee9f680118861ee732ce0df4553b834383b87e0519fb9a0990c51d7abd6885
   license: BSD-3-Clause
 - dependency: google.golang.org/api
   version: v0.274.0
