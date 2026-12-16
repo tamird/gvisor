@@ -59,7 +59,7 @@ def _go_proto_or_grpc_library(go_library_func, name, **kwargs):
         importpath = "gvisor.dev/gvisor/" + native.package_name() + "/" + name + "_go_proto",
         proto = ":" + name + "_proto",
         deps = deps,
-        **kwargs,
+        **kwargs
     )
 
 def go_proto_library(name, **kwargs):
@@ -114,7 +114,7 @@ def go_binary(name, static = False, pure = None, x_defs = None, **kwargs):
             # Wildcard builds must enter through the musl transition.
             tags = target_tags + ["manual"],
             visibility = ["//visibility:private"],
-            **kwargs,
+            **kwargs
         )
         _go_cross_binary(
             name = name,
@@ -130,7 +130,7 @@ def go_binary(name, static = False, pure = None, x_defs = None, **kwargs):
             name = name,
             x_defs = x_defs,
             gc_goopts = gc_goopts,
-            **kwargs,
+            **kwargs
         )
 
 def go_importpath(target):
@@ -210,7 +210,7 @@ def go_library(name, bazel_cgo = False, bazel_cdeps = [], bazel_clinkopts = [], 
         copts = bazel_copts,
         clinkopts = bazel_clinkopts,
         importpath = importpath,
-        **kwargs,
+        **kwargs
     )
 
 _cgroup_v1_go_test, cgroup_v1_go_test_alias = with_cgroup_v1(_go_test).build()
@@ -247,7 +247,7 @@ def go_test(name, static = False, pure = False, library = None, **kwargs):
     test_rule = _static_go_test if static and not pure else _go_test
     test_rule(
         name = name,
-        **kwargs,
+        **kwargs
     )
     cgroup_v1_test = _cgroup_v1_static_go_test if static and not pure else _cgroup_v1_go_test
     cgroup_v1_variant(cgroup_v1_test, name, kwargs)

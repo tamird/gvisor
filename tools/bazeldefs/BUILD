@@ -1,3 +1,4 @@
+load("@bazel_skylib//rules:common_settings.bzl", "bool_flag")
 load("//tools:defs.bzl", "bzl_library")
 
 package(
@@ -39,10 +40,20 @@ config_setting(
     define_values = {"rbe": "true"},
 )
 
+# Select extra test coverage independently of test toolchain resolution.
+bool_flag(
+    name = "mixed_cgroup_tests",
+    build_setting_default = False,
+)
+
 config_setting(
-    name = "rbe_amd64",
-    constraint_values = ["@platforms//cpu:x86_64"],
+    name = "rbe_mixed_cgroup_tests",
+    constraint_values = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
     define_values = {"rbe": "true"},
+    flag_values = {":mixed_cgroup_tests": "true"},
 )
 
 bzl_library(

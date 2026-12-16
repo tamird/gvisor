@@ -19,21 +19,36 @@ set -euo pipefail
 out=${TEST_UNDECLARED_OUTPUTS_DIR:?}
 controllers=(cpuset cpu cpuacct blkio memory devices freezer net_cls perf_event net_prio hugetlb pids)
 
+require_equal() {
+  if [[ $2 != "$3" ]]; then
+    printf '%s: expected %s, got %s\n' "$1" "$2" "$3" >&2
+    exit 1
+  fi
+}
+
 if [[ ${1:-} != --mounts ]]; then
   test "$#" -gt 0
-  test "$(id -u)" -eq 0
-  test "$(stat -f -c %T /sys/fs/cgroup)" = cgroup2fs
-  test "$(cat /proc/self/cgroup)" = '0::/'
-  test "$(cat /proc/1/cgroup)" = '0::/'
-  awk '$4 == "/" && $5 == "/sys/fs/cgroup" && / - cgroup2 / { found = 1 } END { exit !found }' /proc/self/mountinfo
-  test -z "$(cat /sys/fs/cgroup/cgroup.subtree_control)"
-  test "$(cat /sys/fs/cgroup/cgroup.controllers)" = 'cpuset cpu io memory hugetlb pids'
-  test "$(awk 'NR > 1 { printf "%s%s", sep, $1; sep = " " }' /proc/cgroups)" = "${controllers[*]}"
-  awk 'NR > 1 && ($2 != 0 || $3 != 1 || $4 != 1) { exit 1 }' /proc/cgroups
+  require_equal "worker UID" 0 "$(id -u)"
+  require_equal "cgroup filesystem" cgroup2fs "$(stat -f -c %T /sys/fs/cgroup)"
+  require_equal "test cgroup membership" '0::/' "$(cat /proc/self/cgroup)"
+  require_equal "init cgroup membership" '0::/' "$(cat /proc/1/cgroup)"
   cat /proc/cgroups > "${out}/cgroups-before.txt"
   cat /sys/fs/cgroup/cgroup.controllers > "${out}/controllers-before.txt"
   cat /sys/fs/cgroup/cgroup.subtree_control > "${out}/subtree-before.txt"
   awk '/ - cgroup2? /' /proc/self/mountinfo > "${out}/mounts-before.txt"
+  if ! awk '$4 == "/" && $5 == "/sys/fs/cgroup" && / - cgroup2 / { found = 1 } END { exit !found }' "${out}/mounts-before.txt"; then
+    printf 'Expected a cgroup v2 root mount at /sys/fs/cgroup:\n' >&2
+    cat "${out}/mounts-before.txt" >&2
+    exit 1
+  fi
+  require_equal "delegated subtree controllers" "" "$(cat "${out}/subtree-before.txt")"
+  require_equal "available v2 controllers" 'cpuset cpu io memory hugetlb pids' "$(cat "${out}/controllers-before.txt")"
+  require_equal "worker controller inventory" "${controllers[*]}" "$(awk 'NR > 1 { printf "%s%s", sep, $1; sep = " " }' "${out}/cgroups-before.txt")"
+  if ! awk 'NR > 1 && ($2 != 0 || $3 != 1 || $4 != 1) { exit 1 }' "${out}/cgroups-before.txt"; then
+    printf 'Expected all legacy controllers to be unbound and enabled:\n' >&2
+    cat "${out}/cgroups-before.txt" >&2
+    exit 1
+  fi
 
   status=0
   unshare --mount --propagation private "$0" --mounts "$@" || status=$?
@@ -48,7 +63,6 @@ if [[ ${1:-} != --mounts ]]; then
   cmp "${out}/mounts-before.txt" "${out}/mounts-after.txt"
   # Dead cgroup references can outlive rmdir and unmount. Global bindings belong
   # to this disposable VM, not to a reusable worker or the coordinator.
-  # https://github.com/torvalds/linux/blob/830b3c68c/kernel/cgroup/cgroup.c#L5840
   printf 'Controller bindings before VM disposal:\n'
   cat "${out}/cgroups-after.txt" "${out}/self-membership-after.txt"
   exit "${status}"
@@ -115,7 +129,6 @@ cat /sys/fs/cgroup/cpuset/cpuset.cpus /sys/fs/cgroup/cpuset/cpuset.mems
 
 # Keep the command and its children in one PID view. Namespace-init exit
 # contains even children in other process groups; the caller owns test timeouts.
-# https://github.com/torvalds/linux/blob/830b3c68c/kernel/pid_namespace.c#L166
 unshare --pid --fork --kill-child --mount-proc "$@" &
 child=$!
 status=0

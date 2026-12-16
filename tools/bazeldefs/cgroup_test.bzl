@@ -4,6 +4,7 @@ load("@rules_python//python:py_test.bzl", _py_test = "py_test")
 load("@with_cfg.bzl//:with_cfg.bzl", "frontend_test", "with_cfg")
 load("//tools/bazeldefs:defs.bzl", "requires_cap_sys_admin")
 
+# The v1 companion owns run_under to install the legacy mount fixture.
 def _cgroup_v1_settings(settings, _attr):
     return {
         "//command_line_option:run_under": "//test/rbe:cgroup_v1",
@@ -45,13 +46,16 @@ _CGROUP_V1_TEST_PROPERTIES = requires_cap_sys_admin(ipv6 = True) | {
 
 def cgroup_v1_variant(test_rule, name, kwargs):
     """Declares the AMD64 remote variant of a test."""
+    tags = kwargs.get("tags", [])
+    if any([tag in tags for tag in ["requires-kvm", "local", "manual", "network_plugins", "nogo"]]):
+        return
     test_rule(
         name = name + "_cgroup_v1",
         **(kwargs | {
             "exec_properties": kwargs.get("exec_properties", {}) | _CGROUP_V1_TEST_PROPERTIES,
-            "tags": kwargs.get("tags", []) + ["no-local"],
+            "tags": tags + ["no-local"],
             "target_compatible_with": kwargs.get("target_compatible_with", []) + select({
-                Label("//tools/bazeldefs:rbe_amd64"): [],
+                Label("//tools/bazeldefs:rbe_mixed_cgroup_tests"): [],
                 "//conditions:default": ["@platforms//:incompatible"],
             }),
         }),
