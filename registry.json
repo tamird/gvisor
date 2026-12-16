@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:43:32.466741+00:00",
+    "updatedAt": "2026-12-16T21:44:45.573910+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156156,7 +156156,7 @@
         "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The current caller shares ordinary and coverage analysis in one AMD64 build. The public LLVM prerequisite still has a red First Pass and requests changes. The coverage prerequisite passed public checks and has three outstanding requests. Neither prerequisite has landed.",
-        "nextAction": "The four AMD64 coverage binaries link successfully on the declared LLVM overlay. When LLVM #18648, coverage #16507, and the declared SDK objdump are on master, qualify the combined continuous build targets and surface the exact caller for review.",
+        "nextAction": "Verify that the five coverage and objdump targets analyze together on the combined stack. Once the three public prerequisites land, replay the unchanged caller on master and qualify the full continuous build before publication.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
@@ -156176,9 +156176,15 @@
           "head": "20727dec4200ceb176a8d99097933339ca745de2",
           "run": "https://app.buildbuddy.io/invocation/3a6fb1df-de50-4eb2-b31c-1772803c7250",
           "result": "All four AMD64 coverage binaries built. The run did not execute those binaries or the combined continuous build."
+        },
+        "combinedGraph": {
+          "head": "a692d8f8c153460316b83e2536224313209fc9ff",
+          "url": "https://github.com/tamird/gvisor/commit/a692d8f8c153460316b83e2536224313209fc9ff",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49912464319",
+          "scope": "Exact current LLVM, coverage and SDK objdump patches, plus the Buildkite caller. Both rules_go patches are declared at version 0.66.0. Focused cquery checks coexistence; it does not execute the continuous wildcard build."
         }
       },
-      "updatedAt": "2026-12-16T21:43:32.466741+00:00"
+      "updatedAt": "2026-12-16T21:44:45.573910+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
