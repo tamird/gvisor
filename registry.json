@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:24:49.596947+00:00",
+    "updatedAt": "2026-12-16T04:25:56.589419+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1429,7 +1429,7 @@
         "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
         "observedAt": "2026-12-08T02:01:34.313Z",
         "disposition": "GitHub confirms the squash merge at 7c86aa6cd.",
-        "nextAction": "Qualify the combined CPU, descriptor, RSEQ and bounded readv changes in both ordinary checkpoint suites. Check any remaining failures and compare complete results with the Buildkite baseline.",
+        "nextAction": "Consume the AMD64 save/restore terminal receipt and address any remaining failing targets. ARM64 ordinary save/resume passed all 609 targets.",
         "recheckCondition": "Dependent source qualification or a new upstream change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/commit/7c86aa6cd"
@@ -1490,9 +1490,17 @@
             "elapsedSeconds": 413.685,
             "workerSeconds": 2653.219
           }
+        },
+        "arm64CombinedSaveResume": {
+          "source": "88a6c52694c79316bbe53c7679033faf3a160c5d",
+          "invocation": "https://app.buildbuddy.io/invocation/5e51d8e0-2843-4241-afba-c58a7da22b0e",
+          "elapsedBazel": 539.57,
+          "remoteProcesses": 1041,
+          "remoteCacheHits": 3772,
+          "summary": "609 of 609 ordinary ARM64 save/resume Bazel test targets ran and passed with test-result caching disabled on the combined overlay."
         }
       },
-      "updatedAt": "2026-12-16T04:20:32.704617+00:00",
+      "updatedAt": "2026-12-16T04:25:56.589419+00:00",
       "summary": "GitHub confirms the squash merge at 7c86aa6cd.",
       "mergedAt": "2026-12-07T20:05:20Z"
     },
