@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T11:14:49.656125+00:00",
+    "updatedAt": "2026-12-16T11:22:38.374429+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156285,8 +156285,8 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/remote-nftables-tests",
-      "head": "275ee1ddf28c57324222062e97c0a9d600172572",
-      "url": "https://github.com/tamird/gvisor/commit/275ee1ddf28c57324222062e97c0a9d600172572",
+      "head": "3d834ff08d43e6d9db75a553556ac4c85536c337",
+      "url": "https://github.com/tamird/gvisor/commit/3d834ff08d43e6d9db75a553556ac4c85536c337",
       "title": "Allow remote execution of nftables syscall tests",
       "group": "rbe",
       "status": "Contributor review requested",
@@ -156294,11 +156294,11 @@
       "contributorReview": {
         "title": "Review remote nftables syscall execution",
         "summary": "Allow remote execution while preserving unsandboxed local runs.",
-        "body": "0372040d43 added `local` and `notap` when it isolated tests from the host ruleset in a private network namespace. The commit does not explain either tag individually. Bazel’s Linux sandbox adds a user namespace. `no-sandbox` lets the native fixture create its private network namespace from the initial user namespace on a capable host. This preserves coverage for packet-mangling cases that can otherwise fail with EPERM and skip, as documented in 7ea66d902e. The upstream `notap` selection stays as it is.\n\nThe amended tree is identical to the previously tested tree. Buildifier and all three ordinary ptrace and systrap targets passed. The native Linux reference target passed with 263 cases passing and five skips. Those executions used the range-diff-equivalent LLVM overlay. The KVM variant still needs a capable remote worker.\n\nhttps://app.buildbuddy.io/invocation/984850ef-3f42-49b2-ac9e-a69a32efc656\nhttps://app.buildbuddy.io/invocation/99dc3c42-cc1c-4427-b02c-93fb749c1c89",
+        "body": "On the same BuildBuddy native Linux reference path, the test had 263 passes and the same five skips with and without `no-sandbox`. Three remote ptrace and systrap lockdep targets also passed with neither tag. The tag preserves the existing unsandboxed behavior for capable local Linux runners. The available coordinator lacked the capabilities to measure the local sandbox comparison. The commit explains the local hypothesis with the fixture and kernel behavior, and names the original commit that added `local` and `notap` without documenting their individual rationale.\n\n[Native without either tag](https://app.buildbuddy.io/invocation/ac0fbc76-4830-4950-8f8d-d9e77c88f5f5) · [Native with no-sandbox](https://app.buildbuddy.io/invocation/99dc3c42-cc1c-4427-b02c-93fb749c1c89) · [Lockdep without either tag](https://app.buildbuddy.io/invocation/e24614c6-9500-40de-8e8d-06cba90a8905)",
         "kind": "proposal",
         "status": "pending",
-        "head": "275ee1ddf28c57324222062e97c0a9d600172572",
-        "url": "https://github.com/tamird/gvisor/commit/275ee1ddf28c57324222062e97c0a9d600172572",
+        "head": "3d834ff08d43e6d9db75a553556ac4c85536c337",
+        "url": "https://github.com/tamird/gvisor/commit/3d834ff08d43e6d9db75a553556ac4c85536c337",
         "requestedAt": "2026-12-16T04:51:48.068027+00:00"
       },
       "followup": {
@@ -156309,9 +156309,10 @@
           "https://app.buildbuddy.io/invocation/984850ef-3f42-49b2-ac9e-a69a32efc656",
           "https://app.buildbuddy.io/invocation/99dc3c42-cc1c-4427-b02c-93fb749c1c89"
         ],
-        "sourceHead": "275ee1ddf28c57324222062e97c0a9d600172572"
+        "sourceHead": "3d834ff08d43e6d9db75a553556ac4c85536c337",
+        "nativeWithoutTag": "https://app.buildbuddy.io/invocation/ac0fbc76-4830-4950-8f8d-d9e77c88f5f5"
       },
-      "updatedAt": "2026-12-16T11:13:37.784737+00:00"
+      "updatedAt": "2026-12-16T11:22:38.374429+00:00"
     },
     {
       "id": "branch:buildkite-admission-diagnostics",
