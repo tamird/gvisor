@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:33:03.582156+00:00",
+    "updatedAt": "2026-12-16T03:34:05.497279+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -57708,8 +57708,8 @@
       "title": "Link the Linux module map generator with musl",
       "url": "https://github.com/tamird/hermetic-llvm/commit/317378dd0778ebc15d190e4ebb018b5903b1039e",
       "group": "bazel",
-      "status": "Delivered",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Superseded by LLVM #927",
+      "updatedAt": "2026-12-16T03:34:05.497279+00:00",
       "summary": "#899 forced musl for the Linux module-map generator. #927 removed that override so the execution platform selects the libc. BCR llvm 0.8.27 includes the revert.",
       "evidence": [
         {
@@ -57769,9 +57769,14 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Reconcile delivered branch with terminal PR; preserve branch history and approval.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "nextAction": "History only.",
+        "recheckCondition": "A new obligation is recorded on this item.",
+        "disposition": "Superseded by LLVM #927",
+        "evidence": [
+          "https://github.com/hermeticbuild/hermetic-llvm/pull/927"
+        ]
+      },
+      "inactive": true
     },
     {
       "id": "branch:format-stateify-output",
@@ -76643,8 +76648,8 @@
       "head": "21a5215f89afe39a50bfab5f5ff10a75fffa614a",
       "url": "https://github.com/tamird/hermetic-llvm/commit/21a5215f8",
       "title": "Generate the LLVM instrumentor header without a shell",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "status": "Published",
+      "updatedAt": "2026-12-16T03:34:05.497279+00:00",
+      "status": "Merged as LLVM #907",
       "summary": "Delivered in https://github.com/hermeticbuild/hermetic-llvm/pull/907.",
       "evidence": [
         {
@@ -76704,9 +76709,14 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Reconcile delivered branch with terminal PR; preserve branch history and approval.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "nextAction": "History only.",
+        "recheckCondition": "A new obligation is recorded on this item.",
+        "disposition": "Merged as LLVM #907",
+        "evidence": [
+          "https://github.com/hermeticbuild/hermetic-llvm/pull/907"
+        ]
+      },
+      "inactive": true
     },
     {
       "id": "branch:gazelle-native-repo-env",
