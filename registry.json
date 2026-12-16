@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:21:32.535931+00:00",
+    "updatedAt": "2026-12-16T21:22:52.648261+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153633,15 +153633,15 @@
       "title": "Compare NVIDIA driver ABIs using declared source archives",
       "group": "rbe",
       "url": "https://github.com/google/gvisor/pull/18332",
-      "head": "323a56c31ce792445b33856594799f5ab1058a21",
+      "head": "35eb3ea399adab1d5b9cf7c4c9150ba5bbae3e00",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-14T22:10:52.779179+00:00",
-      "status": "open",
+      "updatedAt": "2026-12-16T21:22:52.648261+00:00",
+      "status": "Equivalent rebase published; First Pass pending",
       "summary": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested.",
       "followup": {
         "owner": "root",
-        "sourceHead": "323a56c31ce792445b33856594799f5ab1058a21",
-        "nextAction": "Follow the native review requests.",
+        "sourceHead": "35eb3ea399adab1d5b9cf7c4c9150ba5bbae3e00",
+        "nextAction": "Follow First Pass 6250, the license audit, and Ayush’s outstanding native re-review request. The prior feedback threads already have replies and are resolved.",
         "recheckCondition": "A substantive reviewer response or change to the PR head.",
         "stage": "Amendment delivered",
         "curatedAt": "2026-12-14T22:10:52.779179+00:00",
@@ -153649,7 +153649,13 @@
         "disposition": "First Pass and GitHub checks passed on 323a56c31. Parth was added for his nvproxy expertise alongside Ayush, nybidari, and trantoji.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18332"
-        ]
+        ],
+        "mergeable": "MERGEABLE",
+        "licenseCheckerRebase": {
+          "head": "35eb3ea399adab1d5b9cf7c4c9150ba5bbae3e00",
+          "run": "https://buildkite.com/gvisor/first-pass/builds/6250",
+          "result": "Preserved the archive declarations, parity tests and license records. The module query now comes from merged #16589. Buildifier and whitespace checks passed."
+        }
       },
       "evidence": [
         {
