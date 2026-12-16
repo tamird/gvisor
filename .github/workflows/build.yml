@@ -1,29 +1,30 @@
-name: CI
-
-"on":
+name: Qualify the TCP first-probe test
+on:
   push:
-    branches:
-      - "*"
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
+    branches: [qualification/keepalive-first-probe-ubuntu]
+permissions:
+  contents: read
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
+  packetimpact:
+    if: github.repository == 'tamird/gvisor' && github.actor == github.repository_owner
+    runs-on: ubuntu-22.04
+    timeout-minutes: 50
     steps:
-    - name: Checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-    - name: Build release
-      run: bazel build //:release
-
-    - name: Upload runsc
-      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-      with:
-          name: runsc
-          path: bazel-bin/release/
-          if-no-files-found: error
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 8f58b9f08d3f0379fd2e2ff7e486ab9d6f9a0d8c
+          persist-credentials: false
+      - name: Verify source and IPv6 namespace support
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 8f58b9f08d3f0379fd2e2ff7e486ab9d6f9a0d8c
+          test "$(id -u)" -ne 0
+          unshare --user --map-root-user --net --             test -e /proc/sys/net/ipv6/conf/lo/accept_dad
+      - name: Exercise the first keepalive probe on Linux and Netstack
+        run: |
+          set -euo pipefail
+          test "$(bazel --version)" = "bazel $(cat .bazelversion)"
+          bazel test --config=x86_64 --strategy=TestRunner=local             --nocache_test_results --test_env=GO_TEST_WRAP_TESTV=1             --test_filter='^TestKeepaliveReenable$' --test_output=all --             //test/packetimpact/tests:tcp_user_timeout_native_test             //test/packetimpact/tests:tcp_user_timeout_netstack_test
+          for variant in native netstack; do
+            grep -E '^[[:space:]]*--- PASS: TestKeepaliveReenable \('               "bazel-testlogs/test/packetimpact/tests/tcp_user_timeout_${variant}_test/test.log"
+          done
