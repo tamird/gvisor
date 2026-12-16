@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:51:24.545386+00:00",
+    "updatedAt": "2026-12-16T21:54:04.878746+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156196,9 +156196,15 @@
           "run": "https://app.buildbuddy.io/invocation/13db2301-fd4f-48bf-bb3b-e593f785ec3a",
           "runner": "https://app.buildbuddy.io/invocation/9acba5e1-fc6b-4bd5-9e46-a905903d35a4",
           "scope": "One AMD64 invocation of //... plus the four explicit coverage targets, excluding network_plugins exactly as the candidate pipeline does. Includes the standalone master license-test fix and existing RBE platform overlay."
+        },
+        "continuousTLDK": {
+          "head": "60f27c08700cd6fe942416e4ff4cc14a40442727",
+          "url": "https://github.com/tamird/gvisor/commit/60f27c08700cd6fe942416e4ff4cc14a40442727",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49914305216",
+          "scope": "Carry the existing builderless TLDK caller into the same AMD64 continuous invocation as the coverage binaries. The dedicated TLDK lane remains on presubmits. The configured-target preflight checks that the manual, transition-backed plugin wrapper is selected with the existing network_plugins filter."
         }
       },
-      "updatedAt": "2026-12-16T21:49:24.006211+00:00"
+      "updatedAt": "2026-12-16T21:54:04.878746+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
