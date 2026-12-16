@@ -196,6 +196,7 @@ sh_test(
         "$(rootpath :signing_tools_archive)",
         "$(rootpath :make_test_key.sh)",
         "$(rootpath //tools:make_release.sh)",
+        "$(rootpath @jq//:jq)",
         "$(rootpaths :release-archives)",
     ],
     data = [
@@ -204,6 +205,7 @@ sh_test(
         ":signing_tools_archive",
         "//tools:make_apt.sh",
         "//tools:make_release.sh",
+        "@jq//:jq",
     ],
     exec_properties = {
         "test.dockerUser": "root",
