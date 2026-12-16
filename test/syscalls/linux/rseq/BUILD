@@ -2,15 +2,15 @@
 # depend on libc, which might use rseq itself.
 
 load("//tools:arch.bzl", "select_arch")
-load("//tools:defs.bzl", "cc_library", "freestanding_cc_binary")
+load("//tools:defs.bzl", "cc_binary", "cc_library")
 
 package(
     default_applicable_licenses = ["//:license"],
     licenses = ["notice"],
 )
 
-freestanding_cc_binary(
-    name = "rseq_binary",
+cc_binary(
+    name = "rseq",
     testonly = True,
     srcs = [
         "critical.h",
@@ -30,7 +30,6 @@ freestanding_cc_binary(
         ],
         no_match_error = "unsupported architecture",
     ),
-    out = "rseq",
     copts = [
         "-Wall",
         "-Werror",
@@ -39,13 +38,21 @@ freestanding_cc_binary(
         "-fno-exceptions",
         "-fno-stack-protector",
     ],
-    # The fixture uses Linux UAPI types but must not link libc.
-    libc_headers = True,
+    features = [
+        "-coverage",
+        "-default_link_flags",
+        "-default_linker_libraries",
+        "-pie",
+        "-static_link_cpp_runtimes",
+        "-use_pthread",
+    ],
     link_extra_lib = None,
     linkopts = [
         "-static",
         "-nostdlib",
     ],
+    linkstatic = True,
+    stamp = 0,
     visibility = ["//:sandbox"],
 )
 
