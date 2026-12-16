@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:07:33.477362+00:00",
+    "updatedAt": "2026-12-16T03:08:12.795755+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155611,21 +155611,23 @@
       "number": 18714,
       "url": "https://github.com/google/gvisor/pull/18714",
       "group": "bazel",
-      "status": "open",
+      "status": "All twelve archives built on both architectures",
       "title": "Pin compatibility test images in Bazel",
       "head": "91036e03c4474a3f017bcb9945e192483598ec45",
       "summary": "Replace twelve FROM-only Dockerfiles with digest-pinned Docker archives in the Bazel graph.",
       "followup": {
         "owner": "root",
         "sourceHead": "91036e03c4474a3f017bcb9945e192483598ec45",
-        "nextAction": "Follow exact-head CI and the native review requests to relkochta and aaltinaydev. Reuse the full archive qualification when its receipt arrives.",
-        "recheckCondition": "Terminal archive qualification, public CI, or native review.",
+        "nextAction": "Follow public CI and the native review requests to relkochta and aaltinaydev.",
+        "recheckCondition": "Public CI or native review.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/5ea42ea7-b3a2-4960-8f65-858bba75d8f9",
-          "https://github.com/tamird/gvisor/commit/229ab1337"
-        ]
+          "https://app.buildbuddy.io/invocation/053efb98-3c73-4bc9-b079-6d5a290195f0",
+          "https://app.buildbuddy.io/invocation/024e0691-52ab-459a-8b06-52cd959e4db6",
+          "https://app.buildbuddy.io/invocation/5ea42ea7-b3a2-4960-8f65-858bba75d8f9"
+        ],
+        "disposition": "BuildBuddy assembled all twelve compatibility image contexts on AMD64 and ARM64. The tested tree is identical to the published head with its DCO trailer. The earlier Mosquitto checks verified archive tags and architecture metadata."
       },
-      "updatedAt": "2026-12-16T03:07:33.477362+00:00"
+      "updatedAt": "2026-12-16T03:08:12.795755+00:00"
     }
   ],
   "edges": [
