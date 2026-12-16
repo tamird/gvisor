@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:13:44.555467+00:00",
+    "updatedAt": "2026-12-16T03:16:10.333282+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1122,16 +1122,16 @@
       "title": "Accept output writers in Docker test helpers",
       "url": "https://github.com/tamird/gvisor/commit/4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f",
       "group": "rbe",
-      "status": "Published as google/gvisor#18323",
-      "updatedAt": "2026-12-08T20:20:12.542004+00:00",
+      "status": "Published as #18323",
+      "updatedAt": "2026-12-16T03:16:02.476225+00:00",
       "summary": "Published the approved Docker writer revision. The real PHP DirectFS discovery smoke passed. Etienne and Ryan are requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f",
         "observedAt": "2026-12-08T20:13:57.242855+00:00",
         "disposition": "Published the approved Docker writer revision. The real PHP DirectFS discovery smoke passed. Etienne and Ryan are requested.",
-        "nextAction": "Follow #18323 checks and review.",
-        "recheckCondition": "Tamir’s source decision.",
+        "nextAction": "Follow the canonical PR #18323.",
+        "recheckCondition": "None for this historical branch.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/01ecfbe2-3099-4e22-81b7-02ed5640db00",
           "https://app.buildbuddy.io/invocation/a21a4cbb-fc44-4378-bb71-3fdb38e241f5",
@@ -1183,7 +1183,8 @@
         "after": {
           "head": "4e5702d9fd4006370cfbdea7b3cfe77ccdc77b0f"
         }
-      }
+      },
+      "inactive": true
     },
     {
       "id": "pr:18319",
@@ -14191,14 +14192,14 @@
       "title": "Use typed addresses throughout netfilter tests",
       "url": "https://github.com/tamird/gvisor/commit/103d7ea24ccdcd419bdc811acaaa1f8acc46a5f0",
       "group": "tests",
-      "status": "published",
-      "updatedAt": "2026-12-09T02:04:32.970723+00:00",
+      "status": "Published as #18343",
+      "updatedAt": "2026-12-16T03:16:02.476225+00:00",
       "summary": "Delivered as pr:18343.",
       "head": "103d7ea24ccdcd419bdc811acaaa1f8acc46a5f0",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow pr:18343.",
-        "recheckCondition": "New feedback or publication state change."
+        "nextAction": "Follow the canonical PR #18343.",
+        "recheckCondition": "None for this historical branch."
       },
       "refinement": {
         "before": {
@@ -14209,7 +14210,8 @@
           "base": "b715a4dcd9e37ffa5bc787ddc5731b89fd1d45b9",
           "head": "103d7ea24ccdcd419bdc811acaaa1f8acc46a5f0"
         }
-      }
+      },
+      "inactive": true
     },
     {
       "id": "upstream:tun-ndp-restore-rollback",
@@ -14896,14 +14898,14 @@
       "title": "Use netip for runsc network configuration",
       "url": "https://github.com/tamird/gvisor/commit/0668e239adab07c58227a20f193e90e4f6f54a62",
       "group": "runtime",
-      "status": "Published as google/gvisor#18311",
+      "status": "Delivered through merged #18311",
       "head": "0668e239adab07c58227a20f193e90e4f6f54a62",
-      "updatedAt": "2026-12-08T11:41:52.131Z",
+      "updatedAt": "2026-12-16T03:16:02.476225+00:00",
       "summary": "The runsc netip patch now covers current loader and proxy-loopback callers and preserves multicast and RDMA exclusion. Boot tests and both NoGo targets passed. The Firecracker worker passed the sandbox namespace cases and the matched-release GetNetworkConfig RPC in systrap and systrap-overlay. Independent reviews found no blockers.",
       "followup": {
         "disposition": "The runsc netip patch now covers current loader and proxy-loopback callers and preserves multicast and RDMA exclusion. Boot tests and both NoGo targets passed. The Firecracker worker passed the sandbox namespace cases and the matched-release GetNetworkConfig RPC in systrap and systrap-overlay. Independent reviews found no blockers.",
         "owner": "root",
-        "nextAction": "Opened #18311 with numeric loopback constructors. Follow the PR’s new First Pass and existing reviewer requests.",
+        "nextAction": "None.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/0668e239adab07c58227a20f193e90e4f6f54a62",
           "https://app.buildbuddy.io/invocation/4febf773-5f1a-4708-8272-c8ef33940405",
@@ -14925,7 +14927,7 @@
           "owner": "root"
         },
         "technicalOwner": "work_map_current",
-        "recheckCondition": "Exact-head CI or reviewer feedback changes.",
+        "recheckCondition": "None for this historical branch.",
         "latestContributorDecision": {
           "outcome": "approved",
           "head": "0668e239adab07c58227a20f193e90e4f6f54a62",
@@ -14941,7 +14943,8 @@
         "after": {
           "head": "0668e239adab07c58227a20f193e90e4f6f54a62"
         }
-      }
+      },
+      "inactive": true
     },
     {
       "id": "branch:packetimpact-fixture-netip",
@@ -40038,15 +40041,15 @@
       "title": "Use the pinned official Nginx image for benchmarks",
       "url": "https://github.com/tamird/gvisor/commit/33a66c674d55deb90ec6e6bfecc4a55e738b2af4",
       "group": "bazel",
-      "status": "Delivered",
-      "updatedAt": "2026-11-24T12:39:14.280154+00:00",
+      "status": "Delivered through merged #17915",
+      "updatedAt": "2026-12-16T03:16:02.476225+00:00",
       "summary": "Approved Nginx source cafd7c0bb is delivered as PR17915; publication and the prior transport wait are fulfilled. Follow its canonical PR lifecycle. Historical image/runtime/performance evidence keeps its original scope.",
       "followup": {
         "owner": "root",
         "sourceHead": "cafd7c0bb1ba8f37a32facc212e778ac84a1a3df",
         "observedAt": "2026-11-24T12:39:14.280154+00:00",
         "disposition": "Approved Nginx source cafd7c0bb is delivered as PR17915; publication and the prior transport wait are fulfilled. Follow its canonical PR lifecycle. Historical image/runtime/performance evidence keeps its original scope.",
-        "nextAction": "Follow pr:17915 for current-head CI, maintainer review and import; do not repeat opening or delivery.",
+        "nextAction": "None.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/cafd7c0bb1ba8f37a32facc212e778ac84a1a3df",
           "https://github.com/tamird/gvisor/actions/runs/45330792075",
@@ -40071,7 +40074,7 @@
           "recheckCondition": "Exact ref/head change, canonical PR feedback/check/import or terminal-state change, dependency landing or contributor decision.",
           "owner": "root"
         },
-        "recheckCondition": "Actual PR17915 source/check/review/import change.",
+        "recheckCondition": "None for this historical branch.",
         "candidateHead": "cafd7c0bb1ba8f37a32facc212e778ac84a1a3df"
       },
       "evidence": [
@@ -40079,7 +40082,8 @@
           "label": "Reviewed mirror amendment and prior source comparison",
           "url": "https://github.com/tamird/gvisor/compare/34ae8afe757c6dd9e4ebefb9352bf407040c3830...33a66c674d55deb90ec6e6bfecc4a55e738b2af4"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:tcp-cookie-sack-negotiation",
@@ -58313,8 +58317,8 @@
       "url": "https://github.com/tamird/gvisor/commit/1d96ea04c",
       "group": "analysis",
       "summary": "Included in the proposed amendment to #16663. Both checks share a repository file list; review and delivery are tracked on the PR.",
-      "updatedAt": "2026-10-31T16:37:26.194794+00:00",
-      "status": "superseded",
+      "updatedAt": "2026-12-16T03:16:02.476225+00:00",
+      "status": "Delivered through merged #16663",
       "evidence": [
         {
           "label": "Standalone lint prerequisite",
@@ -58383,13 +58387,15 @@
         "sourceHead": "1d96ea04c417f23fd7d90abb453e93163aa83c1a",
         "observedAt": "2026-10-31T16:37:26.194794+00:00",
         "disposition": "Included in #16663 amendment",
-        "nextAction": "Review and deliver the combined amendment on #16663.",
+        "nextAction": "None.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16663",
           "https://github.com/tamird/gvisor/commit/1d96ea04c",
           "https://github.com/tamird/gvisor/actions/runs/41219788380/artifacts/13050030547"
-        ]
-      }
+        ],
+        "recheckCondition": "None for this historical branch."
+      },
+      "inactive": true
     },
     {
       "id": "branch:buildifier-native-diff",
@@ -71888,9 +71894,9 @@
       "title": "Run the governance generator directly",
       "url": "https://github.com/tamird/gvisor/commit/08f421859",
       "group": "rbe",
-      "status": "Published",
+      "status": "Delivered through merged #16823",
       "summary": "Bazel starts a shell just to invoke the Go program that generates CODEOWNERS and MAINTAINERS.md. With the Go program as the action executable, both files build without Bash and match the checked-in files on AMD64 and ARM64.",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-16T03:16:02.476225+00:00",
       "evidence": [
         {
           "label": "Upstream pull request",
@@ -71933,9 +71939,10 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Reconcile delivered branch with terminal PR; preserve branch history and approval.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "nextAction": "None.",
+        "recheckCondition": "None for this historical branch."
+      },
+      "inactive": true
     },
     {
       "id": "pr:16780",
@@ -90832,8 +90839,8 @@
       "title": "Start syscall tests without Bash",
       "url": "https://github.com/tamird/gvisor/commit/9771751ff",
       "group": "bazel",
-      "status": "Delivered",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Published as #17049",
+      "updatedAt": "2026-12-16T03:16:02.476225+00:00",
       "summary": "Published as #17049.",
       "evidence": [
         {
@@ -90878,11 +90885,12 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Resolve the recorded Published as #17049 canonical PR and follow its state; do not open a duplicate.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
+        "nextAction": "Follow the canonical PR #17049.",
+        "recheckCondition": "None for this historical branch.",
         "observedAt": "2026-11-17T19:58:28.668273+00:00",
         "sourceHead": "9771751fff91a8c1cfaa92268967e4a1bb9a8e0f"
-      }
+      },
+      "inactive": true
     },
     {
       "id": "branch:inotify-remove-unused-watch-owner",
@@ -107089,8 +107097,8 @@
       "title": "Run language tests without a Bash launcher",
       "url": "https://github.com/tamird/gvisor/commit/0e35a2d054edb4ea8614c44b76e1e54776d96b4d",
       "group": "tests",
-      "status": "Published as #17225",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Superseded by #18321 after #17225 closed",
+      "updatedAt": "2026-12-16T03:16:10.333282+00:00",
       "summary": "The original Bash launcher split an exclusion CSV pathname containing a space. With the native launcher, the Go runner opened the complete path and reported the deliberately malformed CSV row. All five language test owners used executable symlinks to the runner, and Buildifier passed. The original Docker proctor exited successfully under the freshly built runsc. A separate replay with the same proctor and image reported 31 passing CPython test_bool cases.",
       "evidence": [
         {
@@ -107126,7 +107134,7 @@
         "sourceHead": "0e35a2d054edb4ea8614c44b76e1e54776d96b4d",
         "observedAt": "2026-11-08T13:46:30Z",
         "disposition": "Published the approved change as #17225.",
-        "nextAction": "Follow #17225 for maintainer review and import.",
+        "nextAction": "Follow the existing runtime test change in #18321.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17225",
           "https://github.com/tamird/gvisor/commit/0e35a2d054edb4ea8614c44b76e1e54776d96b4d"
@@ -107150,8 +107158,9 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "recheckCondition": "None for this historical branch."
+      },
+      "inactive": true
     },
     {
       "id": "branch:tcp-timewait-reuse-negotiated-timestamps",
@@ -114508,8 +114517,8 @@
       "title": "Run dependency checks without Bash",
       "url": "https://github.com/tamird/gvisor/commit/5bc259512",
       "group": "bazel",
-      "status": "Published as #17284",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Delivered through merged #17284",
+      "updatedAt": "2026-12-16T03:16:02.476225+00:00",
       "summary": "The netstack, runsc and Sentry dependency tests traverse the configured dependency graph in an aspect. Their generated executables use Bash even for a passing graph, and the shell expands dollar signs in forbidden labels. Using Bazel’s AnalysisTestResultInfo still requires /bin/sh. It also drops transitive validation outputs: on both CPU configurations, the original netstack, runsc and Sentry owners exposed zero, one and two validation artifacts respectively. The runsc and Sentry validations cover prebuilt Protobuf tools. With an intentionally failing validation action, the original rule failed and the analysis-test replacement passed without running that action.\n\nThe single-commit change keeps the ordinary test rule and includes its diagnostic in the test runfiles. All three real TestRunners passed uncached on native AMD64 with /bin and /usr/bin masked for the test child. A forbidden edge printed the literal label price$usd and exited 1. The AMD64 and ARM64 executables also returned the expected statuses in empty roots, with ARM64 executed under QEMU on AMD64. With the executable and test label unchanged, a fresh pass was followed by a cached pass. Changing just the generated report produced a fresh failure. The deliberate transitive validation still failed.\n\nThe same patch on the compiler integration at 08ca50082 passed all three tests on each of the native AMD64 and ARM64 remote workers. Both Bazel invocations exited 0. The original receipt records six uncached remote TestResults and their XML and log digests. It binds the requested worker image and runtime wrapper to the netstack owner on both architectures. The reporter subsequently failed when it looked for private _validation outputs in ordinary target-completion events. The separate native/QEMU qualification verified validation propagation and the failing action directly.",
       "evidence": [
         {
@@ -114548,7 +114557,7 @@
         "sourceHead": "5bc25951220fabd92bee33b5862da3271391ada8",
         "observedAt": "2026-11-09T16:31:03+00:00",
         "disposition": "Published the reviewed revision as #17284.",
-        "nextAction": "Follow #17284 for maintainer review and import.",
+        "nextAction": "None.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17284",
           "https://github.com/tamird/gvisor/commit/5bc259512"
@@ -114572,7 +114581,7 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "None for this historical branch."
       },
       "settledReviews": [
         {
@@ -114587,7 +114596,8 @@
           "at": "2026-11-09T16:31:03+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/17284"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:tcp-keepalive-sender",
@@ -114699,7 +114709,7 @@
       "url": "https://github.com/tamird/gvisor/commit/f5d014239",
       "group": "tests",
       "status": "Published as #17280",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-16T03:16:02.476225+00:00",
       "summary": "TestDriverInstalls executes the downloaded file before uninstalling the existing driver. On a native AMD64 worker with /bin/sh hidden, the original shell fixture failed at exec. The Go fixture passed all nine install cases. Removing execute permission still failed with EACCES, and a missing fixture failed when the test read it. All four runs were uncached.\n\nOn the separate compiler integration, the same patch passed all 35 package cases, including the nine installer cases, in one uncached remote TestRunner on each native AMD64 and ARM64 empty worker. These tests exercised the mock installer and its error paths without GPU hardware.",
       "evidence": [
         {
@@ -114730,7 +114740,7 @@
         "sourceHead": "f5d014239449fd5ce9a72af493c40d7c579e367b",
         "observedAt": "2026-11-09T16:31:03+00:00",
         "disposition": "Published the reviewed revision as #17280.",
-        "nextAction": "Follow #17280 for maintainer review and import.",
+        "nextAction": "Follow the canonical PR #17280.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17280",
           "https://github.com/tamird/gvisor/commit/f5d014239"
@@ -114754,7 +114764,7 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "None for this historical branch."
       },
       "settledReviews": [
         {
@@ -114769,7 +114779,8 @@
           "at": "2026-11-09T16:31:03+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/17280"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:tcp-port-reservation-lock",
