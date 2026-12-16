@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:17:38.221538+00:00",
+    "updatedAt": "2026-12-16T21:20:10.000373+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156895,7 +156895,7 @@
       "summary": "Raise the host descriptor limit for the pipe count and host-network UDP tests.",
       "followup": {
         "owner": "root",
-        "nextAction": "Verify the native pipe and UDP tests and systrap host-network UDP tests. Surface the amendment for source review once qualification finishes, then reply to Ayush on the public PR.",
+        "nextAction": "Read the declared LLVM run. Confirm PipeFdCount and both UDP exhaustion cases executed on native Linux, and the two UDP cases executed without skips under systrap host networking, before opening source review.",
         "recheckCondition": "Native CI or review.",
         "sourceHead": "bb84af4d418a989ff557e1f9619a4d555f0d2a8f",
         "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6172",
@@ -156904,16 +156904,19 @@
           "suitePR": "https://github.com/gvisor/gvisor/pull/18276"
         },
         "descriptorExhaustion": {
-          "head": "a7c2f44594c52d18085d5abfafffa809e8f58a49",
-          "url": "https://github.com/tamird/gvisor/commit/a7c2f44594c52d18085d5abfafffa809e8f58a49",
-          "run": "https://github.com/tamird/gvisor/actions/runs/49906766328",
+          "head": "d2ff799ddf2629de538b277a301f9e8b68eeed20",
+          "url": "https://github.com/tamird/gvisor/commit/d2ff799ddf2629de538b277a301f9e8b68eeed20",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49907608962",
+          "qualificationHead": "334476cb26c0262aaca47153a3a8db7d2858db7f",
+          "priorRun": "https://github.com/tamird/gvisor/actions/runs/49906766328",
+          "priorResult": "Ambient C++ toolchain rejected absolute header paths while building GoogleTest and Google Benchmark. No tests executed.",
           "evidence": [
             "https://github.com/gvisor/gvisor/pull/18728#discussion_r4953141831",
             "https://github.com/gvisor/gvisor/pull/18728#discussion_r4953141845"
           ]
         }
       },
-      "updatedAt": "2026-12-16T21:15:53.895866+00:00"
+      "updatedAt": "2026-12-16T21:20:10.000373+00:00"
     },
     {
       "id": "pr:18729",
