@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:42:47.563535+00:00",
+    "updatedAt": "2026-12-16T04:51:48.068027+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -567,7 +567,7 @@
       "group": "bazel",
       "status": "C++ lint cannot find headers; waits for #17049",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T04:42:47.563535+00:00",
+      "updatedAt": "2026-12-16T04:51:48.068027+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
@@ -626,6 +626,12 @@
           "source": "42882c7fbc00169013835a41b30b8260a8c95f04",
           "invocation": "https://app.buildbuddy.io/invocation/e24614c6-9500-40de-8e8d-06cba90a8905",
           "summary": "All three uncached ptrace and systrap lockdep nftables targets passed after removing the local tag. The test code and private network namespace setup are unchanged. The KVM variant still needs a KVM-capable worker. The rtnetlink fixtures independently need declared iproute2 and netcat."
+        },
+        "nftablesNativeQualification": {
+          "source": "d312c665ae2791391758219e4662fb8a97bbed05",
+          "invocation": "https://app.buildbuddy.io/invocation/99dc3c42-cc1c-4427-b02c-93fb749c1c89",
+          "passed": 263,
+          "skipped": 5
         }
       },
       "settledReviews": [
@@ -155924,6 +155930,38 @@
         ]
       },
       "updatedAt": "2026-12-16T04:16:59.689217+00:00"
+    },
+    {
+      "id": "branch:remote-nftables-tests",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/remote-nftables-tests",
+      "head": "89f0d3123a86472f94e158bc75f4804336688653",
+      "url": "https://github.com/tamird/gvisor/commit/89f0d3123",
+      "title": "Allow remote execution of nftables syscall tests",
+      "group": "rbe",
+      "status": "Contributor review requested",
+      "summary": "Replace local with no-sandbox so Bazel can run and cache nftables syscall tests remotely.",
+      "contributorReview": {
+        "title": "Review remote nftables syscall execution",
+        "summary": "Allow remote execution while preserving unsandboxed local runs.",
+        "body": "Buildifier and all three ordinary ptrace and systrap targets passed. The native Linux reference target passed with 263 cases passing and five skips. Those executions used the range-diff-equivalent LLVM overlay. The KVM variant still needs a capable remote worker.\n\nhttps://app.buildbuddy.io/invocation/984850ef-3f42-49b2-ac9e-a69a32efc656\nhttps://app.buildbuddy.io/invocation/99dc3c42-cc1c-4427-b02c-93fb749c1c89",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "89f0d3123a86472f94e158bc75f4804336688653",
+        "url": "https://github.com/tamird/gvisor/commit/89f0d3123",
+        "requestedAt": "2026-12-16T04:51:48.068027+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "nextAction": "Open the standalone PR after exact source approval.",
+        "recheckCondition": "Contributor source decision.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/984850ef-3f42-49b2-ac9e-a69a32efc656",
+          "https://app.buildbuddy.io/invocation/99dc3c42-cc1c-4427-b02c-93fb749c1c89"
+        ]
+      },
+      "updatedAt": "2026-12-16T04:51:48.068027+00:00"
     }
   ],
   "edges": [
