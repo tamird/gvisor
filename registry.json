@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T06:30:19.711492+00:00",
+    "updatedAt": "2026-12-16T06:31:45.936271+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -37871,7 +37871,7 @@
       "group": "bazel",
       "url": "https://github.com/tamird/gvisor/commit/ae68fad95",
       "status": "Contributor approved; awaiting APT consumer integration",
-      "updatedAt": "2026-11-26T06:25:44.630702+00:00",
+      "updatedAt": "2026-12-16T06:31:45.936271+00:00",
       "summary": "Approved GNU source ae68fad953 is already public and #16051 is fulfilled. Reassess whether its historical gawk/configure overrides remain necessary during the first actual shared-APT consumer integration under current hermetic LLVM; no standalone unused producer delivery is due.",
       "links": [
         {
@@ -37925,6 +37925,13 @@
             "v0.11.2 apt/private/translate_dependency_set.bzl dpkg_status still uses root _PACKAGES control targets; package_controls.bzl absent"
           ],
           "noNewDelivery": true
+        },
+        "currentGawkConsumer": {
+          "source": "08a1bf2e1e2ebc35fcf9975857c3f4570bacba9b",
+          "invocation": "https://app.buildbuddy.io/invocation/d3a44dbd-a3f3-4ff2-8803-483325b9be45",
+          "version": "5.4.0.bcr.3",
+          "disposition": "The signing-tools APT image built and executed under declared LLVM using released gawk 5.4.0.bcr.3. The exact MODULE declares that version and does not carry the historical gawk source substitution or rules_cc_autoconf shell environment patch.",
+          "nextAction": "Use this minimal dependency in the next shared APT image qualification. Verify its own package audit and any new configure diagnostics before carrying an older workaround."
         }
       },
       "refinement": {
