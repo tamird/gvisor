@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T08:57:19.771851+00:00",
+    "updatedAt": "2026-12-16T09:02:23.082823+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10940,7 +10940,7 @@
       "title": "Configure cgroup profiles per test target",
       "url": "https://github.com/tamird/gvisor/tree/rbe-cgroup-test-selection",
       "group": "rbe",
-      "status": "extraction needed",
+      "status": "Mixed AMD64 unit graph passes remotely on the LLVM overlay",
       "summary": "The integrated fork ran 21 cgroup-v1 test owners and two ordinary controls remotely and uncached, with mount and cleanup evidence and one existing Python skip. The later eight-lane cohort passed all 330 unit-v1 owners and the complete cgroup-v1 runtime owner; its parent failed on a PIDFD selftest timeout. Source: https://github.com/tamird/gvisor/commit/5b649d476. Bounded runtime evidence: https://app.buildbuddy.io/invocation/daf277fd-0641-43a8-98ec-25b3fce05558. with_cfg 1.1.0 and upstream main lack the outer test frontend extension used to set run_under on the actual TestRunner. Release: https://github.com/fmeum/with_cfg.bzl/releases/tag/v1.1.0.",
       "followup": {
         "branchRefObservation": {
@@ -10955,7 +10955,7 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Reuse the passing independent cgroup-v1 and cgroup-v2 unit lanes. The mixed invocation still needs the test frontend from with_cfg.bzl #281. GitHub denied a native request for the repository maintainer, so the supplier is awaiting maintainer review.",
+        "nextAction": "Qualify the full graph using the narrower TestRunner-only worker routing, then surface the reviewable source including the supplier dependency. Docker and KVM lanes remain separate.",
         "recheckCondition": "Recheck after the standalone suite preserves the current target inventory and passes one fresh cgroup-v1 test with placement and cleanup evidence, or an upstream outer test frontend becomes available.",
         "observedAt": "2026-11-17T19:58:24.544967+00:00",
         "curatedAt": "2026-12-06T10:08:35.286975+00:00",
@@ -11013,10 +11013,16 @@
               "https://app.buildbuddy.io/invocation/9783682b-e567-41d0-ad4a-6417ba83ffaa",
               "https://app.buildbuddy.io/invocation/e952c138-fa89-43a2-affc-196f778e0e0f"
             ]
+          },
+          "fullGraph": {
+            "head": "0cd1cfa4ee1eab57b5840956f21d30d8c019346d",
+            "source": "https://github.com/tamird/gvisor/commit/0cd1cfa4ee1eab57b5840956f21d30d8c019346d",
+            "evidence": "https://app.buildbuddy.io/invocation/75eebb1b-a30f-4bea-839f-2ebf71972625",
+            "disposition": "One Bazel invocation remotely passed all 742 targets: all 380 baseline targets and all 362 Go and Python legacy cgroup companions. Bazel executed 369 targets and reused 373 results. The 18 configuration-independent checks ran once. This covers AMD64 ordinary unit tests on the fork overlay."
           }
         }
       },
-      "updatedAt": "2026-12-16T08:57:19.771851+00:00",
+      "updatedAt": "2026-12-16T09:02:23.082823+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
