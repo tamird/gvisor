@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:57:37.041939+00:00",
+    "updatedAt": "2026-12-16T06:05:40.723483+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153299,7 +153299,7 @@
       "group": "bazel",
       "status": "closed",
       "head": "bd0145ddcc8e689665c8895640b45926ca1f1552",
-      "updatedAt": "2026-12-09T10:53:22.960Z",
+      "updatedAt": "2026-12-16T06:05:40.723483+00:00",
       "summary": "Closed at bd0145ddc after Ayush identified a C++17/C++20 Abseil definition mismatch. The existing acquire builtin remains.",
       "followup": {
         "owner": "root",
@@ -153307,7 +153307,16 @@
         "nextAction": "No further action on this PR; evaluate a consistent global C++20 dialect after hermetic LLVM adoption in the separate investigation.",
         "recheckCondition": "New C++20 toolchain investigation evidence.",
         "observedAt": "2026-12-09T10:53:22.960Z",
-        "disposition": "Closed at bd0145ddc after Ayush identified a C++17/C++20 Abseil definition mismatch. The existing acquire builtin remains."
+        "disposition": "Closed at bd0145ddc after Ayush identified a C++17/C++20 Abseil definition mismatch. The existing acquire builtin remains.",
+        "cxx20Preflight": {
+          "source": "abc32248ca9a6f29582ce78c459bc578f1f917e3",
+          "amd64": "https://app.buildbuddy.io/invocation/0fad9dcc-8603-40a0-bf7d-75e4790d2007",
+          "arm64": "https://app.buildbuddy.io/invocation/73ccffbb-ae03-4410-b03b-815de0c7af75",
+          "url": "https://github.com/tamird/gvisor/commit/abc32248ca9a6f29582ce78c459bc578f1f917e3",
+          "llvmPrerequisite": "https://github.com/gvisor/gvisor/pull/18648",
+          "disposition": "Set target and host C++ defaults together on the LLVM/RSEQ overlay. RSEQ and the C++ test utility linked on AMD64 and ARM64. The static syscall benchmark linked on AMD64. The targets were built without execution. C++14 overrides belong to separate Abseil and gRPC filesystem workloads.",
+          "nextAction": "After LLVM lands, use its current tree for broader compiler and runtime qualification of the global dialect change."
+        }
       },
       "evidence": [
         {
