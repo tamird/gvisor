@@ -992,10 +992,6 @@ RELEASE_COMMIT    :=
 RELEASE_NAME      :=
 RELEASE_NOTES     :=
 
-artifacts-python: ensure-bazel-server ## Builds Python SandboxExec wheels into $(RELEASE_ARTIFACTS)/python.
-	@mkdir -p $(RELEASE_ARTIFACTS)/python
-	@$(call wrapper,tools/make_python_release.sh build $(RELEASE_ARTIFACTS)/python "$(RELEASE_NAME)")
-.PHONY: artifacts-python
 
 release-tarball: DESTINATION ?= .
 release-tarball: ## Builds optimized release tarballs (gvisor.tar.bz2, gvisor.tar.zstd) and copies them to $(DESTINATION). E.g. make release-tarball DESTINATION=bin/
