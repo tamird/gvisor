@@ -1088,8 +1088,13 @@ edits, or use `--apply-registry-batch` to write the validated pair. Each
 `title`, and `head`. The PR inherits the branch's group, and the tool derives
 its ID and URL. Each `updates` entry is keyed by node ID and takes
 `expectHead` and `set`. Supply only changed fields. Fields within
-`set.followup` update the existing follow-up, and decision fields change only
-when supplied explicitly. To record a completed publication, add
+`set.followup` replace the corresponding follow-up entries. Use
+`mergeFollowup` to update individual fields inside existing follow-up records.
+For example, `"mergeFollowup": {"qualification": {"nextAction": "Verify CI"}}`
+keeps the other fields in the existing `qualification` object. The merge
+replaces any supplied field in full, including object values. Use
+`set.followup` to replace a record when its source revision changes. Decision
+fields change only when supplied explicitly. To record a completed publication, add
 `settleReview` with the decision's exact `head`. The destination comes from the
 registered PR or the new PR in the batch. Supply `postedURL` to include a
 specific comment or review link. The decision moves to `settledReviews` with its original details. The batch sets

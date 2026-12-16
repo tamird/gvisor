@@ -105,7 +105,7 @@ def apply_batch(source: str, batch: dict, now: str) -> tuple[str, list[str]]:
         node, start, end = records[key]
         match update:
             case {"expectHead": head, "set": dict(fields)} if not (
-                update.keys() - {"expectHead", "set", "settleReview"}
+                update.keys() - {"expectHead", "set", "settleReview", "mergeFollowup"}
             ):
                 if node.get("head") != head:
                     raise ValueError(f"{key} is at {node.get('head')}, expected {head}")
@@ -117,10 +117,20 @@ def apply_batch(source: str, batch: dict, now: str) -> tuple[str, list[str]]:
         if fields.keys() & identity_fields:
             raise ValueError(f"Cannot change {key}'s identity")
         fields = fields.copy()
-        if "followup" in fields:
-            if not isinstance(fields["followup"], dict):
-                raise ValueError(f"Expected followup fields for {key}")
-            fields["followup"] = (node.get("followup") or {}) | fields["followup"]
+        if "followup" in fields or "mergeFollowup" in update:
+            replaced_records = fields.get("followup", {})
+            patches = update.get("mergeFollowup", {})
+            if not isinstance(replaced_records, dict) or not isinstance(patches, dict):
+                raise ValueError(f"Expected follow-up fields for {key}")
+            if replaced_records.keys() & patches.keys():
+                raise ValueError(f"Cannot replace and merge the same follow-up record for {key}")
+            followup = (node.get("followup") or {}) | replaced_records
+            for name, patch in patches.items():
+                record = followup.get(name)
+                if not isinstance(record, dict) or not isinstance(patch, dict):
+                    raise ValueError(f"Expected an existing object and patch for {key}.{name}")
+                followup[name] = record | patch
+            fields["followup"] = followup
         result = node | fields | {"updatedAt": now}
         if "contributorReview" in fields and fields["contributorReview"] is None:
             result.pop("contributorReview")
