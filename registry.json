@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:20:32.704617+00:00",
+    "updatedAt": "2026-12-16T04:23:10.435573+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -83544,7 +83544,7 @@
       "url": "https://github.com/llvm/llvm-project/pull/238034",
       "group": "bazel",
       "status": "merged",
-      "updatedAt": "2026-11-06T23:37:40.578Z",
+      "updatedAt": "2026-12-16T04:23:10.435573+00:00",
       "summary": "LLVM compiles the instrumentor runtime as C++ and embeds its source text. Bazel now uses the CMake and GN template for that text. The editable checkout and pinned archive produced identical output, and editing the header regenerated the bytes.",
       "evidence": [
         {
@@ -83590,15 +83590,14 @@
       ],
       "followup": {
         "owner": "LLVM integration",
-        "sourceHead": "47a6f55681edffa637e6ccf43c220449f7ce2c50",
+        "sourceHead": "e8b652ff99ac81b7e4b9b5a3f95b8abcaa3b10c2",
         "observedAt": "2026-11-02T17:10:19.772540+00:00",
-        "disposition": "Base branch fails the LLVM libc build",
-        "nextAction": "Check whether LLVM has merged #238035. If this PR still requires a green fullbuild, refresh it against the main branch containing that fix. Both the base and this PR failed to find libc’s kill.h.",
+        "disposition": "Merged as 8cb8b5767. LLVM libc fullbuild passed on the PR head after #238035 landed.",
+        "nextAction": "Delivery complete.",
         "evidence": [
-          "https://github.com/llvm/llvm-project/actions/runs/41485627933/job/125415084020",
-          "https://github.com/llvm/llvm-project/actions/runs/41486451831/job/125417959240",
           "https://github.com/llvm/llvm-project/pull/238035",
-          "https://github.com/llvm/llvm-project/actions/runs/41486952253/job/125419717363"
+          "https://github.com/llvm/llvm-project/actions/runs/41493782555/job/125443299492",
+          "https://github.com/llvm/llvm-project/commit/8cb8b5767b826dade657e3544d081e37b7aef0a9"
         ]
       }
     },
