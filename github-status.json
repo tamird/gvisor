@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-16T20:46:28.257256+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-16T22:35:14.541493+00:00",
+  "registryDate": "2026-12-16T22:35:58.704289+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -583659,7 +583659,7 @@
         "owner": "root",
         "sourceHead": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "First Pass 6246 hits the master licensecheck compile failure fixed by #18748. Two attempts separately exhausted the same 60-second state test binary timeout, with TestRandomGraphs and then TestTruncatedStreams active. Collect the existing automatic retry and compare the focused state test under matched worker conditions before attributing the timeouts. Keep the timeout rollback staged."
+        "nextAction": "First Pass 6246 failed on the master licensecheck test compile error fixed by #18748 (First Pass passed). The first two unit attempts hit the 60-second timeout in the state test binary. The last attempt hit the same timeout in //pkg/segment/test:segment_test. Keep the timeout rollback staged and compare the focused tests under matched conditions after the shared fix lands."
       },
       "conflictObservedSince": "2026-12-16T20:45:42.503619+00:00"
     },
@@ -583706,8 +583706,8 @@
       "recordedFollowup": {
         "owner": "root",
         "sourceHead": "ca4393f50694f9fa14a1d7104050f7d7a8f390b5",
-        "disposition": "The Bash-free launcher prerequisite #17049 landed as ffa68f3957. The approved lockdep amendment is published on that base, DCO passed, and current-head First Pass 6266 is pending.",
-        "nextAction": "Collect First Pass 6266 and follow Etienne and Ryan’s review requests. Retry both uname test variants on the declared RBE qualification overlay once BuildBuddy can reliably create task-status streams."
+        "disposition": "First Pass 6266 exhausted retries for one AMD64 syscall job. The repository pre-command hook could not download rsync 3.2.8-0ubuntu0.22.04.2 from Ubuntu jammy-security and exited 100 before running tests. The other affected shard passed on retry.",
+        "nextAction": "A Buildkite operator can retry the exact head when the package mirror or package index is healthy. Follow Etienne and Ryan’s reviews. The independent ordinary and lockdep uname RBE run remains blocked by the BuildBuddy PubSub failure."
       },
       "conflictObservedSince": "2026-12-16T20:46:26.871475+00:00"
     },
@@ -595072,7 +595072,7 @@
         "since": "2026-12-09T10:53:22.960Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:35:14.541493+00:00"
+        "observedAt": "2026-12-16T22:35:58.704289+00:00"
       }
     },
     "pr:hermeticbuild/hermetic-llvm:768": {
@@ -595512,7 +595512,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:35:14.541493+00:00"
+        "observedAt": "2026-12-16T22:35:58.704289+00:00"
       }
     },
     "branch:rbe-execution-config": {
@@ -595521,7 +595521,7 @@
         "since": "2026-12-16T20:27:40.987225+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:35:14.541493+00:00"
+        "observedAt": "2026-12-16T22:35:58.704289+00:00"
       }
     },
     "branch:apt-license-enumeration-upstream": {
@@ -595530,7 +595530,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:35:14.541493+00:00"
+        "observedAt": "2026-12-16T22:35:58.704289+00:00"
       }
     },
     "branch:rules-img-libacl": {
@@ -595539,7 +595539,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:35:14.541493+00:00"
+        "observedAt": "2026-12-16T22:35:58.704289+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -595548,7 +595548,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:35:14.541493+00:00"
+        "observedAt": "2026-12-16T22:35:58.704289+00:00"
       }
     },
     "branch:nogo-sandbox-actions": {
@@ -595557,7 +595557,7 @@
         "since": "2026-12-16T21:00:59.689943+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:35:14.541493+00:00"
+        "observedAt": "2026-12-16T22:35:58.704289+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -595566,7 +595566,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:35:14.541493+00:00"
+        "observedAt": "2026-12-16T22:35:58.704289+00:00"
       }
     },
     "branch:buildkite-native-packages": {
@@ -595575,7 +595575,7 @@
         "since": "2026-12-16T00:18:08.043456+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:35:14.541493+00:00"
+        "observedAt": "2026-12-16T22:35:58.704289+00:00"
       }
     },
     "branch:buildkite-native-unit-tests": {
@@ -595584,7 +595584,7 @@
         "since": "2026-12-09T10:53:22.960Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:35:14.541493+00:00"
+        "observedAt": "2026-12-16T22:35:58.704289+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -595593,7 +595593,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:35:14.541493+00:00"
+        "observedAt": "2026-12-16T22:35:58.704289+00:00"
       }
     },
     "branch:foreign-cc-external-toolchain-flags": {
@@ -595602,7 +595602,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:35:14.541493+00:00"
+        "observedAt": "2026-12-16T22:35:58.704289+00:00"
       }
     },
     "branch:native-governance-suite": {
@@ -595611,7 +595611,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-16T22:35:14.541493+00:00"
+        "observedAt": "2026-12-16T22:35:58.704289+00:00"
       }
     }
   },

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:35:14.541493+00:00",
+    "updatedAt": "2026-12-16T22:35:58.704289+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -571,16 +571,16 @@
       "title": "Select lockdep syscall variants from Bazel",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Approved amendment published",
+      "status": "First Pass blocked by Ubuntu package bootstrap",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T22:34:21.447024+00:00",
+      "updatedAt": "2026-12-16T22:35:58.704289+00:00",
       "summary": "Published approved 5e8b77942a as ca4393f506 with DCO. The source trees match.",
       "followup": {
         "owner": "root",
         "sourceHead": "ca4393f50694f9fa14a1d7104050f7d7a8f390b5",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "The Bash-free launcher prerequisite #17049 landed as ffa68f3957. The approved lockdep amendment is published on that base, DCO passed, and current-head First Pass 6266 is pending.",
-        "nextAction": "Collect First Pass 6266 and follow Etienne and Ryan’s review requests. Retry both uname test variants on the declared RBE qualification overlay once BuildBuddy can reliably create task-status streams.",
+        "disposition": "First Pass 6266 exhausted retries for one AMD64 syscall job. The repository pre-command hook could not download rsync 3.2.8-0ubuntu0.22.04.2 from Ubuntu jammy-security and exited 100 before running tests. The other affected shard passed on retry.",
+        "nextAction": "A Buildkite operator can retry the exact head when the package mirror or package index is healthy. Follow Etienne and Ryan’s reviews. The independent ordinary and lockdep uname RBE run remains blocked by the BuildBuddy PubSub failure.",
         "recheckCondition": "First Pass 6266 completes, a reviewer responds, or an admitted namespace-capable worker becomes available.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6067",
@@ -154882,14 +154882,14 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T22:25:14.311066+00:00",
+      "status": "First Pass red; shared compile failure and unit timeouts",
+      "updatedAt": "2026-12-16T22:35:58.704289+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "First Pass 6246 hits the master licensecheck compile failure fixed by #18748. Two attempts separately exhausted the same 60-second state test binary timeout, with TestRandomGraphs and then TestTruncatedStreams active. Collect the existing automatic retry and compare the focused state test under matched worker conditions before attributing the timeouts. Keep the timeout rollback staged.",
+        "nextAction": "First Pass 6246 failed on the master licensecheck test compile error fixed by #18748 (First Pass passed). The first two unit attempts hit the 60-second timeout in the state test binary. The last attempt hit the same timeout in //pkg/segment/test:segment_test. Keep the timeout rollback staged and compare the focused tests under matched conditions after the shared fix lands.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -157283,14 +157283,14 @@
       "number": 18748,
       "url": "https://github.com/google/gvisor/pull/18748",
       "group": "bazel",
-      "status": "open",
+      "status": "First Pass passed; review requested",
       "head": "962659cebc4f02fb133f62cda6353a433839cefd",
       "title": "Fix the license checker pip-extension test call",
       "summary": "Repair the master test compile error from the interaction between 6556f187ad and 61609d51f5.",
       "followup": {
-        "nextAction": "Etienne and Kerumeto are requested. After landing, pick up the fix in affected First Pass runs."
+        "nextAction": "First Pass 6259 passed at https://buildkite.com/gvisor/first-pass/builds/6259. Etienne and Kerumeto remain requested. After landing, pick up the fix on affected PRs."
       },
-      "updatedAt": "2026-12-16T22:24:29.738537+00:00"
+      "updatedAt": "2026-12-16T22:35:58.704289+00:00"
     },
     {
       "id": "pr:18749",
