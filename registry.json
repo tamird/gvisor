@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T02:47:48.470933+00:00",
+    "updatedAt": "2026-12-16T03:00:37.610635+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -89212,7 +89212,7 @@
       "title": "Start the Bazel builder only for images that need it",
       "url": "https://github.com/google/gvisor/pull/16951",
       "status": "Buildkite green; one approval",
-      "updatedAt": "2026-12-16T01:49:47.060340+00:00",
+      "updatedAt": "2026-12-16T03:00:37.610635+00:00",
       "summary": "Exact-head First Pass, main pipeline and public GitHub checks passed. Konstantin approved; Ayush and Ryan are requested. GitHub reports mergeable and the maintainer-approval status is pending.",
       "evidence": [
         {
@@ -89299,7 +89299,7 @@
         "sourceHead": "60155b97d1b2d3d14f1a97f87d06dbb0b081b281",
         "observedAt": "2026-12-15T02:29:36.209153+00:00",
         "disposition": "First Pass 6042 and pipeline 57375 passed on the published head. Ryan approved. Ayush remains requested; Jing is now natively requested for the tools/bazel.mk review Tamir previously asked him for in the discussion.",
-        "nextAction": "Await Ayush or Jing on the published head.",
+        "nextAction": "Follow Ayush and Jing’s verified native review requests. Ryan’s approval is recorded.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6042",
           "https://buildkite.com/gvisor/pipeline/builds/57375",
@@ -89382,7 +89382,7 @@
         },
         "nativeReviewRequests": [
           "ayushr2",
-          "relkochta"
+          "milantracy"
         ]
       },
       "dcoAmendment": {
@@ -154383,29 +154383,26 @@
       "id": "branch:bazel-runsc-do-smoke",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "qualification/bazel-runsc-do-smoke",
-      "title": "Run the runsc do smoke tests through Bazel",
-      "url": "https://github.com/tamird/gvisor/commit/990aed0df",
+      "ref": "qualification/bazel-startup-network-modes",
+      "title": "Exercise the default-network startup modes in Bazel",
+      "url": "https://github.com/tamird/gvisor/commit/ccd3d1117",
       "group": "bazel",
-      "status": "Root and default-network coverage remains outside the ordinary/race Bazel tests",
-      "summary": "AMD64 and ARM64 RBE, the direct Bazel caller, and the staged-runtime Make caller passed at 83ec7ff25. The only subsequent change treats SUDO_UID=0 as a root caller and uses the existing unprivileged fallback. All three cases passed with that path at 990aed0df.",
-      "updatedAt": "2026-12-16T02:47:48.470933+00:00",
-      "head": "990aed0df6b3effdd53a0345ce2c0c274ee25123",
+      "status": "AMD64 and ARM64 startup modes passed; #16803 remains open",
+      "summary": "Reuse the guest marker workload for root and rootless startup with default networking.",
+      "updatedAt": "2026-12-16T03:00:37.610635+00:00",
+      "head": "ccd3d11175667bf9f9f54fd80a7014efaa4bf627",
       "followup": {
         "owner": "root",
-        "sourceHead": "990aed0df6b3effdd53a0345ce2c0c274ee25123",
+        "sourceHead": "ccd3d11175667bf9f9f54fd80a7014efaa4bf627",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
-        "disposition": "The existing branch qualified the root, rootless with default networking, and rootless without networking cases on the LLVM and RBE stack. #16803 delivers ordinary and race smoke coverage with rootless network=none. The separate GitHub Do workflow still covers the root and rootless default-network cases.",
-        "nextAction": "After #16803 lands, reuse its smoke workload and integrate the root and rootless default-network cases into the Bazel graph before replacing the GitHub Do workflow.",
-        "recheckCondition": "Native landing of #16803 or a worker capability change.",
+        "disposition": "Three startup modes passed with explicit PASS and no skips on each architecture. The affected files match the qualification overlay byte for byte. Local unsupported UIDs skip only the corresponding new mode. Review cleared that change. The test verifies startup with default flags, which can fall back if the worker lacks a default interface.",
+        "nextAction": "When #16803 lands, rebase this qualified delta and review the transition of the remaining Do workflow coverage with the caller change.",
+        "recheckCondition": "Native landing of #16803 or a change in the Do workflow.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/9a2dc6a9ca",
-          "https://app.buildbuddy.io/invocation/193a3397-f016-4321-b359-50ee85379c10",
-          "https://app.buildbuddy.io/invocation/ca99ed82-c54d-4083-9009-45101b510d87",
-          "https://app.buildbuddy.io/invocation/78708be4-a3aa-460f-a66a-25a0e94a3601",
-          "https://app.buildbuddy.io/invocation/5c62d45a-5e3e-482b-a221-5ab6260067af",
-          "https://app.buildbuddy.io/invocation/3773cc55-b8ad-4042-97e6-1fffa541871f",
-          "https://app.buildbuddy.io/invocation/17da6ffa-e42d-4195-8f9e-ca827280acf2"
+          "https://app.buildbuddy.io/invocation/1f03c05a-6833-4407-a100-5f7f50abea59",
+          "https://app.buildbuddy.io/invocation/c8a13623-966c-4513-9f43-d569d321a96d",
+          "https://github.com/tamird/gvisor/commit/b27810e7a",
+          "https://github.com/gvisor/gvisor/pull/16803"
         ]
       },
       "evidence": [
