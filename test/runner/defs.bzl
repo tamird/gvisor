@@ -160,7 +160,7 @@ def _syscall_test(
     if requires_atime and (platform == "native" or not use_tmpfs):
         launch_args.append("--require-atime")
 
-    kwargs.setdefault("exec_properties", syscall_test_exec_properties(platform))
+    kwargs["exec_properties"] = syscall_test_exec_properties(platform, kwargs.get("exec_properties", {}))
 
     native_test(
         name = name,
