@@ -88,6 +88,7 @@ bzl_library(
 bzl_library(
     name = "cgroup_test_bzl",
     srcs = ["cgroup_test.bzl"],
+    deps = [":defs_bzl"],
 )
 
 bzl_library(
