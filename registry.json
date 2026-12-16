@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:19:45.217919+00:00",
+    "updatedAt": "2026-12-16T22:24:29.738537+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -567,20 +567,20 @@
       "repo": "google/gvisor",
       "number": 18680,
       "ref": "proposal/lockdep-smoke-matrix",
-      "head": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
+      "head": "ca4393f50694f9fa14a1d7104050f7d7a8f390b5",
       "title": "Select lockdep syscall variants from Bazel",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Restack qualified for review",
+      "status": "Approved amendment published",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T19:33:18.887465+00:00",
-      "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
+      "updatedAt": "2026-12-16T22:24:29.738537+00:00",
+      "summary": "Published approved 5e8b77942a as ca4393f506 with DCO. The source trees match.",
       "followup": {
         "owner": "root",
-        "sourceHead": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
+        "sourceHead": "ca4393f50694f9fa14a1d7104050f7d7a8f390b5",
         "observedAt": "2026-12-15T11:33:31.867Z",
         "disposition": "Public First Pass 6067 remains red on missing standard C++ headers. The replacement declared clang-tidy entry point passed on AMD64 and ARM64 on its qualification stack. The lockdep PR still needs #17049, whose public First Pass 6084 passed and whose reviewer has been re-requested.",
-        "nextAction": "Review the restacked lockdep amendment. Use a namespace-capable worker for exact-source execution of both targets when available.",
+        "nextAction": "Follow exact-head First Pass and existing native reviews. Run both lockdep variants on a namespace-capable worker when available.",
         "recheckCondition": "#17049 lands or the full clang-tidy qualification completes.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6067",
@@ -698,6 +698,19 @@
           "outcome": "posted",
           "at": "2026-12-15T22:23:31.440029+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18680#issuecomment-7751821320"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "5e8b77942a3e94938174240c7501e28e6d0d0ac4",
+          "baseHead": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
+          "url": "https://github.com/tamird/gvisor/commit/5e8b77942a3e94938174240c7501e28e6d0d0ac4",
+          "title": "Select lockdep syscall variants from Bazel",
+          "body": "Instantiate a lockdep variant alongside each gVisor syscall correctness\ntest so one Bazel invocation exercises both modes. Native syscall tests\nexercise the host kernel. Benchmarks use an uninstrumented runtime.\n\nUse the same native launcher for both variants. A lockdep invocation\nselects the instrumented executable from runfiles, even when the caller\npasses a runtime override.\n\nUse the ordinary syscall selection in the main AMD64 Buildkite job, with\nboth variants selected by default. Exclude lockdep from First Pass to\navoid adding another execution of each gVisor case to the PR and staged\nrelease jobs.\n\nAssisted-by: Codex",
+          "summary": "Restack onto the landed Bash-free launcher and apply Buildifier formatting. The declared LLVM overlay built both ordinary and lockdep uname targets. Buildifier and clang-format passed. Runtime behavior on the restacked source remains unverified.",
+          "outcome": "posted",
+          "at": "2026-12-16T22:24:29.738537+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18680"
         }
       ],
       "refinement": {
@@ -709,16 +722,6 @@
           "head": "5e8b77942a3e94938174240c7501e28e6d0d0ac4",
           "base": "ffa68f3957d9fa63035ada52e104f048681dbc84"
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "5e8b77942a3e94938174240c7501e28e6d0d0ac4",
-        "baseHead": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
-        "url": "https://github.com/tamird/gvisor/commit/5e8b77942a3e94938174240c7501e28e6d0d0ac4",
-        "title": "Select lockdep syscall variants from Bazel",
-        "body": "Instantiate a lockdep variant alongside each gVisor syscall correctness\ntest so one Bazel invocation exercises both modes. Native syscall tests\nexercise the host kernel. Benchmarks use an uninstrumented runtime.\n\nUse the same native launcher for both variants. A lockdep invocation\nselects the instrumented executable from runfiles, even when the caller\npasses a runtime override.\n\nUse the ordinary syscall selection in the main AMD64 Buildkite job, with\nboth variants selected by default. Exclude lockdep from First Pass to\navoid adding another execution of each gVisor case to the PR and staged\nrelease jobs.\n\nAssisted-by: Codex",
-        "summary": "Restack onto the landed Bash-free launcher and apply Buildifier formatting. The declared LLVM overlay built both ordinary and lockdep uname targets. Buildifier and clang-format passed. Runtime behavior on the restacked source remains unverified."
       }
     },
     {
@@ -56616,13 +56619,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/secfuzz-bounded-coverage-generator",
-      "head": "848594cb2e5fe120438e27e5a5d8089ce02a6779",
+      "head": "157f3b7f0262bad55840cb9e67a79f27f5831c42",
       "title": "Generate bounded secfuzz coverage without a shell",
       "url": "https://github.com/google/gvisor/pull/16604",
       "group": "bazel",
-      "status": "Qualified amendment ready for review",
-      "updatedAt": "2026-12-16T21:39:01.222381+00:00",
-      "summary": "Rebased on master and migrated the existing coverage test selection to Bazel’s unit-test configuration. The focused regression passed. The PR is mergeable and four maintainer requests remain active.",
+      "status": "Approved amendment published",
+      "updatedAt": "2026-12-16T22:24:29.738537+00:00",
+      "summary": "Published approved 057a6cf79e as 157f3b7f02 with DCO. The source trees match.",
       "evidence": [
         {
           "label": "Published pull request",
@@ -56667,8 +56670,8 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "848594cb2e5fe120438e27e5a5d8089ce02a6779",
-        "nextAction": "Review the tested template amendment before replacing the public PR head.",
+        "sourceHead": "157f3b7f0262bad55840cb9e67a79f27f5831c42",
+        "nextAction": "Follow exact-head CI and native re-review.",
         "recheckCondition": "Focused source and qualification results are available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16604#discussion_r4922863861",
@@ -56749,18 +56752,21 @@
           "outcome": "approved",
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "057a6cf79e56729d615f19a78569125fbc97829e",
+          "baseHead": "848594cb2e5fe120438e27e5a5d8089ce02a6779",
+          "url": "https://github.com/tamird/gvisor/commit/057a6cf79e56729d615f19a78569125fbc97829e",
+          "title": "Generate seccomp fuzz coverage with Bazel templates",
+          "body": "Generate one Go function per BPF instruction and program using\nexpand_template. This removes the shell pipeline and the separate Go\ngenerator. Keep the two coverage tables independent and check both\narray lengths against bpf.MaxInstructions at compile time.\n\nRun the existing instruction-coverage regression in the Bazel unit\ntest configuration with the fuzz build tag.\n\nAssisted-by: Codex",
+          "summary": "The tagged instruction-recording and filter seed tests executed and passed on AMD64. Independent review found no blocking issues. The two distinct tables are verified in the source.",
+          "outcome": "posted",
+          "at": "2026-12-16T22:24:29.738537+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/16604"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "057a6cf79e56729d615f19a78569125fbc97829e",
-        "baseHead": "848594cb2e5fe120438e27e5a5d8089ce02a6779",
-        "url": "https://github.com/tamird/gvisor/commit/057a6cf79e56729d615f19a78569125fbc97829e",
-        "title": "Generate seccomp fuzz coverage with Bazel templates",
-        "body": "Generate one Go function per BPF instruction and program using\nexpand_template. This removes the shell pipeline and the separate Go\ngenerator. Keep the two coverage tables independent and check both\narray lengths against bpf.MaxInstructions at compile time.\n\nRun the existing instruction-coverage regression in the Bazel unit\ntest configuration with the fuzz build tag.\n\nAssisted-by: Codex",
-        "summary": "The tagged instruction-recording and filter seed tests executed and passed on AMD64. Independent review found no blocking issues. The two distinct tables are verified in the source."
-      }
+      ]
     },
     {
       "id": "pr:16606",
@@ -63354,12 +63360,12 @@
       "number": 16713,
       "group": "runtime",
       "ref": "review/state-legacy-map-entry",
-      "head": "22d2c423892dcb9864dd36b16508abc9beaf63ab",
+      "head": "48386c4158d0972e01a48a9e3397c810da982dfa",
       "title": "Finish loaded fields before copying their values",
       "url": "https://github.com/google/gvisor/pull/16713",
-      "status": "open",
-      "updatedAt": "2026-12-16T19:57:03.205626+00:00",
-      "summary": "The original revision fixed legacy restore ordering. With graph decoding now the default, the same fixture returned success while an enclosing hook copied 0 instead of 2. The amendment finishes the fields before running the enclosing hooks in both readers.\n\nOn a 100,000-file tmpfs checkpoint under a 2 GiB memory limit, warm synchronous Container.Restore measured 212.1 ms for the parent and 215.1 ms for this amendment (12 measurements per arm, p=0.887). All 26 restores, including warmups, succeeded and verified every file. This measurement found no detectable timing difference; it is separate from the earlier synthetic timings.",
+      "status": "Approved amendment published",
+      "updatedAt": "2026-12-16T22:24:29.738537+00:00",
+      "summary": "Published approved b1da1a57b8 as 48386c4158 with DCO. The source trees match.",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -63372,6 +63378,19 @@
           "head": "d125b1fbc17eb4b51e4eb1a9b8ee7fd5ac8990da",
           "outcome": "approved",
           "at": "2026-11-02T21:49:41.876026+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/16713"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "b1da1a57b8457785ae4839482d880969d5cd4b2f",
+          "baseHead": "22d2c423892dcb9864dd36b16508abc9beaf63ab",
+          "url": "https://github.com/tamird/gvisor/commit/b1da1a57b8457785ae4839482d880969d5cd4b2f",
+          "title": "Finish loaded fields before copying their values",
+          "body": "Go copies map entries and dynamic interface values on assignment. In the\nlegacy reader, defer those copies when their loaders still have pending\nwork, so hooks cannot leave stale values or collapse distinct map keys.\n\nIn both readers, run each loader's AfterLoad hooks after its field loads\nand conversions, even when the hooks were registered first. The graph\nreader reuses its callback list to preserve nested completion order\nwithout additional callback records. Exercise the same map and inline\nvalue cases through both readers.",
+          "summary": "The new fixture fails only without graph hook deferral. Legacy map and interface copies now defer when decoding queues a callback. Both AMD64 state test targets passed, and independent correctness and performance review found no blocking issue. No performance measurement is claimed.",
+          "outcome": "posted",
+          "at": "2026-12-16T22:24:29.738537+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/16713"
         }
       ],
@@ -63425,10 +63444,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "22d2c423892dcb9864dd36b16508abc9beaf63ab",
+        "sourceHead": "48386c4158d0972e01a48a9e3397c810da982dfa",
         "observedAt": "2026-11-17T19:04:46.312467+00:00",
         "disposition": "Approved amendment published on #16713",
-        "nextAction": "Review the combined amendment. Both inline findings have replies and remain open pending publication.",
+        "nextAction": "Follow exact-head CI and native re-review.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43350911692/artifacts/14003753061",
           "https://github.com/google/gvisor/pull/16713",
@@ -63478,16 +63497,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Existing upstream review"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "b1da1a57b8457785ae4839482d880969d5cd4b2f",
-        "baseHead": "22d2c423892dcb9864dd36b16508abc9beaf63ab",
-        "url": "https://github.com/tamird/gvisor/commit/b1da1a57b8457785ae4839482d880969d5cd4b2f",
-        "title": "Finish loaded fields before copying their values",
-        "body": "Go copies map entries and dynamic interface values on assignment. In the\nlegacy reader, defer those copies when their loaders still have pending\nwork, so hooks cannot leave stale values or collapse distinct map keys.\n\nIn both readers, run each loader's AfterLoad hooks after its field loads\nand conversions, even when the hooks were registered first. The graph\nreader reuses its callback list to preserve nested completion order\nwithout additional callback records. Exercise the same map and inline\nvalue cases through both readers.",
-        "summary": "The new fixture fails only without graph hook deferral. Legacy map and interface copies now defer when decoding queues a callback. Both AMD64 state test targets passed, and independent correctness and performance review found no blocking issue. No performance measurement is claimed."
       }
     },
     {
@@ -68016,12 +68025,12 @@
       "group": "runtime",
       "repo": "google/gvisor",
       "ref": "proposal/cgroup-v2-effective-memory",
-      "head": "e96ff96ae1a6ce918ad5a96bed529ae63cd30d1b",
+      "head": "919f9edd230ee547e90f51fcc3094e7fc6b25e32",
       "title": "Respect ancestor memory limits in cgroup v2",
       "url": "https://github.com/google/gvisor/pull/16767",
-      "status": "open",
-      "updatedAt": "2026-12-16T21:09:10.224452+00:00",
-      "summary": "The runsc integration test creates the host cgroup hierarchy before starting a real guest. With unlimited, larger and smaller leaves under a 512 MiB parent, the guest reports 512, 512 and 384 MiB. The same native cat reports host RAM in all three cgroups; a shared Linux MemTotal assertion would test a different contract.",
+      "status": "Approved amendment published",
+      "updatedAt": "2026-12-16T22:24:29.738537+00:00",
+      "summary": "Published approved 5ea2ca0e4c as 919f9edd23 with DCO. The source trees match.",
       "evidence": [
         {
           "label": "Remote verification for the submitted change",
@@ -68050,6 +68059,19 @@
           "head": "c89f8f55abfe0d08c2bfc836192bd27d0aee7161",
           "outcome": "approved",
           "at": "2026-10-30T21:19:57.406552+00:00"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "5ea2ca0e4c3ba5d75a97f3a69f06fcc9c63e06c3",
+          "baseHead": "e96ff96ae1a6ce918ad5a96bed529ae63cd30d1b",
+          "url": "https://github.com/tamird/gvisor/commit/5ea2ca0e4c3ba5d75a97f3a69f06fcc9c63e06c3",
+          "title": "Respect ancestor memory limits in cgroup v2",
+          "body": "A sandbox under a 512 MiB pod can report the host's memory in\n/proc/meminfo when neither its own cgroup nor its immediate parent\nsets a limit. Setting a larger limit on the sandbox itself also hides\nthe pod's ceiling. Linux charges the sandbox to all three cgroups.\n\nUse the smallest memory.max from the sandbox to the root of the visible\ncgroup hierarchy. Check MemTotal from inside a sandbox with an unlimited,\nlarger or smaller leaf limit.",
+          "summary": "Add unit fixtures for an ancestor limit, the delegated mount root, the mount boundary, and missing memory.max versus a missing group. The exact-source AMD64 cgroup test passed and independent review found no issues.",
+          "outcome": "posted",
+          "at": "2026-12-16T22:24:29.738537+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/16767"
         }
       ],
       "number": 16767,
@@ -68064,9 +68086,9 @@
         }
       },
       "followup": {
-        "sourceHead": "e96ff96ae1a6ce918ad5a96bed529ae63cd30d1b",
+        "sourceHead": "919f9edd230ee547e90f51fcc3094e7fc6b25e32",
         "owner": "root",
-        "nextAction": "Tamir reviews the qualified amendment to add the cgroup memory-limit fixtures. The reviewer has a reply.",
+        "nextAction": "Follow exact-head CI and native re-review.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
@@ -68131,16 +68153,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "5ea2ca0e4c3ba5d75a97f3a69f06fcc9c63e06c3",
-        "baseHead": "e96ff96ae1a6ce918ad5a96bed529ae63cd30d1b",
-        "url": "https://github.com/tamird/gvisor/commit/5ea2ca0e4c3ba5d75a97f3a69f06fcc9c63e06c3",
-        "title": "Respect ancestor memory limits in cgroup v2",
-        "body": "A sandbox under a 512 MiB pod can report the host's memory in\n/proc/meminfo when neither its own cgroup nor its immediate parent\nsets a limit. Setting a larger limit on the sandbox itself also hides\nthe pod's ceiling. Linux charges the sandbox to all three cgroups.\n\nUse the smallest memory.max from the sandbox to the root of the visible\ncgroup hierarchy. Check MemTotal from inside a sandbox with an unlimited,\nlarger or smaller leaf limit.",
-        "summary": "Add unit fixtures for an ancestor limit, the delegated mount root, the mount boundary, and missing memory.max versus a missing group. The exact-source AMD64 cgroup test passed and independent review found no issues."
       }
     },
     {
@@ -69219,12 +69231,12 @@
       "number": 16763,
       "group": "runtime",
       "ref": "review/host-epoll-unchanged-mask",
-      "head": "a830f264b812f9f166cc50fe97a24f24db378b34",
+      "head": "3bed5e6f495cd0e854c2dea34dab658b596ffe5f",
       "title": "Keep unchanged host epoll interests armed",
       "url": "https://github.com/google/gvisor/pull/16763",
-      "status": "open",
-      "summary": "The current public amendment preserves epoll registration IDs across interest changes and skips an unchanged mask. The stream and seqpacket controls passed under Linux and corrected systrap.",
-      "updatedAt": "2026-12-16T21:09:10.224452+00:00",
+      "status": "Approved amendment published",
+      "summary": "Published approved 49b8749b91 as 3bed5e6f49 with DCO. The source trees match.",
+      "updatedAt": "2026-12-16T22:24:29.738537+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -69243,6 +69255,19 @@
           "body": "Master now gives each epoll registration a unique ID. The amendment keeps that ID across interest changes, records the mask after a successful ADD or MOD, skips an unchanged mask, and clears the ID and mask on deletion. Linux and revised systrap passed both stream and seqpacket. Master delivered a second edge to the first watcher in both cases. All six notifier test records and both architecture analyzers passed.\n\ngit -C ~/code/gvisor range-diff e1fef1717^! f79be0046^!",
           "outcome": "approved",
           "at": "2026-11-10T17:29:34+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/16763"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "49b8749b91e1792b3d554805ff3198a04f9dad91",
+          "baseHead": "a830f264b812f9f166cc50fe97a24f24db378b34",
+          "url": "https://github.com/tamird/gvisor/commit/49b8749b91e1792b3d554805ff3198a04f9dad91",
+          "title": "Keep unchanged host epoll interests armed",
+          "body": "Adding a watcher can leave the set of events requested from the host\nunchanged. Issuing EPOLL_CTL_MOD in that case polls an already-ready\nfile again and can deliver the same edge to another watcher.\n\nRecord the mask installed in host epoll so a still-readable Unix\nlistener delivers one edge to each epoll instance.",
+          "summary": "Force an epoll interest-mask change in the waiter rollback test and notify both masks so a leaked failed waiter still fails the assertion. Exact-source AMD64 transport_test and independent review passed.",
+          "outcome": "posted",
+          "at": "2026-12-16T22:24:29.738537+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/16763"
         }
       ],
@@ -69284,10 +69309,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "a830f264b812f9f166cc50fe97a24f24db378b34",
+        "sourceHead": "3bed5e6f495cd0e854c2dea34dab658b596ffe5f",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "disposition": "Published the single reviewed amendment.",
-        "nextAction": "Tamir reviews the qualified amendment to exercise host epoll rollback after an interest change. The reviewer has a reply.",
+        "nextAction": "Follow exact-head CI and native re-review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16763",
           "https://github.com/gvisor/gvisor/pull/16763",
@@ -69352,16 +69377,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "49b8749b91e1792b3d554805ff3198a04f9dad91",
-        "baseHead": "a830f264b812f9f166cc50fe97a24f24db378b34",
-        "url": "https://github.com/tamird/gvisor/commit/49b8749b91e1792b3d554805ff3198a04f9dad91",
-        "title": "Keep unchanged host epoll interests armed",
-        "body": "Adding a watcher can leave the set of events requested from the host\nunchanged. Issuing EPOLL_CTL_MOD in that case polls an already-ready\nfile again and can deliver the same edge to another watcher.\n\nRecord the mask installed in host epoll so a still-readable Unix\nlistener delivers one edge to each epoll instance.",
-        "summary": "Force an epoll interest-mask change in the waiter rollback test and notify both masks so a leaked failed waiter still fails the assertion. Exact-source AMD64 transport_test and independent review passed."
       }
     },
     {
@@ -136606,17 +136621,17 @@
       "repo": "google/gvisor",
       "number": 17336,
       "ref": "review/shared-testprocess-systrap-wait",
-      "head": "f74dd224bcb9d6d7f610c187fab7eaad141e0f23",
+      "head": "d100761f57b8df4e43b7a9e6c922758e7ea02acb",
       "title": "Use one test process for shim timeouts and runsc lifecycle tests",
       "url": "https://github.com/google/gvisor/pull/17336",
       "group": "tests",
-      "status": "open",
-      "summary": "Equivalent recovery f74dd224bc and its notice are delivered. Twenty selected lifecycle/helper cases passed on each ISA. First Pass 3939 passed after automatic checkpoint retry; native reviewer and broader platform/performance limits remain separate.",
+      "status": "Approved amendment published",
+      "summary": "Published approved 07fbd037c4 as d100761f57 with DCO. The source trees match.",
       "followup": {
         "owner": "approved_rebase_queue",
-        "sourceHead": "f74dd224bcb9d6d7f610c187fab7eaad141e0f23",
+        "sourceHead": "d100761f57b8df4e43b7a9e6c922758e7ea02acb",
         "disposition": "Equivalent recovery f74dd224bc and its notice are delivered. Twenty selected lifecycle/helper cases passed on each ISA. First Pass 3939 passed after automatic checkpoint retry; native reviewer and broader platform/performance limits remain separate.",
-        "nextAction": "Tamir reviews the qualified amendment to reuse the existing EINTR helper and preserve the poll deadline. The reviewer has a reply.",
+        "nextAction": "Follow exact-head CI and native re-review.",
         "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17336#issuecomment-7043294523",
@@ -136901,7 +136916,7 @@
         "pollQualification": "https://github.com/tamird/gvisor/actions/runs/49886215663",
         "reviewReply": "https://github.com/gvisor/gvisor/pull/17336#discussion_r4953267689"
       },
-      "updatedAt": "2026-12-16T21:09:10.224452+00:00",
+      "updatedAt": "2026-12-16T22:24:29.738537+00:00",
       "evidence": [
         {
           "label": "Current-base native candidate, not PR-delivered",
@@ -136939,16 +136954,21 @@
           "base": "bb243555048b4e23c210ea59abcdd285da755bb8"
         }
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "07fbd037c482a939aac094c737332df5307b4921",
-        "baseHead": "f74dd224bcb9d6d7f610c187fab7eaad141e0f23",
-        "url": "https://github.com/tamird/gvisor/commit/07fbd037c482a939aac094c737332df5307b4921",
-        "title": "Share test processes across lifecycle tests",
-        "body": "The shim deadline tests run a fake runtime through /bin/sh and sleep.\nOn a worker without those programs, some tests accept the launch error\nbefore the watchdog has a chance to terminate a running command.\n\nLet the five test binaries opt in from TestMain to run as a child that\nexits or waits for a signal. The shim can select the child by executable\nname while passing its ordinary runtime arguments. Check that the shim\nactually killed that process. The runsc and systrap tests use the same\nchild for process identity, readiness, and an unresponsive sandbox.\n\nGive child commands their owning test context. In the systrap tests,\nleave the child's exit status available to thread.wait until cleanup.",
-        "summary": "Use the existing specutils.RetryEintr helper and preserve one two-second deadline. Exact-source AMD64 proc_test and independent review passed."
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "07fbd037c482a939aac094c737332df5307b4921",
+          "baseHead": "f74dd224bcb9d6d7f610c187fab7eaad141e0f23",
+          "url": "https://github.com/tamird/gvisor/commit/07fbd037c482a939aac094c737332df5307b4921",
+          "title": "Share test processes across lifecycle tests",
+          "body": "The shim deadline tests run a fake runtime through /bin/sh and sleep.\nOn a worker without those programs, some tests accept the launch error\nbefore the watchdog has a chance to terminate a running command.\n\nLet the five test binaries opt in from TestMain to run as a child that\nexits or waits for a signal. The shim can select the child by executable\nname while passing its ordinary runtime arguments. Check that the shim\nactually killed that process. The runsc and systrap tests use the same\nchild for process identity, readiness, and an unresponsive sandbox.\n\nGive child commands their owning test context. In the systrap tests,\nleave the child's exit status available to thread.wait until cleanup.",
+          "summary": "Use the existing specutils.RetryEintr helper and preserve one two-second deadline. Exact-source AMD64 proc_test and independent review passed.",
+          "outcome": "posted",
+          "at": "2026-12-16T22:24:29.738537+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/17336"
+        }
+      ]
     },
     {
       "id": "pr:17853",
@@ -157013,15 +157033,15 @@
       "number": 18728,
       "url": "https://github.com/google/gvisor/pull/18728",
       "group": "rbe",
-      "status": "Qualified amendment ready for review",
-      "head": "bb84af4d418a989ff557e1f9619a4d555f0d2a8f",
+      "status": "Approved amendment published",
+      "head": "77ed4b8795e8f97fe41a74ba592a8e0578f9b634",
       "title": "Declare descriptor limits for pipe and UDP syscall tests",
-      "summary": "Raise the host descriptor limit for the pipe count and host-network UDP tests.",
+      "summary": "Published approved d2ff799ddf as 77ed4b8795 with DCO. The source trees match.",
       "followup": {
         "owner": "root",
-        "nextAction": "Review the qualified amendment to address Ayush’s two findings. After approval, publish it and notify Ayush in both native review threads.",
+        "nextAction": "Follow exact-head CI and native re-review.",
         "recheckCondition": "Native CI or review.",
-        "sourceHead": "bb84af4d418a989ff557e1f9619a4d555f0d2a8f",
+        "sourceHead": "77ed4b8795e8f97fe41a74ba592a8e0578f9b634",
         "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6172",
         "checkpointDependency": {
           "disposition": "The public patch deduplicates the high nofile argument across pipe, UDP, and the existing ping socket test. The recurring RBE checkpoint suites still need this reviewed change.",
@@ -157044,17 +157064,22 @@
           "result": "Three targets executed and passed. All 14 affected cases ran and passed with no skips among those cases. Declared worker and LLVM overlay; tested fixture files match the exact proposal."
         }
       },
-      "updatedAt": "2026-12-16T21:42:57.905470+00:00",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "d2ff799ddf2629de538b277a301f9e8b68eeed20",
-        "baseHead": "bb84af4d418a989ff557e1f9619a4d555f0d2a8f",
-        "url": "https://github.com/tamird/gvisor/commit/d2ff799ddf2629de538b277a301f9e8b68eeed20",
-        "title": "Bound resources in pipe and UDP exhaustion tests",
-        "body": "PipeFdCount used thousands of distinct pipes to grow the descriptor\ntable. That could exhaust the host pipe-page budget and make concurrent\npipe resize tests fail. Duplicate one descriptor to fill the table,\nthen allocate a pipe across the 65,535/65,536 boundary.\n\nLimit ephemeral ports in the private host-network namespace. Require\nthe UDP tests to observe connect and bind exhaustion, including when\nallocation succeeds at both endpoints of the inclusive port range.\n\nAssisted-by: Codex",
-        "summary": "BuildBuddy on the declared LLVM and OCI overlay executed and passed all six native PipeFdCount variants and four UDP exhaustion cases each on native and systrap host networking. The tested source diff matches the candidate. Independent review found no blockers."
-      }
+      "updatedAt": "2026-12-16T22:24:29.738537+00:00",
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "d2ff799ddf2629de538b277a301f9e8b68eeed20",
+          "baseHead": "bb84af4d418a989ff557e1f9619a4d555f0d2a8f",
+          "url": "https://github.com/tamird/gvisor/commit/d2ff799ddf2629de538b277a301f9e8b68eeed20",
+          "title": "Bound resources in pipe and UDP exhaustion tests",
+          "body": "PipeFdCount used thousands of distinct pipes to grow the descriptor\ntable. That could exhaust the host pipe-page budget and make concurrent\npipe resize tests fail. Duplicate one descriptor to fill the table,\nthen allocate a pipe across the 65,535/65,536 boundary.\n\nLimit ephemeral ports in the private host-network namespace. Require\nthe UDP tests to observe connect and bind exhaustion, including when\nallocation succeeds at both endpoints of the inclusive port range.\n\nAssisted-by: Codex",
+          "summary": "BuildBuddy on the declared LLVM and OCI overlay executed and passed all six native PipeFdCount variants and four UDP exhaustion cases each on native and systrap host networking. The tested source diff matches the candidate. Independent review found no blockers.",
+          "outcome": "posted",
+          "at": "2026-12-16T22:24:29.738537+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18728"
+        }
+      ]
     },
     {
       "id": "pr:18729",
@@ -157166,21 +157191,30 @@
       "head": "0b8eedcf9cd75366070d8683ebdb4f40cfe4ba6c",
       "url": "https://github.com/tamird/gvisor/commit/0b8eedcf9",
       "title": "Remove the obsolete Buildifier repository warning suppression",
-      "status": "Awaiting review",
+      "status": "Published as #18749",
       "group": "bazel",
       "summary": "Follow-up to merged #18702.",
-      "contributorReview": {
-        "title": "Remove the obsolete Buildifier repository warning suppression",
-        "body": "Buildifier 10.3 removed the canonical-repository warning. Drop the\nsuppression left behind by the upgrade [1].\n\n[1]: https://github.com/gvisor/gvisor/pull/18702#pullrequestreview-6376798994\n\nAssisted-by: Codex",
-        "baseHead": "50f75de3fd6d064a4448a8c01c3de6d08028e5bb",
-        "summary": "Pinned Buildifier 10.3.0.2 accepted MODULE.bazel with the obsolete directive removed.",
-        "kind": "proposal",
-        "status": "pending",
-        "head": "0b8eedcf9cd75366070d8683ebdb4f40cfe4ba6c",
-        "url": "https://github.com/tamird/gvisor/commit/0b8eedcf9",
-        "requestedAt": "2026-12-16T19:38:23.227939+00:00"
+      "updatedAt": "2026-12-16T22:24:29.738537+00:00",
+      "followup": {
+        "nextAction": "Follow #18749."
       },
-      "updatedAt": "2026-12-16T19:38:23.227939+00:00"
+      "settledReviews": [
+        {
+          "title": "Remove the obsolete Buildifier repository warning suppression",
+          "body": "Buildifier 10.3 removed the canonical-repository warning. Drop the\nsuppression left behind by the upgrade [1].\n\n[1]: https://github.com/gvisor/gvisor/pull/18702#pullrequestreview-6376798994\n\nAssisted-by: Codex",
+          "baseHead": "50f75de3fd6d064a4448a8c01c3de6d08028e5bb",
+          "summary": "Pinned Buildifier 10.3.0.2 accepted MODULE.bazel with the obsolete directive removed.",
+          "kind": "proposal",
+          "status": "settled",
+          "head": "0b8eedcf9cd75366070d8683ebdb4f40cfe4ba6c",
+          "url": "https://github.com/tamird/gvisor/commit/0b8eedcf9",
+          "requestedAt": "2026-12-16T19:38:23.227939+00:00",
+          "outcome": "posted",
+          "at": "2026-12-16T22:24:29.738537+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18749"
+        }
+      ],
+      "inactive": true
     },
     {
       "id": "branch:licensecheck-pip-test-call",
@@ -157191,26 +157225,63 @@
       "url": "https://github.com/tamird/gvisor/commit/fb8dc5b45",
       "title": "Fix the license checker pip-extension test call",
       "group": "bazel",
-      "status": "Qualified and ready for source review",
+      "status": "Published as #18748",
       "summary": "Fix the stale repoRefs call on master after #16589 changed the Go API.",
       "followup": {
         "owner": "root",
-        "nextAction": "Review the standalone master compile fix. After publication and landing, pick it up in the affected builderless changes by equivalent rebases.",
+        "nextAction": "Follow #18748.",
         "run": "https://github.com/tamird/gvisor/actions/runs/49910396268",
         "failure": "https://buildkite.com/gvisor/first-pass/builds/6247#01a280bc-0f55-4e74-8c90-100832156920",
         "result": "Executed two tests on the exact source. licensecheck_test and licensecheck_test_nogo both passed. Independent review found no issues."
       },
-      "updatedAt": "2026-12-16T21:37:50.297363+00:00",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "fb8dc5b45f2ff6ce3063666738aff68d94e988f0",
-        "baseHead": "b126d06a75dbb0a7a00654e2b19a9299ec9615f5",
-        "url": "https://github.com/tamird/gvisor/commit/fb8dc5b45",
-        "title": "Fix the license checker pip-extension test call",
-        "body": "Pass a nil module query to repoRefs in the pip extension test. The\nfixture rejects unsupported wheel license auditing before it queries\nBazel. This updates the call for the API introduced in 61609d51f.\n\nAssisted-by: Codex",
-        "summary": "The exact source passed both the Bazel licensecheck test and its NoGo target on AMD64. First Pass 6247 identified the stale call on master."
-      }
+      "updatedAt": "2026-12-16T22:24:29.738537+00:00",
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "fb8dc5b45f2ff6ce3063666738aff68d94e988f0",
+          "baseHead": "b126d06a75dbb0a7a00654e2b19a9299ec9615f5",
+          "url": "https://github.com/tamird/gvisor/commit/fb8dc5b45",
+          "title": "Fix the license checker pip-extension test call",
+          "body": "Pass a nil module query to repoRefs in the pip extension test. The\nfixture rejects unsupported wheel license auditing before it queries\nBazel. This updates the call for the API introduced in 61609d51f.\n\nAssisted-by: Codex",
+          "summary": "The exact source passed both the Bazel licensecheck test and its NoGo target on AMD64. First Pass 6247 identified the stale call on master.",
+          "outcome": "posted",
+          "at": "2026-12-16T22:24:29.738537+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18748"
+        }
+      ],
+      "inactive": true
+    },
+    {
+      "id": "pr:18748",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18748,
+      "url": "https://github.com/google/gvisor/pull/18748",
+      "group": "bazel",
+      "status": "open",
+      "head": "962659cebc4f02fb133f62cda6353a433839cefd",
+      "title": "Fix the license checker pip-extension test call",
+      "summary": "Repair the master test compile error from the interaction between 6556f187ad and 61609d51f5.",
+      "followup": {
+        "nextAction": "Etienne and Kerumeto are requested. After landing, pick up the fix in affected First Pass runs."
+      },
+      "updatedAt": "2026-12-16T22:24:29.738537+00:00"
+    },
+    {
+      "id": "pr:18749",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18749,
+      "url": "https://github.com/google/gvisor/pull/18749",
+      "group": "bazel",
+      "status": "open",
+      "head": "846ab0cd46a9ddbd06f83575a591764a6536b1af",
+      "title": "Remove the obsolete Buildifier repository warning suppression",
+      "followup": {
+        "nextAction": "Follow First Pass and native review requests to Fábio and Ayush."
+      },
+      "updatedAt": "2026-12-16T22:24:29.738537+00:00"
     }
   ],
   "edges": [
