@@ -25,9 +25,9 @@ common --module_mirrors=https://bcr.cloudflaremirrors.com
 # Python interpreter to bootstrap it.
 build --@rules_python//python/config_settings:bootstrap_impl=script
 
-# Build C with GNU17 and C++ with C++17.
-build --conlyopt=-std=gnu17 --cxxopt=-std=c++17
-build --host_conlyopt=-std=gnu17 --host_cxxopt=-std=c++17
+# Build C with GNU17 and C++ with C++20.
+build --conlyopt=-std=gnu17 --cxxopt=-std=c++20
+build --host_conlyopt=-std=gnu17 --host_cxxopt=-std=c++20
 
 # Build C/C++ sources in the main repository (labels that start with "//")
 # without C++ exceptions. External dependencies keep their own flags.
