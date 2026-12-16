@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:41:34.018498+00:00",
+    "updatedAt": "2026-12-16T03:44:40.448699+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155697,28 +155697,59 @@
       "url": "https://github.com/tamird/gvisor/commit/b898ee184",
       "group": "bazel",
       "title": "Build the UBI 10 init test image with Bazel",
-      "status": "Ready for source review",
+      "status": "Published as #18717",
       "summary": "Assemble the pinned UBI 10 init fixture in Bazel for AMD64 and ARM64.",
-      "contributorReview": {
-        "title": "Review the Bazel UBI 10 init fixture",
-        "summary": "Move the existing pinned UBI 10 init image into the Bazel graph.",
-        "body": "Both archives built on BuildBuddy. Each archive retained the original platform manifest’s exact config digest and the gvisor.dev/images/ubi10-init:latest tag. Buildifier passed and the Make image inventory retained the fixture for both architectures. The systemd boot test remains unrun.",
-        "kind": "proposal",
-        "status": "pending",
-        "head": "b898ee184fb230862b89f0e6f9ad294d404971a7",
-        "url": "https://github.com/tamird/gvisor/commit/b898ee184",
-        "requestedAt": "2026-12-16T03:13:44.555467+00:00"
-      },
       "followup": {
         "sourceHead": "b898ee184fb230862b89f0e6f9ad294d404971a7",
         "owner": "root",
-        "nextAction": "Open the one-commit PR after exact source approval.",
-        "recheckCondition": "Contributor source review.",
+        "nextAction": "Follow the canonical PR.",
+        "recheckCondition": "A new obligation is recorded on this item.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/09285d38-5573-44f5-bd83-e2d66f9fad4c"
+        ],
+        "upstream": "https://github.com/gvisor/gvisor/pull/18717"
+      },
+      "updatedAt": "2026-12-16T03:44:40.448699+00:00",
+      "inactive": true,
+      "settledReviews": [
+        {
+          "title": "Review the Bazel UBI 10 init fixture",
+          "summary": "Move the existing pinned UBI 10 init image into the Bazel graph.",
+          "body": "Both archives built on BuildBuddy. Each archive retained the original platform manifest’s exact config digest and the gvisor.dev/images/ubi10-init:latest tag. Buildifier passed and the Make image inventory retained the fixture for both architectures. The systemd boot test remains unrun.",
+          "kind": "proposal",
+          "status": "settled",
+          "head": "b898ee184fb230862b89f0e6f9ad294d404971a7",
+          "url": "https://github.com/tamird/gvisor/commit/b898ee184",
+          "requestedAt": "2026-12-16T03:13:44.555467+00:00",
+          "outcome": "posted",
+          "at": "2026-12-16T03:44:40.448699+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18717"
+        }
+      ]
+    },
+    {
+      "id": "pr:18717",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18717,
+      "url": "https://github.com/google/gvisor/pull/18717",
+      "group": "bazel",
+      "status": "open",
+      "title": "Build the UBI 10 init test image with Bazel",
+      "head": "a19bc77da3cbeefbdff2f34e92786fe38d227143",
+      "summary": "Build both pinned UBI 10 init test image archives in Bazel.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "a19bc77da3cbeefbdff2f34e92786fe38d227143",
+        "nextAction": "Follow public CI and the native review requests to shailend-g and relkochta.",
+        "recheckCondition": "Public CI, a native review, or a new PR head.",
+        "disposition": "BuildBuddy built the AMD64 and ARM64 archives and verified their original config digests and image tag. The systemd boot test remains unrun.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/09285d38-5573-44f5-bd83-e2d66f9fad4c",
+          "https://github.com/gvisor/gvisor/pull/18717"
         ]
       },
-      "updatedAt": "2026-12-16T03:13:44.555467+00:00"
+      "updatedAt": "2026-12-16T03:44:40.448699+00:00"
     }
   ],
   "edges": [
