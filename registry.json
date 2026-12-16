@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:38:10.802348+00:00",
+    "updatedAt": "2026-12-16T04:42:19.735599+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -102832,7 +102832,7 @@
       "url": "https://github.com/tamird/gvisor/commit/6cbcb14d9",
       "group": "release",
       "status": "Contributor review requested",
-      "updatedAt": "2026-12-16T04:36:10.710920+00:00",
+      "updatedAt": "2026-12-16T04:42:19.735599+00:00",
       "summary": "Buildkite uses one make release for both presubmit and publication. Bazel stages both Debian packages and all four download archives, plus their checkfiles and the manifest the signing host reads. Compared with the earlier proposal, combining each tarball’s copy and checksum cuts native staging from ten actions to six. Each Debian package takes one copy. Make drops its list of six pathnames and the host checksum pass. Tagged releases stage the wheel and sdist selected for that run.",
       "evidence": [
         {
@@ -103003,9 +103003,11 @@
           "disposition": "Carzh approved the exact head. Xinzhong and zkoopmans are requested. Three First Pass jobs timed out during compilation, with no source failure identified in those job diagnostics. Carzh owns the re-import."
         },
         "signingToolsQualification": {
-          "sourceHead": "4cc141ab93af0aa84d5a3cb707c56a65c715b26d",
-          "url": "https://github.com/tamird/gvisor/commit/4cc141ab93af0aa84d5a3cb707c56a65c715b26d",
-          "disposition": "The fork overlay ports the previously tested APT payload to rules_img and builds only the signing tools. A BuildBuddy image-archive build is in flight. Repository signing and indexes still need a disposable-key test with the current Bazel release archives."
+          "sourceHead": "31b7a541a6e335b423ef60d486da31b7f608a472",
+          "url": "https://github.com/tamird/gvisor/commit/31b7a541a6e335b423ef60d486da31b7f608a472",
+          "invocation": "https://app.buildbuddy.io/invocation/7401f1af-6833-46fc-a15a-9f2098fee984",
+          "disposition": "BuildBuddy built //debian:signing_tools and produced signing_tools_docker.tar with 161 remote processes. The gawk 5.4.0.bcr.3 pin fixed the _REGEX_NELTS error.",
+          "nextAction": "Use the built tools with the current release archives in a disposable-key signing and indexing fixture. Production signing remains outside remote build actions."
         }
       },
       "contributorReview": {
