@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T13:53:46.683246+00:00",
+    "updatedAt": "2026-12-16T13:55:30.166830+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -571,7 +571,7 @@
       "group": "bazel",
       "status": "C++ lint cannot find headers; waits for #17049",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T13:47:27.896795+00:00",
+      "updatedAt": "2026-12-16T13:55:30.166830+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
@@ -660,11 +660,13 @@
           "systrapLockdep": "https://app.buildbuddy.io/invocation/cc2428eb-a744-4b8d-bf5b-f3dd077b34b4",
           "nativeAndPtrace": "https://app.buildbuddy.io/invocation/674bc094-2ed3-4310-8ec8-c5e010dc2203",
           "disposition": "The systrap directfs clock-ordering assertions failed on all three uncached ordinary runs at the same source. All three focused lockdep repetitions passed after the full managed lockdep suite hit the same failure. Native and ptrace passed all three repetitions each. No cause or platform-wide exclusion has been justified.",
-          "nextAction": "Retain the passing suite evidence. Compare the same systrap target on a qualified multi-CPU worker outside the current Firecracker environment or instrument the two clock reads if a concrete model distinguishes them. Do not suppress the assertion or require one CPU as a source fix.",
+          "nextAction": "Keep the existing Firecracker evidence. A useful outside-Firecracker comparison requires a multi-CPU Linux worker that can start the systrap directfs fixture. Reuse a qualified worker when available. Keep the assertions and multi-CPU coverage.",
           "affinityCpu0": "https://app.buildbuddy.io/invocation/2d592ee2-f99d-4c29-bb7a-b073dc7e226f",
           "affinityCpu1": "https://app.buildbuddy.io/invocation/be233a16-b6be-496e-9633-f367dbe48600",
           "affinityTwoCpus": "https://app.buildbuddy.io/invocation/d2006fbe-a44d-494f-bad7-0076accbbeaf",
-          "affinityResult": "All nine repetitions logged the expected CPU mask. CPU 0 and CPU 1 passed three repetitions each. With both CPUs allowed, CLOCK_BOOTTIME was 5.316 microseconds behind the preceding syscall in one of three repetitions. This identifies a discriminating worker condition without establishing a cause."
+          "affinityResult": "All nine repetitions logged the expected CPU mask. CPU 0 and CPU 1 passed three repetitions each. With both CPUs allowed, CLOCK_BOOTTIME was 5.316 microseconds behind the preceding syscall in one of three repetitions. This identifies a discriminating worker condition without establishing a cause.",
+          "hostedUbuntu": "https://github.com/tamird/gvisor/actions/runs/49811745873/job/153470342753",
+          "hostedUbuntuResult": "Exact source 7fab73ab3a built on GitHub-hosted Ubuntu 24.04. Bazel ran all three uncached attempts with TestRunner=local. Each stopped before the vDSO assertions because runsc could not create the gofer: fork/exec /proc/self/exe: operation not permitted."
         }
       },
       "settledReviews": [
