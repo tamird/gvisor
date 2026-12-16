@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:35:08.730188+00:00",
+    "updatedAt": "2026-12-16T20:39:08.296899+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7953,7 +7953,12 @@
             "url": "https://github.com/gvisor/gvisor/pull/18729",
             "status": "Exact public head passed First Pass and has Ryan’s pending review. The patch removes the local tag."
           },
-          "specialized": "VFIO remains local and manual. KVM and slimvm still require separately qualified worker contracts. Keep the ARM64 KVM pilot out of recurring selection."
+          "specialized": "VFIO remains local and manual. KVM and slimvm still require separately qualified worker contracts. Keep the ARM64 KVM pilot out of recurring selection.",
+          "vfioEvidence": [
+            "https://github.com/gvisor/gvisor/pull/18229",
+            "https://github.com/gvisor/gvisor/pull/18230"
+          ],
+          "vfioRecheck": "Use the existing hardware qualification route once a provisioned worker is available. Both public PRs own their current-head qualification; the delivered source branches are historical."
         },
         "nativeSyscallArtifactSmoke": {
           "head": "040b898143b2be9f7bf5aef86783029b3f0d2358",
@@ -7961,7 +7966,7 @@
           "scope": "Exercise the documented AMD64 native syscall target and verify explicit log output paths in the coordinator artifact directory. Delete the captured logs after checking them; the qualification will not upload their contents."
         }
       },
-      "updatedAt": "2026-12-16T20:35:08.730188+00:00",
+      "updatedAt": "2026-12-16T20:39:08.296899+00:00",
       "head": "040b898143b2be9f7bf5aef86783029b3f0d2358",
       "contributorReview": {
         "kind": "proposal",
@@ -64997,7 +65002,7 @@
       "title": "Match Linux poll and epoll on VFIO PCI descriptors",
       "url": "https://github.com/tamird/gvisor/commit/2e315d86ccda0af86019ca5e259f0d3b93ad15c2",
       "status": "Delivered as #18230",
-      "updatedAt": "2026-12-05T03:24:39.589094+00:00",
+      "updatedAt": "2026-12-16T20:39:08.296899+00:00",
       "summary": "Approved source delivered as #18230 at signed/DCO 2e315d86cc, one commit on master with exact approved tree/parent. Initial native MERGEABLE/REVIEW_REQUIRED, DCO SUCCESS; GHA/First Pass pending or running. Native PR owns future lifecycle; prior qualification and hardware/compiler limits retain their exact source scope.",
       "evidence": [
         {
@@ -65083,7 +65088,7 @@
         "sourceHead": "2e315d86ccda0af86019ca5e259f0d3b93ad15c2",
         "observedAt": "2026-10-30T15:31:32.617147+00:00",
         "disposition": "Approved source delivered as #18230 at signed/DCO 2e315d86cc, one commit on master with exact approved tree/parent. Initial native MERGEABLE/REVIEW_REQUIRED, DCO SUCCESS; GHA/First Pass pending or running. Native PR owns future lifecycle; prior qualification and hardware/compiler limits retain their exact source scope.",
-        "nextAction": "Follow #18230 exact published source through native CI/review. Opening/DCO approval is fulfilled; no duplicate question, source push, outreach, build or merge.",
+        "nextAction": "Track the exact source and hardware qualification on #18230. Preserve branch evidence and historical dependency links.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743",
           "https://github.com/tamird/gvisor/commit/1801418f9",
@@ -65625,7 +65630,8 @@
           "label": "Published native PR #18230",
           "url": "https://github.com/gvisor/gvisor/pull/18230"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "pr:16741",
@@ -66972,7 +66978,7 @@
       "url": "https://github.com/tamird/gvisor/commit/6476c37da78b8d9ce3656ef147c2ffe249735644",
       "status": "Delivered as #18229",
       "summary": "Approved source delivered as #18229 at signed/DCO 6476c37da7, one commit on master with exact approved tree/parent. Initial native MERGEABLE/REVIEW_REQUIRED, DCO SUCCESS; GHA/First Pass pending or running. Native PR owns future lifecycle; prior qualification and hardware/compiler limits retain their exact source scope.",
-      "updatedAt": "2026-12-05T03:24:39.589094+00:00",
+      "updatedAt": "2026-12-16T20:39:08.296899+00:00",
       "evidence": [
         {
           "label": "Pure test change against its integrated parent",
@@ -67019,7 +67025,7 @@
         "sourceHead": "6476c37da78b8d9ce3656ef147c2ffe249735644",
         "observedAt": "2026-11-05T02:52:45.192796+00:00",
         "disposition": "Approved source delivered as #18229 at signed/DCO 6476c37da7, one commit on master with exact approved tree/parent. Initial native MERGEABLE/REVIEW_REQUIRED, DCO SUCCESS; GHA/First Pass pending or running. Native PR owns future lifecycle; prior qualification and hardware/compiler limits retain their exact source scope.",
-        "nextAction": "Follow #18229 exact published source through native CI/review. Opening/DCO approval is fulfilled; no duplicate question, source push, outreach, build or merge.",
+        "nextAction": "Track the exact source and hardware qualification on #18229. Preserve branch evidence and historical dependency links.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743",
           "https://github.com/google/gvisor/pull/16627",
@@ -67555,7 +67561,8 @@
           "label": "Published native PR #18229",
           "url": "https://github.com/gvisor/gvisor/pull/18229"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "pr:16764",
