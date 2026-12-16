@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:26:43.422979+00:00",
+    "updatedAt": "2026-12-16T00:28:24.419710+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -14212,7 +14212,7 @@
       "group": "bazel",
       "status": "Rebased with approvals preserved; CI pending",
       "head": "c573f31c99ea8b94c590bc9ec1f282696df42e38",
-      "updatedAt": "2026-12-16T00:19:31.568673+00:00",
+      "updatedAt": "2026-12-16T00:28:24.419710+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "number": 15370,
       "reviewDecision": null,
@@ -14446,16 +14446,18 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c573f31c99ea8b94c590bc9ec1f282696df42e38",
-        "observedAt": "2026-12-16T00:19:31.085Z",
-        "disposition": "The current diff has neither the tools/nogo/defs.bzl change nor go_has_archive. Replied on Ryan’s exact inline thread with the verified removal. GitHub review decision remains APPROVED.",
-        "nextAction": "Follow required checks and any reviewer response.",
+        "observedAt": "2026-12-16T00:28:23.936Z",
+        "disposition": "Verified and replied to all five Dec 8 inline findings on the current approved head: single-architecture wildcard analysis, unused NoGo changes, rule extension, C++ test execution placement, and shared CPU/platform settings.",
+        "nextAction": "Await CI or new reviewer feedback.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/15370#discussion_r4833912569",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938913736",
-          "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7743986839"
+          "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988674",
+          "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988669",
+          "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988665",
+          "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988708"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New feedback, CI result or merge.",
+        "recheckCondition": "New feedback or CI outcome.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
