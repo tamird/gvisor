@@ -301,9 +301,9 @@ steps:
   - <<: *common
     <<: *source_test
     label: ":ship: Release tests"
-    commands:
-      - make artifacts-all
-      - make release
+    env:
+      DOCKER_BUILD: "false"
+    command: bazel test --compilation_mode=opt //debian:signing_test
     agents:
       arch: "amd64"
       queue: "default"

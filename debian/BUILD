@@ -209,7 +209,11 @@ sh_test(
         "test.init-dockerd": "true",
         "test.workload-isolation-type": "firecracker",
     },
-    tags = ["manual"],
+    # The host Docker daemon must be able to resolve the bind source.
+    tags = [
+        "manual",
+        "no-sandbox",
+    ],
     target_compatible_with = [
         "@platforms//cpu:x86_64",
         "@platforms//os:linux",
