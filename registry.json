@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:36:36.351272+00:00",
+    "updatedAt": "2026-12-16T05:40:37.947817+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156011,6 +156011,36 @@
         ]
       },
       "updatedAt": "2026-12-16T04:51:48.068027+00:00"
+    },
+    {
+      "id": "branch:buildkite-admission-diagnostics",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/buildkite-admission-diagnostics",
+      "head": "783d8181822c85f34f63c1997bf635fbb3570dff",
+      "url": "https://github.com/tamird/gvisor/commit/783d81818",
+      "group": "bazel",
+      "title": "Show Buildkite failures before agent assignment",
+      "status": "Contributor review requested",
+      "summary": "Report the stack error that explains why Buildkite rejected a job before assigning an agent, and skip the unavailable command log.",
+      "contributorReview": {
+        "title": "Show Buildkite failures before agent assignment",
+        "summary": "Review the exact revision for upstream publication.",
+        "body": "First Pass 1543 returned exit 80 without logs for 29 quota-rejected jobs. Use the failure reason in Buildkite’s job metadata and skip those log downloads. Assigned jobs keep their existing diagnostics.\n\nThe Bazel test passed before documentation and fixture formatting changes. The CLI help and the historical build were checked directly.\n\nhttps://buildkite.com/gvisor/first-pass/builds/1543\nhttps://app.buildbuddy.io/invocation/40be4bc7-1a6c-4087-87c7-aeb27291c950",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "783d8181822c85f34f63c1997bf635fbb3570dff",
+        "url": "https://github.com/tamird/gvisor/commit/783d81818",
+        "requestedAt": "2026-12-16T05:40:37.947817+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "nextAction": "Wait for exact source review before opening the upstream PR.",
+        "testSource": "9272d4c6e918e87b8e686a96ebe06e411f3bae2a",
+        "testInvocation": "https://app.buildbuddy.io/invocation/40be4bc7-1a6c-4087-87c7-aeb27291c950",
+        "sourceEvidence": "https://buildkite.com/gvisor/first-pass/builds/1543"
+      },
+      "updatedAt": "2026-12-16T05:40:37.947817+00:00"
     }
   ],
   "edges": [
