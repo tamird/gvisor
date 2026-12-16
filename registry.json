@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:24:29.738537+00:00",
+    "updatedAt": "2026-12-16T22:25:14.311066+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -56055,7 +56055,7 @@
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
       "status": "First Pass failed in licensecheck and clang-tidy",
-      "updatedAt": "2026-12-16T22:17:37.499567+00:00",
+      "updatedAt": "2026-12-16T22:25:14.311066+00:00",
       "summary": "The published RSEQ helper disables implicit C++ runtime linkage. GNU linked the static helpers for AMD64 and ARM64, and the amended source passed all 14 AMD64 native cases. The earlier LLVM build linked both helpers with the hermetic-llvm #909 backport. With unmodified BCR LLVM 0.8.24, both fresh links failed to find dl and pthread before either syscall test started.\n\nApplying only the #909 backport to that release, with the published gVisor BUILD file unchanged, produced both static helpers on AMD64 LLVM workers. The ARM64 helper was cross-linked. Each linked ELF matched the digest of the helper used by its native syscall test. All 14 AMD64 and 13 ARM64 RSEQ cases passed with zero skips. Bazel exited zero. The reporting step missed the compact TestRunner rows, so this run did not verify the per-test worker image.\n\nOn export #17474, clang-tidy parsed both AMD64 assembly files as C. Skipping assembly exposed nine missing-header diagnostics in rseq.cc. With the lint filter, a direct integer header and Linux UAPI error constants, clang-tidy passed the C++ source. Removing the integer header brought back four diagnostics. The stock and revised static AMD64 binaries had byte-identical .text and .rodata sections and each passed registration, duplicate registration and unregistration.",
       "evidence": [
         {
@@ -56144,7 +56144,7 @@
         "sourceHead": "80d98b6e85e5dc84bf7d1103ab48a33ca3e076b0",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The LLVM integration overlay 34066f004 ran all 13 native ARM64 RSEQ cases on pinned Ubuntu without skips or cached test results. The full ARM64 build also passed at d22e9c6cd with the LLVM runtime fix. These runs qualify the integration overlays; the public PR still has its GNU-era head.",
-        "nextAction": "First Pass 6255 hits the master repoRefs test compile error and clang-tidy rejecting GCC’s -Werror=maybe-uninitialized. The declared Linux AMD64 LLVM overlay and Bazel clang-tidy aspect at 4c71498ee3 ran clang-tidy on rseq.cc remotely and passed: https://app.buildbuddy.io/invocation/056d1b5c-062c-4a50-b936-02ab2448c39b. Pick up the master licensecheck fix and the declared clang-tidy path for public qualification.",
+        "nextAction": "First Pass 6255 hits the master repoRefs test compile error fixed by #18748 and rejects GCC’s -Werror=maybe-uninitialized in clang-tidy. The declared LLVM overlay 4c71498ee3 ran clang-tidy on rseq.cc remotely and passed: https://app.buildbuddy.io/invocation/056d1b5c-062c-4a50-b936-02ab2448c39b. Pick up #18748 and the declared clang-tidy path for public qualification.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/388ec1f2-bc88-4f28-8d42-bd3fae383e55",
           "https://app.buildbuddy.io/invocation/b4636904-9e9f-4e74-8bc0-4f26a8827478",
@@ -153688,13 +153688,13 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "35eb3ea399adab1d5b9cf7c4c9150ba5bbae3e00",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-16T21:41:21.830395+00:00",
+      "updatedAt": "2026-12-16T22:25:14.311066+00:00",
       "status": "First Pass blocked by master compile failure",
       "summary": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "35eb3ea399adab1d5b9cf7c4c9150ba5bbae3e00",
-        "nextAction": "First Pass 6250 reproduced the master licensecheck_test compile regression in unit and NoGo jobs. Pick up the standalone fix after it lands, then follow the new public checks and Ayush’s existing review request.",
+        "nextAction": "First Pass 6250 reproduced the master licensecheck compile failure fixed by #18748. Pick up the fix when it lands. Ayush’s review request remains active.",
         "recheckCondition": "A substantive reviewer response or change to the PR head.",
         "stage": "Amendment delivered",
         "curatedAt": "2026-12-14T22:10:52.779179+00:00",
@@ -154606,13 +154606,13 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
       "status": "First Pass blocked by master compile failure",
-      "updatedAt": "2026-12-16T21:34:36.558659+00:00",
+      "updatedAt": "2026-12-16T22:25:14.311066+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "de5ec15643ad0b17c5d3fd35117a3030f2a6c633",
         "observedAt": "2026-12-15T16:15:03.765395+00:00",
         "disposition": "Current-head First Pass, lint and AMD64/ARM64 Do checks are green. Replied to the archive timestamp finding after verifying the renderer sets entry mtimes from the declared publication time.",
-        "nextAction": "First Pass 6247 reproduced the master licensecheck_test compile regression in unit and NoGo jobs. After the standalone pip-test call fix lands, rebase the unchanged renderer and let CI run again. Ryan and Jing’s existing reviews remain requested.",
+        "nextAction": "First Pass 6247 reproduced the master licensecheck compile failure fixed by #18748. Pick up the fix when it lands. Ryan and Jing remain requested.",
         "recheckCondition": "New native feedback or merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18665#discussion_r4935949439",
@@ -154877,13 +154877,13 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T21:51:24.545386+00:00",
+      "updatedAt": "2026-12-16T22:25:14.311066+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "First Pass 6246 hit the verified master license-check compile regression. The independent TestRandomGraphs timeout needs the existing automatic retry outcome before attributing a regression. The syscall mirror failure cleared on retry. Keep the timeout rollback staged.",
+        "nextAction": "First Pass 6246 hits the master licensecheck compile failure fixed by #18748. Two attempts separately exhausted the same 60-second state test binary timeout, with TestRandomGraphs and then TestTruncatedStreams active. Collect the existing automatic retry and compare the focused state test under matched worker conditions before attributing the timeouts. Keep the timeout rollback staged.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -155804,7 +155804,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "73397060d4e86438d3e30c6a798ece9d068f5d15",
-        "nextAction": "First Pass 6249 confirms the master repoRefs signature mismatch in unit and NoGo. Pick up branch:licensecheck-pip-test-call after it lands, then recheck exact-head First Pass. Jing’s existing re-review request remains active.",
+        "nextAction": "First Pass 6249 reproduced the master licensecheck compile failure fixed by #18748. Pick up the fix when it lands. Jing’s re-review remains requested.",
         "recheckCondition": "New CI or review result.",
         "nativeReviewRequests": [
           "EtiennePerot",
@@ -155860,7 +155860,7 @@
           "result": "Range-diff preserves the Gazelle, BigQuery, and license-policy patch while keeping landed rules_go 0.66.0 and Buildifier 10.3.0.2. Buildifier and whitespace checks passed."
         }
       },
-      "updatedAt": "2026-12-16T22:14:43.038942+00:00",
+      "updatedAt": "2026-12-16T22:25:14.311066+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
