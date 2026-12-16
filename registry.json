@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T02:16:16.102946+00:00",
+    "updatedAt": "2026-12-16T02:17:50.943650+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -61235,8 +61235,8 @@
       "title": "Stage both release architectures with one Bazel target",
       "url": "https://github.com/tamird/gvisor/commit/1824f3ee0",
       "group": "release",
-      "status": "Superseded",
-      "updatedAt": "2026-11-12T06:22:38+00:00",
+      "status": "Superseded by merged #16490 and the staged release publisher",
+      "updatedAt": "2026-12-16T02:17:50.943650+00:00",
       "summary": "The architecture split is in #16490. The publisher uses its same six package outputs and rejects a missing architecture before signing. The older proposal also mapped generated-source paths for stamped builds. The publisher now tracks that check.",
       "evidence": [
         {
@@ -61385,13 +61385,14 @@
         "disposition": "Native archives are covered by #16490 and the staged release publisher.",
         "observedAt": "2026-11-12T06:22:38+00:00",
         "sourceHead": "1824f3ee0a9e500491535331312ac08fe8da5004",
-        "nextAction": "Follow the staged release publisher for labeled builds and the CI caller.",
+        "nextAction": "The release label and publication changes have their own review cards.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16490",
           "https://github.com/tamird/gvisor/commit/9dbd43879",
           "https://github.com/tamird/gvisor/actions/runs/42337163017/artifacts/13560294242",
           "https://github.com/tamird/gvisor/actions/runs/42399661675/artifacts/13585307666"
-        ]
+        ],
+        "recheckCondition": "None for this branch."
       },
       "settledReviews": [
         {
@@ -61416,7 +61417,8 @@
           "at": "2026-11-12T06:22:38+00:00",
           "outcome": "Superseded by #16490 and the staged release publisher. The release-label check is retained on the publisher."
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:overlay-close-lifetime",
@@ -102673,7 +102675,7 @@
       "url": "https://github.com/tamird/gvisor/commit/6cbcb14d9",
       "group": "release",
       "status": "Contributor review requested",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-16T02:17:50.943650+00:00",
       "summary": "Buildkite uses one make release for both presubmit and publication. Bazel stages both Debian packages and all four download archives, plus their checkfiles and the manifest the signing host reads. Compared with the earlier proposal, combining each tarball’s copy and checksum cuts native staging from ten actions to six. Each Debian package takes one copy. Make drops its list of six pathnames and the host checksum pass. Tagged releases stage the wheel and sdist selected for that run.",
       "evidence": [
         {
@@ -102817,7 +102819,7 @@
         "sourceHead": "6cbcb14d9706952a5ad4fc4ba00cf88e54af9d0b",
         "observedAt": "2026-11-12T08:41:06+00:00",
         "disposition": "Both production and presubmit consume the same Bazel stage through the existing builder. The full GNU build verified the native label and all six production outputs. On AMD64 and ARM64 the independent and staged builds produced identical archive data. Replacing only the changelog date reproduced all four original Debian control hashes. The separate date fix is #16587.",
-        "nextAction": "The16490 source prerequisite has landed. After the existing contributor review and the remaining branch:bazel-python-release and branch:staged-release-tag prerequisites are fulfilled, rebase the single publisher commit for submission. Retain the existing signing/cache fixture’s actual scope; no new cloud or publication authority is inferred.",
+        "nextAction": "Review this candidate and the separate release label and Flit changes. The architecture prerequisite #16490 has merged. The Flit change still awaits #16766, whose re-import is owned by Carzh.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43176426328/artifacts/13925627434",
           "https://github.com/tamird/gvisor/actions/runs/43182484719/artifacts/13927860727",
@@ -102836,7 +102838,7 @@
           "owner": "root"
         },
         "technicalOwner": "Release packaging",
-        "recheckCondition": "Actual contributor decision or either remaining source prerequisite landing."
+        "recheckCondition": "Contributor source decision or a remaining prerequisite lands."
       },
       "contributorReview": {
         "kind": "proposal",
