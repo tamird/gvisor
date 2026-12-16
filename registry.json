@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:20:10.000373+00:00",
+    "updatedAt": "2026-12-16T21:21:32.535931+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155714,15 +155714,15 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "Combined Gazelle and BigQuery published; First Pass pending",
-      "head": "5da6219d5a88c31925e2f59100a1e68a5c7a22ba",
+      "status": "Equivalent rebase published; First Pass pending",
+      "head": "73397060d4e86438d3e30c6a798ece9d068f5d15",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Upgrade Gazelle to 0.55.0 and align Go dependencies",
       "summary": "The Gazelle upgrade keeps the existing BigQuery v1.44.0 dependency and avoids pulling in Arrow.",
       "followup": {
         "owner": "root",
-        "sourceHead": "5da6219d5a88c31925e2f59100a1e68a5c7a22ba",
-        "nextAction": "Jing’s changes-requested review is the remaining review blocker. Jing already has a native re-review request. Shayon approved this exact head and both public Buildkite checks, license-check and DCO passed.",
+        "sourceHead": "73397060d4e86438d3e30c6a798ece9d068f5d15",
+        "nextAction": "Follow First Pass 6249 and Jing’s existing re-review request. DCO passed on the exact rebased head. Reuse earlier license audit evidence only for its recorded source.",
         "recheckCondition": "New CI or review result.",
         "nativeReviewRequests": [
           "EtiennePerot",
@@ -155770,9 +155770,15 @@
           "approval": "shayonj",
           "reviewRequested": "milantracy",
           "evidence": "https://github.com/gvisor/gvisor/pull/18689/checks"
+        },
+        "mergeable": "MERGEABLE",
+        "gazelleRebase": {
+          "head": "73397060d4e86438d3e30c6a798ece9d068f5d15",
+          "run": "https://buildkite.com/gvisor/first-pass/builds/6249",
+          "result": "Range-diff preserves the Gazelle, BigQuery, and license-policy patch while keeping landed rules_go 0.66.0 and Buildifier 10.3.0.2. Buildifier and whitespace checks passed."
         }
       },
-      "updatedAt": "2026-12-16T20:08:14.436190+00:00",
+      "updatedAt": "2026-12-16T21:21:32.535931+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
