@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T06:05:40.723483+00:00",
+    "updatedAt": "2026-12-16T06:09:28.315659+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -37156,7 +37156,7 @@
       "url": "https://github.com/tamird/gvisor/commit/768579797",
       "group": "bazel",
       "status": "Waiting for the package release and #17168",
-      "updatedAt": "2026-12-16T05:36:36.351272+00:00",
+      "updatedAt": "2026-12-16T06:09:28.315659+00:00",
       "summary": "Tcpdump image and package qualification is retained. The distro-backed revision still requires #17168 and a release of rules_distroless with #294. The proposed 0.11.1 registry update was abandoned by its maintainer; released 0.11.2 does not include the inventory fix.",
       "links": [
         {
@@ -37241,7 +37241,7 @@
           "packetReserve": {
             "url": "https://github.com/gvisor/gvisor/pull/17168",
             "head": "df46c9b6b14e32e31bc191ab85aaef701c3652dd",
-            "disposition": "Rebased unchanged after Buildkite confirmed the previous matrix hit the daily compute quota before an agent started. The new First Pass is pending.",
+            "disposition": "Exact-head First Pass passed after the quota recovery rebase. Ayush and Jing were added to the existing native reviewer requests.",
             "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6129"
           },
           "rulesDistroless": {
@@ -100749,8 +100749,8 @@
       "group": "runtime",
       "ref": "proposal/packet-socket-reserve-readback",
       "head": "df46c9b6b14e32e31bc191ab85aaef701c3652dd",
-      "summary": "The previous First Pass hit the daily compute quota before any of its 29 failed jobs started. The patch-equivalent rebase onto current master has a new First Pass.",
-      "updatedAt": "2026-12-16T05:36:36.351272+00:00",
+      "summary": "First Pass 6129 passed on the unchanged rebase. Ayush and Jing were requested for their recent packet-mmap test work. Carzh and Lucas remain requested.",
+      "updatedAt": "2026-12-16T06:09:28.315659+00:00",
       "evidence": [
         {
           "label": "The three original syscall XML files, test binary and Sentry hashes",
@@ -100800,14 +100800,14 @@
         "owner": "root",
         "sourceHead": "df46c9b6b14e32e31bc191ab85aaef701c3652dd",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Native head verified. The range-diff matched exactly, and the existing DCO trailer and both review requests were retained.",
-        "nextAction": "Use First Pass 6129 to determine whether the source is ready for review.",
+        "disposition": "Buildkite passed on the verified head. Native GitHub confirmed all four reviewer requests.",
+        "nextAction": "Follow exact-head review on the packet socket option.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/1543",
           "https://buildkite.com/gvisor/first-pass/builds/6129"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "First Pass 6129 completes or native review changes.",
+        "recheckCondition": "Native review, CI or merge state changes.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -100858,14 +100858,25 @@
               ]
             }
           }
-        ]
+        ],
+        "nativeChecks": {
+          "head": "df46c9b6b14e32e31bc191ab85aaef701c3652dd",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6129",
+          "state": "SUCCESS",
+          "requestedReviewers": [
+            "ayushr2",
+            "milantracy",
+            "carzh",
+            "manninglucas"
+          ]
+        }
       },
       "id": "pr:17168",
       "type": "pr",
       "repo": "google/gvisor",
       "number": 17168,
       "url": "https://github.com/google/gvisor/pull/17168",
-      "status": "Rebased unchanged; First Pass running",
+      "status": "First Pass passed; review requested",
       "dcoAmendment": {
         "oldHead": "54a5bc3ea49374472e6f9c0fea69ab409ca184d7",
         "newHead": "d24c65521cdb5fdd2faea93658b12f5199e23f82",
