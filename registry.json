@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:42:57.905470+00:00",
+    "updatedAt": "2026-12-16T21:43:32.466741+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -48878,13 +48878,13 @@
       "group": "bazel",
       "status": "First Pass and DCO passed; maintainer review pending",
       "summary": "Rebased onto master using its existing with_cfg.bzl version instead of adding the older pin. All four coverage binaries linked for both target architectures on RBE with the LLVM prerequisite.",
-      "updatedAt": "2026-12-16T21:34:36.558659+00:00",
+      "updatedAt": "2026-12-16T21:43:32.466741+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "a888727b61776febfb4803ba44d5a2a97a304cff",
         "observedAt": "2026-12-15T22:45:58.854201+00:00",
         "disposition": "First Pass 5820, both architecture smoke checks, lint and DCO passed at the current head. Prior LLVM qualification linked all four coverage binaries for both ISAs. This PR removes build_cover.sh and its toolchain script.",
-        "nextAction": "Etienne approved this head and both Buildkite checks passed. The maintainer status requires a second approval, with Ryan and Parth already requested. Collect the declared LLVM four-binary link result separately.",
+        "nextAction": "Both public Buildkite checks passed and all four coverage binaries linked on the declared LLVM overlay. Etienne approved the exact public head. Ryan and Parth are already requested for the remaining maintainer approval.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -50503,7 +50503,9 @@
           "approval": "https://github.com/gvisor/gvisor/pull/16507#pullrequestreview-6380266880",
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6242",
           "pipeline": "https://buildkite.com/gvisor/pipeline/builds/57471",
-          "linkQualification": "https://app.buildbuddy.io/invocation/3a6fb1df-de50-4eb2-b31c-1772803c7250"
+          "linkQualification": "https://app.buildbuddy.io/invocation/3a6fb1df-de50-4eb2-b31c-1772803c7250",
+          "overlay": "20727dec4200ceb176a8d99097933339ca745de2",
+          "linkResult": "Exit 0. All four AMD64 ordinary and race coverage binaries built with declared LLVM and rules_go 0.66.0. Build-only evidence."
         }
       },
       "evidence": [
@@ -156154,7 +156156,7 @@
         "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The current caller shares ordinary and coverage analysis in one AMD64 build. The public LLVM prerequisite still has a red First Pass and requests changes. The coverage prerequisite passed public checks and has three outstanding requests. Neither prerequisite has landed.",
-        "nextAction": "Deliver the SDK objdump prerequisite once approved. When LLVM #18648, coverage #16507, and SDK objdump are on master, validate the combined target set and surface exact caller review.",
+        "nextAction": "The four AMD64 coverage binaries link successfully on the declared LLVM overlay. When LLVM #18648, coverage #16507, and the declared SDK objdump are on master, qualify the combined continuous build targets and surface the exact caller for review.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
@@ -156169,9 +156171,14 @@
             "https://app.buildbuddy.io/invocation/d3a44dbd-a3f3-4ff2-8803-483325b9be45",
             "https://tamird.github.io/gvisor/#branch%3Astaged-release-publication"
           ]
+        },
+        "coverageLink": {
+          "head": "20727dec4200ceb176a8d99097933339ca745de2",
+          "run": "https://app.buildbuddy.io/invocation/3a6fb1df-de50-4eb2-b31c-1772803c7250",
+          "result": "All four AMD64 coverage binaries built. The run did not execute those binaries or the combined continuous build."
         }
       },
-      "updatedAt": "2026-12-16T06:38:24.780872+00:00"
+      "updatedAt": "2026-12-16T21:43:32.466741+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
