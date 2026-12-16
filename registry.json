@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:31:51.186307+00:00",
+    "updatedAt": "2026-12-16T03:33:03.582156+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155637,16 +155637,17 @@
       "followup": {
         "owner": "root",
         "sourceHead": "91036e03c4474a3f017bcb9945e192483598ec45",
-        "nextAction": "Follow public CI and the native review requests to relkochta and aaltinaydev.",
-        "recheckCondition": "Public CI or native review.",
+        "nextAction": "Await the native review requests to relkochta and aaltinaydev.",
+        "recheckCondition": "A native review or a new PR head.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/053efb98-3c73-4bc9-b079-6d5a290195f0",
           "https://app.buildbuddy.io/invocation/024e0691-52ab-459a-8b06-52cd959e4db6",
-          "https://app.buildbuddy.io/invocation/5ea42ea7-b3a2-4960-8f65-858bba75d8f9"
+          "https://app.buildbuddy.io/invocation/5ea42ea7-b3a2-4960-8f65-858bba75d8f9",
+          "https://buildkite.com/gvisor/first-pass/builds/6122"
         ],
-        "disposition": "BuildBuddy assembled all twelve compatibility image contexts on AMD64 and ARM64. The tested tree is identical to the published head with its DCO trailer. The earlier Mosquitto checks verified archive tags and architecture metadata."
+        "disposition": "BuildBuddy assembled all twelve compatibility image contexts on AMD64 and ARM64. The tested tree is identical to the published head with its DCO trailer. The earlier Mosquitto checks verified archive tags and architecture metadata. Public First Pass and required GitHub checks passed at 91036e03c."
       },
-      "updatedAt": "2026-12-16T03:08:12.795755+00:00"
+      "updatedAt": "2026-12-16T03:33:03.582156+00:00"
     },
     {
       "id": "branch:bazel-ubi10-init-image",
