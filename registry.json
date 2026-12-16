@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:40:37.947817+00:00",
+    "updatedAt": "2026-12-16T05:48:26.467026+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154997,7 +154997,7 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "Amended after source approval",
+      "status": "NoGo correction qualified; amendment review requested",
       "head": "a9ea6772ba81a494a969c2a49b534c1920739d89",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
@@ -155023,9 +155023,15 @@
           "reply": "https://github.com/gvisor/gvisor/pull/18689#discussion_r4938305388"
         },
         "observedAt": "2026-12-16T01:06:32.175Z",
-        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18689#issuecomment-7755350926"
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18689#issuecomment-7755350926",
+        "nogoCorrection": {
+          "source": "328f00da2ee88436c21f0368e0816f5a832b5819",
+          "invocation": "https://app.buildbuddy.io/invocation/f8080edf-b047-45a0-8bfc-99cdec8a49af",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6097",
+          "disposition": "All three affected NoGo targets passed. The separate cgroup-v2 unit job passed on its third attempt in First Pass 6097."
+        }
       },
-      "updatedAt": "2026-12-16T01:06:53.499759+00:00",
+      "updatedAt": "2026-12-16T05:48:26.467026+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -155066,7 +155072,17 @@
           "at": "2026-12-16T01:06:53.499759+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18689#issuecomment-7755350926"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "a9ea6772ba81a494a969c2a49b534c1920739d89",
+        "head": "328f00da2ee88436c21f0368e0816f5a832b5819",
+        "url": "https://github.com/tamird/gvisor/commit/328f00da2ee88436c21f0368e0816f5a832b5819",
+        "title": "Fix the Gazelle upgrade’s NoGo diagnostic",
+        "summary": "The amendment only rephrases one license-check error string to satisfy ST1005. All three previously failing NoGo targets passed.",
+        "body": "Review the amendment against the published commit.\n\n```sh\ngit range-diff a9ea6772ba^! 328f00da2e^!\n```\n\nhttps://app.buildbuddy.io/invocation/f8080edf-b047-45a0-8bfc-99cdec8a49af"
+      }
     },
     {
       "id": "pr:bazel-contrib/rules_ruby:475",
