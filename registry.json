@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T10:45:15.898598+00:00",
+    "updatedAt": "2026-12-16T10:57:23.540025+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -11066,10 +11066,16 @@
           "source": "https://github.com/tamird/gvisor/compare/023c868405731c961958ddaae14f0ebaf9f6c2f3...0c69ace109ad21184bf64b6cde00cd9f5faa43ac",
           "evidence": "https://app.buildbuddy.io/invocation/a8c4e7e1-4e1b-4b3f-8feb-0cbd09b9b425",
           "disposition": "One Bazel test invocation built the dual-architecture Debian archives, signing image and Python distributions alongside the AMD64 mixed cgroup unit selection. All 745 test targets passed, including 362 cgroup v1 companions. Twenty tests executed, including offline signing and affinity save and save/resume. Bazel analyzed 2,348 top-level targets and 1,127,577 configured targets. Retry used a 6 GiB heap, four loading threads, and an estimated 12 GB coordinator request; guest allocation was not independently observed.",
-          "limits": "This qualifies the combined fork graph. It does not qualify production publication, all specialized workers, or the full checkpoint corpus."
+          "limits": "This qualifies the combined fork graph. It does not qualify production publication, all specialized workers, or the full checkpoint corpus.",
+          "withDeclaredNoGo": {
+            "head": "688df5f94f0c651a1971c97d1be89debfe00f354",
+            "source": "https://github.com/tamird/gvisor/compare/0c69ace109ad21184bf64b6cde00cd9f5faa43ac...688df5f94f0c651a1971c97d1be89debfe00f354",
+            "evidence": "https://app.buildbuddy.io/invocation/c77e9862-da93-46ee-bc02-6064635a80be",
+            "disposition": "One Bazel test invocation built both Debian architectures, the signing image and Python distributions and passed all 1653 test targets: 908 NoGo, 742 mixed-cgroup unit selection, offline signing and two checkpoint smoke tests. Bazel executed 935 targets and reused 718 results. This includes the unchanged SDK objdump supplier patch and qualifies the combined fork graph."
+          }
         }
       },
-      "updatedAt": "2026-12-16T10:45:15.898598+00:00",
+      "updatedAt": "2026-12-16T10:57:23.540025+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
