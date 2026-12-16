@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T13:56:31.493280+00:00",
+    "updatedAt": "2026-12-16T14:00:35.756273+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154486,13 +154486,13 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T11:50:40.991325+00:00",
+      "updatedAt": "2026-12-16T14:00:35.756273+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "6cf72c5a1a9d6f3e4bde97f667b29cd13e2612fa",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "Follow First Pass 6173 and Ryan’s re-review. Prepare the 55-minute restoration on the landed squash commit.",
+        "nextAction": "Review the YAML amendment, then publish with DCO. Keep the rollback pending until the amended pipeline records usable runtimes. Investigate the separate state timeout and sandbox FD-parking test failure from the exact-head run.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -154700,7 +154700,27 @@
           "at": "2026-12-16T11:50:40.991325+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18648"
         }
-      ]
+      ],
+      "refinement": {
+        "before": {
+          "head": "6cf72c5a1a9d6f3e4bde97f667b29cd13e2612fa",
+          "base": "f753ebdcdf055410fc866637c1b8e3d6b9637a63"
+        },
+        "after": {
+          "head": "9b71899003102d3800c49782de6fa10b3df4b5ff",
+          "base": "f753ebdcdf055410fc866637c1b8e3d6b9637a63"
+        }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "9b71899003102d3800c49782de6fa10b3df4b5ff",
+        "baseHead": "6cf72c5a1a9d6f3e4bde97f667b29cd13e2612fa",
+        "url": "https://github.com/tamird/gvisor/commit/9b71899003102d3800c49782de6fa10b3df4b5ff",
+        "title": "Build C and C++ with the declared LLVM toolchains",
+        "body": "Coral finds GCC and target headers under /usr. Building the ARM64\nvDSO and signal handler on AMD64 therefore requires an installed\ncross-compiler. Register the LLVM module's toolchains so Bazel selects\nthe compiler for the worker and the sysroot for the target. Remove\nCoral and keep the existing C and C++ dialects.\n\nShare the freestanding link rule for runsc sidecars. Rule-local linker\noptions keep hosted allocator and sanitizer flags out of the link.\n\nThe LLVM GNU sysroot supplies shared libc only. Static Go binaries that\nuse cgo, including the race runtime, need a sysroot with static libc.\nUse the public rules_go go_cross_binary rule to build them with musl and\nexpose the executable under the name expected by runfiles consumers.\nFollow the transitioned target in NoGo and dependency checks. Link the\nhackbench, syscallbench, and fsstress image payloads with musl as well.\n\nBuildkite First Pass stopped NoGo and cgroup v2 unit tests at their\n55-minute limits while Bazel was still compiling C++ dependencies\n[1, 2]. Give those two steps 440 minutes to complete compilation and\nreach the tests with the declared toolchain.\n\n[1]: https://buildkite.com/gvisor/first-pass/builds/6083#01a27c1e-cacb-400b-915b-a6a1940c9803\n[2]: https://buildkite.com/gvisor/first-pass/builds/6083#01a27c1e-cacc-4e21-9e6c-2d57fbd56e50\n\nAssisted-by: Codex",
+        "summary": "First Pass 6173 rejected the YAML timeout overrides. This amendment gives the two jobs a shared 440-minute template and preserves their retry policy and source-only condition. The canonical pipeline schema test passed. Separate state timeout and sandbox test failures remain under investigation."
+      }
     },
     {
       "id": "pr:18649",
