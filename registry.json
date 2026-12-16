@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T19:15:45.750325+00:00",
+    "updatedAt": "2026-12-16T19:16:39.733860+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154511,13 +154511,13 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T19:15:45.750325+00:00",
+      "updatedAt": "2026-12-16T19:16:39.733860+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "First Pass 6215 is running on the amended head. Ryan's native re-review request remains active. Use usable job runtimes before restoring the timeout.",
+        "nextAction": "Follow the existing automatic retry for First Pass 6215. Initial upload failed before parsing the pipeline because the Ubuntu jammy-security package index did not match apt metadata. Review the amended job deadlines after a successful upload. Keep the rollback pending until usable runtimes exist.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -154624,6 +154624,13 @@
           "approvedSource": "9b71899003102d3800c49782de6fa10b3df4b5ff",
           "dco": "SUCCESS",
           "check": "https://buildkite.com/gvisor/first-pass/builds/6215"
+        },
+        "firstPassUpload": {
+          "classification": "Infrastructure: repository pre-command apt-get update failed before pipeline upload",
+          "job": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28047-2935-4027-aa4e-0fe9e13665f0",
+          "exitCode": 100,
+          "source": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
+          "recheck": "Existing automatic retry reaches pipeline upload or reaches a terminal failure."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
