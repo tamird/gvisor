@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T11:06:35.067615+00:00",
+    "updatedAt": "2026-12-16T11:12:30.535357+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -11081,9 +11081,19 @@
           "evidence": "https://app.buildbuddy.io/invocation/8e80069f-1be8-4e95-ad61-be65c32799d7",
           "placement": "https://app.buildbuddy.io/invocation/8f70fc2f-150b-4cbe-8570-69a1e9aa62e4",
           "disposition": "Six fresh tests passed. Bazel configured sync and vDSO ordinary and cgroup v1 TestRunner actions for AMD64 and their ARM64 companions for ARM64. Full combined runtime coverage is still unqualified."
+        },
+        "nativeArm64UnitAndNoGo": {
+          "head": "688df5f94f0c651a1971c97d1be89debfe00f354",
+          "evidence": "https://app.buildbuddy.io/invocation/f996a39f-009c-486f-b453-aecd8da7b2d4",
+          "disposition": "The standalone ARM64 cgroup v2 invocation executed and passed 1288 targets with the full legacy NoGo selection. It skipped 362 AMD64 cgroup v1 companions."
+        },
+        "dualArchitectureDependencyPolicy": {
+          "head": "018ffbc58482cdcdcabc769821519c1640ba91c8",
+          "evidence": "https://app.buildbuddy.io/invocation/594c3201-4a2b-4636-9338-e5194627a616",
+          "disposition": "All three dependency-policy tests passed with ARM64 disabled and enabled. Enabling ARM64 increased dependency aspect applications from 1796 to 3273."
         }
       },
-      "updatedAt": "2026-12-16T11:06:35.067615+00:00",
+      "updatedAt": "2026-12-16T11:12:30.535357+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
@@ -145079,7 +145089,7 @@
       "group": "runtime",
       "status": "open",
       "head": "7bc32fdcbc97a20da25c4f0b5fbc1bda70206e9c",
-      "updatedAt": "2026-12-16T10:28:27.859723+00:00",
+      "updatedAt": "2026-12-16T11:12:30.535357+00:00",
       "summary": "Exact #18218 remains39e9c9ff67 and CHANGES_REQUESTED. Allocator #15368 is merged, and required declarations are present on master1354d36585. Milan replied done only to the merge request. Await the author source revision removing the duplicated allocator change and addressing the remaining review; no concern is resolved merely from that acknowledgement.",
       "followup": {
         "owner": "root",
@@ -145159,7 +145169,7 @@
           "normalizedHead": "b29901714c3cd2ee2d1e0acd7277b4570f2f9552",
           "normalizedSource": "https://github.com/tamird/gvisor/compare/7bc32fdcbc97a20da25c4f0b5fbc1bda70206e9c...b29901714c3cd2ee2d1e0acd7277b4570f2f9552",
           "normalizedCallerFlag": "https://app.buildbuddy.io/invocation/86930552-fff8-4753-9bcb-28ba60151917",
-          "normalizedResult": "With a caller-supplied KCFI copt, the fork fix selects hermetic Clang, emits one KCFI flag, and drops the GCC-only warning. Runtime qualification is separate.",
+          "normalizedResult": "With a caller-supplied KCFI copt, the proposed normalization selects hermetic Clang, emits one KCFI flag, and drops the GCC-only warning.",
           "runtimeOverlayHead": "107d68835715c6c4725313bc49b78860fa6499f3",
           "runtimeAmd64": "https://app.buildbuddy.io/invocation/c9daae4e-7c22-426f-9f48-9e3d98edb0b9",
           "runtimeArm64": "https://app.buildbuddy.io/invocation/89f1612e-2f83-4b91-85e0-97b022dd5096",
@@ -145172,8 +145182,8 @@
         "head": "7bc32fdcbc97a20da25c4f0b5fbc1bda70206e9c",
         "url": "https://github.com/google/gvisor/pull/18218",
         "title": "Review the KCFI transition follow-up",
-        "summary": "Request independent normalization of toolchain choice, sanitizer flags, and GCC-only warnings. The draft cites the failing upstream control, the passing fork correction, and the scoped dual-architecture runtime results.",
-        "body": "Thanks for moving KCFI into the build graph. The default AMD64 and ARM64 uname actions both select hermetic Clang with KCFI. On this revision, adding `--copt=-fsanitize=kcfi` changes the AMD64 action to GCC and leaves `-Wno-error=maybe-uninitialized` in place, because that flag skips all three transition updates. Can you normalize the toolchain and warning flags independently of the sanitizer flag? A fork-only correction kept exactly one sanitizer flag and selected Clang in the same control.\n\nThe LLVM overlay passed uname, vDSO clock, time and vsyscall on AMD64 and uname and vDSO clock on ARM64. The original head’s runtime attempt stopped at GCC compilation, so these are overlay results. The existing `RetryEINTR` discussion is still separate.\n\n[Original control](https://app.buildbuddy.io/invocation/83730563-428c-43fd-af5f-b475b2854d38) · [Fork correction](https://github.com/tamird/gvisor/commit/b29901714c3cd2ee2d1e0acd7277b4570f2f9552) · [Passing control](https://app.buildbuddy.io/invocation/86930552-fff8-4753-9bcb-28ba60151917) · [AMD64](https://app.buildbuddy.io/invocation/c9daae4e-7c22-426f-9f48-9e3d98edb0b9) · [ARM64](https://app.buildbuddy.io/invocation/89f1612e-2f83-4b91-85e0-97b022dd5096)\n\nPosted by Codex on behalf of @tamird."
+        "summary": "Request independent normalization of toolchain choice, sanitizer flags, and GCC-only warnings. The draft cites the failing upstream control, the passing comparison, and the scoped dual-architecture runtime results.",
+        "body": "Thanks for moving KCFI into the build graph. The default AMD64 and ARM64 uname actions both select hermetic Clang with KCFI. On this revision, adding `--copt=-fsanitize=kcfi` changes the AMD64 action to GCC and leaves `-Wno-error=maybe-uninitialized` in place, because that flag skips all three transition updates. Can you normalize the toolchain and warning flags independently of the sanitizer flag? [The proposed normalization](https://github.com/tamird/gvisor/commit/b29901714c3cd2ee2d1e0acd7277b4570f2f9552) kept exactly one sanitizer flag and selected Clang with the same command.\n\nThe LLVM overlay passed uname, vDSO clock, time and vsyscall on AMD64 and uname and vDSO clock on ARM64. The original head’s runtime attempt stopped at GCC compilation, so these are overlay results. The existing `RetryEINTR` discussion is still separate.\n\n[Original control](https://app.buildbuddy.io/invocation/83730563-428c-43fd-af5f-b475b2854d38) · [Passing control](https://app.buildbuddy.io/invocation/86930552-fff8-4753-9bcb-28ba60151917) · [AMD64](https://app.buildbuddy.io/invocation/c9daae4e-7c22-426f-9f48-9e3d98edb0b9) · [ARM64](https://app.buildbuddy.io/invocation/89f1612e-2f83-4b91-85e0-97b022dd5096)\n\nPosted by Codex on behalf of @tamird."
       }
     },
     {
