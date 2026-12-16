@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:23:30.415783+00:00",
+    "updatedAt": "2026-12-16T01:24:07.872212+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153959,14 +153959,14 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass timed out in unit tests and NoGo",
-      "updatedAt": "2026-12-16T01:22:00.526268+00:00",
+      "updatedAt": "2026-12-16T01:24:07.872212+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "First Pass 6083 timed out compiling C++ in both NoGo and cgroup-v2 units. The NoGo command already uses --build_tests_only. Its dockerutil dependency compiles the embedded GPU ioctl sniffer even for CPU analysis. The runfiles experiment removes that compile-time path and retains the GPU test dependency.",
-        "nextAction": "Consume the BuildBuddy terminal receipt for the cgroup-v2 units and NoGo on the combined LLVM, test-only selector, and GPU runfiles branch.",
-        "recheckCondition": "Terminal result for 090925fb8 or a prerequisite PR event.",
+        "nextAction": "Retrieve the specutils failure from the unit invocation and qualify NoGo independently with Bazel console test output capped. The remote CLI streaming failure did not establish a NoGo result.",
+        "recheckCondition": "Independent NoGo result, specutils diagnostic, or prerequisite PR event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648#discussion_r4938453683",
           "https://app.buildbuddy.io/invocation/c34165ba-e034-4c26-9990-29e366a39caf",
@@ -153999,7 +153999,9 @@
           "source": "https://github.com/tamird/gvisor/commit/090925fb8",
           "selector": "https://github.com/gvisor/gvisor/pull/18697",
           "sniffer": "https://github.com/gvisor/gvisor/pull/18703",
-          "disposition": "BuildBuddy qualification started. Its worker and cache settings differ from public Buildkite First Pass."
+          "disposition": "The combined BuildBuddy runner analyzed all 379 unit targets. specutils_test exited 1. The remote CLI stopped reading the stream when a line exceeded its scanner limit, before emitting either lane summary or a NoGo invocation. The receipt does not establish the cause of the test failure.",
+          "runner": "https://app.buildbuddy.io/invocation/2897a7ce-7fa2-44f8-9c41-2ea37bd7a100",
+          "unit": "https://app.buildbuddy.io/invocation/ce21f42a-f286-499b-9b0a-528514c6052e"
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
