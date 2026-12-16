@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:55:40.567988+00:00",
+    "updatedAt": "2026-12-16T20:58:29.002328+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -48878,7 +48878,7 @@
       "group": "bazel",
       "status": "First Pass and DCO passed; maintainer review pending",
       "summary": "Rebased onto master using its existing with_cfg.bzl version instead of adding the older pin. All four coverage binaries linked for both target architectures on RBE with the LLVM prerequisite.",
-      "updatedAt": "2026-12-16T20:55:40.567988+00:00",
+      "updatedAt": "2026-12-16T20:58:29.002328+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "a888727b61776febfb4803ba44d5a2a97a304cff",
@@ -50494,7 +50494,9 @@
         "llvmLinkQualification": {
           "head": "20727dec4200ceb176a8d99097933339ca745de2",
           "url": "https://github.com/tamird/gvisor/commit/20727dec4200ceb176a8d99097933339ca745de2",
-          "scope": "Build the ordinary and race runsc and Sentry coverage binaries on declared LLVM. Configured-target analysis has already passed separately."
+          "scope": "Build the ordinary and race runsc and Sentry coverage binaries on declared LLVM. Configured-target analysis has already passed separately.",
+          "runner": "https://app.buildbuddy.io/invocation/c2805008-7f4c-4522-90aa-359e9eb87599",
+          "invocation": "https://app.buildbuddy.io/invocation/3a6fb1df-de50-4eb2-b31c-1772803c7250"
         }
       },
       "evidence": [
@@ -70410,7 +70412,7 @@
       "url": "https://github.com/tamird/gvisor/commit/956d15c90",
       "group": "rbe",
       "status": "BCR backport and consumer ready for review",
-      "updatedAt": "2026-12-16T00:51:26.099842+00:00",
+      "updatedAt": "2026-12-16T20:58:29.002328+00:00",
       "summary": "Declare the SDK disassembler once and sandbox legacy analysis while retaining the Tricorder output. Carry the upstream SDK-tool patch on the BCR release.",
       "evidence": [
         {
@@ -70500,7 +70502,14 @@
           "recheckCondition": "Tamir’s source decision."
         },
         "technicalOwner": "Build analysis",
-        "recheckCondition": "Tamir’s source decision or a rules_go release including #4772."
+        "recheckCondition": "Tamir’s source decision or a rules_go release including #4772.",
+        "currentRulesGoCandidate": {
+          "head": "c90dd27169f4618936c9537a763f6a16523ebe68",
+          "base": "f03fb5bb06f954859bc2457ab73b461de789431d",
+          "url": "https://github.com/tamird/gvisor/commit/c90dd27169f4618936c9537a763f6a16523ebe68",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49903121887",
+          "disposition": "Restacked on rules_go 0.66.0. Refreshed only the carried tool patch context to retain the supplier's FIPS package-list handling. Every original hunk context occurs in the 0.66.0 release. Buildifier passed; exact Bazel build is pending."
+        }
       },
       "refinement": {
         "before": {
