@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:51:26.099842+00:00",
+    "updatedAt": "2026-12-16T00:53:35.915963+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -120891,8 +120891,8 @@
       "url": "https://github.com/google/gvisor/pull/17376",
       "ref": "review/wrk2-upstream-build-file",
       "head": "c292316c14a9f20ac6e58d0361d62a8390030023",
-      "status": "wrk2 dependency optimization in qualification",
-      "updatedAt": "2026-12-16T00:43:47.191669+00:00",
+      "status": "wrk2 amendment built on both architectures",
+      "updatedAt": "2026-12-16T00:53:35.915963+00:00",
       "summary": "GitHub rebased the unchanged patch to pick up the #18686 passt build repair.",
       "evidence": [
         {
@@ -120943,15 +120943,53 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c292316c14a9f20ac6e58d0361d62a8390030023",
-        "observedAt": "2026-12-16T00:43:46.699Z",
-        "disposition": "Ayush measured excess client CPU with unoptimized OpenSSL. Fork c9088931e scopes the measured -O2 option to the image executable and dependencies. Bazel action analysis shows -O2 as the last optimization flag on all 1,107 AMD64 and 1,100 ARM64 OpenSSL compile actions.",
-        "nextAction": "Consume the queued terminal result for the two image archive builds. Keep the existing HTTPS timing admission constraint.",
+        "observedAt": "2026-12-16T00:53:35.518Z",
+        "disposition": "Both image archives built with the reviewed -O2 transition on the LLVM overlay. The default worker failed earlier while compiling LuaJIT’s host tool with ambient GCC. Independent review found no source blockers. The earlier HTTPS timing constraint remains.",
+        "nextAction": "Review the exact source amendment. Retain the timing constraint until an origin sustains the requested rate.",
         "mergeable": "MERGEABLE",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/5936",
+          "https://github.com/gvisor/gvisor/actions/runs/49583734189",
+          "https://github.com/tamird/gvisor/commit/eda671d92",
+          "https://github.com/tamird/gvisor/commit/1ada932a4",
+          "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7741352657",
+          "https://github.com/tamird/gvisor/commit/fa3d27991",
+          "https://github.com/gvisor/gvisor/pull/17376",
+          "https://github.com/tamird/gvisor/commit/fa3d2799126d2db7d489319ddaa6abd84adf19cf",
+          "https://github.com/tamird/gvisor/commit/cbb641db5450412e7137c46f05ba464b2ab5386a",
+          "https://buildkite.com/gvisor/first-pass/builds/1583",
+          "https://buildkite.com/gvisor/first-pass/builds/1583#01a1eae1-b324-4140-9556-46166ee21064",
+          "https://buildkite.com/gvisor/pipeline/builds/55965",
+          "https://github.com/tamird/gvisor/commit/b57013d8abd255b013ab99c924139853eb3b3e7a",
+          "https://github.com/tamird/gvisor/actions/runs/45712747888",
+          "https://github.com/tamird/gvisor/actions/runs/45712751040",
+          "https://github.com/tamird/gvisor/actions/runs/45712754333",
+          "https://github.com/tamird/gvisor/actions/runs/45712758031",
+          "https://github.com/tamird/gvisor/actions/runs/45712762297",
+          "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7177892142",
+          "https://buildkite.com/gvisor/first-pass/builds/2928",
+          "https://github.com/google/gvisor/pull/17376#issuecomment-7527856435",
+          "https://buildkite.com/gvisor/first-pass/builds/4508#01a25709-fcdb-41fe-bc13-cbb9764eb54d",
+          "https://buildkite.com/gvisor/first-pass/builds/4508#01a25712-231e-476f-8106-9c620a36751b",
+          "https://github.com/tamird/gvisor/commit/3649637fd36ae119561ba9b274599247009f51e3",
+          "https://app.buildbuddy.io/invocation/afd67cb3-5dab-4b5c-916b-6ba833207428",
+          "https://github.com/tamird/gvisor/actions/runs/48220471119",
+          "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7539238755",
+          "https://github.com/tamird/gvisor/commit/e766aa642",
+          "https://app.buildbuddy.io/invocation/c00e6d66-e124-4774-9360-309161396f26",
+          "https://app.buildbuddy.io/invocation/5f2937a8-45b4-4e69-bf53-f84044af6f73",
+          "https://app.buildbuddy.io/invocation/9d68203d-ff6b-437f-b54b-d57aa50a2862",
+          "https://app.buildbuddy.io/invocation/18c883e7-5e99-4bf0-b1f8-b533b4748067",
+          "https://github.com/tamird/gvisor/commit/3167d70031fc35288fa7511525947f3b39e8dfc9",
+          "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7728820886",
+          "https://buildkite.com/gvisor/first-pass/builds/5874#01a278ee-d82a-459b-a224-a318789e1d03",
+          "https://github.com/gvisor/gvisor/pull/18681",
           "https://github.com/gvisor/gvisor/pull/17376#discussion_r4866329935",
-          "https://github.com/tamird/gvisor/commit/c9088931e"
+          "https://github.com/tamird/gvisor/commit/c9088931e",
+          "https://app.buildbuddy.io/invocation/2d5c77d3-5978-478c-a401-2dd1d0ef4fe2",
+          "https://app.buildbuddy.io/invocation/a930706a-efe8-4947-94af-49f493794653"
         ],
-        "recheckCondition": "Exact BuildBuddy terminal receipt.",
+        "recheckCondition": "Tamir’s source decision or qualified HTTPS origin.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -121073,7 +121111,28 @@
       "providerHead": "3649637fd36ae119561ba9b274599247009f51e3",
       "mergeable": "MERGEABLE",
       "reviewDecision": "REVIEW_REQUIRED",
-      "observedAt": "2026-12-09T03:26:53.450458+00:00"
+      "observedAt": "2026-12-09T03:26:53.450458+00:00",
+      "refinement": {
+        "before": {
+          "head": "c292316c14a9f20ac6e58d0361d62a8390030023",
+          "base": "a02c2951409ff08d9d27e33bedb1b3f22f766fbd"
+        },
+        "after": {
+          "head": "c9088931e83fb8ba83576c46c645f08880c0b4da",
+          "base": "a02c2951409ff08d9d27e33bedb1b3f22f766fbd"
+        }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "c9088931e83fb8ba83576c46c645f08880c0b4da",
+        "baseHead": "c292316c14a9f20ac6e58d0361d62a8390030023",
+        "url": "https://github.com/tamird/gvisor/commit/c9088931e",
+        "title": "Apply -O2 to wrk2’s linked dependencies",
+        "summary": "Scope the reviewer’s measured optimization flag to the benchmark image.",
+        "body": "Bazel applied -O2 to all 1,107 AMD64 and 1,100 ARM64 OpenSSL compile actions. The two archives built on the declared LLVM overlay. The reviewer measured the command-line form of this flag. The exact amendment has no independent HTTPS result because the prior origin did not sustain the requested rate.",
+        "requestedAt": "2026-12-16T00:53:35.518Z"
+      }
     },
     {
       "id": "pr:17377",
