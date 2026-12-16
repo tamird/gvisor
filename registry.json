@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T11:39:08.447308+00:00",
+    "updatedAt": "2026-12-16T11:42:54.478621+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -274,16 +274,16 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/bazel-rbe-diagnostics",
-      "head": "2f7eff82e67f16575ee8b4de2abebc1fabbfac94",
-      "title": "Add opt-in profiles for remote Bazel builds",
-      "url": "https://github.com/tamird/gvisor/commit/2f7eff82e",
+      "head": "247e4d1bf685ab191b8ae7b739a87b92c59d81e7",
+      "title": "Consolidate remote Bazel build settings",
+      "url": "https://github.com/tamird/gvisor/commit/247e4d1bf685ab191b8ae7b739a87b92c59d81e7",
       "group": "bazel",
       "status": "Ready for contributor review",
-      "updatedAt": "2026-12-15T11:50:57.303Z",
-      "summary": "Explain the independent choices for diagnostics and cache chunking.",
+      "updatedAt": "2026-12-16T11:42:54.478621+00:00",
+      "summary": "Enable cache compression, chunking and diagnostics with one remote profile.",
       "followup": {
         "owner": "root",
-        "sourceHead": "2f7eff82e67f16575ee8b4de2abebc1fabbfac94",
+        "sourceHead": "247e4d1bf685ab191b8ae7b739a87b92c59d81e7",
         "observedAt": "2026-12-15T11:32:14.410Z",
         "disposition": "BuildBuddy preflight passed and the private local capture files were removed.",
         "nextAction": "Publish the proposal after contributor approval.",
@@ -298,12 +298,12 @@
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "2f7eff82e67f16575ee8b4de2abebc1fabbfac94",
+        "head": "247e4d1bf685ab191b8ae7b739a87b92c59d81e7",
         "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
-        "url": "https://github.com/tamird/gvisor/commit/2f7eff82e",
-        "title": "Add opt-in profiles for remote Bazel builds",
-        "summary": "Explain the independent choices for diagnostics and cache chunking.",
-        "body": "Capture is opt-in because it writes per-action and gRPC logs and a larger profile. Chunking changes large-blob transfers and requires server support. Keeping them independent lets one capture a failure with the existing cache behavior or measure transfers without the capture overhead. Source and validation are unchanged. A BuildBuddy build of the cached 13,299,872-byte runsc binary logged one SplitBlob request with chunking enabled. The build succeeded. The method count does not establish RPC status or throughput benefit, and this run did not exercise uploads.",
+        "url": "https://github.com/tamird/gvisor/commit/247e4d1bf685ab191b8ae7b739a87b92c59d81e7",
+        "title": "Review one Bazel remote profile",
+        "summary": "Use one `--config=remote` for cache and diagnostic flags, as Aya does.",
+        "body": "Bazel 9.3.3 accepted all seven flags with a caller-supplied cache endpoint. The profile groups compression, chunking, gRPC and compact action logs, and three profiling flags. Existing remote execution commands supply the backend and authentication.",
         "requestedAt": "2026-12-15T11:50:57.303Z"
       },
       "settledReviews": [
@@ -322,10 +322,10 @@
       ],
       "refinement": {
         "before": {
-          "head": "f34a87d3b0f8d9ea1d0ceb75d0e28e329d17e9c1"
+          "head": "2f7eff82e67f16575ee8b4de2abebc1fabbfac94"
         },
         "after": {
-          "head": "2f7eff82e67f16575ee8b4de2abebc1fabbfac94"
+          "head": "247e4d1bf685ab191b8ae7b739a87b92c59d81e7"
         }
       }
     },
