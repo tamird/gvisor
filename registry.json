@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T02:14:21.601008+00:00",
+    "updatedAt": "2026-12-16T02:16:16.102946+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -25290,14 +25290,14 @@
       "title": "Share native Go images between Make and Bazel",
       "group": "rbe",
       "url": "https://github.com/tamird/gvisor/commit/4094323ff",
-      "status": "Superseded by published Go helper images in #16871",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Superseded by merged #16871",
+      "updatedAt": "2026-12-16T02:16:16.102946+00:00",
       "summary": "The combined Go helper proposal is under upstream review in #16871. It covers Hey, the Ollama client and profiling. Evaluate the earlier shared APT base only for consumers that still depend on it.\n\nOriginal proposal and approval history:\nThe contributor explicitly approved the complete reviewed range 5ac1aa8e95..4094323ff5 for upstream delivery after its image and license prerequisites. The modernized rules_img/grouped-layout proposal preserves the approved lean package choices and both Go sources. Both-architecture archive checks, actual AMD64 Make/runtime tests and the complete 244-entry canonical catalog are independently accepted. The catalog has 46 APT entries; the two libcrypt manual records and existing classifier policy remain explicit prerequisites. Final 409 adds only the exact generated catalog to the qualified image/policy source. No fresh ARM runtime or same-head replay is claimed. No contributor decision is pending.\n\nRetained original proposal and qualification:\n\nThe complete lean-image proposal is contributor-approved, with the requested package explanations and platform-guard clarification delivered at 62b68fd8b. The shared base no longer has an unnecessary Linux guard; its two Go leaves retain their explained platform constraints. Dependency versions and qualified image/license inputs are unchanged. The proposal preserves the shared CA/minimal-filesystem base, selected GNU rm/mkdir/chmod runtime, all 46 helper APT records and 40 helper-specific policy exceptions. Package/image and AMD64 runtime evidence are closed; ARM64 contents were inspected without an ARM runtime claim. The canonical audit at 532973a84 passes all 1,994 entries, retaining ten fetch-error entries and 25 manual artifacts. The standalone proposal has 242 catalog entries; no new 242-entry Verify by its older module-only checker is claimed. Only the existing Ollama and APT landing prerequisites remain before opening the upstream PR. Earlier revision feedback is historical; no contributor decision is pending.",
       "followup": {
         "owner": "root",
-        "disposition": "The approved shared-base range is historical. The Go helper successor is published in #16871.",
+        "disposition": "The three Go helper images moved to Bazel in #16871, merged as 694e97254a. This historical shared-base proposal is retired.",
         "sourceHead": "4094323ff5a37d180f904fb030b4ccce2d1435dd",
-        "nextAction": "Follow #16871. Check the remaining shared APT consumers before considering any separate base change.",
+        "nextAction": "None for this branch.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/24c8f3c9c",
           "https://github.com/tamird/gvisor/commit/624a360f3",
@@ -25324,7 +25324,7 @@
           "owner": "root"
         },
         "technicalOwner": "node_tls_sni",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "None."
       },
       "refinement": {
         "before": {
@@ -25352,7 +25352,8 @@
           "label": "Published combined Go helper image replacement",
           "url": "https://github.com/google/gvisor/pull/16871"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "pr:15738",
@@ -154593,14 +154594,14 @@
       "group": "bazel",
       "status": "Superseded by #16963",
       "summary": "Build the executable-only webhook image archive with Bazel and use a fresh published tag in the deployment manifest.",
-      "updatedAt": "2026-12-15T16:54:49.384919+00:00",
+      "updatedAt": "2026-12-16T02:16:16.102946+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "fe6828a2ff8317a93185332db1e6df3ac7490470",
         "observedAt": "2026-12-15T16:54:49.149254+00:00",
         "disposition": "#16963 already replaces the Docker importer and verifies the published manifest against the current build. Retired the duplicate review ask.",
-        "nextAction": "Follow #16963 through landing. Reuse the existing Linux archive result where applicable.",
-        "recheckCondition": "Native #16963 review, head, or merge changes.",
+        "nextAction": "Review and landing tracked on #16963.",
+        "recheckCondition": "None for this branch.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16963",
           "https://app.buildbuddy.io/invocation/77554163-b823-4961-b993-0f8a243f53ed",
@@ -154621,7 +154622,8 @@
           "settledAt": "2026-12-15T16:54:49.149254+00:00",
           "note": "The existing approved #16963 covers the Bazel image and pins deployment to the published digest."
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:bazel-website-image",
@@ -155097,15 +155099,13 @@
         "owner": "root",
         "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-16T00:26:42.902Z",
-        "disposition": "The native Buildkite caller passed the schema test and independent review. Full remote ARM64 compilation on d22e9c6cd built 7,409 targets with six skipped, and all four explicit coverage targets passed. The run excluded network plugins and used no local fallback. This qualifies the build graph on the LLVM overlay; Buildkite caller qualification is separate.",
-        "nextAction": "Verify the full target set on the intended landing stack once #18648, #16507, and the legacy SDK objdump dependency are available. Then queue approval.",
+        "disposition": "The current caller shares ordinary and coverage analysis in one AMD64 build. The public LLVM prerequisite still has a red First Pass and requests changes. The coverage prerequisite passed public checks and has three outstanding requests. Neither prerequisite has landed.",
+        "nextAction": "Once the LLVM toolchain, rules_go coverage binaries, and declared SDK objdump are available together on master, validate the combined target set on that base and surface exact source review.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/b4636904-9e9f-4e74-8bc0-4f26a8827478",
-          "https://app.buildbuddy.io/invocation/23bf537e-0d8d-448e-a7af-0a418d7b4524",
           "https://github.com/gvisor/gvisor/pull/18648",
           "https://github.com/gvisor/gvisor/pull/16507",
-          "https://github.com/tamird/gvisor/commit/16bc04058"
+          "https://github.com/tamird/gvisor/commit/e627eba2f"
         ],
         "remainingReleaseWorkflow": {
           "disposition": "Optimized //debian:release-archives built successfully for AMD64 and ARM64 on the declared LLVM overlay. Bazel reported runsc.deb, gvisor.tar.bz2 and gvisor.tar.zstd per architecture. The wrapper exited 1 because its assertion incorrectly expected runsc.changes as a default output. The prior repository fixture passed with pinned tools and a fixture key on its original source. APT indexes must hash the signed .deb bytes.",
@@ -155117,7 +155117,7 @@
           ]
         }
       },
-      "updatedAt": "2026-12-16T01:45:09.923565+00:00"
+      "updatedAt": "2026-12-16T02:16:16.102946+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
