@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:27:36.783028+00:00",
+    "updatedAt": "2026-12-16T04:28:39.618739+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1429,7 +1429,7 @@
         "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
         "observedAt": "2026-12-08T02:01:34.313Z",
         "disposition": "GitHub confirms the squash merge at 7c86aa6cd.",
-        "nextAction": "Consume the AMD64 save/restore terminal receipt and address any remaining failing targets. ARM64 ordinary save/resume passed all 609 targets.",
+        "nextAction": "Use the passing ordinary RBE suites as qualification evidence. Adopt the target resources and remaining source prerequisites through their tracked changes before switching recurring checkpoint execution. The lockdep selection was verified separately and its full execution remains unqualified.",
         "recheckCondition": "Dependent source qualification or a new upstream change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/commit/7c86aa6cd"
@@ -1498,9 +1498,18 @@
           "remoteProcesses": 1041,
           "remoteCacheHits": 3772,
           "summary": "609 of 609 ordinary ARM64 save/resume Bazel test targets ran and passed with test-result caching disabled on the combined overlay."
-        }
+        },
+        "amd64CombinedSaveRestore": {
+          "source": "88a6c52694c79316bbe53c7679033faf3a160c5d",
+          "invocation": "https://app.buildbuddy.io/invocation/3c8bc56f-c7d5-4377-977f-dd643ceef622",
+          "elapsedBazel": 710.068,
+          "remoteProcesses": 925,
+          "remoteCacheHits": 3873,
+          "summary": "562 of 562 ordinary AMD64 save/restore Bazel test targets ran and passed with test-result caching disabled on the combined overlay."
+        },
+        "combinedTimingComparison": "Bazel elapsed 710.068 s for AMD64 and 539.570 s for ARM64. Buildkite master build 57402 took 489.771 s and 413.685 s from first successful partition start to last finish, respectively. Different revisions, workers and timing boundaries prevent a matched comparison. Both ordinary selections passed on BuildBuddy."
       },
-      "updatedAt": "2026-12-16T04:25:56.589419+00:00",
+      "updatedAt": "2026-12-16T04:28:39.618739+00:00",
       "summary": "GitHub confirms the squash merge at 7c86aa6cd.",
       "mergedAt": "2026-12-07T20:05:20Z"
     },
