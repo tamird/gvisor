@@ -56,7 +56,7 @@ def short_path(path):
 def proto_library(name, has_services = None, **kwargs):  # buildifier: disable=unused-variable
     _proto_library(
         name = name,
-        **kwargs
+        **kwargs,
     )
 
 def select_arch(amd64 = None, arm64 = None, riscv64 = None, default = None, **kwargs):
@@ -94,15 +94,33 @@ arch_config = [
     "//command_line_option:platforms",
 ]
 
+_ARM64_CPU = "aarch64"
+_ARM64_PLATFORM = "//tools/bazeldefs:linux_arm64"
+
+def _arm64_settings(_settings, _attr):
+    return {
+        "//command_line_option:cpu": _ARM64_CPU,
+        "//command_line_option:platforms": [Label(_ARM64_PLATFORM)],
+    }
+
+arm64_transition = transition(
+    implementation = _arm64_settings,
+    inputs = [],
+    outputs = [
+        "//command_line_option:cpu",
+        "//command_line_option:platforms",
+    ],
+)
+
 def arm64_config(_settings, _attr):
     return {
         # Disable the inherited race setting for cross-architecture generation.
         # Targets with an explicit race attribute still use instrumentation.
         "@io_bazel_rules_go//go/config:race": False,
-        "//command_line_option:cpu": "aarch64",
+        "//command_line_option:cpu": _ARM64_CPU,
         # Permit targets that explicitly enable race instrumentation to use cgo.
         # Ordinary targets still inherit the pure build setting from .bazelrc.
-        "//command_line_option:platforms": "//tools/bazeldefs:linux_arm64",
+        "//command_line_option:platforms": _ARM64_PLATFORM,
     }
 
 def amd64_config(_settings, _attr):

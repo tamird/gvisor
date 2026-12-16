@@ -74,6 +74,7 @@ bzl_library(
     visibility = [
         "//:sandbox",
     ],
+    deps = ["//tools/bazeldefs:defs_bzl"],
 )
 
 bzl_library(

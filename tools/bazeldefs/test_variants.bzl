@@ -2,7 +2,7 @@
 
 load("@rules_python//python:py_test.bzl", _py_test = "py_test")
 load("@with_cfg.bzl//:with_cfg.bzl", "frontend_test", "with_cfg")
-load("//tools/bazeldefs:defs.bzl", "requires_cap_sys_admin")
+load("//tools/bazeldefs:defs.bzl", "arm64_transition", "build_test", "requires_cap_sys_admin", "transition_allowlist")
 
 # The v1 companion owns run_under to install the legacy mount fixture.
 def _cgroup_v1_settings(settings, _attr):
@@ -71,21 +71,6 @@ def cgroup_v1_variant(test_rule, name, kwargs):
         test_properties = _CGROUP_V1_TEST_PROPERTIES,
     )
 
-def _arm64_settings(_settings, _attr):
-    return {
-        "//command_line_option:cpu": "aarch64",
-        "//command_line_option:platforms": [Label("//tools/bazeldefs:linux_arm64")],
-    }
-
-arm64_transition = transition(
-    implementation = _arm64_settings,
-    inputs = [],
-    outputs = [
-        "//command_line_option:cpu",
-        "//command_line_option:platforms",
-    ],
-)
-
 _arm64_frontend_test = rule(
     implementation = lambda ctx: ctx.super(),
     parent = frontend_test,
@@ -116,3 +101,36 @@ def py_test(name, **kwargs):
     kwargs = {"main": name + ".py"} | kwargs
     cgroup_v1_variant(_cgroup_v1_py_test, name, kwargs)
     arm64_variant(_arm64_py_test, name, kwargs)
+
+def _arm64_build_input_impl(ctx):
+    return [DefaultInfo(files = depset(ctx.files.src))]
+
+_arm64_build_input = rule(
+    implementation = _arm64_build_input_impl,
+    attrs = {
+        "src": attr.label(cfg = arm64_transition),
+        "_allowlist_function_transition": attr.label(default = transition_allowlist),
+    },
+)
+
+def dual_arch_build_test(name, targets):
+    """Checks the default outputs of the same targets on both selected architectures."""
+    arm64_inputs = []
+    for i, target in enumerate(targets):
+        input_name = name + "_arm64_input_%d" % i
+        _arm64_build_input(
+            name = input_name,
+            src = target,
+            tags = ["manual"],
+            testonly = True,
+        )
+        arm64_inputs.append(":" + input_name)
+    build_test(name = name, targets = targets)
+    build_test(
+        name = name + "_arm64",
+        target_compatible_with = select({
+            Label("//tools/bazeldefs:rbe_arm64_test_variants"): [],
+            "//conditions:default": ["@platforms//:incompatible"],
+        }),
+        targets = arm64_inputs,
+    )

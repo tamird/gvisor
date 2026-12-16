@@ -1,6 +1,6 @@
 """Rules for dependency checking."""
 
-load("//tools/bazeldefs:test_variants.bzl", "arm64_transition")
+load("//tools/bazeldefs:defs.bzl", "arm64_transition", "transition_allowlist")
 
 # DepsInfo provides a list of dependencies found when building a target.
 DepsInfo = provider(
@@ -102,11 +102,9 @@ def _check_definitely_not_allowed(ctx):
             if workspace == denied_workspace and (pkg.startswith(denied_pkg) or denied_pkg.startswith(pkg)):
                 fail("allowed_prefixes entry %s matches definitely_not_allowed_prefixes entry %s" % (prefix, denied))
 
-def _deps_test_impl(ctx):
-    _check_definitely_not_allowed(ctx)
-
+def _find_disallowed_deps(ctx, targets):
     nodes = {}
-    for target in ctx.attr.targets + ctx.attr.arm64_targets:
+    for target in targets:
         for (node_target, node_deps) in target[DepsInfo].nodes.items():
             # Ignore any disallowed targets. This generates more useful error
             # messages. Consider the case where A dependes on B and B depends
@@ -121,7 +119,14 @@ def _deps_test_impl(ctx):
             if len(bad_deps) > 0:
                 nodes[node_target] = bad_deps
 
-    if not nodes:
+    return nodes
+
+def _deps_test_impl(ctx):
+    _check_definitely_not_allowed(ctx)
+
+    nodes = _find_disallowed_deps(ctx, ctx.attr.targets)
+    arm64_nodes = _find_disallowed_deps(ctx, ctx.attr.arm64_targets)
+    if not (nodes or arm64_nodes):
         return [AnalysisTestResultInfo(success = True, message = "")]
 
     lines = [
@@ -129,9 +134,12 @@ def _deps_test_impl(ctx):
         "modify this target.",
         "",
     ]
-    for target, deps in nodes.items():
-        lines.append("%s depends on:" % target.label)
-        lines.extend(["\t%s" % dep.label for dep in deps])
+    for heading, failures in [("", nodes), ("ARM64 target configuration:", arm64_nodes)]:
+        if heading and failures:
+            lines.append(heading)
+        for target, deps in failures.items():
+            lines.append("%s depends on:" % target.label)
+            lines.extend(["\t%s" % dep.label for dep in deps])
     return [AnalysisTestResultInfo(success = False, message = "\n".join(lines))]
 
 # Checks that targets only depend on an allowlist of other targets. Targets can
@@ -153,7 +161,7 @@ _deps_test = rule(
             cfg = arm64_transition,
         ),
         "_allowlist_function_transition": attr.label(
-            default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
+            default = transition_allowlist,
         ),
         "allowed": attr.label_list(
             doc = "The allowed dependency targets.",
