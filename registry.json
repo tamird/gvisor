@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T10:09:24.288919+00:00",
+    "updatedAt": "2026-12-16T10:15:37.027586+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145058,15 +145058,15 @@
       "group": "runtime",
       "status": "open",
       "head": "7bc32fdcbc97a20da25c4f0b5fbc1bda70206e9c",
-      "updatedAt": "2026-12-16T10:09:24.288919+00:00",
+      "updatedAt": "2026-12-16T10:15:37.027586+00:00",
       "summary": "Exact #18218 remains39e9c9ff67 and CHANGES_REQUESTED. Allocator #15368 is merged, and required declarations are present on master1354d36585. Milan replied done only to the merge request. Await the author source revision removing the duplicated allocator change and addressing the remaining review; no concern is resolved merely from that acknowledgement.",
       "followup": {
         "owner": "root",
         "sourceHead": "7bc32fdcbc97a20da25c4f0b5fbc1bda70206e9c",
         "curatedAt": "2026-12-05T03:24:39.589094+00:00",
         "stage": "Awaiting the author’s response to the build-graph request",
-        "disposition": "Reviewable r2 moves KCFI selection into the syscall build graph and removes the opt-in bazelrc flag. The prior graph-selection concern is addressed in source. Configured action and runtime evidence for both architectures is still needed. Check transition idempotence when the caller already supplies -fsanitize=kcfi, because the presence of that flag currently gates toolchain selection and GCC warning adjustment.",
-        "nextAction": "Review Reviewable r2 and verify the selected compiler and KCFI flags for AMD64 and ARM64 before updating the review disposition.",
+        "disposition": "Reviewable r2 removes the separate KCFI config. Exact-head Bazel action queries confirm that the default AMD64 and ARM64 uname actions select hermetic Clang, add KCFI, and omit the GCC-only warning. The AMD64 caller-flag control instead selects GCC and keeps the GCC-only warning when the supplied copt matches the sentinel. Independent review also identified AMD64 syscall fixtures that call kernel-provided entry points and should receive targeted runtime coverage.",
+        "nextAction": "Request independent normalization of toolchain choice, sanitizer option and GCC-only warnings in the transition. Preserve the existing Reviewable thread until the delta and runtime coverage are checked.",
         "recheckCondition": "Author reply or new head.",
         "reviewTaskScope": "User-requested review of milantracy-owned PR, not a Tamir-owned source/import delivery.",
         "providerObservationPending": false,
@@ -145128,6 +145128,13 @@
             "body": "done",
             "scope": "Reply to request to merge15368 only; not a source revision or completion of remaining findings"
           }
+        },
+        "kcfiActionAnalysis": {
+          "head": "7bc32fdcbc97a20da25c4f0b5fbc1bda70206e9c",
+          "amd64": "https://app.buildbuddy.io/invocation/dcc20650-6ef5-4924-b401-5e4a20d2dff8",
+          "arm64": "https://app.buildbuddy.io/invocation/b388b6c5-c183-4bbb-8d1d-16e7797576b6",
+          "amd64CallerFlag": "https://app.buildbuddy.io/invocation/83730563-428c-43fd-af5f-b475b2854d38",
+          "thread": "https://reviewable.io/reviews/gvisor/gvisor/18218#gh-4939845573"
         }
       }
     },
