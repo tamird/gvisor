@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:26:51.715183+00:00",
+    "updatedAt": "2026-12-16T05:28:16.463744+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -139293,21 +139293,21 @@
       "title": "Fail when clang-tidy cannot analyze a source",
       "url": "https://github.com/google/gvisor/pull/17963",
       "group": "analysis",
-      "status": "Rebased unchanged; native CI pending",
-      "updatedAt": "2026-12-15T21:12:25.283883+00:00",
+      "status": "Checks pass; second maintainer review requested",
+      "updatedAt": "2026-12-16T05:28:16.463744+00:00",
       "evidence": [
         {
           "label": "Published source",
           "url": "https://github.com/tamird/gvisor/commit/24a0f1e19e4b6a08caf252df986e70ae3f469ab6"
         }
       ],
-      "summary": "#18237 merged and the matched LLVM precursor is open as #18314. On the current #17963 head, First Pass 3280 rejects a GCC-only flag in clang-tidy. Main CI and DCO pass.",
+      "summary": "The rebase picked up merged #18314. First Pass 6049 and continuous build 57379 pass on the current head. Riverafernando approved that head. Ryan and Jing have outstanding native review requests.",
       "recheckCondition": "The current exact-head CI diagnosis or actual source/review/provider event.",
       "followup": {
         "owner": "root",
-        "disposition": "GitHub rebased the unchanged patch to pick up the matched LLVM clang-tidy compilation database in #18314. DCO and approval verified on native readback. Reviewers notified.",
-        "nextAction": "Follow native CI on the rebased head.",
-        "recheckCondition": "Exact-head CI result or reviewer feedback.",
+        "disposition": "The previous GCC-only flag failure is superseded by passing exact-head Buildkite checks. Ryan reviewed the same clang-tidy driver in #18314 and was requested on this update.",
+        "nextAction": "Wait for the second maintainer review. Ryan and Jing are requested.",
+        "recheckCondition": "Native review or exact-head CI change.",
         "observedAt": "2026-12-14T16:58:19.405274+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17963#issuecomment-7749842435",
@@ -139352,25 +139352,19 @@
         },
         "curatedAt": "2026-12-04T23:20:05.410521+00:00",
         "stage": "Approval recorded; no new source request, independent gates remain.",
-        "currentCIFailure": {
-          "head": "24a0f1e19e4b6a08caf252df986e70ae3f469ab6",
-          "FirstPass": 3280,
-          "cppLint": {
-            "job": "https://buildkite.com/gvisor/first-pass/builds/3280#01a22e91-88c8-4975-b8b7-e5999a01f397",
-            "diagnostic": "GCC-only -fno-canonical-system-headers rejected as clang-diagnostic-error",
-            "mechanism": "Compiler database flag incompatibility surfaced by the strict wrapper"
-          },
-          "cgroupv2": {
-            "state": "Passed on the third attempt",
-            "publicDiagnostic": "The first two attempts reported netgofer_test."
-          },
-          "main": {
-            "build": 56133,
-            "state": "PASS"
-          },
-          "review": "Native APPROVED/MERGEABLE; existing trantoji request retained",
-          "scope": "Do not infer cgroup cause from C++ diagnostic; no speculative source fix, retry or outreach",
-          "provenance": "Root canonical Buildkite log inspection"
+        "currentCIFailure": null,
+        "nativeChecks": {
+          "head": "6a04c68cdb397d70495f13628f972cb6467568b9",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6049",
+          "main": "https://buildkite.com/gvisor/pipeline/builds/57379",
+          "state": "SUCCESS",
+          "approvedBy": [
+            "riverafernando"
+          ],
+          "requestedReviewers": [
+            "relkochta",
+            "trantoji"
+          ]
         }
       }
     },
