@@ -43,11 +43,11 @@ go_library(
 go_test(
     name = "netgofer_test",
     size = "small",
-    cgroup_v1 = True,
     srcs = [
         "netgofer_test.go",
         "passt_test.go",
     ],
+    cgroup_v1 = True,
     embed = [":net"],
     pure = True,
     tags = ["nogotsan"],

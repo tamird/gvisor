@@ -53,11 +53,11 @@ go_library(
 go_test(
     name = "sync_test",
     size = "small",
-    cgroup_v1 = True,
     srcs = [
         "gate_test.go",
         "rwmutex_test.go",
         "seqcount_test.go",
     ],
+    cgroup_v1 = True,
     embed = [":sync"],
 )

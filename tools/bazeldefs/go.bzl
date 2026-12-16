@@ -58,7 +58,7 @@ def _go_proto_or_grpc_library(go_library_func, name, **kwargs):
         importpath = "gvisor.dev/gvisor/" + native.package_name() + "/" + name + "_go_proto",
         proto = ":" + name + "_proto",
         deps = deps,
-        **kwargs
+        **kwargs,
     )
 
 def go_proto_library(name, **kwargs):
@@ -113,7 +113,7 @@ def go_binary(name, static = False, pure = None, x_defs = None, **kwargs):
             # Wildcard builds must enter through the musl transition.
             tags = target_tags + ["manual"],
             visibility = ["//visibility:private"],
-            **kwargs
+            **kwargs,
         )
         _go_cross_binary(
             name = name,
@@ -129,7 +129,7 @@ def go_binary(name, static = False, pure = None, x_defs = None, **kwargs):
             name = name,
             x_defs = x_defs,
             gc_goopts = gc_goopts,
-            **kwargs
+            **kwargs,
         )
 
 def go_importpath(target):
@@ -209,7 +209,7 @@ def go_library(name, bazel_cgo = False, bazel_cdeps = [], bazel_clinkopts = [], 
         copts = bazel_copts,
         clinkopts = bazel_clinkopts,
         importpath = importpath,
-        **kwargs
+        **kwargs,
     )
 
 def _cgroup_v1_settings(settings, _attr):
@@ -241,7 +241,7 @@ _cgroup_v1_frontend_test = rule(
     cfg = _cgroup_v1_transition,
 )
 
-_cgroup_v1_go_test, _cgroup_v1_go_test_alias = with_cfg(
+_cgroup_v1_go_test, cgroup_v1_go_test_alias = with_cfg(
     _go_test,
     test_frontend = _cgroup_v1_frontend_test,
 ).build()
@@ -274,9 +274,11 @@ def go_test(name, static = False, pure = False, library = None, cgroup_v1 = Fals
     test_rule = _static_go_test if static and not pure else _go_test
     test_rule(
         name = name,
-        **kwargs
+        **kwargs,
     )
     if cgroup_v1:
+        if static and not pure:
+            fail("cgroup_v1 is not supported for static cgo tests")
         _cgroup_v1_go_test(
             name = name + "_cgroup_v1",
             **(kwargs | {
@@ -287,9 +289,8 @@ def go_test(name, static = False, pure = False, library = None, cgroup_v1 = Fals
                     "//tools/bazeldefs:rbe": [],
                     "//conditions:default": ["@platforms//:incompatible"],
                 }),
-            })
+            }),
         )
-
 
 def go_rule(rule, implementation, **kwargs):
     """Wraps a rule definition with Go attributes.
