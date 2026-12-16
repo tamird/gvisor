@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:06:53.499759+00:00",
+    "updatedAt": "2026-12-16T01:12:37.308257+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153958,15 +153958,15 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Amendment lint and DCO green; First Pass pending",
-      "updatedAt": "2026-12-16T00:06:50.309452+00:00",
+      "status": "First Pass timed out in unit tests and NoGo",
+      "updatedAt": "2026-12-16T01:12:37.308257+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
-        "observedAt": "2026-12-15T23:02:30.626600+00:00",
-        "disposition": "Both policy tests passed on the amendment, and an injected sandbox edge failed with the expected diagnostic. The public description matches the current head. The AMD64 LLVM overlay built all 7,416 wildcard and explicit coverage targets after excluding network plugins. The separate AMD64 TLDK plugin build passed on pinned Ubuntu OCI workers after the default image failed to provide GLIBC_2.27 for declared GNU Make. Both are build-only results. ARM64 is running separately.",
-        "nextAction": "Follow the current First Pass and Ryan’s re-review.",
-        "recheckCondition": "Terminal First Pass or new review.",
+        "observedAt": "2026-12-16T01:12:36.449Z",
+        "disposition": "First Pass 6083 timed out compiling C++ in both NoGo and cgroup-v2 units. The NoGo command already uses --build_tests_only. Its dockerutil dependency compiles the embedded GPU ioctl sniffer even for CPU analysis. The runfiles experiment removes that compile-time path and retains the GPU test dependency.",
+        "nextAction": "Use the exact sniffer runfiles qualification and the First Pass build-scope PR to address the repeated timeouts.",
+        "recheckCondition": "Terminal sniffer qualification or #18697 changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648#discussion_r4938453683",
           "https://app.buildbuddy.io/invocation/c34165ba-e034-4c26-9990-29e366a39caf",
@@ -153990,11 +153990,10 @@
           "disposition": "Identical candidate patch on master with the landed mirror, dependency analysis tests and Ubuntu archive. Targeted changed-input validation runs on the fork.",
           "evidence": "https://github.com/tamird/gvisor/commit/ed0ed5898"
         },
-        "latestFirstPass": {
-          "head": "884667b42c7e820a0121de05486ea9c02cf00a9a",
-          "url": "https://buildkite.com/gvisor/first-pass/builds/6083",
-          "state": "pending"
-        },
+        "latestFirstPass": [
+          "https://buildkite.com/gvisor/first-pass/builds/6083#01a27c1e-cacb-400b-915b-a6a1940c9803",
+          "https://buildkite.com/gvisor/first-pass/builds/6083#01a27c1e-cacc-4e21-9e6c-2d57fbd56e50"
+        ],
         "publicationNotice": "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7753811625"
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
@@ -155291,6 +155290,27 @@
         "recheckCondition": "New CI or review result."
       },
       "updatedAt": "2026-12-16T01:06:53.499759+00:00"
+    },
+    {
+      "id": "branch:gpu-sniffer-runfiles",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "qualification/gpu-sniffer-runfiles-llvm",
+      "head": "579c01098a0b75a7a556badb1053acc01c8fea2d",
+      "url": "https://github.com/tamird/gvisor/commit/579c01098",
+      "group": "bazel",
+      "title": "Load the ioctl sniffer from GPU test runfiles",
+      "status": "CPU NoGo and GPU runfiles qualification running",
+      "summary": "Remove the compile edge from dockerutil to the GPU sniffer. Declare it as data on tests that actually use it.",
+      "followup": {
+        "sourceHead": "579c01098a0b75a7a556badb1053acc01c8fea2d",
+        "owner": "root",
+        "observedAt": "2026-12-16T01:12:36.449Z",
+        "disposition": "Bazel dependency queries show the CPU NoGo target no longer reaches the sniffer hook while the GPU smoke target does.",
+        "nextAction": "Consume the terminal result for CPU NoGo, the CPU unit test and GPU runfiles materialization.",
+        "recheckCondition": "Queued BuildBuddy terminal result."
+      },
+      "updatedAt": "2026-12-16T01:12:37.308257+00:00"
     }
   ],
   "edges": [
