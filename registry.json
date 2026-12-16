@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:31:03.778343+00:00",
+    "updatedAt": "2026-12-16T00:36:57.050116+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -152331,8 +152331,8 @@
       "head": "eaab2cf0ff29e7dc6da6102f55cff13cdaef4e1a",
       "title": "Report bound Checklocks calls at their source",
       "url": "https://github.com/google/gvisor/pull/18257",
-      "status": "open",
-      "updatedAt": "2026-12-09T11:33:16Z",
+      "status": "Interface widening fix ready for review",
+      "updatedAt": "2026-12-16T00:36:57.050116+00:00",
       "summary": "Approved conversion-consumer fix published with DCO and corrected description. Ayush thread answered and review re-requested. Focused AMD64/ARM64 NoGo passed.",
       "links": [
         {
@@ -152355,9 +152355,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "eaab2cf0ff29e7dc6da6102f55cff13cdaef4e1a",
-        "nextAction": "Follow exact-head public CI and Ayush review; preserve broader SSA Phi work separately.",
-        "recheckCondition": "Public CI completion, new review feedback, or head change.",
-        "observedAt": "2026-12-09T11:33:16Z",
+        "nextAction": "Review the exact amendment, then update the PR and respond on Ayush’s thread.",
+        "recheckCondition": "Tamir’s source decision.",
+        "observedAt": "2026-12-16T00:36:56.478Z",
         "latestContributorDecision": {
           "approvedHead": "ed75741309d720156736c101f3b90f5f697a19bd",
           "publishedHead": "8e30258a4e533dc97af2bb24a24b45ae9a937213",
@@ -152365,9 +152365,13 @@
           "decision": "Approved and delivered with DCO."
         },
         "nativeRebaseNotice": "https://github.com/google/gvisor/pull/18257#issuecomment-7496794299",
-        "disposition": "Ayush reports that positioned ChangeType and MakeInterface conversions stop consumer traversal and hide an unlocked callback call.",
+        "disposition": "The current PR misses diagnostics through SSA ChangeInterface. The fork amendment adds that unary conversion to the existing walk and keeps the direct-boxing fixture.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
-        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18257#discussion_r4833310131"
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18257#discussion_r4833310131",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/pull/18257#discussion_r4856260073",
+          "https://github.com/tamird/gvisor/commit/39025bfab"
+        ]
       },
       "settledReviews": [
         {
@@ -152404,7 +152408,28 @@
           "url": "https://buildkite.com/gvisor/first-pass/builds/4355"
         }
       ],
-      "recheckCondition": "Public CI completion, new review feedback, or head change."
+      "recheckCondition": "Public CI completion, new review feedback, or head change.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "39025bfabd63b8dcd4bb7b85d8615f8e6f74ea12",
+        "baseHead": "eaab2cf0ff29e7dc6da6102f55cff13cdaef4e1a",
+        "url": "https://github.com/tamird/gvisor/commit/39025bfab",
+        "title": "Follow interface widening in Checklocks",
+        "summary": "Report a widened callback at each consumer, preserving the current conversion traversal.",
+        "body": "The existing fixture reproduced the missing unlocked-call diagnostic on both Linux target architectures. The same NoGo target passed after adding ChangeInterface to the traversal. Formatting and independent review passed.",
+        "requestedAt": "2026-12-16T00:36:56.478Z",
+        "refinement": {
+          "before": {
+            "head": "eaab2cf0ff29e7dc6da6102f55cff13cdaef4e1a",
+            "base": "50c7eb356312feebe945ec5c4cc816946af3389a"
+          },
+          "after": {
+            "head": "39025bfabd63b8dcd4bb7b85d8615f8e6f74ea12",
+            "base": "50c7eb356312feebe945ec5c4cc816946af3389a"
+          }
+        }
+      }
     },
     {
       "id": "branch:checklocks-log-map-init",
