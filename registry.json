@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:05:21.371495+00:00",
+    "updatedAt": "2026-12-16T05:07:14.437208+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -6365,7 +6365,7 @@
       "group": "release",
       "status": "Contributor review requested",
       "summary": "Flit now runs with the execution platform’s registered Python. The previous action tried to start a GNU-linked target interpreter on an AMD64 musl worker that lacks its ELF loader. The integrated action used the static execution interpreter and produced the wheel and source distribution. The older combined proposal and wheel-scanner amendment remain on hold.\n\nThe large Bazel release action at b5bd72431 and the wheel scanner amendment at d67495aac are withheld after contributor feedback. The existing setuptools release produced identical file contents across workers, but gzip and tar metadata differed. No catalog amendment is needed for the backend-only experiment. The native uv_build backend requires Python 3.8 or newer, which excludes the package’s supported Python 3.7 source installs.\n\nWith Flit 3.12 and a fixed SOURCE_DATE_EPOCH, both existing release frontends produced byte-identical wheel and source archives on one Linux worker. Each installed offline on actual CPython 3.7.17 with stock-equivalent modules and README. License-Expression preserves Apache-2.0, replacing the legacy License field and classifier. The old setuptools-generated files drop out of the source archive. The overall comparison failed on two other checks. uv left two lockfiles in the stock temporary directory, and Hatchling included a parent .gitignore symlink that uv rejected in this Bazel fixture. The original cross-worker results remain below.\n\nOn feab64aff Bazel calls Flit’s two public build hooks with one pinned build dependency. AMD64 and ARM64 scratch actions produced the wheel and source archive previously installed offline on CPython 3.7.17. Make staged the same bytes with Docker disabled. The default registered Python and standalone license check passed. The wheel has three license paths containing two distinct texts, both cataloged. The versioned Buildkite command at 11013b7d6 ran without Docker and staged the same wheel and source archive. The original caller tried Docker 13 times and failed before creating either file. The comparison supplied a fixed version and registry reply. With the Buildkite Bazelisk prerequisite, the plain make artifacts-python command takes DOCKER_BUILD=false from the job environment. GNU Make selected the same build and copy commands as the tested explicit override.\n\nrules_python 2.4.5 selects uv for the target platform and keeps its toolchain executable alias private. Using uv for a cross build would require another execution-platform adapter. Replacing a literal version in pyproject.toml can also silently lose a release override. The uv experiment did not replace the qualified Flit producer.",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "updatedAt": "2026-12-16T05:07:14.437208+00:00",
       "head": "be90b48140bff63fd99eebd1f1cfa14c1fab7024",
       "evidence": [
         {
@@ -6549,7 +6549,12 @@
           "owner": "root"
         },
         "technicalOwner": "Contributor",
-        "recheckCondition": "Contributor decision on be90b4814 or upstream staging prerequisite #16766 lands."
+        "recheckCondition": "Contributor decision on be90b4814 or upstream staging prerequisite #16766 lands.",
+        "publisherIntegration": {
+          "source": "4e7e870000baa29fe562e4a6977954f2880a7bf5",
+          "url": "https://github.com/tamird/gvisor/commit/4e7e870000",
+          "disposition": "The fork carries the existing Python staging and Flit proposals. The release caller builds the two native archives, signing image, and versioned Python outputs in one invocation. The exact combined build and artifact checks are in flight. Existing source review and #16766 delivery remain separate."
+        }
       },
       "contributorReview": {
         "kind": "proposal",
