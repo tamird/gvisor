@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:02:19.032478+00:00",
+    "updatedAt": "2026-12-16T01:06:53.499759+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -997,15 +997,15 @@
       "title": "Keep test shard rotation within its partition",
       "url": "https://github.com/google/gvisor/pull/18320",
       "group": "rbe",
-      "status": "Closure proposed after review",
-      "updatedAt": "2026-12-16T00:29:30.899957+00:00",
+      "status": "closed",
+      "updatedAt": "2026-12-16T01:06:53.499759+00:00",
       "summary": "Published as #18320 with DCO and verified native reviewer assignments.",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-16T00:29:30.692878+00:00",
-        "disposition": "Buildkite varies the partition environment while invoking the same Bazel target labels. With one Bazel shard per partition this patch makes every single-test target run on partition 1, regressing #18112. Reply posted.",
-        "nextAction": "Review the closure proposal.",
-        "recheckCondition": "New native feedback or a verified distinct-label caller.",
+        "observedAt": "2026-12-16T01:06:32.175Z",
+        "disposition": "Closed with Tamir’s approval. Buildkite uses one target label for the partitioned test list. The proposal would undo #18112's single-test distribution.",
+        "nextAction": "Complete.",
+        "recheckCondition": "Only revisit if a supported caller with distinct partition labels is found.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18320#issuecomment-7749254694",
           "https://github.com/gvisor/gvisor/commit/ea87aeb00"
@@ -1030,6 +1030,19 @@
           "publishedHead": "0ce39ed8471fb7f3b5c2c34ca3da13ef74c4f935",
           "postedURL": "https://github.com/gvisor/gvisor/pull/18320",
           "at": "2026-12-08T19:57:11.878074+00:00"
+        },
+        {
+          "kind": "closure",
+          "status": "settled",
+          "head": "0ce39ed8471fb7f3b5c2c34ca3da13ef74c4f935",
+          "url": "https://github.com/google/gvisor/pull/18320",
+          "title": "Close the test shard rotation proposal",
+          "summary": "Buildkite keeps the target label fixed across partitions. This patch regresses the single-test distribution fixed by #18112.",
+          "body": "Close this PR to preserve single-test distribution. Revisit if a supported caller uses distinct labels for partitions of one test list.",
+          "requestedAt": "2026-12-16T00:29:30.692878+00:00",
+          "outcome": "posted",
+          "at": "2026-12-16T01:06:53.499759+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18320#issuecomment-7755334948"
         }
       ],
       "number": 18320,
@@ -1039,16 +1052,7 @@
           "url": "https://github.com/tamird/gvisor/commit/6e5da4a3d"
         }
       ],
-      "contributorReview": {
-        "kind": "closure",
-        "status": "pending",
-        "head": "0ce39ed8471fb7f3b5c2c34ca3da13ef74c4f935",
-        "url": "https://github.com/google/gvisor/pull/18320",
-        "title": "Close the test shard rotation proposal",
-        "summary": "Buildkite keeps the target label fixed across partitions. This patch regresses the single-test distribution fixed by #18112.",
-        "body": "Close this PR to preserve single-test distribution. Revisit if a supported caller uses distinct labels for partitions of one test list.",
-        "requestedAt": "2026-12-16T00:29:30.692878+00:00"
-      }
+      "inactive": true
     },
     {
       "id": "pr:18321",
@@ -6711,19 +6715,19 @@
       "id": "branch:bazel-clang-tidy-llvm",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "qualification/clang-tidy-current-llvm-port",
+      "ref": "delivery/clang-tidy-after-llvm",
       "title": "Run clang-tidy through Bazel compile actions",
-      "url": "https://github.com/tamird/gvisor/commit/85fbd84dd",
+      "url": "https://github.com/tamird/gvisor/commit/5ffeb8efa",
       "group": "release",
-      "status": "Current clang-tidy port ready for source review",
+      "status": "Approved; waiting for #18648",
       "summary": "Bazel now runs clang-tidy directly on configured compile actions. The current LLVM port passes the full lint entry point for AMD64 and ARM64.",
-      "updatedAt": "2026-12-15T23:55:42.344049+00:00",
+      "updatedAt": "2026-12-16T01:06:53.499759+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "85fbd84dd0b6dea282376d5cfc236149d8ec2235",
-        "observedAt": "2026-12-14T19:49:02.001824+00:00",
-        "disposition": "Exact final caller wrote three valid editor compile entries. Full dual-ISA lint and 385-action parity passed before the metadata and assembly suffix corrections. The wider propagation changes which actions run, so the previous approval does not cover this revision.",
-        "nextAction": "Review the exact source patch; rebase and publish after #18648 lands.",
+        "sourceHead": "5ffeb8efad68c166e582f73244d2dfb1d44b9d2e",
+        "observedAt": "2026-12-16T01:06:32.175Z",
+        "disposition": "Approved exact source cut over to the current LLVM PR base with range-diff equivalence. Coverage and legacy NoGo are no longer in the publication base.",
+        "nextAction": "Verify the approved configured patch on master when #18648 merges and publish.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/10849b46-abe1-423d-97ab-0e1e9337f8a4",
           "https://app.buildbuddy.io/invocation/aa52841e-8b5d-4766-b5dd-15f0c97bd299",
@@ -6742,7 +6746,7 @@
           "owner": "root"
         },
         "technicalOwner": "Contributor",
-        "recheckCondition": "Tamir’s source decision or LLVM lands.",
+        "recheckCondition": "#18648 merges.",
         "historicalDependencyDispositions": [
           {
             "nextAction": "The independent C/header prerequisite #17446 is landed and source-verified. Review submission only after the remaining LLVM compiler migration and existing source/publication conditions are satisfied; historical full-selection qualification stays source-bound.",
@@ -6813,7 +6817,7 @@
         },
         "curatedAt": "2026-12-05T03:09:31.694699+00:00"
       },
-      "head": "85fbd84dd0b6dea282376d5cfc236149d8ec2235",
+      "head": "5ffeb8efad68c166e582f73244d2dfb1d44b9d2e",
       "refinement": {
         "before": {
           "head": "89a85fa8f0b193be67ada38a3d755a080b09dbbc",
@@ -6896,17 +6900,21 @@
           "outcome": "approved",
           "at": "2026-12-14T19:31:24.433873+00:00",
           "note": "Tamir approved exact 89a85fa8f0. Publication remains gated on the compiler migration and full configured lint."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "85fbd84dd0b6dea282376d5cfc236149d8ec2235",
+          "url": "https://github.com/tamird/gvisor/commit/85fbd84dd",
+          "title": "Review clang-tidy on the current LLVM stack",
+          "summary": "Run clang-tidy on Bazel compile inputs and cover generated-rule dependencies.",
+          "body": "The AMD64 graph matched 385 compile actions across 383 files, including both signal-handler sources previously missed. Full AMD64 and ARM64 lint passed before the direct Starlark metadata and assembly suffix corrections. The final editor smoke includes two checked-in C++ files and generated ioctl.pb.cc. Publication follows the LLVM prerequisite.",
+          "outcome": "approved",
+          "at": "2026-12-16T01:06:32.175Z",
+          "squashedHead": "5ffeb8efad68c166e582f73244d2dfb1d44b9d2e",
+          "note": "Tamir approved 85fbd84dd0. Range-diff on reduced LLVM-only stack changes only DCO."
         }
-      ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "85fbd84dd0b6dea282376d5cfc236149d8ec2235",
-        "url": "https://github.com/tamird/gvisor/commit/85fbd84dd",
-        "title": "Review clang-tidy on the current LLVM stack",
-        "summary": "Run clang-tidy on Bazel compile inputs and cover generated-rule dependencies.",
-        "body": "The AMD64 graph matched 385 compile actions across 383 files, including both signal-handler sources previously missed. Full AMD64 and ARM64 lint passed before the direct Starlark metadata and assembly suffix corrections. The final editor smoke includes two checked-in C++ files and generated ioctl.pb.cc. Publication follows the LLVM prerequisite."
-      }
+      ]
     },
     {
       "id": "branch:clang-tidy-matched-llvm-inputs",
@@ -120890,9 +120898,9 @@
       "title": "Build the wrk2 benchmark image with Bazel",
       "url": "https://github.com/google/gvisor/pull/17376",
       "ref": "review/wrk2-upstream-build-file",
-      "head": "c292316c14a9f20ac6e58d0361d62a8390030023",
-      "status": "wrk2 amendment built on both architectures",
-      "updatedAt": "2026-12-16T00:53:35.915963+00:00",
+      "head": "bef53c53e304e4cc892b7bf8141f5860319ace20",
+      "status": "Amended after source approval",
+      "updatedAt": "2026-12-16T01:06:53.499759+00:00",
       "summary": "GitHub rebased the unchanged patch to pick up the #18686 passt build repair.",
       "evidence": [
         {
@@ -120942,10 +120950,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "c292316c14a9f20ac6e58d0361d62a8390030023",
-        "observedAt": "2026-12-16T00:53:35.518Z",
-        "disposition": "Both image archives built with the reviewed -O2 transition on the LLVM overlay. The default worker failed earlier while compiling LuaJIT’s host tool with ambient GCC. Independent review found no source blockers. The earlier HTTPS timing constraint remains.",
-        "nextAction": "Review the exact source amendment. Retain the timing constraint until an origin sustains the requested rate.",
+        "sourceHead": "bef53c53e304e4cc892b7bf8141f5860319ace20",
+        "observedAt": "2026-12-16T01:06:32.175Z",
+        "disposition": "Published the scoped optimization. Both archives built on the LLVM overlay. Ayush was requested. Exact independent HTTPS timing remains unmeasured.",
+        "nextAction": "Follow native CI and reviewer feedback.",
         "mergeable": "MERGEABLE",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5936",
@@ -120989,7 +120997,7 @@
           "https://app.buildbuddy.io/invocation/2d5c77d3-5978-478c-a401-2dd1d0ef4fe2",
           "https://app.buildbuddy.io/invocation/a930706a-efe8-4947-94af-49f493794653"
         ],
-        "recheckCondition": "Tamir’s source decision or qualified HTTPS origin.",
+        "recheckCondition": "New CI or review result.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -121065,7 +121073,8 @@
         },
         "stage": "Rebase published; review re-requested",
         "candidateHead": "e766aa64283855a8079d54ae52c012cab2daa6b4",
-        "rebaseNotice": "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7744101643"
+        "rebaseNotice": "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7744101643",
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/17376#discussion_r4939289722"
       },
       "dcoAmendment": {
         "oldHead": "fa3d2799126d2db7d489319ddaa6abd84adf19cf",
@@ -121106,6 +121115,20 @@
           "resolution": "Covered by recovered original source approval plus standing source-only rebase/notice authority; verified delivery supersedes this unnecessary question. No new answer or approval is inferred.",
           "publicationURL": "https://github.com/gvisor/gvisor/pull/17376#issuecomment-7177892142",
           "authority": "branch:rules-img-wrk2-image.settledReviews approved2ed4732163867b699554c75d7b49c1d8c08d2797 on2026-11-10; all11changedpaths/additions/deletionsidentical2ed→cbb→b570, newpubliccontextreplaycleanexacttree60b25b536b2b1493a78f52008e5b798afd0f3c5b; standinguserrebase/push/noticegrant"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "c9088931e83fb8ba83576c46c645f08880c0b4da",
+          "baseHead": "c292316c14a9f20ac6e58d0361d62a8390030023",
+          "url": "https://github.com/tamird/gvisor/commit/c9088931e",
+          "title": "Apply -O2 to wrk2’s linked dependencies",
+          "summary": "Scope the reviewer’s measured optimization flag to the benchmark image.",
+          "body": "Bazel applied -O2 to all 1,107 AMD64 and 1,100 ARM64 OpenSSL compile actions. The two archives built on the declared LLVM overlay. The reviewer measured the command-line form of this flag. The exact amendment has no independent HTTPS result because the prior origin did not sustain the requested rate.",
+          "requestedAt": "2026-12-16T00:53:35.518Z",
+          "outcome": "posted",
+          "at": "2026-12-16T01:06:53.499759+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/17376#discussion_r4939289722"
         }
       ],
       "providerHead": "3649637fd36ae119561ba9b274599247009f51e3",
@@ -121121,17 +121144,6 @@
           "head": "c9088931e83fb8ba83576c46c645f08880c0b4da",
           "base": "a02c2951409ff08d9d27e33bedb1b3f22f766fbd"
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "c9088931e83fb8ba83576c46c645f08880c0b4da",
-        "baseHead": "c292316c14a9f20ac6e58d0361d62a8390030023",
-        "url": "https://github.com/tamird/gvisor/commit/c9088931e",
-        "title": "Apply -O2 to wrk2’s linked dependencies",
-        "summary": "Scope the reviewer’s measured optimization flag to the benchmark image.",
-        "body": "Bazel applied -O2 to all 1,107 AMD64 and 1,100 ARM64 OpenSSL compile actions. The two archives built on the declared LLVM overlay. The reviewer measured the command-line form of this flag. The exact amendment has no independent HTTPS result because the prior origin did not sustain the requested rate.",
-        "requestedAt": "2026-12-16T00:53:35.518Z"
       }
     },
     {
@@ -152364,11 +152376,11 @@
       "number": 18257,
       "group": "analysis",
       "repo": "google/gvisor",
-      "head": "eaab2cf0ff29e7dc6da6102f55cff13cdaef4e1a",
+      "head": "dbb294d5efda528a3bf693e7c5013593843c1ecb",
       "title": "Report bound Checklocks calls at their source",
       "url": "https://github.com/google/gvisor/pull/18257",
-      "status": "Interface widening fix ready for review",
-      "updatedAt": "2026-12-16T00:36:57.050116+00:00",
+      "status": "Amended after source approval",
+      "updatedAt": "2026-12-16T01:06:53.499759+00:00",
       "summary": "Approved conversion-consumer fix published with DCO and corrected description. Ayush thread answered and review re-requested. Focused AMD64/ARM64 NoGo passed.",
       "links": [
         {
@@ -152390,10 +152402,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "eaab2cf0ff29e7dc6da6102f55cff13cdaef4e1a",
-        "nextAction": "Review the exact amendment, then update the PR and respond on Ayush’s thread.",
-        "recheckCondition": "Tamir’s source decision.",
-        "observedAt": "2026-12-16T00:36:56.478Z",
+        "sourceHead": "dbb294d5efda528a3bf693e7c5013593843c1ecb",
+        "nextAction": "Follow native CI and reviewer feedback.",
+        "recheckCondition": "New CI or review result.",
+        "observedAt": "2026-12-16T01:06:32.175Z",
         "latestContributorDecision": {
           "approvedHead": "ed75741309d720156736c101f3b90f5f697a19bd",
           "publishedHead": "8e30258a4e533dc97af2bb24a24b45ae9a937213",
@@ -152401,9 +152413,9 @@
           "decision": "Approved and delivered with DCO."
         },
         "nativeRebaseNotice": "https://github.com/google/gvisor/pull/18257#issuecomment-7496794299",
-        "disposition": "The current PR misses diagnostics through SSA ChangeInterface. The fork amendment adds that unary conversion to the existing walk and keeps the direct-boxing fixture.",
+        "disposition": "Published the interface widening fix and replied in Ayush’s thread. The focused NoGo fixture reproduced the failure and passed after the fix for both architectures.",
         "curatedAt": "2026-12-07T23:56:31.457Z",
-        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18257#discussion_r4833310131",
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18257#discussion_r4939289725",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18257#discussion_r4856260073",
           "https://github.com/tamird/gvisor/commit/39025bfab"
@@ -152436,6 +152448,30 @@
           "outcome": "delivered",
           "at": "2026-12-09T11:33:16Z",
           "postedURL": "https://github.com/gvisor/gvisor/pull/18257#discussion_r4855793054"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "39025bfabd63b8dcd4bb7b85d8615f8e6f74ea12",
+          "baseHead": "eaab2cf0ff29e7dc6da6102f55cff13cdaef4e1a",
+          "url": "https://github.com/tamird/gvisor/commit/39025bfab",
+          "title": "Follow interface widening in Checklocks",
+          "summary": "Report a widened callback at each consumer, preserving the current conversion traversal.",
+          "body": "The existing fixture reproduced the missing unlocked-call diagnostic on both Linux target architectures. The same NoGo target passed after adding ChangeInterface to the traversal. Formatting and independent review passed.",
+          "requestedAt": "2026-12-16T00:36:56.478Z",
+          "refinement": {
+            "before": {
+              "head": "eaab2cf0ff29e7dc6da6102f55cff13cdaef4e1a",
+              "base": "50c7eb356312feebe945ec5c4cc816946af3389a"
+            },
+            "after": {
+              "head": "39025bfabd63b8dcd4bb7b85d8615f8e6f74ea12",
+              "base": "50c7eb356312feebe945ec5c4cc816946af3389a"
+            }
+          },
+          "outcome": "posted",
+          "at": "2026-12-16T01:06:53.499759+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18257#discussion_r4939289725"
         }
       ],
       "evidence": [
@@ -152444,28 +152480,7 @@
           "url": "https://buildkite.com/gvisor/first-pass/builds/4355"
         }
       ],
-      "recheckCondition": "Public CI completion, new review feedback, or head change.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "39025bfabd63b8dcd4bb7b85d8615f8e6f74ea12",
-        "baseHead": "eaab2cf0ff29e7dc6da6102f55cff13cdaef4e1a",
-        "url": "https://github.com/tamird/gvisor/commit/39025bfab",
-        "title": "Follow interface widening in Checklocks",
-        "summary": "Report a widened callback at each consumer, preserving the current conversion traversal.",
-        "body": "The existing fixture reproduced the missing unlocked-call diagnostic on both Linux target architectures. The same NoGo target passed after adding ChangeInterface to the traversal. Formatting and independent review passed.",
-        "requestedAt": "2026-12-16T00:36:56.478Z",
-        "refinement": {
-          "before": {
-            "head": "eaab2cf0ff29e7dc6da6102f55cff13cdaef4e1a",
-            "base": "50c7eb356312feebe945ec5c4cc816946af3389a"
-          },
-          "after": {
-            "head": "39025bfabd63b8dcd4bb7b85d8615f8e6f74ea12",
-            "base": "50c7eb356312feebe945ec5c4cc816946af3389a"
-          }
-        }
-      }
+      "recheckCondition": "Public CI completion, new review feedback, or head change."
     },
     {
       "id": "branch:checklocks-log-map-init",
@@ -154686,21 +154701,21 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "Ready for amendment review",
-      "head": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
+      "status": "Amended after source approval",
+      "head": "a9ea6772ba81a494a969c2a49b534c1920739d89",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
       "summary": "The Gazelle upgrade keeps the existing BigQuery v1.44.0 dependency and avoids pulling in Arrow.",
       "followup": {
         "owner": "root",
-        "sourceHead": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
-        "nextAction": "Review the combined amendment.",
-        "recheckCondition": "Tamir’s source decision.",
+        "sourceHead": "a9ea6772ba81a494a969c2a49b534c1920739d89",
+        "nextAction": "Follow native CI and reviewer feedback.",
+        "recheckCondition": "New CI or review result.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta"
         ],
-        "disposition": "The combined amendment replaces the separate license proposal. Its tree matches the verified integration.",
+        "disposition": "Published the combined manifest and license-check amendment, replied with Go export and 229-license evidence, and re-requested Milan.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8b37052fd",
           "https://app.buildbuddy.io/invocation/3df66a3e-43e6-4172-b4e0-5ccc3097ef1b",
@@ -154711,9 +154726,10 @@
           "url": "https://github.com/gvisor/gvisor/pull/18689#discussion_r4938102870",
           "reply": "https://github.com/gvisor/gvisor/pull/18689#discussion_r4938305388"
         },
-        "observedAt": "2026-12-16T00:25:09.145Z"
+        "observedAt": "2026-12-16T01:06:32.175Z",
+        "deliveryNotice": "https://github.com/gvisor/gvisor/pull/18689#issuecomment-7755350926"
       },
-      "updatedAt": "2026-12-16T00:25:09.579251+00:00",
+      "updatedAt": "2026-12-16T01:06:53.499759+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -154729,29 +154745,32 @@
           "outcome": "posted",
           "at": "2026-12-15T20:46:08.775287+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18689#issuecomment-7749038420"
-        }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "e8908781b4f8f6fb10f6585c6016d0c89958155e",
-        "baseHead": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
-        "url": "https://github.com/tamird/gvisor/commit/e8908781b",
-        "title": "Review the Gazelle upgrade with its license audit fix",
-        "summary": "Fold replacement-aware license verification into the Gazelle upgrade.",
-        "body": "BigQuery v1.86.5 still requires Arrow. Keep the existing v1.44.0 artifact for this upgrade and audit the version both Go and Bazel fetch. The exact combined tree verified all 229 license records. The Go export also passed its read-only module check on the amendment before the checker-only change.",
-        "requestedAt": "2026-12-16T00:25:09.145Z",
-        "refinement": {
-          "before": {
-            "head": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
-            "base": "e00ad4662a414f9d24e0e42564f43e193d24d6e0"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "e8908781b4f8f6fb10f6585c6016d0c89958155e",
+          "baseHead": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
+          "url": "https://github.com/tamird/gvisor/commit/e8908781b",
+          "title": "Review the Gazelle upgrade with its license audit fix",
+          "summary": "Fold replacement-aware license verification into the Gazelle upgrade.",
+          "body": "BigQuery v1.86.5 still requires Arrow. Keep the existing v1.44.0 artifact for this upgrade and audit the version both Go and Bazel fetch. The exact combined tree verified all 229 license records. The Go export also passed its read-only module check on the amendment before the checker-only change.",
+          "requestedAt": "2026-12-16T00:25:09.145Z",
+          "refinement": {
+            "before": {
+              "head": "94faa75dca6c5f5a904af44cc7e2a12de3c9d4fb",
+              "base": "e00ad4662a414f9d24e0e42564f43e193d24d6e0"
+            },
+            "after": {
+              "head": "e8908781b4f8f6fb10f6585c6016d0c89958155e",
+              "base": "e00ad4662a414f9d24e0e42564f43e193d24d6e0"
+            }
           },
-          "after": {
-            "head": "e8908781b4f8f6fb10f6585c6016d0c89958155e",
-            "base": "e00ad4662a414f9d24e0e42564f43e193d24d6e0"
-          }
+          "outcome": "posted",
+          "at": "2026-12-16T01:06:53.499759+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18689#issuecomment-7755350926"
         }
-      }
+      ]
     },
     {
       "id": "pr:bazel-contrib/rules_ruby:475",
@@ -154872,7 +154891,7 @@
       "followup": {
         "owner": "root",
         "stage": "Internal consumer verification",
-        "nextAction": "Verify ingestion with the internal consumer and extend parity to representative analyzer/package configurations before retiring legacy registrations.",
+        "nextAction": "Verify representative external scope and internal Tricorder ingestion before retiring legacy registrations.",
         "recheckCondition": "Internal Tricorder consumption and representative parity.",
         "evidence": [
           "https://github.com/gvisor/gvisor/commit/a0c167447",
@@ -154881,12 +154900,12 @@
         ],
         "sourceHead": "f701ae2de69fc5a83524f3a24ddfc9ace7d33dc9",
         "curatedAt": "2026-12-15T22:39:18.350939+00:00",
-        "disposition": "The public tricorder output group emitted byte-identical legacy and native JSON for two copylocks findings (one direct, one transitive) on both Linux AMD64 and ARM64. The gVisor prototype uses the rules_go structured diagnostics and existing renderer. This fixture does not establish broad analyzer parity or internal ingestion.",
-        "observedAt": "2026-12-16T01:02:18.386Z",
+        "disposition": "The public tricorder output group emitted byte-identical native and legacy JSON for all seven source analyzers proposed for the first cutover, eight findings per architecture. The fixture includes a dependency finding and a filtered diagnostic. Internal ingestion and external-package coverage remain separate.",
+        "observedAt": "2026-12-16T01:06:32.175Z",
         "structuredFindingsPrototype": "https://github.com/tamird/rules_go/commit/96dc19295",
-        "tricorderAdapterPrototype": "https://github.com/tamird/gvisor/commit/754bf113d"
+        "tricorderAdapterPrototype": "https://github.com/tamird/gvisor/commit/6c849922e"
       },
-      "updatedAt": "2026-12-16T01:02:19.032478+00:00"
+      "updatedAt": "2026-12-16T01:06:53.499759+00:00"
     },
     {
       "id": "branch:rules-go-nogo-package-archive",
@@ -155045,28 +155064,8 @@
       "url": "https://github.com/tamird/gvisor/commit/cb5fcc1e5",
       "group": "bazel",
       "title": "Upgrade Buildifier to 10.3",
-      "status": "Ready for source review",
+      "status": "Published as #18702",
       "summary": "Upgrade Buildifier and resolve every make-location warning.",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "cb5fcc1e56eb6aef467a30b37c65e1522d588f2d",
-        "url": "https://github.com/tamird/gvisor/commit/cb5fcc1e5",
-        "title": "Upgrade Buildifier to 10.3",
-        "summary": "Use explicit Bazel paths and keep make-location enabled.",
-        "body": "Build actions and release manifests use execpath. The vDSO test uses rootpath for tools in its runfiles. Buildifier lint and configured Linux AMD64 action analysis passed. Independent source review found no blockers.",
-        "requestedAt": "2026-12-16T00:23:37.758Z",
-        "refinement": {
-          "before": {
-            "head": "a177d1f61f7646cc4716f01a55d5eb6ca19801e6",
-            "base": "de8dd3a80818e158d19c21ef4cf0bddbd090b098"
-          },
-          "after": {
-            "head": "cb5fcc1e56eb6aef467a30b37c65e1522d588f2d",
-            "base": "de8dd3a80818e158d19c21ef4cf0bddbd090b098"
-          }
-        }
-      },
       "followup": {
         "sourceHead": "cb5fcc1e56eb6aef467a30b37c65e1522d588f2d",
         "owner": "root",
@@ -155079,7 +155078,7 @@
           "https://github.com/bazel-contrib/buildtools/commit/9361c679a"
         ]
       },
-      "updatedAt": "2026-12-16T00:51:26.099842+00:00",
+      "updatedAt": "2026-12-16T01:06:53.499759+00:00",
       "refinement": {
         "before": {
           "head": "a177d1f61f7646cc4716f01a55d5eb6ca19801e6",
@@ -155089,7 +155088,33 @@
           "head": "cb5fcc1e56eb6aef467a30b37c65e1522d588f2d",
           "base": "de8dd3a80818e158d19c21ef4cf0bddbd090b098"
         }
-      }
+      },
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "cb5fcc1e56eb6aef467a30b37c65e1522d588f2d",
+          "url": "https://github.com/tamird/gvisor/commit/cb5fcc1e5",
+          "title": "Upgrade Buildifier to 10.3",
+          "summary": "Use explicit Bazel paths and keep make-location enabled.",
+          "body": "Build actions and release manifests use execpath. The vDSO test uses rootpath for tools in its runfiles. Buildifier lint and configured Linux AMD64 action analysis passed. Independent source review found no blockers.",
+          "requestedAt": "2026-12-16T00:23:37.758Z",
+          "refinement": {
+            "before": {
+              "head": "a177d1f61f7646cc4716f01a55d5eb6ca19801e6",
+              "base": "de8dd3a80818e158d19c21ef4cf0bddbd090b098"
+            },
+            "after": {
+              "head": "cb5fcc1e56eb6aef467a30b37c65e1522d588f2d",
+              "base": "de8dd3a80818e158d19c21ef4cf0bddbd090b098"
+            }
+          },
+          "outcome": "posted",
+          "at": "2026-12-16T01:06:53.499759+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18702"
+        }
+      ],
+      "inactive": true
     },
     {
       "id": "branch:license-go-module-replacements",
@@ -155147,25 +155172,31 @@
       "url": "https://github.com/tamird/gvisor/commit/9b84005c2",
       "group": "bazel",
       "title": "Read Bazel failure logs directly in Buildkite",
-      "status": "Ready for source review",
+      "status": "Published as #18701",
       "summary": "Remove the Make invocation from Buildkite failure reporting.",
-      "contributorReview": {
-        "title": "Read Bazel failure logs directly in Buildkite",
-        "summary": "Read the existing Bazel event file in the post-command hook.",
-        "body": "Remove the sole in-tree caller and the Make target. The shell syntax check passed, and the old and new filters emitted identical paths for failed, flaky and timed-out tests in a Bazel event sample. Native Bazel test jobs must supply the same event file to get failure artifacts.",
-        "kind": "proposal",
-        "status": "pending",
-        "head": "9b84005c253b91447ad2367b2201d03df53a277e",
-        "url": "https://github.com/tamird/gvisor/commit/9b84005c2",
-        "requestedAt": "2026-12-16T00:31:03.778343+00:00"
-      },
       "followup": {
         "sourceHead": "9b84005c253b91447ad2367b2201d03df53a277e",
         "owner": "root",
         "nextAction": "Review the hook change.",
         "recheckCondition": "Tamir’s source decision."
       },
-      "updatedAt": "2026-12-16T00:31:03.778343+00:00"
+      "updatedAt": "2026-12-16T01:06:53.499759+00:00",
+      "settledReviews": [
+        {
+          "title": "Read Bazel failure logs directly in Buildkite",
+          "summary": "Read the existing Bazel event file in the post-command hook.",
+          "body": "Remove the sole in-tree caller and the Make target. The shell syntax check passed, and the old and new filters emitted identical paths for failed, flaky and timed-out tests in a Bazel event sample. Native Bazel test jobs must supply the same event file to get failure artifacts.",
+          "kind": "proposal",
+          "status": "settled",
+          "head": "9b84005c253b91447ad2367b2201d03df53a277e",
+          "url": "https://github.com/tamird/gvisor/commit/9b84005c2",
+          "requestedAt": "2026-12-16T00:31:03.778343+00:00",
+          "outcome": "posted",
+          "at": "2026-12-16T01:06:53.499759+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18701"
+        }
+      ],
+      "inactive": true
     },
     {
       "id": "branch:staged-binaries-without-make",
@@ -155220,9 +155251,55 @@
         ]
       },
       "updatedAt": "2026-12-16T00:45:17.576358+00:00"
+    },
+    {
+      "id": "pr:18701",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18701,
+      "url": "https://github.com/google/gvisor/pull/18701",
+      "group": "bazel",
+      "status": "open",
+      "head": "9d521d958cec892281af03927c3d8fab5bd9b39f",
+      "title": "Read Bazel failure logs directly in Buildkite",
+      "summary": "Extract failure artifact paths in the hook. For future changes of this scale, include the cleanup in the migration that motivates it.",
+      "followup": {
+        "sourceHead": "9d521d958cec892281af03927c3d8fab5bd9b39f",
+        "observedAt": "2026-12-16T01:06:32.175Z",
+        "owner": "root",
+        "nextAction": "Follow native CI and reviewer assignments.",
+        "recheckCondition": "New CI or review result."
+      },
+      "updatedAt": "2026-12-16T01:06:53.499759+00:00"
+    },
+    {
+      "id": "pr:18702",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18702,
+      "url": "https://github.com/google/gvisor/pull/18702",
+      "group": "bazel",
+      "status": "open",
+      "head": "6d452734fe1c96dee0232c83d31b222b2df3252a",
+      "title": "Upgrade Buildifier to 10.3",
+      "summary": "Use explicit paths and keep make-location enabled.",
+      "followup": {
+        "sourceHead": "6d452734fe1c96dee0232c83d31b222b2df3252a",
+        "observedAt": "2026-12-16T01:06:32.175Z",
+        "owner": "root",
+        "nextAction": "Follow native CI and reviewer assignments.",
+        "recheckCondition": "New CI or review result."
+      },
+      "updatedAt": "2026-12-16T01:06:53.499759+00:00"
     }
   ],
   "edges": [
+    {
+      "from": "pr:18648",
+      "to": "branch:bazel-clang-tidy-llvm",
+      "type": "depends_on",
+      "reason": "The Bazel clang-tidy aspect uses the declared LLVM compiler and toolchain headers."
+    },
     {
       "from": "pr:17049",
       "to": "pr:18680",
