@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:01:30.176660+00:00",
+    "updatedAt": "2026-12-16T04:03:21.087287+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7722,11 +7722,11 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "After #18648 lands, reconcile exact source against the landed LLVM commit and reuse the unchanged execution evidence. Review the documentation amendment before opening the upstream PR.",
-        "recheckCondition": "LLVM prerequisite lands or execution configuration changes.",
+        "nextAction": "Review the README examples now. When #18648 lands, verify the approved patch against the landed LLVM source and publish.",
+        "recheckCondition": "Contributor review or #18648 lands.",
         "observedAt": "2026-12-15T03:04:24.203666+00:00",
         "curatedAt": "2026-11-26T03:23:27.234261+00:00",
-        "disposition": "Replayed the approved execution configuration onto the exact public LLVM head. Both documented commands explicitly use a Linux AMD64 coordinator, which fixes Mac CLI runner selection independently of action architecture. Full combined AMD64/ARM64 unit and NoGo runs qualified the same execution patch with their respective worker overlays.",
+        "disposition": "The review branch is based on LLVM head 6049be737. Applying only its patch to public LLVM head 884667b42 merges cleanly and gives the same stable patch ID. The README examples select a Linux AMD64 coordinator explicitly.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
           "https://github.com/tamird/gvisor/commit/0be5c425a5705e43b043c3d9aefef7839ececa3c",
@@ -7737,8 +7737,18 @@
         ],
         "sourceHead": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c"
       },
-      "updatedAt": "2026-12-15T03:04:24.203666+00:00",
-      "head": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c"
+      "updatedAt": "2026-12-16T04:03:21.087287+00:00",
+      "head": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
+        "url": "https://github.com/tamird/gvisor/commit/b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
+        "title": "Review the remote Bazel invocation examples",
+        "summary": "Both examples explicitly select a Linux AMD64 Bazel coordinator. The Bazel configuration selects the execution and target architectures.",
+        "body": "Review the README adjustment against the previously qualified execution patch. Publication follows the LLVM toolchain PR (#18648).\n\n```sh\ngit range-diff 0be5c425a^! b9e7708f7^!\n```",
+        "requestedAt": "2026-12-16T04:03:20Z"
+      }
     },
     {
       "id": "branch:rbe-syscall-memory",
