@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T19:18:26.883400+00:00",
+    "updatedAt": "2026-12-16T19:19:48.656970+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -569,16 +569,16 @@
       "title": "Select lockdep syscall variants from Bazel",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "Launcher prerequisite merged; restack needed",
+      "status": "Restacked on landed launcher",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T19:18:26.883400+00:00",
+      "updatedAt": "2026-12-16T19:19:48.656970+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
         "observedAt": "2026-12-15T11:33:31.867Z",
         "disposition": "Public First Pass 6067 remains red on missing standard C++ headers. The replacement declared clang-tidy entry point passed on AMD64 and ARM64 on its qualification stack. The lockdep PR still needs #17049, whose public First Pass 6084 passed and whose reviewer has been re-requested.",
-        "nextAction": "Restack the lockdep matrix on landed launcher #17049. Verify the configured ordinary and lockdep targets before requesting amendment approval.",
+        "nextAction": "Use the exact-source build result for the ordinary and lockdep uname targets. Then review the restacked amendment before updating the PR.",
         "recheckCondition": "#17049 lands or the full clang-tidy qualification completes.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6067",
@@ -668,7 +668,12 @@
           "hostedUbuntu": "https://github.com/tamird/gvisor/actions/runs/49811745873/job/153470342753",
           "hostedUbuntuResult": "Exact source 7fab73ab3a built on GitHub-hosted Ubuntu 24.04. Bazel ran all three uncached attempts with TestRunner=local. Each stopped before the vDSO assertions because runsc could not create the gofer: fork/exec /proc/self/exe: operation not permitted."
         },
-        "launcherMerge": "https://github.com/gvisor/gvisor/commit/ffa68f3957d9fa63035ada52e104f048681dbc84"
+        "launcherMerge": "https://github.com/gvisor/gvisor/commit/ffa68f3957d9fa63035ada52e104f048681dbc84",
+        "launcherRestack": {
+          "base": "ffa68f3957d9fa63035ada52e104f048681dbc84",
+          "head": "fbda0aa2eb5c04fc40da63ad73cbd9fce27a533b",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49882942658"
+        }
       },
       "settledReviews": [
         {
