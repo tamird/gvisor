@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T06:39:42.622920+00:00",
+    "updatedAt": "2026-12-16T06:45:26.382831+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154294,7 +154294,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass NoGo and cgroup-v2 jobs timed out during compilation",
-      "updatedAt": "2026-12-16T06:39:42.622920+00:00",
+      "updatedAt": "2026-12-16T06:45:26.382831+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
@@ -154365,11 +154365,12 @@
         },
         "nvidiaArchivePrerequisite": {
           "head": "323a56c31ce792445b33856594799f5ab1058a21",
-          "disposition": "#18332 replaces the test-time driver downloads with declared archives. Full ABI parity already passed remotely on an earlier revision of #18332 with declared LLVM. The current NVIDIA head passed First Pass and GitHub checks and has no unresolved inline threads. Reuse those receipts. Qualify the combined unit lane when input changes warrant it.",
+          "disposition": "The current #18332 patch applied unchanged to the LLVM overlay. The isolated NVIDIA ABI parity target executed remotely and passed in 66.8 seconds using the declared driver archives. This qualifies the previously failing target. The combined unit lane remains unverified.",
           "evidence": [
             "https://github.com/gvisor/gvisor/pull/18332",
-            "https://app.buildbuddy.io/invocation/4b733137-7372-4b93-8732-62f20e333a9c"
-          ]
+            "https://app.buildbuddy.io/invocation/f0055253-1de8-4f1c-9d30-c18b8938a1db"
+          ],
+          "qualificationHead": "5684e3cc26501aeaeeb1ef17ba0b49fbb2d76110"
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
