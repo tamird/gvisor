@@ -12,9 +12,13 @@ bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.4")
 bazel_dep(name = "cpplint", version = "2.0.2", dev_dependency = True)
 
 bazel_dep(name = "bazel_lib", version = "3.4.0")
+bazel_dep(name = "jq.bzl", version = "0.8.0", dev_dependency = True)
 bazel_dep(name = "yq.bzl", version = "0.4.0")
 bazel_dep(name = "rules_pkg", version = "1.0.1")
 bazel_dep(name = "tar.bzl", version = "0.10.9")
+bazel_dep(name = "rules_distroless", version = "0.9.4")
+# Fix _REGEX_NELTS when Clang compiles the APT image assembly tools.
+bazel_dep(name = "gawk", version = "5.4.0.bcr.3")
 bazel_dep(name = "rules_img", version = "0.3.23")
 bazel_dep(name = "rules_cc", version = "0.2.25")
 bazel_dep(name = "llvm", version = "0.8.27")
@@ -113,6 +117,16 @@ root_kernel_headers.configure(default_version = "6.18")
 
 ### Repo rules
 http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
+
+# Build backend for the SandboxExec release; its source installs use the same
+# backend through pyproject.toml.
+http_file(
+    name = "sandboxexec_flit_core",
+    dev_dependency = True,
+    downloaded_file_path = "flit_core-3.12.0-py3-none-any.whl",
+    sha256 = "e7a0304069ea895172e3c7bb703292e992c5d1555dd1233ab7b5621b5b69e62c",
+    urls = ["https://files.pythonhosted.org/packages/f2/65/b6ba90634c984a4fcc02c7e3afe523fef500c4980fec67cc27536ee50acf/flit_core-3.12.0-py3-none-any.whl"],
+)
 
 http_archive(
     name = "libpluginstack",
@@ -1199,3 +1213,54 @@ git_override(
     commit = "2ce6333e78d28bc81481e669dcc73fe62b08e4fa",
     remote = "https://github.com/tamird/with_cfg.bzl.git",
 )
+
+# Pinned tools for signing and indexing the staged Debian packages.
+release_apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
+release_apt.sources_list(
+    architectures = [
+        "amd64",
+        "arm64",
+    ],
+    components = [
+        "main",
+        "universe",
+    ],
+    suites = [
+        "jammy",
+        "jammy-updates",
+        "jammy-security",
+    ],
+    types = ["deb"],
+    uris = ["https://snapshot.ubuntu.com/ubuntu/20260928T000000Z"],
+)
+
+release_apt.install(
+    dependency_set = "release_tools",
+    packages = [
+        "apt-utils:amd64",
+        "bash:amd64",
+        "bzip2:amd64",
+        "coreutils:amd64",
+        "diffutils:amd64",
+        "dpkg:amd64",
+        "dpkg-sig:amd64",
+        "file:amd64",
+        "gnupg:amd64",
+        "grep:amd64",
+        "gzip:amd64",
+        "make:amd64",
+        "mawk:amd64",
+        "tar:amd64",
+        "xz-utils:amd64",
+        "zstd:amd64",
+    ],
+    suites = [
+        "jammy",
+        "jammy-updates",
+        "jammy-security",
+    ],
+)
+use_repo(release_apt, "release_tools")
+
+release_jq = use_extension("@jq.bzl//jq:extensions.bzl", "toolchains", dev_dependency = True)
+use_repo(release_jq, "jq")

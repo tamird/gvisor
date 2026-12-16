@@ -7,6 +7,14 @@ package(
     licenses = ["notice"],
 )
 
+exports_files(
+    [
+        "make_apt.sh",
+        "make_release.sh",
+    ],
+    visibility = ["//debian:__pkg__"],
+)
+
 bool_setting(
     name = "export_go_sources",
     build_setting_default = False,

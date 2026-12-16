@@ -1,4 +1,8 @@
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
+load("@rules_img//img:image.bzl", "image_manifest")
+load("@rules_img//img:layer.bzl", "layer_from_tar")
+load("@rules_img//img:load.bzl", "image_load")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("//tools:arch.bzl", "select_arch")
 load("//tools:defs.bzl", "pkg_deb", "pkg_tar", "version")
 load("//tools:release.bzl", "SIDECARS", "release_archives", "release_layout", "release_tars")
@@ -128,4 +132,97 @@ release_tars(
     name = "gvisor-release-race-coverage",
     bins = RELEASE_TAR_EXTRA_BINS,
     flavor = "race-coverage",
+)
+
+# APT extraction skips maintainer scripts and update-alternatives.
+pkg_tar(
+    name = "signing_tools_layout",
+    empty_dirs = ["tmp"],
+    modes = {"tmp": "01777"},
+    symlinks = {
+        "bin/sh": "/bin/bash",
+        "usr/bin/awk": "/usr/bin/mawk",
+    },
+    tags = ["manual"],
+)
+
+layer_from_tar(
+    name = "signing_tools_packages",
+    src = "@release_tools//:flat",
+    tags = ["manual"],
+)
+
+layer_from_tar(
+    name = "signing_tools_links",
+    src = ":signing_tools_layout",
+    tags = ["manual"],
+)
+
+image_manifest(
+    name = "signing_tools_image",
+    entrypoint = ["/bin/bash"],
+    env = {
+        "LC_ALL": "C",
+        "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+    },
+    layers = [
+        ":signing_tools_packages",
+        ":signing_tools_links",
+    ],
+    platform = "//tools/bazeldefs:linux_amd64",
+    tags = ["manual"],
+    working_dir = "/workspace",
+)
+
+image_load(
+    name = "signing_tools",
+    image = ":signing_tools_image",
+    tag = "gvisor.dev/images/release-tools:qualification",
+    tags = ["manual"],
+)
+
+filegroup(
+    name = "signing_tools_archive",
+    srcs = [":signing_tools"],
+    output_group = "tarball",
+    tags = ["manual"],
+)
+
+sh_test(
+    name = "signing_test",
+    size = "medium",
+    srcs = ["signing_test.sh"],
+    args = [
+        "$(rootpath :signing_tools_archive)",
+        "$(rootpath :make_test_key.sh)",
+        "$(rootpath //tools:make_release.sh)",
+        "$(rootpath @jq//:jq)",
+        "$(rootpaths :release-archives)",
+    ],
+    data = [
+        "make_test_key.sh",
+        ":release-archives",
+        ":signing_tools_archive",
+        "//tools:make_apt.sh",
+        "//tools:make_release.sh",
+        "@jq//:jq",
+    ],
+    exec_properties = {
+        # Firecracker starts Docker from the test image. Use the same image as
+        # BuildBuddy's Docker fixture.
+        # https://github.com/buildbuddy-io/buildbuddy/blob/e90ce9821/enterprise/server/remote_execution/containers/docker/BUILD
+        "test.container-image": "docker://gcr.io/flame-public/rbe-ubuntu20-04@sha256:09261f2019e9baa7482f7742cdee8e9972a3971b08af27363a61816b2968f622",
+        "test.dockerUser": "root",
+        "test.init-dockerd": "true",
+        "test.workload-isolation-type": "firecracker",
+    },
+    # The host Docker daemon must be able to resolve the bind source.
+    tags = [
+        "manual",
+        "no-sandbox",
+    ],
+    target_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
 )

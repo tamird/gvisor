@@ -987,56 +987,11 @@ syzkaller-smoke-test: $(SYZKALLER_TARBALL)
 ##
 ## Repository builders.
 ##
-##   This builds a local apt repository. The following variables may be set:
-##     RELEASE_ROOT      - The repository root (default: "repo" directory).
-##     RELEASE_KEY       - The repository GPG private key file (default: dummy key is created).
-##     RELEASE_ARTIFACTS - The release artifacts directory. May contain multiple.
-##     RELEASE_NIGHTLY   - Set to true if a nightly release (default: false).
-##     RELEASE_COMMIT    - The commit or Change-Id for the release (needed for tag).
-##     RELEASE_NAME      - The name of the release in the proper format (needed for tag).
-##     RELEASE_NOTES     - The file containing release notes (needed for tag).
-##
-RELEASE_ROOT      := repo
-RELEASE_KEY       := repo.key
 RELEASE_ARTIFACTS := artifacts
-RELEASE_NIGHTLY   := false
 RELEASE_COMMIT    :=
 RELEASE_NAME      :=
 RELEASE_NOTES     :=
-GPG_TEST_OPTIONS  := $(shell if gpg --pinentry-mode loopback --version >/dev/null 2>&1; then echo --pinentry-mode loopback; fi)
 
-$(RELEASE_KEY):
-	@echo "WARNING: Generating a key for testing ($@); don't use this."
-	@T=$$(mktemp --tmpdir keyring.XXXXXX); \
-	C=$$(mktemp --tmpdir config.XXXXXX); \
-	echo Key-Type: DSA >> $$C && \
-	echo Key-Length: 1024 >> $$C && \
-	echo Name-Real: Test >> $$C && \
-	echo Name-Email: test@example.com >> $$C && \
-	echo Expire-Date: 0 >> $$C && \
-	echo %commit >> $$C && \
-	gpg --batch $(GPG_TEST_OPTIONS) --passphrase '' --no-default-keyring --secret-keyring $$T --no-tty --gen-key $$C && \
-	gpg --batch $(GPG_TEST_OPTIONS) --export-secret-keys --no-default-keyring --secret-keyring $$T > $@; \
-	rc=$$?; rm -f $$T $$C; exit $$rc
-
-$(RELEASE_ARTIFACTS)/%:
-	@mkdir -p $@
-	@$(call copy,//debian:release-packages,$@)
-
-artifacts-all: ## Builds release packages for x86_64 and aarch64.
-	@mkdir -p $(RELEASE_ARTIFACTS)
-	@$(call copy,//debian:release-archives,$(RELEASE_ARTIFACTS))
-.PHONY: artifacts-all
-
-artifacts-python: ensure-bazel-server ## Builds Python SandboxExec wheels into $(RELEASE_ARTIFACTS)/python.
-	@mkdir -p $(RELEASE_ARTIFACTS)/python
-	@$(call wrapper,tools/make_python_release.sh build $(RELEASE_ARTIFACTS)/python "$(RELEASE_NAME)")
-.PHONY: artifacts-python
-
-release: $(RELEASE_KEY) $(RELEASE_ARTIFACTS)/$(ARCH)
-	@mkdir -p $(RELEASE_ROOT)
-	@NIGHTLY=$(RELEASE_NIGHTLY) tools/make_release.sh $(RELEASE_KEY) $(RELEASE_ROOT) $$(find $(RELEASE_ARTIFACTS) -type f)
-.PHONY: release
 
 release-tarball: DESTINATION ?= .
 release-tarball: ## Builds optimized release tarballs (gvisor.tar.bz2, gvisor.tar.zstd) and copies them to $(DESTINATION). E.g. make release-tarball DESTINATION=bin/

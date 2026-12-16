@@ -1,10 +1,11 @@
 """Platforms and remote syscall test requirements."""
 
-def syscall_test_exec_properties(platform):
-    """Returns defaults for remote syscall test execution.
+def syscall_test_exec_properties(platform, overrides):
+    """Returns remote syscall test defaults with the target properties applied.
 
     Args:
       platform: Native or runsc platform used by the test runner.
+      overrides: Execution properties declared by the test target.
 
     Returns:
       Test-runner properties; compilation keeps the execution platform's defaults.
@@ -20,8 +21,8 @@ def syscall_test_exec_properties(platform):
             "test.workload-isolation-type": "firecracker",
         }
     return select({
-        Label("//tools/bazeldefs:rbe"): properties,
-        "//conditions:default": {},
+        Label("//tools/bazeldefs:rbe"): properties | overrides,
+        "//conditions:default": overrides,
     })
 
 # Platform to associated tags.

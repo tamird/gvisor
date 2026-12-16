@@ -29,30 +29,10 @@ readonly suite
 readonly root
 shift; shift; shift # For "$@" below.
 
-# Ensure that we have the correct packages installed.
-export DEBIAN_FRONTEND=noninteractive
-function apt_install() {
-  while true; do
-    sudo -E apt-get update &&
-      sudo -E apt-get install -y "$@" &&
-      true
-    result="${?}"
-    case $result in
-      0)
-        break
-        ;;
-      100)
-        # 100 is the error code that apt-get returns.
-        ;;
-      *)
-        exit $result
-        ;;
-    esac
-  done
-}
-dpkg-sig --help >/dev/null 2>&1       || apt_install dpkg-sig
-apt-ftparchive --help >/dev/null 2>&1 || apt_install apt-utils
-xz --help >/dev/null 2>&1             || apt_install xz-utils
+# The signing image supplies these tools from the pinned APT inputs.
+dpkg-sig --help >/dev/null || exit
+apt-ftparchive --help >/dev/null || exit
+xz --help >/dev/null || exit
 
 # Verbose from this point.
 set -xeo pipefail
