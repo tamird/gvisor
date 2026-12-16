@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:14:52.034666+00:00",
+    "updatedAt": "2026-12-16T20:16:04.894829+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -137061,7 +137061,7 @@
       "title": "Skip installed Buildkite package setup",
       "url": "https://github.com/google/gvisor/pull/17854",
       "status": "merged",
-      "updatedAt": "2026-11-29T19:31:11.640185+00:00",
+      "updatedAt": "2026-12-16T20:16:04.894829+00:00",
       "summary": "Merged on November 29 as 8b03a9963df28ecc05f4551843120d6f6479b860. The exact b64c59c1b source had both maintainer approvals; the landing wait is complete. Follow natural post-merge package-setup evidence in the existing apt-lock investigation; agent deployment and elimination of all APT lock failures are not established.",
       "followup": {
         "owner": "approved_rebase_queue / root",
@@ -137233,7 +137233,14 @@
         },
         "stage": "Merged; source landing complete.",
         "mergedAt": "2026-11-29T20:13:49Z",
-        "mergeCommit": "8b03a9963df28ecc05f4551843120d6f6479b860"
+        "mergeCommit": "8b03a9963df28ecc05f4551843120d6f6479b860",
+        "mirrorRecurrence": {
+          "investigation": "investigation:ci-buildkite-apt-lock",
+          "sourceContainsFix": "8b03a9963df28ecc05f4551843120d6f6479b860",
+          "disposition": "Both exact PR heads contain the package-setup skip and neither changes the hook. The LLVM pipeline upload hit an Ubuntu index size mismatch, then passed on automatic retry. The diagnostics PR exhausted automatic retries on a lockdep job after the Ubuntu mirror returned HTTP 404 for rsync. This shows live APT remains on some worker startup paths. It does not establish renewed dpkg lock contention.",
+          "llvmUpload": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28047-2935-4027-aa4e-0fe9e13665f0",
+          "diagnosticsLockdep": "https://buildkite.com/gvisor/pipeline/builds/57440#01a27ff4-da30-42a8-a4fb-12cfab4298c2"
+        }
       },
       "recheckCondition": "Substantive source/check/admission, import or landing event."
     },
@@ -156712,7 +156719,8 @@
         "publicPipelineDiagnosis": {
           "head": "2ee1da0d44d13babdd706bd8b6108ff803b274e9",
           "job": "https://buildkite.com/gvisor/pipeline/builds/57440#01a27ff4-da30-42a8-a4fb-12cfab4298c2",
-          "disposition": "The final failed job exited 100 in the pre-command hook. The Ubuntu jammy-security mirror returned HTTP 404 for rsync 3.2.8-0ubuntu0.22.04.2 before the test ran. No authenticated same-head retry path is configured in this session."
+          "disposition": "The final failed job exited 100 in the pre-command hook. The Ubuntu jammy-security mirror returned HTTP 404 for rsync 3.2.8-0ubuntu0.22.04.2 before the test ran. No authenticated same-head retry path is configured in this session.",
+          "githubRetryPath": "The existing retrigger workflow exits when buildkite/pipeline/pr already exists for this SHA, regardless of result. Rerunning it cannot retry this failure."
         },
         "additionalNativeRequest": {
           "reviewer": "EtiennePerot",
@@ -156721,7 +156729,7 @@
           "relatedReview": "https://github.com/gvisor/gvisor/pull/17854"
         }
       },
-      "updatedAt": "2026-12-16T20:14:52.034666+00:00"
+      "updatedAt": "2026-12-16T20:16:04.894829+00:00"
     },
     {
       "id": "pr:18728",
