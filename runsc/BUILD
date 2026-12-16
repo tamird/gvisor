@@ -40,10 +40,7 @@ go_binary(
 plugin_build(
     name = "runsc-plugin-stack-build",
     srcs = [":runsc-plugin-stack"],
-    tags = [
-        "manual",
-        "network_plugins",
-    ],
+    tags = ["manual"],
     target_compatible_with = ["@platforms//cpu:x86_64"],
 )
 

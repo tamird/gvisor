@@ -119,8 +119,7 @@ steps:
       arch: "arm64"
       queue: "arm64"
 
-  - <<: *common
-    <<: *source_test
+  - <<: [*common, *source_test_presubmit]
     label: ":speedboat: Compile runsc-plugin-stack (AMD64)"
     command: >-
       bazel build --color=no --curses=no
@@ -176,6 +175,7 @@ steps:
       $${BAZEL_OPTIONS:-} --remote_download_outputs=minimal --keep_going
       --build_tag_filters=-network_plugins --
       //...
+      //runsc:runsc-plugin-stack-build
       //runsc:runsc_coverage
       //runsc:runsc_race_coverage
       //runsc/cmd/sentry:gvisor_sentry_coverage
