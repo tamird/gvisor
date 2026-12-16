@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T02:17:50.943650+00:00",
+    "updatedAt": "2026-12-16T02:20:23.283112+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -459,21 +459,22 @@
       "title": "Build the Ubuntu test image with Bazel",
       "url": "https://github.com/google/gvisor/pull/18677",
       "group": "bazel",
-      "status": "Rebased after the master passt repair",
+      "status": "merged",
       "summary": "The previous Do check failed to compile passt against the new Sentry netip API. The equivalent patch now includes the merged fix, and new checks are pending.",
-      "updatedAt": "2026-12-15T18:45:15.739053+00:00",
+      "updatedAt": "2026-12-16T02:20:23.283112+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "5103e65fb019887d7df24fd17646e889d8cc13d1",
         "observedAt": "2026-12-15T16:28:27.417265+00:00",
-        "disposition": "Ryan approved the current head. Etienne is already requested for the second approval. The latest provider still shows checks pending.",
-        "nextAction": "Follow Etienne's existing request and exact-head CI.",
-        "recheckCondition": "Review, required check or head change.",
+        "disposition": "GitHub verified the merge as feef69fef.",
+        "nextAction": "None.",
+        "recheckCondition": "None.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18677"
         ],
         "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18677#issuecomment-7744066125"
-      }
+      },
+      "inactive": true
     },
     {
       "id": "pr:18678",
@@ -484,16 +485,16 @@
       "title": "Restore the root test process after rejoining a systemd scope",
       "url": "https://github.com/google/gvisor/pull/18678",
       "group": "bazel",
-      "status": "Rebased after shared CI fix",
+      "status": "merged",
       "summary": "GitHub rebased the unchanged patch to pick up the #18681 inotify C++ lint fix.",
-      "updatedAt": "2026-12-15T17:54:00.408274+00:00",
+      "updatedAt": "2026-12-16T02:20:23.283112+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "1028de42410c4c6f4b42a7ad1db427fd5cb5d7e3",
         "observedAt": "2026-12-15T16:40:18.234715+00:00",
-        "disposition": "Patch identity, DCO and reviewer notice verified after the native rebase to a02c29514. #18681 inotify C++ lint fix addresses the previous shared failure.",
-        "nextAction": "Lucas approved the exact rebased head. Follow the active Ryan and Kerumeto assignments and pending Buildkite checks.",
-        "recheckCondition": "New maintainer review, terminal Buildkite check or upstream head change.",
+        "disposition": "GitHub verified the merge as 50be13593.",
+        "nextAction": "None.",
+        "recheckCondition": "None.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5886",
           "https://github.com/tamird/gvisor/commit/eda671d92",
@@ -506,7 +507,8 @@
           "kerumeto"
         ],
         "currentApprovalUrl": "https://github.com/gvisor/gvisor/pull/18678#pullrequestreview-6356992937"
-      }
+      },
+      "inactive": true
     },
     {
       "id": "branch:lockdep-smoke-matrix",
@@ -94992,8 +94994,8 @@
       "url": "https://github.com/google/gvisor/pull/17109",
       "group": "analysis",
       "head": "ba477f7cb6ba9d70e8e36599ef02601ab2fdc3b5",
-      "status": "Patch-equivalent rebase published; CI pending",
-      "updatedAt": "2026-12-16T01:53:11.108025+00:00",
+      "status": "Rebased head passed CI; review requested",
+      "updatedAt": "2026-12-16T02:20:23.283112+00:00",
       "summary": "The callers now find the route before constructing the child endpoint. The constructor always returns it locked, so all three checklocksignore annotations could be removed. Nogo passed for AMD64 and ARM64, and unlocking the child before returning it failed on both. All four forwarder and five listener cases passed.",
       "evidence": [
         {
@@ -95048,10 +95050,10 @@
       "followup": {
         "sourceHead": "ba477f7cb6ba9d70e8e36599ef02601ab2fdc3b5",
         "owner": "root",
-        "nextAction": "Follow refreshed CI and existing review request.",
+        "nextAction": "Follow the native review requests to Ayush Agrawal and Lucas Manning.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-15T03:02:12.183716+00:00",
-        "recheckCondition": "A required check or reviewer response changes.",
+        "recheckCondition": "New review or head change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17109#issuecomment-7721814831",
           "https://app.buildbuddy.io/invocation/a9e45712-559c-454b-a79e-7ef708fc738c",
