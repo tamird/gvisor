@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:52:44.264222+00:00",
+    "updatedAt": "2026-12-16T22:53:35.868279+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -130040,8 +130040,8 @@
       "title": "Unsandboxed GoStdlib actions include packages excluded from GoSDK.srcs",
       "url": "https://github.com/bazel-contrib/rules_go/issues/4773",
       "group": "rbe",
-      "status": "open",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "closed",
+      "updatedAt": "2026-12-16T22:53:35.868279+00:00",
       "summary": "The local standard-library builders compiled a test-only package excluded in #4311. With the Linux 3.16 x86-64 syscall-number header, both failed on missing syscall constants. The parent passed in the sandbox. With #4774, both execution modes passed and matched the sandboxed parent’s package inventories.",
       "evidence": [
         {
@@ -130091,8 +130091,13 @@
       ],
       "followup": {
         "owner": "root",
-        "nextAction": "Follow #4774 review/landing and compare both sandbox modes against the retained inventory.",
-        "recheckCondition": "Recheck on new issue feedback, provider state change, linked fix landing/release or a dependency requiring fresh qualification."
+        "nextAction": "Upstream issue closed as completed after #4774 merged. For downstream consumption, the current rules_go v0.66.0 release is the direct predecessor of the fix. Use a released version that contains 4185ebc45b when available.",
+        "recheckCondition": "A downstream consumer needs the fix or a rules_go release contains 4185ebc45b.",
+        "upstreamLanding": {
+          "commit": "4185ebc45b93396578310d3f33a228f7a96b19a8",
+          "closedAt": "2026-12-14T00:42:09Z",
+          "releaseComparison": "https://github.com/bazel-contrib/rules_go/compare/v0.66.0...4185ebc45b93396578310d3f33a228f7a96b19a8"
+        }
       }
     },
     {
