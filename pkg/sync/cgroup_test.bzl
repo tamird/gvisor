@@ -26,13 +26,13 @@ _cgroup_v1_transition = transition(
     ],
 )
 
-_cgroup_v1_frontend = rule(
+_cgroup_v1_frontend_test = rule(
     implementation = lambda ctx: ctx.super(),
     parent = frontend_test,
     cfg = _cgroup_v1_transition,
 )
 
-cgroup_v1_go_test, _cgroup_v1_go_test = with_cfg(
+cgroup_v1_go_test, _cgroup_v1_go_test_ = with_cfg(
     go_test,
-    test_frontend = _cgroup_v1_frontend,
+    test_frontend = _cgroup_v1_frontend_test,
 ).build()
