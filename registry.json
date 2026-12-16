@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:43:47.191669+00:00",
+    "updatedAt": "2026-12-16T00:45:17.576358+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -82901,7 +82901,7 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4772",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-07T20:07:58.403+00:00",
+      "updatedAt": "2026-12-16T00:45:17.576358+00:00",
       "summary": "An action that calls go tool objdump can compile objdump inside its private cache. A declared SDK executable lets all analyzers reuse one build, or the prebuilt command when the selected Go SDK ships it. The Linux presubmit ran all 508 applicable targets across the original run and one isolated timeout recovery.",
       "evidence": [
         {
@@ -82948,9 +82948,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "aec31ccc81c407a63d5f6f5a3bdd7840f2d35bde",
-        "observedAt": "2026-12-06T20:03:21.158Z",
-        "disposition": "Buildkite 9308 passed. The edited Nov 3 reply keeps the executable rule as scoped and defers optional SDK prebuilding. Awaiting reviewer attention.",
-        "nextAction": "Await maintainer review of the executable SDK rule as scoped. Fabian’s optional SDK prebuilding question already has a measured reply.",
+        "observedAt": "2026-12-16T00:45:17.133Z",
+        "disposition": "Fabian’s prior scoped design question has a measured reply. GitHub returned HTTP 404 for a native review assignment, so no reviewer was assigned.",
+        "nextAction": "Await rules_go maintainer review.",
         "recheckCondition": "A maintainer replies, requests a revision, or the native head or checks change.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6597471154",
@@ -151668,7 +151668,7 @@
       "title": "Expose target SDK archives through NoGo analyzer flags",
       "url": "https://github.com/tamird/rules_go/commit/768998768",
       "status": "Published as rules_go #4825",
-      "updatedAt": "2026-12-06T22:11:13.264Z",
+      "updatedAt": "2026-12-16T00:45:17.576358+00:00",
       "summary": "SDK flag has a separate append; the existing configured analyzer fixture opens internal/abi.a.",
       "evidence": [
         {
@@ -151704,7 +151704,8 @@
           "label": "Dual-architecture checkconst consumer qualification",
           "url": "https://app.buildbuddy.io/invocation/6b633321-fe7a-49d3-8528-58314626eefc"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:bazel-9-3-3",
@@ -155112,6 +155113,31 @@
         "recheckCondition": "Tamir’s source decision."
       },
       "updatedAt": "2026-12-16T00:41:08.330856+00:00"
+    },
+    {
+      "id": "pr:bazel-contrib/rules_go:4825",
+      "type": "pr",
+      "repo": "bazel-contrib/rules_go",
+      "number": 4825,
+      "url": "https://github.com/bazel-contrib/rules_go/pull/4825",
+      "group": "analysis",
+      "status": "open",
+      "head": "bafb89ac827cd6fb802a06c1e71d2dca4b39d57a",
+      "title": "Expose target SDK archives through nogo analyzer flags",
+      "summary": "Allow nogo analyzers to resolve the declared SDK archive directory.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "bafb89ac827cd6fb802a06c1e71d2dca4b39d57a",
+        "observedAt": "2026-12-16T00:45:17.134Z",
+        "disposition": "Rebased onto rules_go master including the landed declared standard-library sources change #4774. Range-diff confirms the patch is unchanged apart from applying the documentation hunk above the new wording. GitHub accepted the exact renewed head.",
+        "nextAction": "Follow CI and review of the rebased SDK archive support.",
+        "recheckCondition": "Native CI, review, or merge.",
+        "evidence": [
+          "https://github.com/bazel-contrib/rules_go/pull/4774",
+          "https://github.com/tamird/rules_go/commit/bafb89ac8"
+        ]
+      },
+      "updatedAt": "2026-12-16T00:45:17.576358+00:00"
     }
   ],
   "edges": [
