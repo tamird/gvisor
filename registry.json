@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:19:31.568673+00:00",
+    "updatedAt": "2026-12-16T00:23:38.221710+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154937,35 +154937,45 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "proposal/buildifier-10.3",
-      "head": "a177d1f61f7646cc4716f01a55d5eb6ca19801e6",
-      "url": "https://github.com/tamird/gvisor/commit/a177d1f61",
+      "head": "cb5fcc1e56eb6aef467a30b37c65e1522d588f2d",
+      "url": "https://github.com/tamird/gvisor/commit/cb5fcc1e5",
       "group": "bazel",
       "title": "Upgrade Buildifier to 10.3",
       "status": "Ready for source review",
-      "summary": "Use the published Buildifier with consistent multiline keyword-argument commas.",
+      "summary": "Upgrade Buildifier and resolve every make-location warning.",
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "a177d1f61f7646cc4716f01a55d5eb6ca19801e6",
-        "url": "https://github.com/tamird/gvisor/commit/a177d1f61",
+        "head": "cb5fcc1e56eb6aef467a30b37c65e1522d588f2d",
+        "url": "https://github.com/tamird/gvisor/commit/cb5fcc1e5",
         "title": "Upgrade Buildifier to 10.3",
-        "summary": "Pin buildifier_prebuilt 10.3.0.2 and apply the formatter.",
-        "body": "All 40 formatting edits are trailing commas after **kwargs. Preserve the existing location-expansion lint policy until callers choose execpath or rootpath. Canonical Buildifier lint, license verification, and independent review passed.",
-        "requestedAt": "2026-12-15T23:56:08.737472+00:00"
+        "summary": "Use explicit Bazel paths and keep make-location enabled.",
+        "body": "Build actions and release manifests use execpath. The vDSO test uses rootpath for tools in its runfiles. Buildifier lint and configured Linux AMD64 action analysis passed. Independent source review found no blockers.",
+        "requestedAt": "2026-12-16T00:23:37.758Z",
+        "refinement": {
+          "before": {
+            "head": "a177d1f61f7646cc4716f01a55d5eb6ca19801e6",
+            "base": "de8dd3a80818e158d19c21ef4cf0bddbd090b098"
+          },
+          "after": {
+            "head": "cb5fcc1e56eb6aef467a30b37c65e1522d588f2d",
+            "base": "de8dd3a80818e158d19c21ef4cf0bddbd090b098"
+          }
+        }
       },
       "followup": {
-        "sourceHead": "a177d1f61f7646cc4716f01a55d5eb6ca19801e6",
+        "sourceHead": "cb5fcc1e56eb6aef467a30b37c65e1522d588f2d",
         "owner": "root",
-        "observedAt": "2026-12-15T23:56:08.291Z",
-        "disposition": "The Bazel target reports 10.3.0. Canonical lint passed. The generated MIT catalog row matches the pinned BCR archive. Independent review found no blockers.",
-        "nextAction": "Review the exact commit for upstream publication.",
+        "observedAt": "2026-12-16T00:23:37.758Z",
+        "disposition": "Buildifier lint and configured AMD64 action analysis passed. Independent source review found no blockers.",
+        "nextAction": "Review the revised commit for upstream publication.",
         "recheckCondition": "Tamir’s source decision.",
         "evidence": [
           "https://registry.bazel.build/modules/buildifier_prebuilt/10.3.0.2",
           "https://github.com/bazel-contrib/buildtools/commit/9361c679a"
         ]
       },
-      "updatedAt": "2026-12-15T23:56:08.737472+00:00"
+      "updatedAt": "2026-12-16T00:23:38.221710+00:00"
     },
     {
       "id": "branch:license-go-module-replacements",
