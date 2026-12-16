@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T10:27:37.107058+00:00",
+    "updatedAt": "2026-12-16T10:28:27.859723+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145058,7 +145058,7 @@
       "group": "runtime",
       "status": "open",
       "head": "7bc32fdcbc97a20da25c4f0b5fbc1bda70206e9c",
-      "updatedAt": "2026-12-16T10:27:37.107058+00:00",
+      "updatedAt": "2026-12-16T10:28:27.859723+00:00",
       "summary": "Exact #18218 remains39e9c9ff67 and CHANGES_REQUESTED. Allocator #15368 is merged, and required declarations are present on master1354d36585. Milan replied done only to the merge request. Await the author source revision removing the duplicated allocator change and addressing the remaining review; no concern is resolved merely from that acknowledgement.",
       "followup": {
         "owner": "root",
@@ -145066,7 +145066,7 @@
         "curatedAt": "2026-12-05T03:24:39.589094+00:00",
         "stage": "Awaiting the author’s response to the build-graph request",
         "disposition": "Reviewable r2 removes the separate KCFI config. Exact-head Bazel action queries confirm that the default AMD64 and ARM64 uname actions select hermetic Clang, add KCFI, and omit the GCC-only warning. The AMD64 caller-flag control instead selects GCC and keeps the GCC-only warning when the supplied copt matches the sentinel. Independent review also identified AMD64 syscall fixtures that call kernel-provided entry points and should receive targeted runtime coverage.",
-        "nextAction": "Use the exact original and corrected compiler actions alongside the passing LLVM overlay runtime evidence when revisiting Reviewable r2. The caller-supplied sanitizer flag still needs a fix on the public PR.",
+        "nextAction": "Review the exact-head request-changes draft. The original Reviewable discussions remain open.",
         "recheckCondition": "Author reply or new head.",
         "reviewTaskScope": "User-requested review of milantracy-owned PR, not a Tamir-owned source/import delivery.",
         "providerObservationPending": false,
@@ -145144,6 +145144,15 @@
           "runtimeArm64": "https://app.buildbuddy.io/invocation/89f1612e-2f83-4b91-85e0-97b022dd5096",
           "runtimeResult": "The declared LLVM overlay passed four fresh AMD64 targets and two fresh ARM64 targets. AMD64 includes the positive and negative time/vsyscall cases. ARM64 ran uname and vDSO clock. Original PR full compilation remains unverified because the remote runner's ambient GCC failed before tests."
         }
+      },
+      "contributorReview": {
+        "kind": "review",
+        "status": "pending",
+        "head": "7bc32fdcbc97a20da25c4f0b5fbc1bda70206e9c",
+        "url": "https://github.com/google/gvisor/pull/18218",
+        "title": "Review the KCFI transition follow-up",
+        "summary": "Request independent normalization of toolchain choice, sanitizer flags, and GCC-only warnings. The draft cites the failing upstream control, the passing fork correction, and the scoped dual-architecture runtime results.",
+        "body": "Thanks for moving KCFI into the build graph. The default AMD64 and ARM64 uname actions both select hermetic Clang with KCFI. On this revision, adding `--copt=-fsanitize=kcfi` changes the AMD64 action to GCC and leaves `-Wno-error=maybe-uninitialized` in place, because that flag skips all three transition updates. Can you normalize the toolchain and warning flags independently of the sanitizer flag? A fork-only correction kept exactly one sanitizer flag and selected Clang in the same control.\n\nThe LLVM overlay passed uname, vDSO clock, time and vsyscall on AMD64 and uname and vDSO clock on ARM64. The original head’s runtime attempt stopped at GCC compilation, so these are overlay results. The existing `RetryEINTR` discussion is still separate.\n\n[Original control](https://app.buildbuddy.io/invocation/83730563-428c-43fd-af5f-b475b2854d38) · [Fork correction](https://github.com/tamird/gvisor/commit/b29901714c3cd2ee2d1e0acd7277b4570f2f9552) · [Passing control](https://app.buildbuddy.io/invocation/86930552-fff8-4753-9bcb-28ba60151917) · [AMD64](https://app.buildbuddy.io/invocation/c9daae4e-7c22-426f-9f48-9e3d98edb0b9) · [ARM64](https://app.buildbuddy.io/invocation/89f1612e-2f83-4b91-85e0-97b022dd5096)\n\nPosted by Codex on behalf of @tamird."
       }
     },
     {
