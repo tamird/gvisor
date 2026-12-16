@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T06:50:55.085615+00:00",
+    "updatedAt": "2026-12-16T07:18:05.028716+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154294,7 +154294,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass NoGo and cgroup-v2 jobs timed out during compilation",
-      "updatedAt": "2026-12-16T06:50:55.085615+00:00",
+      "updatedAt": "2026-12-16T07:18:05.028716+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
@@ -154372,6 +154372,14 @@
             "https://app.buildbuddy.io/invocation/563bc49c-7f60-418c-9159-f6505d1b03b3"
           ],
           "qualificationHead": "5684e3cc26501aeaeeb1ef17ba0b49fbb2d76110"
+        },
+        "arm64UnitQualification": {
+          "head": "5684e3cc26501aeaeeb1ef17ba0b49fbb2d76110",
+          "disposition": "The 20-minute runner timed out at 287 of 380 targets while still compiling LLVM and linking Go. One recorded failure was a BuildBuddy PubSub execution update error in linux_arm64_state_autogen. No final test summary was produced.",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/465011ba-8766-49b4-bcb2-c8023dd78e65"
+          ],
+          "nextAction": "Reuse cached actions on a single same-source retry with a longer runner deadline. If an execution-stream error recurs, retain its exact action and isolate the provider failure."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
