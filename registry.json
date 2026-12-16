@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:54:25.027994+00:00",
+    "updatedAt": "2026-12-16T05:55:33.798907+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -889,20 +889,20 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "delivery/lisafs-communicator-ownership",
-      "head": "f6224f0cd4ebe046bd4ef95e1fc325a7f529e886",
+      "head": "46f8edfaf84b53d3e921ab3dc0d6f25647ca4906",
       "title": "Keep LISAFS communicator ownership local to each RPC",
       "url": "https://github.com/google/gvisor/pull/18318",
       "group": "analysis",
-      "status": "open",
-      "updatedAt": "2026-12-09T10:24:16.891Z",
-      "summary": "Published as #18318 with DCO and verified native reviewer assignments.",
+      "status": "Rebased unchanged; First Pass running",
+      "updatedAt": "2026-12-16T05:55:33.798907+00:00",
+      "summary": "The last failed syscall job was rejected at the 30-day quota before agent assignment. The unchanged patch now runs First Pass 6130 on current master.",
       "followup": {
         "owner": "root",
-        "sourceHead": "f6224f0cd4ebe046bd4ef95e1fc325a7f529e886",
+        "sourceHead": "46f8edfaf84b53d3e921ab3dc0d6f25647ca4906",
         "observedAt": "2026-12-09T10:24:16.891Z",
-        "disposition": "Published as #18318 with DCO and verified native reviewer assignments.",
-        "nextAction": "Follow required checks and existing reviewers on #18318.",
-        "recheckCondition": "Exact-head CI or review changes.",
+        "disposition": "Git range-diff matched exactly. GitHub confirmed DCO passed and Ayush and Shayon remain requested.",
+        "nextAction": "Use the terminal result from First Pass 6130.",
+        "recheckCondition": "First Pass 6130 completes or a review arrives.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/82bfdf29-f591-456d-9caf-16a5a3d5efe3",
           "https://app.buildbuddy.io/invocation/9508f959-125d-40ec-b058-9c8f638b953e",
@@ -911,7 +911,13 @@
           "https://github.com/gvisor/gvisor/pull/18318"
         ],
         "curatedAt": "2026-12-08T19:57:11.878074+00:00",
-        "mergeable": "MERGEABLE"
+        "mergeable": "MERGEABLE",
+        "quotaRecovery": {
+          "oldHead": "f6224f0cd4ebe046bd4ef95e1fc325a7f529e886",
+          "priorBuild": "https://buildkite.com/gvisor/first-pass/builds/4528",
+          "newHead": "46f8edfaf84b53d3e921ab3dc0d6f25647ca4906",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6130"
+        }
       },
       "settledReviews": [
         {
