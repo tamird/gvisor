@@ -5,7 +5,7 @@
 
 load("//tools:arch.bzl", "select_arch")
 load("//tools:defs.bzl", "cc_binary", "cc_readelf")
-load("//tools/bazeldefs:cgroup_test.bzl", "py_test")
+load("//tools/bazeldefs:test_variants.bzl", "py_test")
 
 package(
     default_applicable_licenses = ["//:license"],

@@ -1,4 +1,4 @@
-"""Test frontends for legacy cgroups on remote workers."""
+"""Test frontends for native ARM64 and legacy cgroup workers."""
 
 load("@rules_python//python:py_test.bzl", _py_test = "py_test")
 load("@with_cfg.bzl//:with_cfg.bzl", "frontend_test", "with_cfg")
@@ -44,26 +44,73 @@ _CGROUP_V1_TEST_PROPERTIES = requires_cap_sys_admin(ipv6 = True) | {
     "test.recycle-runner": "false",
 }
 
-def cgroup_v1_variant(test_rule, name, kwargs):
-    """Declares the AMD64 remote variant of a test."""
+def _test_variant(test_rule, name, suffix, enabled, kwargs, test_properties = {}):
     tags = kwargs.get("tags", [])
     if any([tag in tags for tag in ["requires-kvm", "local", "manual", "network_plugins", "nogo"]]):
         return
     test_rule(
-        name = name + "_cgroup_v1",
+        name = name + suffix,
         **(kwargs | {
-            "exec_properties": kwargs.get("exec_properties", {}) | _CGROUP_V1_TEST_PROPERTIES,
+            "exec_properties": kwargs.get("exec_properties", {}) | test_properties,
             "tags": tags + ["no-local"],
             "target_compatible_with": kwargs.get("target_compatible_with", []) + select({
-                Label("//tools/bazeldefs:rbe_mixed_cgroup_tests"): [],
+                enabled: [],
                 "//conditions:default": ["@platforms//:incompatible"],
             }),
         }),
     )
 
+def cgroup_v1_variant(test_rule, name, kwargs):
+    """Declares the AMD64 legacy cgroup variant of a test."""
+    _test_variant(
+        test_rule,
+        name,
+        "_cgroup_v1",
+        Label("//tools/bazeldefs:rbe_mixed_cgroup_tests"),
+        kwargs,
+        test_properties = _CGROUP_V1_TEST_PROPERTIES,
+    )
+
+def _arm64_settings(_settings, _attr):
+    return {
+        "//command_line_option:cpu": "aarch64",
+        "//command_line_option:platforms": [Label("//tools/bazeldefs:linux_arm64")],
+    }
+
+_arm64_frontend_test = rule(
+    implementation = lambda ctx: ctx.super(),
+    parent = frontend_test,
+    cfg = transition(
+        implementation = _arm64_settings,
+        inputs = [],
+        outputs = [
+            "//command_line_option:cpu",
+            "//command_line_option:platforms",
+        ],
+    ),
+)
+
+def with_arm64(test_rule):
+    """Selects ARM64 for the test binary and its TestRunner action."""
+    return with_cfg(test_rule, test_frontend = _arm64_frontend_test)
+
+def arm64_variant(test_rule, name, kwargs):
+    """Declares the ARM64 variant of a test."""
+    _test_variant(
+        test_rule,
+        name,
+        "_arm64",
+        Label("//tools/bazeldefs:rbe_arm64_test_variants"),
+        kwargs,
+    )
+
 _cgroup_v1_py_test, cgroup_v1_py_test_alias = with_cgroup_v1(_py_test).build()
 
+_arm64_py_test, arm64_py_test_alias = with_arm64(_py_test).build()
+
 def py_test(name, **kwargs):
-    """Declares a Python test and its cgroup v1 variant."""
+    """Declares a Python test and its remote variants."""
     _py_test(name = name, **kwargs)
-    cgroup_v1_variant(_cgroup_v1_py_test, name, {"main": name + ".py"} | kwargs)
+    kwargs = {"main": name + ".py"} | kwargs
+    cgroup_v1_variant(_cgroup_v1_py_test, name, kwargs)
+    arm64_variant(_arm64_py_test, name, kwargs)

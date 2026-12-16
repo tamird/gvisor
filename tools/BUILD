@@ -1,6 +1,6 @@
 load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "bool_setting")
 load("//tools:defs.bzl", "bzl_library", "go_cov", "gotsan_flag_values", "gotsan_values", "select_goarch")
-load("//tools/bazeldefs:cgroup_test.bzl", "py_test")
+load("//tools/bazeldefs:test_variants.bzl", "py_test")
 
 package(
     default_applicable_licenses = ["//:license"],

@@ -56,6 +56,17 @@ config_setting(
     flag_values = {":mixed_cgroup_tests": "true"},
 )
 
+bool_flag(
+    name = "arm64_test_variants",
+    build_setting_default = False,
+)
+
+config_setting(
+    name = "rbe_arm64_test_variants",
+    define_values = {"rbe": "true"},
+    flag_values = {":arm64_test_variants": "true"},
+)
+
 bzl_library(
     name = "platforms_bzl",
     srcs = ["platforms.bzl"],
@@ -79,8 +90,8 @@ bzl_library(
 )
 
 bzl_library(
-    name = "cgroup_test_bzl",
-    srcs = ["cgroup_test.bzl"],
+    name = "test_variants_bzl",
+    srcs = ["test_variants.bzl"],
     deps = [":defs_bzl"],
 )
 
@@ -89,8 +100,8 @@ bzl_library(
     srcs = ["go.bzl"],
     visibility = ["//visibility:private"],
     deps = [
-        ":cgroup_test_bzl",
         ":defs_bzl",
+        ":test_variants_bzl",
     ],
 )
 
