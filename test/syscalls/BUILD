@@ -1123,7 +1123,7 @@ syscall_test(
     nftables = True,
     save = False,
     tags = [
-        "local",
+        "no-sandbox",
         "notap",
     ],
     test = "//test/syscalls/linux:socket_netlink_netfilter_test",
