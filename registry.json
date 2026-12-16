@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:45:17.576358+00:00",
+    "updatedAt": "2026-12-16T00:51:26.099842+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -69774,14 +69774,14 @@
       "id": "branch:nogo-sandbox-actions",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "qualification/legacy-nogo-declared-objdump",
-      "head": "16bc040585586db6a49cb8a42ce976e525d022a6",
-      "title": "Sandbox Nogo package and standard-library analysis",
-      "url": "https://github.com/tamird/gvisor/commit/16bc04058",
+      "ref": "proposal/legacy-nogo-sdk-objdump-bcr",
+      "head": "956d15c904d2fc5aa2f1c4a83a83426f15d4a396",
+      "title": "Give the legacy NoGo aspect a declared SDK objdump",
+      "url": "https://github.com/tamird/gvisor/commit/956d15c90",
       "group": "rbe",
-      "status": "Remote fixtures passed; rules_go #4772 is open",
-      "updatedAt": "2026-12-15T23:07:56.622796+00:00",
-      "summary": "The direct SDK objdump patch now applies to rules_go 0.65.0 and current NoGo Args. BuildBuddy built the tool and passed stack_nogo and checkescape_test. Race-mode NoGo qualification continues on the existing LLVM overlay with its selector fix. Upstream rules_go #4772 is still open.",
+      "status": "BCR backport and consumer ready for review",
+      "updatedAt": "2026-12-16T00:51:26.099842+00:00",
+      "summary": "Declare the SDK disassembler once and sandbox legacy analysis while retaining the Tricorder output. Carry the upstream SDK-tool patch on the BCR release.",
       "evidence": [
         {
           "label": "Nogo source that selects the SDK disassembler",
@@ -69850,10 +69850,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "16bc040585586db6a49cb8a42ce976e525d022a6",
-        "observedAt": "2026-12-08T22:04:22.849582+00:00",
-        "disposition": "Built the SDK objdump as a declared tool. Both existing Checkescape fixtures passed with package and standard-library analysis forced to remote execution on LLVM overlay e627eba2f. The legacy Tricorder adapter and registrations remain.",
-        "nextAction": "After rules_go #4772 is available in gVisor, revisit the fork-only pin and review the small consumer patch.",
+        "sourceHead": "956d15c904d2fc5aa2f1c4a83a83426f15d4a396",
+        "observedAt": "2026-12-16T00:51:25.737Z",
+        "disposition": "The BCR release replaces the fork archive. The patch matches rules_go #4772, and both consumer fixtures passed.",
+        "nextAction": "Review the carried patch and consumer together.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4772",
           "https://github.com/tamird/gvisor/commit/16bc04058",
@@ -69861,26 +69861,36 @@
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
-          "ref": "qualification/legacy-nogo-declared-objdump",
-          "head": "16bc040585586db6a49cb8a42ce976e525d022a6",
+          "ref": "proposal/legacy-nogo-sdk-objdump-bcr",
+          "head": "956d15c904d2fc5aa2f1c4a83a83426f15d4a396",
           "state": "present",
           "canonicalPRs": [],
           "owner": "root",
-          "nextAction": "Wait for the SDK tool rule to become available.",
-          "recheckCondition": "rules_go #4772 lands."
+          "nextAction": "Await source review.",
+          "recheckCondition": "Tamir’s source decision."
         },
         "technicalOwner": "Build analysis",
-        "recheckCondition": "rules_go #4772 lands or its API changes."
+        "recheckCondition": "Tamir’s source decision or a rules_go release including #4772."
       },
       "refinement": {
         "before": {
-          "head": "a2a76817d2d66f2956059b464d2eadbb036078f9",
-          "base": "8a84b240f0f85882e3aacb5b550476fe09e11e25"
+          "head": "16bc040585586db6a49cb8a42ce976e525d022a6",
+          "base": "de8dd3a80818e158d19c21ef4cf0bddbd090b098"
         },
         "after": {
-          "head": "4b4839487e5f8dc712ffbd6ae112f6d001a58f51",
-          "base": "24d291a8fadc58b2c324af840c2c879b1c83dc30"
+          "head": "956d15c904d2fc5aa2f1c4a83a83426f15d4a396",
+          "base": "de8dd3a80818e158d19c21ef4cf0bddbd090b098"
         }
+      },
+      "contributorReview": {
+        "kind": "proposal",
+        "status": "pending",
+        "head": "956d15c904d2fc5aa2f1c4a83a83426f15d4a396",
+        "url": "https://github.com/tamird/gvisor/commit/956d15c90",
+        "title": "Give the legacy NoGo aspect a declared SDK objdump",
+        "summary": "Apply the upstream SDK-tool patch to the pinned BCR release and use the declared executable in legacy NoGo.",
+        "body": "Stable patch ID matches rules_go #4772. Bazel resolved the same release ZIP and integrity already in the license catalog. Stack NoGo, the Checkescape fixture and Buildifier passed. Earlier remote qualification used the same SDK patch in a fork archive.",
+        "requestedAt": "2026-12-16T00:51:25.737Z"
       }
     },
     {
@@ -155007,7 +155017,17 @@
           "https://github.com/bazel-contrib/buildtools/commit/9361c679a"
         ]
       },
-      "updatedAt": "2026-12-16T00:23:38.221710+00:00"
+      "updatedAt": "2026-12-16T00:51:26.099842+00:00",
+      "refinement": {
+        "before": {
+          "head": "a177d1f61f7646cc4716f01a55d5eb6ca19801e6",
+          "base": "de8dd3a80818e158d19c21ef4cf0bddbd090b098"
+        },
+        "after": {
+          "head": "cb5fcc1e56eb6aef467a30b37c65e1522d588f2d",
+          "base": "de8dd3a80818e158d19c21ef4cf0bddbd090b098"
+        }
+      }
     },
     {
       "id": "branch:license-go-module-replacements",
