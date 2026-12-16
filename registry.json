@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T14:44:08.288383+00:00",
+    "updatedAt": "2026-12-16T19:15:45.750325+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -136310,7 +136310,7 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "f74dd224bcb9d6d7f610c187fab7eaad141e0f23",
         "disposition": "Equivalent recovery f74dd224bc and its notice are delivered. Twenty selected lifecycle/helper cases passed on each ISA. First Pass 3939 passed after automatic checkpoint retry; native reviewer and broader platform/performance limits remain separate.",
-        "nextAction": "Check poll EINTR handling and reply to the inline suggestion.\n\nFollow remaining exact-head native checks and the existing reviewer/integration conditions. First Pass is terminal passed; do not manually retry or infer all checks/reviews passed.",
+        "nextAction": "Review the EINTR amendment, then publish and reply to Trantoji.",
         "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17336#issuecomment-7043294523",
@@ -136591,9 +136591,10 @@
           "recordedAt": "2026-12-04T16:04:18.856931+00:00",
           "provenance": "Root verified exact-build terminal success; no duplicate provider poll or job retry by tracker owner.",
           "limits": "Terminal pass after automatic checkpoint retry; no attribution of a transient failure or claim of flake elimination."
-        }
+        },
+        "pollQualification": "https://github.com/tamird/gvisor/actions/runs/49878656901"
       },
-      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
+      "updatedAt": "2026-12-16T19:15:45.750325+00:00",
       "evidence": [
         {
           "label": "Current-base native candidate, not PR-delivered",
@@ -136620,7 +136621,27 @@
           "url": "https://buildkite.com/gvisor/first-pass/builds/3939"
         }
       ],
-      "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes."
+      "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes.",
+      "refinement": {
+        "before": {
+          "head": "f74dd224bcb9d6d7f610c187fab7eaad141e0f23",
+          "base": "bb243555048b4e23c210ea59abcdd285da755bb8"
+        },
+        "after": {
+          "head": "c86240993327d858aeb5eeb836f2e3b2c7b7daf7",
+          "base": "bb243555048b4e23c210ea59abcdd285da755bb8"
+        }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "c86240993327d858aeb5eeb836f2e3b2c7b7daf7",
+        "baseHead": "f74dd224bcb9d6d7f610c187fab7eaad141e0f23",
+        "url": "https://github.com/tamird/gvisor/commit/c86240993327d858aeb5eeb836f2e3b2c7b7daf7",
+        "title": "Share test processes across lifecycle tests",
+        "body": "The shim deadline tests run a fake runtime through /bin/sh and sleep.\nOn a worker without those programs, some tests accept the launch error\nbefore the watchdog has a chance to terminate a running command.\n\nLet the five test binaries opt in from TestMain to run as a child that\nexits or waits for a signal. The shim can select the child by executable\nname while passing its ordinary runtime arguments. Check that the shim\nactually killed that process. The runsc and systrap tests use the same\nchild for process identity, readiness, and an unresponsive sandbox.\n\nGive child commands their owning test context. In the systrap tests,\nleave the child's exit status available to thread.wait until cleanup.",
+        "summary": "Retry interrupted pidfd polling against one two-second deadline. Exact-source AMD64 proc_test passed on hosted Ubuntu. Independent review found no issues."
+      }
     },
     {
       "id": "pr:17853",
@@ -154485,18 +154506,18 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18648,
-      "head": "6cf72c5a1a9d6f3e4bde97f667b29cd13e2612fa",
+      "head": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T14:01:25.168577+00:00",
+      "updatedAt": "2026-12-16T19:15:45.750325+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "6cf72c5a1a9d6f3e4bde97f667b29cd13e2612fa",
+        "sourceHead": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "Review the YAML amendment, then publish with DCO. Keep the rollback pending until the amended pipeline records usable runtimes. If either runtime failure recurs, compare the focused test on the LLVM revision and its parent using the same worker configuration.",
+        "nextAction": "First Pass 6215 is running on the amended head. Ryan's native re-review request remains active. Use usable job runtimes before restoring the timeout.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -154597,6 +154618,12 @@
           "stateTest": "The Go test binary reached its one-minute timeout while TestTruncatedStreams/wire had been running for 18 seconds. This is independent of the outer Buildkite timeout.",
           "fdParking": "The CPU idle state cap subtest started the sidecar and logged its PID, then observed zero matching sidecars in /proc. The attempt does not establish why it disappeared or whether the toolchain change caused it.",
           "sourceScope": "No source files under pkg/state, runsc/sandbox or runsc/fdparking changed in this revision. The C toolchain still changes the built sidecar, so a same-worker parent control is needed before attributing the failure."
+        },
+        "timeoutAmendment": {
+          "head": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
+          "approvedSource": "9b71899003102d3800c49782de6fa10b3df4b5ff",
+          "dco": "SUCCESS",
+          "check": "https://buildkite.com/gvisor/first-pass/builds/6215"
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
@@ -154710,6 +154737,19 @@
           "outcome": "posted",
           "at": "2026-12-16T11:50:40.991325+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18648"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "9b71899003102d3800c49782de6fa10b3df4b5ff",
+          "baseHead": "6cf72c5a1a9d6f3e4bde97f667b29cd13e2612fa",
+          "url": "https://github.com/tamird/gvisor/commit/9b71899003102d3800c49782de6fa10b3df4b5ff",
+          "title": "Build C and C++ with the declared LLVM toolchains",
+          "body": "Coral finds GCC and target headers under /usr. Building the ARM64\nvDSO and signal handler on AMD64 therefore requires an installed\ncross-compiler. Register the LLVM module's toolchains so Bazel selects\nthe compiler for the worker and the sysroot for the target. Remove\nCoral and keep the existing C and C++ dialects.\n\nShare the freestanding link rule for runsc sidecars. Rule-local linker\noptions keep hosted allocator and sanitizer flags out of the link.\n\nThe LLVM GNU sysroot supplies shared libc only. Static Go binaries that\nuse cgo, including the race runtime, need a sysroot with static libc.\nUse the public rules_go go_cross_binary rule to build them with musl and\nexpose the executable under the name expected by runfiles consumers.\nFollow the transitioned target in NoGo and dependency checks. Link the\nhackbench, syscallbench, and fsstress image payloads with musl as well.\n\nBuildkite First Pass stopped NoGo and cgroup v2 unit tests at their\n55-minute limits while Bazel was still compiling C++ dependencies\n[1, 2]. Give those two steps 440 minutes to complete compilation and\nreach the tests with the declared toolchain.\n\n[1]: https://buildkite.com/gvisor/first-pass/builds/6083#01a27c1e-cacb-400b-915b-a6a1940c9803\n[2]: https://buildkite.com/gvisor/first-pass/builds/6083#01a27c1e-cacc-4e21-9e6c-2d57fbd56e50\n\nAssisted-by: Codex",
+          "summary": "First Pass 6173 rejected the YAML timeout overrides. This amendment gives the two jobs a shared 440-minute template and preserves their retry policy and source-only condition. The canonical pipeline schema test passed. Separate state timeout and sandbox test failures remain under investigation.",
+          "outcome": "posted",
+          "at": "2026-12-16T19:15:45.750325+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18648"
         }
       ],
       "refinement": {
@@ -154721,16 +154761,6 @@
           "head": "9b71899003102d3800c49782de6fa10b3df4b5ff",
           "base": "f753ebdcdf055410fc866637c1b8e3d6b9637a63"
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "9b71899003102d3800c49782de6fa10b3df4b5ff",
-        "baseHead": "6cf72c5a1a9d6f3e4bde97f667b29cd13e2612fa",
-        "url": "https://github.com/tamird/gvisor/commit/9b71899003102d3800c49782de6fa10b3df4b5ff",
-        "title": "Build C and C++ with the declared LLVM toolchains",
-        "body": "Coral finds GCC and target headers under /usr. Building the ARM64\nvDSO and signal handler on AMD64 therefore requires an installed\ncross-compiler. Register the LLVM module's toolchains so Bazel selects\nthe compiler for the worker and the sysroot for the target. Remove\nCoral and keep the existing C and C++ dialects.\n\nShare the freestanding link rule for runsc sidecars. Rule-local linker\noptions keep hosted allocator and sanitizer flags out of the link.\n\nThe LLVM GNU sysroot supplies shared libc only. Static Go binaries that\nuse cgo, including the race runtime, need a sysroot with static libc.\nUse the public rules_go go_cross_binary rule to build them with musl and\nexpose the executable under the name expected by runfiles consumers.\nFollow the transitioned target in NoGo and dependency checks. Link the\nhackbench, syscallbench, and fsstress image payloads with musl as well.\n\nBuildkite First Pass stopped NoGo and cgroup v2 unit tests at their\n55-minute limits while Bazel was still compiling C++ dependencies\n[1, 2]. Give those two steps 440 minutes to complete compilation and\nreach the tests with the declared toolchain.\n\n[1]: https://buildkite.com/gvisor/first-pass/builds/6083#01a27c1e-cacb-400b-915b-a6a1940c9803\n[2]: https://buildkite.com/gvisor/first-pass/builds/6083#01a27c1e-cacc-4e21-9e6c-2d57fbd56e50\n\nAssisted-by: Codex",
-        "summary": "First Pass 6173 rejected the YAML timeout overrides. This amendment gives the two jobs a shared 440-minute template and preserves their retry policy and source-only condition. The canonical pipeline schema test passed. Separate state timeout and sandbox test failures remain under investigation."
       }
     },
     {
