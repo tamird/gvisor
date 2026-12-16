@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:05:11.702385+00:00",
+    "updatedAt": "2026-12-16T20:06:48.147368+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44391,14 +44391,14 @@
       "url": "https://github.com/google/gvisor/pull/16419",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-16T20:05:11.702385+00:00",
+      "updatedAt": "2026-12-16T20:06:48.147368+00:00",
       "summary": "Ayush reports a second ssthresh cut during RACK repair without cumulative ACK progress and lost threshold on TCP_CONGESTION reselection. Reproduce both cases; repair the congestion-control state contract and targeted wire tests, then qualify affected performance before amending.",
       "followup": {
         "owner": "root",
         "sourceHead": "4fcc431aa6a5cb6312869424a4164f9f51b0907b",
         "observedAt": "2026-12-09T10:24:16.891Z",
         "disposition": "Ayush reports a second ssthresh cut during RACK repair without cumulative ACK progress and lost threshold on TCP_CONGESTION reselection.",
-        "nextAction": "Verify repeated timeouts after congestion-control reselection. Establish stable measurements for the affected TCP loss-recovery workload before publication.",
+        "nextAction": "The Reno and CUBIC congestion-control reselection regression tests passed on a144c9e679. Establish stable measurements for the affected TCP loss-recovery workload before publication.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16419",
           "https://github.com/google/gvisor/pull/16419#discussion_r4504268180",
@@ -44671,7 +44671,8 @@
         "reselectionQualification": {
           "head": "a144c9e679",
           "run": "https://github.com/tamird/gvisor/actions/runs/49892326303",
-          "review": "https://github.com/gvisor/gvisor/pull/16419#discussion_r4851230859"
+          "review": "https://github.com/gvisor/gvisor/pull/16419#discussion_r4851230859",
+          "result": "AMD64 passed TestRepeatedRetransmissionTimeoutThreshold, including both Reno and CUBIC reselection subtests."
         }
       },
       "evidence": [
@@ -154670,13 +154671,13 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T19:22:19.628604+00:00",
+      "updatedAt": "2026-12-16T20:06:48.147368+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "First Pass 6215 uploaded the pipeline on automatic retry. Follow the amended NoGo and cgroup-v2 unit jobs to terminal results before restoring the timeout. Existing native re-review remains requested.",
+        "nextAction": "Review the matched parent and LLVM-head FD-parking results and the terminal NoGo and cgroup-v2 First Pass results before restoring the timeout.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -154791,6 +154792,13 @@
           "source": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
           "recheck": "Terminal NoGo and cgroup-v2 unit outcomes in First Pass 6215.",
           "retryResult": "Automatic retry passed and the downstream jobs were created."
+        },
+        "fdParkingControl": {
+          "observed": "First Pass 6215 repeated the CPU idle-state-cap failure: the test found zero sidecars where it expected one. Both extended steps were still active and compiling LLVM dependencies.",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28049-15c2-4db1-a7e9-d50c015cfa0b",
+          "parent": "https://github.com/tamird/gvisor/actions/runs/49892736219",
+          "llvm": "https://github.com/tamird/gvisor/actions/runs/49892740378",
+          "scope": "Same hosted AMD64 workflow and test filter at the exact public head and its parent. Buildkite placement may differ."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
