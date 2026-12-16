@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T19:57:03.205626+00:00",
+    "updatedAt": "2026-12-16T20:00:15.261224+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -88705,13 +88705,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-16T19:38:23.227939+00:00",
+      "updatedAt": "2026-12-16T20:00:15.261224+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
         "observedAt": "2026-12-09T10:53:22.960Z",
         "disposition": "One-commit fork amendment is functionally qualified and independently reviewed; corrected forwarding performance remains inconclusive.",
-        "nextAction": "Jing has replies on the implicit peer and MTU enforcement. Prepare missing syscall coverage and replace the oversized fixture MTU. Keep publication held pending the forwarding benchmark gate.",
+        "nextAction": "Verify the new peer-MTU raw frame test on Linux before running it under gVisor. Preserve the forwarding benchmark hold.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -89011,6 +89011,12 @@
           "head": "d32c39b8a1e66f16e41aeb3c54ab665d62503b17",
           "at": "2026-12-09T10:53:22.960Z",
           "scope": "Source and DCO approved; performance qualification remains required before publication."
+        },
+        "peerMtuFixture": {
+          "head": "a5b1ba7bbc4399b24bf7f765f6802c59243ed1df",
+          "overlay": "e3acd15814b873737f1ab2a8f1b4abab37c8a09f",
+          "native": "https://github.com/tamird/gvisor/actions/runs/49891350359",
+          "scope": "Adds a peer-MTU receive boundary netlink syscall fixture and uses MTU 9000 for endpoint independence. Native Linux must execute this fixture before interpreting a gVisor result."
         }
       },
       "refinement": {
