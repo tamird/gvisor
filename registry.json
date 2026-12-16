@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:55:12.627434+00:00",
+    "updatedAt": "2026-12-16T01:56:28.369860+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155287,14 +155287,25 @@
         "sourceHead": "bafb89ac827cd6fb802a06c1e71d2dca4b39d57a",
         "observedAt": "2026-12-16T00:45:17.134Z",
         "disposition": "Rebased onto rules_go master including the landed declared standard-library sources change #4774. Range-diff confirms the patch is unchanged apart from applying the documentation hunk above the new wording. GitHub accepted the exact renewed head.",
-        "nextAction": "Follow CI and review of the rebased SDK archive support.",
+        "nextAction": "Publish the documentation-only amendment on source approval. Native package archive delivery remains gated on #4825 landing.",
         "recheckCondition": "Native CI, review, or merge.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4774",
           "https://github.com/tamird/rules_go/commit/bafb89ac8"
         ]
       },
-      "updatedAt": "2026-12-16T00:45:17.576358+00:00"
+      "updatedAt": "2026-12-16T01:56:28.369860+00:00",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "bafb89ac827cd6fb802a06c1e71d2dca4b39d57a",
+        "head": "19408909215d75eea911dbeb4f1a2c3d840ce256",
+        "url": "https://github.com/tamird/rules_go/commit/194089092",
+        "title": "Clarify per-analyzer NoGo flags in rules_go #4825",
+        "summary": "Document that _base supplies default file filters and analyzer_flags must be set per analyzer.",
+        "body": "This amendment changes two lines in go/nogo.rst. The runner reads flags from configs[a.Name] and uses _base when filtering diagnostics. Existing code and tests are identical.",
+        "reviewCommand": "git range-diff bafb89ac8^! 194089092^!"
+      }
     },
     {
       "id": "pr:18701",
