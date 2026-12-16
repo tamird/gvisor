@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:32:52.573987+00:00",
+    "updatedAt": "2026-12-16T21:34:36.558659+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -48878,13 +48878,13 @@
       "group": "bazel",
       "status": "First Pass and DCO passed; maintainer review pending",
       "summary": "Rebased onto master using its existing with_cfg.bzl version instead of adding the older pin. All four coverage binaries linked for both target architectures on RBE with the LLVM prerequisite.",
-      "updatedAt": "2026-12-16T21:17:38.221538+00:00",
+      "updatedAt": "2026-12-16T21:34:36.558659+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "a888727b61776febfb4803ba44d5a2a97a304cff",
         "observedAt": "2026-12-15T22:45:58.854201+00:00",
         "disposition": "First Pass 5820, both architecture smoke checks, lint and DCO passed at the current head. Prior LLVM qualification linked all four coverage binaries for both ISAs. This PR removes build_cover.sh and its toolchain script.",
-        "nextAction": "Etienne approved the exact public head and First Pass 6242 passed. Ryan and Parth are already requested. Follow required pipeline 57471 and the four-binary declared LLVM link result before advancing the continuous build integration.",
+        "nextAction": "Etienne approved this head and both Buildkite checks passed. The maintainer status requires a second approval, with Ryan and Parth already requested. Collect the declared LLVM four-binary link result separately.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -154551,14 +154551,14 @@
       "title": "Declare the website renderer toolchain",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
-      "status": "Renderer amendment published",
-      "updatedAt": "2026-12-16T21:13:37.158843+00:00",
+      "status": "First Pass blocked by master compile failure",
+      "updatedAt": "2026-12-16T21:34:36.558659+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "de5ec15643ad0b17c5d3fd35117a3030f2a6c633",
         "observedAt": "2026-12-15T16:15:03.765395+00:00",
         "disposition": "Current-head First Pass, lint and AMD64/ARM64 Do checks are green. Replied to the archive timestamp finding after verifying the renderer sets entry mtimes from the declared publication time.",
-        "nextAction": "Follow exact-head First Pass 6247 and existing Ryan and Jing review requests. The approved libcurl follow-up waits for this PR to land.",
+        "nextAction": "First Pass 6247 reproduced the master licensecheck_test compile regression in unit and NoGo jobs. After the standalone pip-test call fix lands, rebase the unchanged renderer and let CI run again. Ryan and Jing’s existing reviews remain requested.",
         "recheckCondition": "New native feedback or merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18665#discussion_r4935949439",
@@ -154571,6 +154571,10 @@
           "head": "de5ec15643ad0b17c5d3fd35117a3030f2a6c633",
           "result": "Buildifier and whitespace checks passed. Range-diff changed only removed legacy website genrule lines.",
           "run": "https://buildkite.com/gvisor/first-pass/builds/6247"
+        },
+        "masterCompileFix": {
+          "head": "fb8dc5b45f2ff6ce3063666738aff68d94e988f0",
+          "url": "https://github.com/tamird/gvisor/commit/fb8dc5b45f2ff6ce3063666738aff68d94e988f0"
         }
       },
       "settledReviews": [
@@ -157085,6 +157089,25 @@
         "requestedAt": "2026-12-16T19:38:23.227939+00:00"
       },
       "updatedAt": "2026-12-16T19:38:23.227939+00:00"
+    },
+    {
+      "id": "branch:licensecheck-pip-test-call",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/licensecheck-pip-test-call",
+      "head": "fb8dc5b45f2ff6ce3063666738aff68d94e988f0",
+      "url": "https://github.com/tamird/gvisor/commit/fb8dc5b45",
+      "title": "Fix the license checker pip-extension test call",
+      "group": "bazel",
+      "status": "In qualification",
+      "summary": "Fix the stale repoRefs call on master after #16589 changed the Go API.",
+      "followup": {
+        "owner": "root",
+        "nextAction": "Verify the Bazel licensecheck test and its NoGo target, then request review of the standalone master fix.",
+        "run": "https://github.com/tamird/gvisor/actions/runs/49910396268",
+        "failure": "https://buildkite.com/gvisor/first-pass/builds/6247#01a280bc-0f55-4e74-8c90-100832156920"
+      },
+      "updatedAt": "2026-12-16T21:34:36.558659+00:00"
     }
   ],
   "edges": [
