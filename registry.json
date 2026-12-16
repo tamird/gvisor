@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T02:00:32.419803+00:00",
+    "updatedAt": "2026-12-16T02:02:22.607563+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -116079,12 +116079,12 @@
       "repo": "google/gvisor",
       "number": 17265,
       "ref": "botir/gro-checksum-upstream",
-      "head": "f90e90c5ed905c4b4571bb7b0ae34ef06b2cc7ca",
+      "head": "fd4f79be08f824b7af775a2e47b5c2b270c473eb",
       "title": "Preserve software-validated receive checksums",
       "url": "https://github.com/google/gvisor/pull/17265",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-15T16:08:06.413733+00:00",
+      "updatedAt": "2026-12-16T02:02:22.607563+00:00",
       "summary": "Botir rebased the patch. First Pass 5910 is blocked by the shared C++ lint failure fixed in #18681. Earlier approvals were dismissed or superseded. The independent review hold remains.",
       "evidence": [
         {
@@ -116101,10 +116101,10 @@
         "currentStateObservedAt": "2026-12-15T15:34:52.757541+00:00",
         "providerHead": "f90e90c5ed905c4b4571bb7b0ae34ef06b2cc7ca",
         "mergeable": "MERGEABLE",
-        "sourceHead": "f90e90c5ed905c4b4571bb7b0ae34ef06b2cc7ca",
+        "sourceHead": "fd4f79be08f824b7af775a2e47b5c2b270c473eb",
         "observedAt": "2026-12-15T15:34:52.757541+00:00",
-        "disposition": "The range-diff from f94af87aa contains only context and dependencies or imports already present in the new base. Exact-head First Pass failed C++ lint on undeclared IN_MASK_CREATE. The AMD64 pty shard passed on retry.",
-        "nextAction": "Botir owns the update to pick up landed e54ea0435. Follow exact-head checks and retain the independent review hold.",
+        "disposition": "Native readback confirms exact fd4f79be is mergeable and approved. Its First Pass 5954 fails compiling passt against the new netip wire types. Master already has the standalone fix #18686.",
+        "nextAction": "The author owns rebasing onto the landed netip passt fix. Keep independent review gates in place.",
         "recheckCondition": "The author updates the head, required CI changes, or a reviewer responds.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/5910#01a27a3b-cdd1-4790-b065-30878e7af205",
@@ -116144,7 +116144,9 @@
             "https://buildkite.com/gvisor/first-pass/builds/2445"
           ],
           "limits": "Native provider context only; no current-source review or broad-workload qualification."
-        }
+        },
+        "currentBuildkite": "https://buildkite.com/gvisor/first-pass/builds/5954",
+        "landedPrerequisiteURL": "https://github.com/gvisor/gvisor/commit/a02c29514"
       }
     },
     {
@@ -143919,20 +143921,20 @@
       "url": "https://github.com/google/gvisor/pull/17931",
       "group": "runtime",
       "status": "open",
-      "head": "c570123d05eee18e973e2e22977d19ab3460f7c4",
-      "updatedAt": "2026-12-08T03:51:16.584Z",
+      "head": "3640995ea449aad3a5162d75edede39fe456a25c",
+      "updatedAt": "2026-12-16T02:02:22.607563+00:00",
       "summary": "The author addressed earlier feedback on c570123d0. Tamir’s latest inline comment still asks for the timeout test to return without blocking in deferred Close when the original lock bug recurs.",
       "followup": {
         "owner": "root",
-        "sourceHead": "c570123d05eee18e973e2e22977d19ab3460f7c4",
+        "sourceHead": "3640995ea449aad3a5162d75edede39fe456a25c",
         "observedAt": "2026-12-08T03:51:16.584Z",
         "curatedAt": "2026-12-04T23:01:50.712202+00:00",
-        "disposition": "The author addressed earlier feedback on c570123d0. Tamir’s latest inline comment still asks for the timeout test to return without blocking in deferred Close when the original lock bug recurs.",
-        "nextAction": "Author to address timeout cleanup. Review the changed test after the next revision.",
+        "disposition": "The author changed the veth test to leave the endpoint and FD alone when the timeout case fails, so its cleanup does not wait on the stuck endpoint mutex. The patch also changes the other reattach test and XDP endpoint code. Review those deltas before resubmitting any disposition.",
+        "nextAction": "Assess the current delta and retain the recorded execution boundary on the earlier review operation.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17931#discussion_r4807002699"
         ],
-        "recheckCondition": "A new author revision or reply on the cleanup thread.",
+        "recheckCondition": "Current-head source assessment or further author update.",
         "stage": "Review CHANGES_REQUESTED delivered; waiting author update",
         "submittedReview": {
           "head": "351abb289b324e919afe067bd93565b0b5781171",
@@ -143941,7 +143943,8 @@
           "inline": "https://github.com/gvisor/gvisor/pull/17931#discussion_r4807002699",
           "executionApproval": "Exact override manually approved and consumed",
           "verified": "Root native review and inline readback"
-        }
+        },
+        "cleanupReply": "https://github.com/gvisor/gvisor/pull/17931#discussion_r4825102976"
       },
       "settledReviews": [
         {
@@ -181162,9 +181165,9 @@
       "title": "Reconcile earlier proposals with current review guidance",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-15T08:55:12.602498+00:00",
-      "lastReviewedAt": "2026-12-15T08:01:18.110763+00:00",
-      "summary": "Reviewed the Dec 15 08:01 UTC feedback snapshot. Retired five merged PR records, reconciled exact-head approvals and checks, and requested Ayush on #18643. The Buildifier, LLVM and website amendments remain on their existing exact review cards. The license classifier retains its maintainer hold.",
+      "updatedAt": "2026-12-16T02:02:23.974802+00:00",
+      "lastReviewedAt": "2026-12-16T01:36:07.174757+00:00",
+      "summary": "Triaged 144 leads, 136 distinct URLs after canonicalizing gVisor aliases, through the Dec 16 01:36 UTC snapshot. Reused existing source and delivery evidence for already handled leads. Confirmed Ryan’s exact #18258 approval, reconciled the current #17930/#17931 review heads, and diagnosed #17265’s stale passt types against landed #18686. Preserve review holds and author-owned work.",
       "findings": [
         {
           "text": "The November 12 sweep inspected 90 changed URLs through 17:46 UTC, representing 87 distinct source revisions. The 69 pull requests had 79 review threads, each read to completion. Current replies and revisions address Lucas’s changes on TUN ownership, TCP recovery, receive-window and veth work. On #16770 the later probe is data without FIN. Tamir answered why the existing test does not assert a separate FIN-bearing window-edge packet.",
