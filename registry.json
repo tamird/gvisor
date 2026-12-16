@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:15:42.096542+00:00",
+    "updatedAt": "2026-12-16T04:16:59.689217+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1475,9 +1475,10 @@
           "invocation": "https://app.buildbuddy.io/invocation/a603a3c7-7984-42c7-ba4b-4b363a507b20",
           "providerNote": "https://github.com/buildbuddy-io/buildbuddy/issues/14558#issuecomment-7758996515",
           "disposition": "The four ARM64 save/resume readv targets passed uncached with the exact bounded allocation patch from #18682. TruncatedAtMax passed in all four variants. No control-socket or EOF error recurred in this run."
-        }
+        },
+        "descriptorReview": "https://github.com/tamird/gvisor/commit/226c01b51"
       },
-      "updatedAt": "2026-12-16T04:15:42.096542+00:00",
+      "updatedAt": "2026-12-16T04:16:59.689217+00:00",
       "summary": "GitHub confirms the squash merge at 7c86aa6cd.",
       "mergedAt": "2026-12-07T20:05:20Z"
     },
@@ -155820,6 +155821,40 @@
         }
       },
       "updatedAt": "2026-12-16T04:05:13.259701+00:00"
+    },
+    {
+      "id": "branch:syscall-descriptor-limits",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/syscall-descriptor-limits",
+      "head": "226c01b51c426f3e8459b65e63ab9988ce8178f5",
+      "url": "https://github.com/tamird/gvisor/commit/226c01b51",
+      "title": "Declare descriptor limits for pipe and UDP syscall tests",
+      "group": "rbe",
+      "status": "Contributor review requested",
+      "summary": "Set the existing runner descriptor limit for the two suites that hit EMFILE on remote workers.",
+      "contributorReview": {
+        "title": "Review descriptor limits for pipe and UDP syscall tests",
+        "summary": "Use the existing host descriptor-limit argument in the two affected Bazel declarations.",
+        "body": "All four previously failing ARM64 save/resume targets passed on the LLVM overlay, with the requested limit verified in all 16 shards. The standalone commit makes the same two argument changes on master, with clearer prose. Independent review found no blocker. The pipe /proc reopen cases still skip.\n\nhttps://app.buildbuddy.io/invocation/f73e7b73-38e6-420a-a197-993b09f6050d",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "226c01b51c426f3e8459b65e63ab9988ce8178f5",
+        "url": "https://github.com/tamird/gvisor/commit/226c01b51",
+        "requestedAt": "2026-12-16T04:16:59.689217+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "226c01b51c426f3e8459b65e63ab9988ce8178f5",
+        "nextAction": "Open the standalone PR after exact source approval.",
+        "recheckCondition": "Contributor source review.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/f73e7b73-38e6-420a-a197-993b09f6050d",
+          "https://app.buildbuddy.io/invocation/966688c0-adf3-4d46-b37c-2787dcc51682",
+          "https://github.com/tamird/gvisor/commit/150fd8a7e"
+        ]
+      },
+      "updatedAt": "2026-12-16T04:16:59.689217+00:00"
     }
   ],
   "edges": [
