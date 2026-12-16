@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:57:41.575268+00:00",
+    "updatedAt": "2026-12-16T05:00:46.140350+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -567,7 +567,7 @@
       "group": "bazel",
       "status": "C++ lint cannot find headers; waits for #17049",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T04:51:48.068027+00:00",
+      "updatedAt": "2026-12-16T05:00:46.140350+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
@@ -632,6 +632,12 @@
           "invocation": "https://app.buildbuddy.io/invocation/99dc3c42-cc1c-4427-b02c-93fb749c1c89",
           "passed": 263,
           "skipped": 5
+        },
+        "rtnetlinkToolsQualification": {
+          "source": "c47f2cd8fd1d8b4dce2e23afedfee731d1d5045d",
+          "bridge": "https://app.buildbuddy.io/invocation/f9ddbd57-a07f-4617-ae81-95bad6042fa7",
+          "remaining": "https://app.buildbuddy.io/invocation/5a26561d-c628-4884-a924-d918c0c9c78d",
+          "disposition": "All eight formerly failing AMD64 ptrace and systrap lockdep rtnetlink targets ran uncached and passed with declared iproute2 and netcat. The standalone bridge log confirms both TCP exchanges. ARM64 qualification is in flight."
         }
       },
       "settledReviews": [
@@ -102843,7 +102849,7 @@
       "url": "https://github.com/tamird/gvisor/commit/6cbcb14d9",
       "group": "release",
       "status": "Contributor review requested",
-      "updatedAt": "2026-12-16T04:57:41.575268+00:00",
+      "updatedAt": "2026-12-16T05:00:46.140350+00:00",
       "summary": "Buildkite uses one make release for both presubmit and publication. Bazel stages both Debian packages and all four download archives, plus their checkfiles and the manifest the signing host reads. Compared with the earlier proposal, combining each tarball’s copy and checksum cuts native staging from ten actions to six. Each Debian package takes one copy. Make drops its list of six pathnames and the host checksum pass. Tagged releases stage the wheel and sdist selected for that run.",
       "evidence": [
         {
@@ -103027,9 +103033,9 @@
           "nextAction": "Wire the verified tool image and Bazel archive stage into the production release caller. Keep signing credentials local to that publishing step. Verify channel routing and existing mirror destinations before delivery."
         },
         "builderlessReleasePresubmit": {
-          "source": "57d0c8b1e1367fa43c0e32ae12235afc48cce2dd",
-          "url": "https://github.com/tamird/gvisor/commit/57d0c8b1e",
-          "disposition": "The fork replaces the Make artifact and publisher calls with the explicit Bazel signing test. The jobs created under the Buildkite cache tag could skip signing in the old path. YAML validation checked the exact command and job selection. The non-root signer is in qualification. Validate the fork caller and carry it on the landed LLVM toolchain before review."
+          "source": "dfa3f919fb0d8a72d5149ac12aae0c93ebcf4a9a",
+          "url": "https://github.com/tamird/gvisor/commit/dfa3f919fb",
+          "disposition": "Fork caller replaces the Make artifact and publisher calls with the explicit Bazel signing test. DOCKER_BUILD=false selects the existing pinned Bazelisk bootstrap. YAML validation confirmed the native bootstrap, exact test command and source-only job condition. The unprivileged signer and exact caller still need qualification."
         }
       },
       "contributorReview": {
