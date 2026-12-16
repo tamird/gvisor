@@ -12,6 +12,7 @@ bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.4")
 bazel_dep(name = "cpplint", version = "2.0.2", dev_dependency = True)
 
 bazel_dep(name = "bazel_lib", version = "3.4.0")
+bazel_dep(name = "jq.bzl", version = "0.8.0", dev_dependency = True)
 bazel_dep(name = "yq.bzl", version = "0.4.0")
 bazel_dep(name = "rules_pkg", version = "1.0.1")
 bazel_dep(name = "tar.bzl", version = "0.10.9")
@@ -1219,3 +1220,6 @@ release_apt.install(
     ],
 )
 use_repo(release_apt, "release_tools")
+
+release_jq = use_extension("@jq.bzl//jq:extensions.bzl", "toolchains", dev_dependency = True)
+use_repo(release_jq, "jq")

@@ -54,7 +54,8 @@ fi
 archive=$1
 make_test_key=$2
 publisher=$3
-shift 3
+export PATH="$(dirname "$(realpath "$4")"):$PATH"
+shift 4
 stage=$(mktemp -d "$TEST_TMPDIR/signing.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
 cp "$0" "$stage/signing_test.sh"
