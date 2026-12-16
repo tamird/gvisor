@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:13:39.393581+00:00",
+    "updatedAt": "2026-12-16T04:15:42.096542+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1429,7 +1429,7 @@
         "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
         "observedAt": "2026-12-08T02:01:34.313Z",
         "disposition": "GitHub confirms the squash merge at 7c86aa6cd.",
-        "nextAction": "Carry the qualified target CPU and host descriptor declarations, reuse the RSEQ C++ rule and LLVM runtime fix, and consume the bounded readv run. Establish equivalent suite coverage and wall time before changing CI.",
+        "nextAction": "Qualify the combined CPU, descriptor, RSEQ and bounded readv changes in both ordinary checkpoint suites. Check any remaining failures and compare complete results with the Buildkite baseline.",
         "recheckCondition": "Dependent source qualification or a new upstream change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/commit/7c86aa6cd"
@@ -1469,9 +1469,15 @@
           "invocation": "https://app.buildbuddy.io/invocation/f73e7b73-38e6-420a-a197-993b09f6050d",
           "formatting": "https://app.buildbuddy.io/invocation/966688c0-adf3-4d46-b37c-2787dcc51682",
           "description": "Buildifier passed. All four ARM64 save/resume targets passed with target-declared limits, and all 16 shards reported 131072 soft and hard. The pipe /proc reopen subcases skipped."
+        },
+        "boundedReadv": {
+          "source": "e6c769c351748ecbc94f7dc2d6e98995c19133e9",
+          "invocation": "https://app.buildbuddy.io/invocation/a603a3c7-7984-42c7-ba4b-4b363a507b20",
+          "providerNote": "https://github.com/buildbuddy-io/buildbuddy/issues/14558#issuecomment-7758996515",
+          "disposition": "The four ARM64 save/resume readv targets passed uncached with the exact bounded allocation patch from #18682. TruncatedAtMax passed in all four variants. No control-socket or EOF error recurred in this run."
         }
       },
-      "updatedAt": "2026-12-16T04:13:39.393581+00:00",
+      "updatedAt": "2026-12-16T04:15:42.096542+00:00",
       "summary": "GitHub confirms the squash merge at 7c86aa6cd.",
       "mergedAt": "2026-12-07T20:05:20Z"
     },
@@ -154999,9 +155005,15 @@
           "https://buildkite.com/gvisor/pipeline/builds/57404",
           "https://github.com/gvisor/gvisor/pull/18682#pullrequestreview-6359725261"
         ],
-        "rebaseNotice": "https://github.com/gvisor/gvisor/pull/18682#issuecomment-7756217081"
+        "rebaseNotice": "https://github.com/gvisor/gvisor/pull/18682#issuecomment-7756217081",
+        "arm64Checkpoint": {
+          "source": "e6c769c351748ecbc94f7dc2d6e98995c19133e9",
+          "invocation": "https://app.buildbuddy.io/invocation/a603a3c7-7984-42c7-ba4b-4b363a507b20",
+          "providerNote": "https://github.com/buildbuddy-io/buildbuddy/issues/14558#issuecomment-7758996515",
+          "disposition": "The four ARM64 save/resume readv targets passed uncached with the exact bounded allocation patch from #18682. TruncatedAtMax passed in all four variants. No control-socket or EOF error recurred in this run."
+        }
       },
-      "updatedAt": "2026-12-16T02:40:28.395480+00:00",
+      "updatedAt": "2026-12-16T04:15:42.096542+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
