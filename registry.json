@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:54:32.259748+00:00",
+    "updatedAt": "2026-12-16T22:55:43.926721+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -58668,7 +58668,7 @@
       "title": "Build the Go branch archive without the builder image",
       "url": "https://github.com/tamird/gvisor/commit/b8f989fe3",
       "group": "release",
-      "updatedAt": "2026-12-16T22:37:31.918480+00:00",
+      "updatedAt": "2026-12-16T22:55:43.926721+00:00",
       "summary": "Use the landed Bazel Go archive, stage it with Git, and opt all six Buildkite callers into native Bazelisk with their existing cache flags.",
       "evidence": [
         {
@@ -58721,7 +58721,10 @@
         "bootstrapRsync": {
           "source": "The shared Buildkite pre-command hook installs rsync for every job. The only tracked invocation on master is tools/go_branch.sh. Approved exporter b8f989fe3 deletes that invocation but leaves the hook package entry.",
           "evidence": "https://buildkite.com/gvisor/first-pass/builds/6266#01a280fa-dcc6-4e1c-880e-0b4fb67f6ab7",
-          "nextAction": "When the exporter lands, remove rsync from the shared pre-command package array after a repository-wide consumer check. This removes the package download that blocked lockdep First Pass before tests."
+          "nextAction": "Review this cleanup with the existing exporter delivery after #18648 lands. It relies on the exporter removing the host rsync call, so preserve that order.",
+          "preparedHead": "17f1e525ca3bf61e24a01f8a4dc070dab84585b9",
+          "preparedURL": "https://github.com/tamird/gvisor/commit/17f1e525ca",
+          "qualification": "Bash syntax and diff checks passed. Repository-wide readback and independent review found no remaining host-side rsync callers on the combined source. Buildkite has not run this change."
         },
         "toolchainDependency": {
           "producer": "//:go_export takes //:gopath as an input. Its runsc dependency closure includes systrap's sysmsg package, which embeds an architecture-specific signal-handler binary derived from a freestanding cc_binary.",
