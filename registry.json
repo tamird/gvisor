@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:56:43.963640+00:00",
+    "updatedAt": "2026-12-16T23:06:58.389797+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -118227,7 +118227,7 @@
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-06T14:43:00.762021+00:00",
+      "updatedAt": "2026-12-16T23:06:58.389797+00:00",
       "summary": "Approved timer-wakeup amendment is live and GitHub reports mergeable. TCP, delayed ACK, ACK timing and RACK passed on the amendment.",
       "evidence": [
         {
@@ -118304,7 +118304,7 @@
         "sourceHead": "a9c579685e406aefe866f702d738ff647aeb848e",
         "observedAt": "2026-12-06T14:43:00.762021+00:00",
         "disposition": "Approved timer-wakeup amendment is live and GitHub reports mergeable. TCP, delayed ACK, ACK timing and RACK passed on the amendment.",
-        "nextAction": "Check exact-head CI and incoming review.",
+        "nextAction": "Qualify the revised first-probe test with the existing Linux/Netstack packetimpact harness before presenting the amendment. Preserve the current production timer logic and existing performance evidence.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -118377,7 +118377,16 @@
           "fixedControl": "https://app.buildbuddy.io/invocation/4c28ee4f-c952-48bc-a3eb-fbb3106f69ea",
           "fixedControlProtocol": "80 million KiB per direction, one warmup pair, 24 retained pairs, 110-minute outer deadline."
         },
-        "optimizationHead": "2e0a256fe2662a2f90e3c1a44cead37c5e2cf63f"
+        "optimizationHead": "2e0a256fe2662a2f90e3c1a44cead37c5e2cf63f",
+        "keepaliveReview": {
+          "head": "9d1171d1148b7d31d3b56e96361d46cd94b8ca9d",
+          "url": "https://github.com/tamird/gvisor/commit/9d1171d114",
+          "evidence": [
+            "https://github.com/gvisor/gvisor/pull/17286#discussion_r4952103177",
+            "https://github.com/gvisor/gvisor/pull/17286#discussion_r4952103778"
+          ],
+          "result": "The first probe is scheduled from TCP_KEEPIDLE when no probes are unacknowledged. The revised test drops TCP_KEEPINTVL, which only selects a retry interval after a probe has been sent, and the Restore parameter is now explicitly unused. Formatting and diff checks passed. Runtime test pending."
+        }
       },
       "settledReviews": [
         {
@@ -126660,8 +126669,8 @@
       "title": "Time FD-table expansion inside the test helper",
       "url": "https://github.com/google/gvisor/pull/17486",
       "group": "tests",
-      "status": "open",
-      "updatedAt": "2026-11-17T19:05:00.391405+00:00",
+      "status": "Qualified prewarmer assertion amendment ready for review",
+      "updatedAt": "2026-12-16T23:05:46.824721+00:00",
       "summary": "The test measures the three dup3 calls in the child after checking the inherited descriptor-table capacity. It compares direct and prewarmed medians when the direct child still needs to expand its table.",
       "evidence": [
         {
@@ -126680,7 +126689,7 @@
       "followup": {
         "sourceHead": "a6e905cadd2b04651a2e8dd91b223377b91a2ef9",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "nextAction": "Review the amended minimum-saving assertion, then publish and reply to Kerumeto.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:05:00.391405+00:00",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
@@ -126688,7 +126697,14 @@
           "https://github.com/gvisor/gvisor/pull/17486",
           "https://github.com/tamird/gvisor/commit/997f8b37e43ec66fb94ae2d4394168d1685dac8c",
           "https://github.com/tamird/gvisor/commit/a6e905cadd2b04651a2e8dd91b223377b91a2ef9"
-        ]
+        ],
+        "minimumSaving": {
+          "head": "b5079b0e7e9f870e45cd45491aef982e14249e31",
+          "overlay": "6f99cadd4e7d670802016f173953f57fccd08087",
+          "initialRun": "https://app.buildbuddy.io/invocation/7e189954-35e2-4148-8c63-babff6110fe0",
+          "run": "https://app.buildbuddy.io/invocation/1aae9564-149b-417e-a3ea-07ddb391e6f4",
+          "result": "The ambient compiler run failed in the systrap genrule before tests. The declared LLVM run reported one uncached target executed and passed in 1.3 seconds. The test and helper sources match the review candidate. The log does not show the per-case medians."
+        }
       },
       "dcoAmendment": {
         "oldHead": "997f8b37e43ec66fb94ae2d4394168d1685dac8c",
@@ -126711,6 +126727,16 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "b5079b0e7e9f870e45cd45491aef982e14249e31",
+        "baseHead": "a6e905cadd2b04651a2e8dd91b223377b91a2ef9",
+        "url": "https://github.com/tamird/gvisor/commit/b5079b0e7e9f870e45cd45491aef982e14249e31",
+        "title": "Time FD-table expansion inside the test helper",
+        "body": "The prewarmer speedup test timed the whole child process. In one CI\nrun the prewarmed child took 139 ms and the standalone child 136 ms.\nThe same test passed on retry [1]. Those times include startup and\nexit as well as the three dup3 calls that grow the FD table.\n\nHave the helper report its starting FDSize and the time spent in\ndup3. Skip comparisons where the standalone helper already has room\nfor FD 255, and require the prewarmed helper to start with that room.\n\nRequiring any positive saving would pass even without an RCU wait:\nthe standalone helper still allocates and copies the table. Require\na one-millisecond median saving across the interleaved samples to\ndistinguish the measured grace-period delay from allocation alone [2].\n\n[1]: https://buildkite.com/gvisor/pipeline/builds/54410#01a1cad8-74b0-47f8-9ff0-c7aefef44dbb\n[2]: https://github.com/gvisor/gvisor/pull/17486#discussion_r4705569875\n\nAssisted-by: Codex",
+        "summary": "The focused Bazel target passed in 1.3 seconds on the declared LLVM overlay. The public log does not report per-case medians. The 1 ms floor rejects the reviewer’s measured allocation-only saving; this is a test assertion, not a startup performance claim."
       }
     },
     {
