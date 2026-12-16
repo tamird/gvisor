@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T19:19:48.656970+00:00",
+    "updatedAt": "2026-12-16T19:22:19.628604+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -64488,7 +64488,7 @@
       "head": "cd04fef8fe3cb87a1889347a2902959291dd6824",
       "url": "https://github.com/google/gvisor/pull/16738",
       "status": "open",
-      "updatedAt": "2026-12-16T19:18:26.883400+00:00",
+      "updatedAt": "2026-12-16T19:21:56.339632+00:00",
       "evidence": [
         {
           "label": "One-ACK negative and two-ACK positive Linux/gVisor controls",
@@ -64506,7 +64506,7 @@
       "followup": {
         "sourceHead": "cd04fef8fe3cb87a1889347a2902959291dd6824",
         "owner": "root",
-        "nextAction": "On terminal TCP qualification, review the wraparound fixture adaptation and prepare the amended PR review card.",
+        "nextAction": "Review the rebased RACK amendment with the wraparound fixture, then publish and reply to the reviewer.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:04:46.312467+00:00",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
@@ -64519,7 +64519,7 @@
           "head": "dff5bd4c9353f214f9f0a1182b20c8929b1e78b9",
           "base": "ffa68f3957d9fa63035ada52e104f048681dbc84",
           "run": "https://github.com/tamird/gvisor/actions/runs/49882633242",
-          "finding": "https://github.com/gvisor/gvisor/pull/16738#discussion_r4894356898"
+          "result": "TCP unit and end-to-end RACK targets passed on exact AMD64 source. Independent review found no issues."
         }
       },
       "dcoAmendment": {
@@ -64543,6 +64543,26 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
+      },
+      "refinement": {
+        "before": {
+          "head": "cd04fef8fe3cb87a1889347a2902959291dd6824",
+          "base": "aa5305e99cc2501aede44cac257338d954e7d7dc"
+        },
+        "after": {
+          "head": "dff5bd4c9353f214f9f0a1182b20c8929b1e78b9",
+          "base": "ffa68f3957d9fa63035ada52e104f048681dbc84"
+        }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "dff5bd4c9353f214f9f0a1182b20c8929b1e78b9",
+        "baseHead": "cd04fef8fe3cb87a1889347a2902959291dd6824",
+        "url": "https://github.com/tamird/gvisor/commit/dff5bd4c9353f214f9f0a1182b20c8929b1e78b9",
+        "title": "Measure RACK delivery across the whole ACK",
+        "body": "An ACK can advance SND.UNA and report data above a hole in the same\npacket. gVisor visits the SACK range first, then mistakes the earlier\nbytes in the same ACK for a later report of packet reordering. It also\ntakes the RTT of the older transmission. In the packet test the sender\nrecords 110 ms instead of the 100 ms since the latest transmission.\n\nCompare each delivery with the highest sequence reported before this\nACK. Use the latest eligible transmission for the RTT, as RFC 8985\nsection 6.2 specifies. A later ACK filling the hole still establishes\nreordering.",
+        "summary": "Rebase onto the landed wraparound test and give that test the ACK accumulator required by rackControl.update. The production diff is patch-equivalent. Exact-source AMD64 TCP unit and end-to-end RACK tests passed."
       }
     },
     {
@@ -154524,13 +154544,13 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T19:16:39.733860+00:00",
+      "updatedAt": "2026-12-16T19:22:19.628604+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "Follow the existing automatic retry for First Pass 6215. Initial upload failed before parsing the pipeline because the Ubuntu jammy-security package index did not match apt metadata. Review the amended job deadlines after a successful upload. Keep the rollback pending until usable runtimes exist.",
+        "nextAction": "First Pass 6215 uploaded the pipeline on automatic retry. Follow the amended NoGo and cgroup-v2 unit jobs to terminal results before restoring the timeout. Existing native re-review remains requested.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -154643,7 +154663,8 @@
           "job": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28047-2935-4027-aa4e-0fe9e13665f0",
           "exitCode": 100,
           "source": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
-          "recheck": "Existing automatic retry reaches pipeline upload or reaches a terminal failure."
+          "recheck": "Terminal NoGo and cgroup-v2 unit outcomes in First Pass 6215.",
+          "retryResult": "Automatic retry passed and the downstream jobs were created."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
