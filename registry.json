@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T02:45:35.117228+00:00",
+    "updatedAt": "2026-12-16T02:47:48.470933+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -81818,8 +81818,8 @@
       "title": "Run the ordinary and race startup smokes as Bazel tests",
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
-      "status": "Approved Bazel smoke amendment published",
-      "updatedAt": "2026-12-15T21:25:40.031812+00:00",
+      "status": "Required checks passed; inline feedback answered",
+      "updatedAt": "2026-12-16T02:47:48.470933+00:00",
       "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
       "evidence": [
         {
@@ -81944,15 +81944,16 @@
         "owner": "root",
         "sourceHead": "d2a64a68fbec6cdfbc11bd9d29b166032738f4b2",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
-        "disposition": "The race-only execution property is now in the table. Both target definitions retain the qualified settings. Published with DCO, an updated PR description, and the reviewer notice.",
-        "nextAction": "Follow native CI and reviewer feedback on the published head.",
+        "disposition": "The published patch removed the RELEASE_TARGET override flagged in review. Explicit Bazel release inputs keep the launcher and Sentry matched. Both smoke variants passed remotely on AMD64 and ARM64, and First Pass 6055 passed.",
+        "nextAction": "Follow the re-requested review from Lucas and the existing requests.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/16803#issuecomment-7750338464",
+          "https://github.com/gvisor/gvisor/pull/16803#discussion_r4940068718",
+          "https://buildkite.com/gvisor/first-pass/builds/6055",
           "https://app.buildbuddy.io/invocation/684334d6-6a63-46f1-b032-521cdf140018",
           "https://app.buildbuddy.io/invocation/724ce202-3f17-47ef-a04a-742ad491238e"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Exact-head CI or review feedback.",
+        "recheckCondition": "Current-head review or source change.",
         "historicalRecoveryDispositions": [
           {
             "head": "d6deb3c8b96837af609b38a557590162bbbd979e",
@@ -82214,8 +82215,9 @@
         },
         "nativeReviewRequests": [
           "fvoznika",
-          "manninglucas",
-          "relkochta"
+          "relkochta",
+          "EtiennePerot",
+          "manninglucas"
         ]
       },
       "dcoAmendment": {
@@ -154385,17 +154387,17 @@
       "title": "Run the runsc do smoke tests through Bazel",
       "url": "https://github.com/tamird/gvisor/commit/990aed0df",
       "group": "bazel",
-      "status": "Qualified on the LLVM and RBE integration stack",
+      "status": "Root and default-network coverage remains outside the ordinary/race Bazel tests",
       "summary": "AMD64 and ARM64 RBE, the direct Bazel caller, and the staged-runtime Make caller passed at 83ec7ff25. The only subsequent change treats SUDO_UID=0 as a root caller and uses the existing unprivileged fallback. All three cases passed with that path at 990aed0df.",
-      "updatedAt": "2026-12-14T22:45:04.187780+00:00",
+      "updatedAt": "2026-12-16T02:47:48.470933+00:00",
       "head": "990aed0df6b3effdd53a0345ce2c0c274ee25123",
       "followup": {
         "owner": "root",
         "sourceHead": "990aed0df6b3effdd53a0345ce2c0c274ee25123",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
-        "disposition": "Fork integration selects the matched race launcher and Sentry through the declared release fileset. AMD64 passed all six normal/race cases at 4d4f7fde35, and ARM64 race passed all three at 9a2dc6a9ca. The cold ARM64 build needed the unreleased upstream musl mirror patch. The updated test keeps Sentry race diagnostics on stderr while preserving normal sandbox startup.",
-        "nextAction": "Use the qualified targets in the Bazel CI matrix. Prepare a delivery candidate when the capability and matched race release prerequisites are available on the intended base.",
-        "recheckCondition": "#17861 or #16803 lands, or hermetic-llvm releases its mirror patch.",
+        "disposition": "The existing branch qualified the root, rootless with default networking, and rootless without networking cases on the LLVM and RBE stack. #16803 delivers ordinary and race smoke coverage with rootless network=none. The separate GitHub Do workflow still covers the root and rootless default-network cases.",
+        "nextAction": "After #16803 lands, reuse its smoke workload and integrate the root and rootless default-network cases into the Bazel graph before replacing the GitHub Do workflow.",
+        "recheckCondition": "Native landing of #16803 or a worker capability change.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/9a2dc6a9ca",
           "https://app.buildbuddy.io/invocation/193a3397-f016-4321-b359-50ee85379c10",
