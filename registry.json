@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T08:26:31.965655+00:00",
+    "updatedAt": "2026-12-16T08:29:04.926118+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10990,10 +10990,24 @@
           "sharedRuleDisposition": "One Bazel invocation ran sync and netgofer with both AMD64 cgroup profiles. All four tests executed and passed. Both v1 test logs recorded legacy controller bindings. Buildifier passed on the shared rule and callers.",
           "goAndPythonHead": "a3aae2c46a66a375735145814535ed37ad3fff43",
           "goAndPythonEvidence": "https://app.buildbuddy.io/invocation/e9fa15ab-5736-49d5-8991-9a2bee52ff1d",
-          "goAndPythonDisposition": "A common frontend ran the Go sync and the Python vDSO tests in both AMD64 cgroup profiles in one command. All four executed and passed. Both v1 tests recorded legacy controller bindings. The Python test exercised forwarded runfiles arguments and the declared readelf binary."
+          "goAndPythonDisposition": "A common frontend ran the Go sync and the Python vDSO tests in both AMD64 cgroup profiles in one command. All four executed and passed. Both v1 tests recorded legacy controller bindings. The Python test exercised forwarded runfiles arguments and the declared readelf binary.",
+          "ruleInventory": {
+            "head": "a3aae2c46a66a375735145814535ed37ad3fff43",
+            "evidence": "https://app.buildbuddy.io/invocation/b85ac351-f848-405e-9650-755ca90424fb",
+            "executedBaseline": "https://app.buildbuddy.io/invocation/36cf5dbd-1a0e-4655-85a1-d6cdd6c9cac1",
+            "ordinaryRuleKinds": {
+              "go_test": 358,
+              "py_test": 4,
+              "native_test": 12,
+              "deps_test": 3,
+              "_empty_test": 1,
+              "_diff_test": 2
+            },
+            "scope": "Compared label sets against all 380 executed cgroup-v1 targets, then recovered three ordinary root-package targets excluded by the query path filter. The query also includes three newly declared v1 companion targets."
+          }
         }
       },
-      "updatedAt": "2026-12-16T08:26:31.965655+00:00",
+      "updatedAt": "2026-12-16T08:29:04.926118+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
