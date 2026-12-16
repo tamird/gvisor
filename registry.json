@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T09:23:53.932697+00:00",
+    "updatedAt": "2026-12-16T09:42:25.833190+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10940,7 +10940,7 @@
       "title": "Configure cgroup profiles per test target",
       "url": "https://github.com/tamird/gvisor/tree/rbe-cgroup-test-selection",
       "group": "rbe",
-      "status": "Full mixed AMD64 unit graph qualified with TestRunner-only routing",
+      "status": "Mixed cgroup selection verified on sync and vDSO",
       "summary": "The integrated fork ran 21 cgroup-v1 test owners and two ordinary controls remotely and uncached, with mount and cleanup evidence and one existing Python skip. The later eight-lane cohort passed all 330 unit-v1 owners and the complete cgroup-v1 runtime owner; its parent failed on a PIDFD selftest timeout. Source: https://github.com/tamird/gvisor/commit/5b649d476. Bounded runtime evidence: https://app.buildbuddy.io/invocation/daf277fd-0641-43a8-98ec-25b3fce05558. with_cfg 1.1.0 and upstream main lack the outer test frontend extension used to set run_under on the actual TestRunner. Release: https://github.com/fmeum/with_cfg.bzl/releases/tag/v1.1.0.",
       "followup": {
         "branchRefObservation": {
@@ -10955,8 +10955,8 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Complete independent source review of the two-commit stack. Public delivery depends on the test frontend supplier and the LLVM base.",
-        "recheckCondition": "Recheck after the standalone suite preserves the current target inventory and passes one fresh cgroup-v1 test with placement and cleanup evidence, or an upstream outer test frontend becomes available.",
+        "nextAction": "Qualify the full AMD64 unit selection on the exact build-setting revision, then complete independent review. Public delivery depends on the test frontend supplier and the LLVM base.",
+        "recheckCondition": "Full unit run completes, independent review changes the candidate, or the with_cfg frontend or LLVM base lands.",
         "observedAt": "2026-11-17T19:58:24.544967+00:00",
         "curatedAt": "2026-12-06T10:08:35.286975+00:00",
         "testFrontendSupplier": {
@@ -11034,10 +11034,16 @@
             "compare": "https://github.com/tamird/gvisor/compare/5684e3cc26501aeaeeb1ef17ba0b49fbb2d76110...050ce2b2545bb28b85dbfbdde84735df2160c494",
             "disposition": "The two-commit extraction removes the redundant cgroup-v1 platform and command-line config. Buildifier passed, and all four sync and vDSO unit variants executed and passed on this exact source. Both v1 logs showed the legacy bindings. The full 742-target receipt applies to the predecessor overlay.",
             "invocation": "https://app.buildbuddy.io/invocation/d3d38fb2-da75-4c9e-961e-6d007fa71f62"
+          },
+          "buildSettingSelection": {
+            "head": "023c868405731c961958ddaae14f0ebaf9f6c2f3",
+            "source": "https://github.com/tamird/gvisor/compare/5684e3cc26501aeaeeb1ef17ba0b49fbb2d76110...023c868405731c961958ddaae14f0ebaf9f6c2f3",
+            "evidence": "https://app.buildbuddy.io/invocation/2a109825-753b-400b-9ebc-f5c3b7ca9803",
+            "disposition": "Both profiles ran sync and vDSO in one invocation. All four ran uncached and passed. The ordinary control reused three passing results and skipped the v1 companion. Full unit selection dispatched at this exact head."
           }
         }
       },
-      "updatedAt": "2026-12-16T09:23:53.932697+00:00",
+      "updatedAt": "2026-12-16T09:42:25.833190+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
