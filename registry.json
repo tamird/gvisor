@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:47:30.049367+00:00",
+    "updatedAt": "2026-12-16T01:48:57.140102+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154834,22 +154834,23 @@
       "number": 18682,
       "url": "https://github.com/google/gvisor/pull/18682",
       "group": "bazel",
-      "status": "Amendment published; re-review requested",
+      "status": "Patch-equivalent rebase published; CI pending",
       "title": "Bound memory in the readv truncation test",
-      "head": "8167934bba80bfc898267222553c35786c561637",
+      "head": "faa8ba08a049c43c3cf48badee97474d8ed66e20",
       "summary": "Reuse the shared GenerateIovecs helper in the existing bounded-memory test.",
       "followup": {
         "owner": "root",
-        "sourceHead": "8167934bba80bfc898267222553c35786c561637",
-        "disposition": "Published the approved source amendment with DCO. Native readback confirmed the new head and Ryan’s renewed request after replying inline.",
-        "nextAction": "Follow exact-head CI and Ryan’s review.",
-        "recheckCondition": "Native CI or review status changes.",
+        "sourceHead": "faa8ba08a049c43c3cf48badee97474d8ed66e20",
+        "disposition": "First Pass 6041 and pipeline 57374 both failed lint on missing IN_MASK_CREATE in inotify.cc. Rebased to include e54ea04350, the landed header fix. Range-diff equals the approved readv patch. Native readback preserved Ryan’s approval and Ayush’s existing request.",
+        "nextAction": "Check new-head Buildkite results and Ayush’s review.",
+        "recheckCondition": "New-head CI completion or reviewer event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18682#discussion_r4934978986",
           "https://github.com/tamird/gvisor/commit/cb27d7060"
-        ]
+        ],
+        "rebaseNotice": "https://github.com/gvisor/gvisor/pull/18682#issuecomment-7756217081"
       },
-      "updatedAt": "2026-12-15T19:38:14.715777+00:00",
+      "updatedAt": "2026-12-16T01:48:57.140102+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
