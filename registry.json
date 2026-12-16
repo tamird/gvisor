@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:09:55.456904+00:00",
+    "updatedAt": "2026-12-16T22:13:38.459248+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -157062,13 +157062,13 @@
       "number": 18729,
       "url": "https://github.com/google/gvisor/pull/18729",
       "group": "rbe",
-      "status": "open",
+      "status": "Exact head approved by Ryan; First Pass and DCO passed",
       "head": "c39f473379009f685cb825c2ecc7a6a27ef20df7",
       "title": "Allow remote execution of nftables syscall tests",
       "summary": "Drop local and notap after the private network namespace fixture gained support for the child user namespace.",
       "followup": {
         "owner": "root",
-        "nextAction": "First Pass 6170 passed on the exact public head. Ryan’s native re-review request is active. Land this removal before enabling broad remote syscall selection.",
+        "nextAction": "Ayush has an active native review request. Land this change before enabling broad remote syscall selection so nftables is covered.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/82a9c941-df8f-4083-a965-f2a957551e2b",
           "https://buildkite.com/gvisor/first-pass/builds/6170"
@@ -157079,7 +157079,7 @@
           "disposition": "The reviewed patch drops local and notap from the nftables rule. Existing BuildBuddy runs cover native, ptrace, and both systrap variants without those tags."
         }
       },
-      "updatedAt": "2026-12-16T20:32:03.718376+00:00"
+      "updatedAt": "2026-12-16T22:13:38.459248+00:00"
     },
     {
       "id": "branch:restore-first-pass-timeouts",
