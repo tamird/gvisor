@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:01:15.479651+00:00",
+    "updatedAt": "2026-12-16T22:02:40.613227+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -84293,7 +84293,7 @@
       "url": "https://github.com/tamird/gvisor/commit/d9f20819d",
       "group": "analysis",
       "status": "Ordinary unit selection passed on both ISAs; review and LLVM prerequisite pending",
-      "updatedAt": "2026-12-16T04:01:30.176660+00:00",
+      "updatedAt": "2026-12-16T22:02:40.613227+00:00",
       "summary": "Remove the builder image from these CI jobs using the existing native Bazel launcher. This removes image bootstrap and tests the host execution path without changing unrelated Make callers.",
       "evidence": [
         {
@@ -84418,7 +84418,7 @@
         "observedAt": "2026-12-15T10:56:39.086Z",
         "owner": "root",
         "disposition": "The current LLVM integration at b5b1881f8 ran and passed all 380 ordinary unit targets on AMD64 and ARM64. The previous 373-of-379 run and six isolated recoveries are earlier integration evidence. The complete lockdep matrix and cgroup-v1 Buildkite worker remain open.",
-        "nextAction": "Obtain review of the unchanged unit patch and verify landed LLVM and worker prerequisites before public delivery.",
+        "nextAction": "The LLVM qualification stack now incorporates landed #18697. Replay the updated unit caller after LLVM lands and verify the worker gates before delivery.",
         "recheckCondition": "Contributor decision, #18648 merge, or availability of the remaining worker gates.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/584c1acf-c06a-4791-a052-a6eb5d366c3b",
@@ -84431,6 +84431,12 @@
           "amd64": "https://app.buildbuddy.io/invocation/c923d32b-4d84-4408-ac0c-3fea1e21023e",
           "arm64": "https://app.buildbuddy.io/invocation/c745ea7b-2419-4c28-a383-180e97e0320c",
           "disposition": "The ordinary unit selection passed all 380 tests on each architecture on the same LLVM stack. The cgroup-v1 Buildkite worker and whole lockdep matrix are separate gates."
+        },
+        "testOnlyFirstPass": {
+          "head": "dee2c0ebc0e39325daf1e68dd76e0d240e9e64f3",
+          "url": "https://github.com/tamird/gvisor/commit/dee2c0ebc0e39325daf1e68dd76e0d240e9e64f3",
+          "pr": "https://github.com/gvisor/gvisor/pull/18697",
+          "result": "Parsed pipeline YAML and verified the native First Pass unit command retains --build_tests_only, both unit and NoGo opt out of the builder image, and the LLVM timeout overrides remain in scope. Prior unit and NoGo test receipts remain attached to their original revisions."
         }
       },
       "settledReviews": [
@@ -156310,7 +156316,7 @@
       "number": 18697,
       "url": "https://github.com/google/gvisor/pull/18697",
       "group": "bazel",
-      "status": "Approved; required maintainer status pending",
+      "status": "merged",
       "head": "fe21bb25dce578c020452f4a3bdf9e7660fcb71a",
       "title": "Build only test dependencies in First Pass unit tests",
       "summary": "Restrict the cgroup-v2 unit build to the selected tests and their dependencies.",
@@ -156319,7 +156325,7 @@
         "observedAt": "2026-12-16T00:25:09.145Z",
         "owner": "root",
         "disposition": "First Pass 6090 passed on the published head with all 379 selected tests retained. The isolated cgroup-v2 lane used the existing compiler. LLVM First Pass time remains unmeasured with this selection.",
-        "nextAction": "GitHub counts one of two required maintainer approvals. Jing and Ryan are both requested. Existing auto-merge is waiting on maintainer-approval/master. After landing, incorporate the test-only selector into the builderless unit migration.",
+        "nextAction": "Merged as a47b80eee. The builderless unit integration now carries the test-only First Pass selector.",
         "recheckCondition": "Review or merge of #18697.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6090"
@@ -156339,9 +156345,10 @@
         "verifiedReviewRequests": [
           "milantracy",
           "relkochta"
-        ]
+        ],
+        "mergeCommit": "a47b80eee127648ad26b2d767306c7f41bec981f"
       },
-      "updatedAt": "2026-12-16T21:39:58.375435+00:00"
+      "updatedAt": "2026-12-16T22:02:40.613227+00:00"
     },
     {
       "id": "branch:buildkite-testlogs-without-make",
