@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T23:32:15.134640+00:00",
+    "updatedAt": "2026-12-16T23:49:22.659623+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -118235,7 +118235,7 @@
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-16T23:25:42.412214+00:00",
+      "updatedAt": "2026-12-16T23:49:22.659623+00:00",
       "summary": "Approved timer-wakeup amendment is live and GitHub reports mergeable. TCP, delayed ACK, ACK timing and RACK passed on the amendment.",
       "evidence": [
         {
@@ -118312,7 +118312,7 @@
         "sourceHead": "a9c579685e406aefe866f702d738ff647aeb848e",
         "observedAt": "2026-12-06T14:43:00.762021+00:00",
         "disposition": "Approved timer-wakeup amendment is live and GitHub reports mergeable. TCP, delayed ACK, ACK timing and RACK passed on the amendment.",
-        "nextAction": "Collect the focused Ubuntu qualification and require an explicit TestKeepaliveReenable pass on native Linux and Netstack before presenting the amendment.",
+        "nextAction": "Tamir to review the amendment. After approval, publish it and reply to both review threads.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -118393,12 +118393,13 @@
             "https://github.com/gvisor/gvisor/pull/17286#discussion_r4952103177",
             "https://github.com/gvisor/gvisor/pull/17286#discussion_r4952103778"
           ],
-          "result": "Both packetimpact targets built. Native and Netstack setup stopped before TestKeepaliveReenable because /proc/sys/net/ipv6/conf/tb-0-ctrl/accept_dad was missing. No runtime result for the amendment.",
+          "result": "Bazel ran TestKeepaliveReenable on Ubuntu 22.04 and both cases passed (native Linux 4.09s, Netstack 4.10s). The workflow failed afterward because its log match rejected the test wrapper's leading control byte. The tested LLVM overlay has the identical packetimpact test source.",
           "qualificationSource": "8f58b9f08d3f0379fd2e2ff7e486ab9d6f9a0d8c",
           "qualification": "https://app.buildbuddy.io/invocation/e57322ec-aa35-4def-964e-19f0cb54223d",
           "ubuntuQualification": "https://github.com/tamird/gvisor/actions/runs/49930771057",
           "ubuntuPlan": "208ff75fbd",
-          "ubuntuSetup": "Exact source and IPv6 accept_dad preflight passed."
+          "ubuntuSetup": "Exact source and IPv6 accept_dad preflight passed.",
+          "ubuntuResult": "Bazel ran TestKeepaliveReenable on Ubuntu 22.04 and both cases passed (native Linux 4.09s, Netstack 4.10s). The workflow failed afterward because its log match rejected the test wrapper's leading control byte. The tested LLVM overlay has the identical packetimpact test source."
         }
       },
       "settledReviews": [
@@ -118468,7 +118469,17 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Tamir reviews the exact amendment or the public source head changes."
+      "recheckCondition": "Tamir reviews the exact amendment or the public source head changes.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "9d1171d1148b7d31d3b56e96361d46cd94b8ca9d",
+        "baseHead": "a9c579685e406aefe866f702d738ff647aeb848e",
+        "url": "https://github.com/tamird/gvisor/commit/9d1171d1148b7d31d3b56e96361d46cd94b8ca9d",
+        "title": "Review the TCP keepalive test amendment",
+        "body": "The first keepalive probe uses TCP_KEEPIDLE. TCP_KEEPINTVL selects the interval for retries, so the test drops that option. The amendment also marks the Restore parameter unused. Bazel ran TestKeepaliveReenable on Ubuntu 22.04 and both cases passed (native Linux 4.09s, Netstack 4.10s). The workflow failed afterward because its log match rejected the test wrapper's leading control byte. The tested LLVM overlay has the identical packetimpact test source. https://github.com/tamird/gvisor/actions/runs/49930771057",
+        "summary": "Drop the retry interval from the first-probe test and mark the Restore parameter unused."
+      }
     },
     {
       "id": "pr:17287",
