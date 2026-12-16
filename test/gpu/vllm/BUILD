@@ -8,6 +8,7 @@ package(
 benchmark_test(
     name = "vllm_test",
     srcs = ["vllm_test.go"],
+    data = ["//tools/ioctl_sniffer:run_sniffer"],
     visibility = ["//:sandbox"],
     deps = [
         "//pkg/test/dockerutil",
