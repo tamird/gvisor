@@ -1,3 +1,4 @@
+load("@bazel_lib//lib:copy_file.bzl", "copy_file")
 load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
 load("@rules_shell//shell:sh_library.bzl", "sh_library")
 load("//tools:defs.bzl", "go_binary")
@@ -10,9 +11,17 @@ package(
     licenses = ["notice"],
 )
 
+copy_file(
+    name = "rtnetlink_tools",
+    src = "@rtnetlink_tools//:flat",
+    out = "rtnetlink-tools.tar",
+    allow_symlink = True,
+)
+
 sh_library(
     name = "rtnetlink_test",
     srcs = ["rtnetlink_test.sh"],
+    data = [":rtnetlink_tools"],
 )
 
 sh_binary(

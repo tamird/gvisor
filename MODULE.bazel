@@ -12,6 +12,8 @@ bazel_dep(name = "bazel_lib", version = "3.4.0")
 bazel_dep(name = "yq.bzl", version = "0.4.0")
 bazel_dep(name = "rules_pkg", version = "1.0.1")
 bazel_dep(name = "tar.bzl", version = "0.10.9")
+bazel_dep(name = "rules_distroless", version = "0.9.4")
+bazel_dep(name = "gawk", version = "5.4.0.bcr.3")
 bazel_dep(name = "rules_img", version = "0.3.23")
 bazel_dep(name = "rules_cc", version = "0.2.25")
 bazel_dep(name = "llvm", version = "0.8.27")
@@ -1131,3 +1133,39 @@ go_deps.gazelle_override(
     ],
     path = "k8s.io/apimachinery",
 )
+
+# Userspace tools exercised by the rtnetlink fixtures.
+rtnetlink_apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
+rtnetlink_apt.sources_list(
+    architectures = [
+        "amd64",
+        "arm64",
+    ],
+    components = [
+        "main",
+        "universe",
+    ],
+    suites = [
+        "jammy",
+        "jammy-updates",
+        "jammy-security",
+    ],
+    types = ["deb"],
+    uris = ["https://snapshot.ubuntu.com/ubuntu/20260928T000000Z"],
+)
+
+rtnetlink_apt.install(
+    dependency_set = "rtnetlink_tools",
+    packages = [
+        "iproute2:amd64",
+        "iproute2:arm64",
+        "netcat-openbsd:amd64",
+        "netcat-openbsd:arm64",
+    ],
+    suites = [
+        "jammy",
+        "jammy-updates",
+        "jammy-security",
+    ],
+)
+use_repo(rtnetlink_apt, "rtnetlink_tools")

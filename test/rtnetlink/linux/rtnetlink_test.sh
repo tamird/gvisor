@@ -24,6 +24,36 @@ fail() {
 # Don't report any test cases.
 echo "$@" | grep list_tests && exit 1
 
+# The copied launchers also resolve nested commands from "ip netns exec".
+# Run the package binaries against their own glibc and library closure.
+export RTNETLINK_TOOLS
+RTNETLINK_TOOLS="$(mktemp -d "$TEST_TMPDIR/rtnetlink.XXXXXX")"
+trap 'rm -rf "$RTNETLINK_TOOLS"' EXIT
+tar --extract --no-same-owner --file="$(dirname "$0")/rtnetlink-tools.tar" --directory="$RTNETLINK_TOOLS"
+case "$(uname -m)" in
+  x86_64) RTNETLINK_TRIPLET=x86_64-linux-gnu; RTNETLINK_LOADER=ld-linux-x86-64.so.2 ;;
+  aarch64) RTNETLINK_TRIPLET=aarch64-linux-gnu; RTNETLINK_LOADER=ld-linux-aarch64.so.1 ;;
+  *) fail "Unsupported architecture for rtnetlink tool runfiles" ;;
+esac
+export RTNETLINK_TRIPLET RTNETLINK_LOADER
+mkdir "$RTNETLINK_TOOLS/commands"
+cat > "$RTNETLINK_TOOLS/commands/ip" <<'EOF'
+#!/bin/bash
+set -eu
+root=$RTNETLINK_TOOLS
+library=lib/$RTNETLINK_TRIPLET
+case "${0##*/}" in
+  ip) program=bin/ip ;;
+  nc) program=bin/nc.openbsd ;;
+esac
+test -x "$root/$program"
+exec "$root/$library/$RTNETLINK_LOADER" --inhibit-cache \
+  --library-path "$root/$library:$root/usr/$library" "$root/$program" "$@"
+EOF
+chmod +x "$RTNETLINK_TOOLS/commands/ip"
+ln -s ip "$RTNETLINK_TOOLS/commands/nc"
+export PATH="$RTNETLINK_TOOLS/commands:$PATH"
+
 # When running this test inside a user namespace without host root mapped, like bazel is wont to
 # do, /bin/mount appears as a setuid binary owned by (host) overflow-uid inside the container,
 # and thus would rob the execing process of its exalted (sandbox) root EUID. So we make a copy if
