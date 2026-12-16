@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:36:57.050116+00:00",
+    "updatedAt": "2026-12-16T00:41:08.330856+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155117,6 +155117,35 @@
         "recheckCondition": "Tamir’s source decision."
       },
       "updatedAt": "2026-12-16T00:31:03.778343+00:00"
+    },
+    {
+      "id": "branch:staged-binaries-without-make",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "proposal/staged-binaries-without-make",
+      "head": "e880186cf97612deda739c80da9f7b61f8922b2a",
+      "url": "https://github.com/tamird/gvisor/commit/e880186cf",
+      "group": "bazel",
+      "title": "Check staged release archives with a Bazel tool",
+      "status": "Ready for source review",
+      "summary": "Replace the staged archive job’s Make recipe with a Bazel-built checker.",
+      "contributorReview": {
+        "title": "Check staged release archives with a Bazel tool",
+        "summary": "Buildkite streams the GCS download into a checker with the release manifest in its runfiles.",
+        "body": "The Bazel entry point accepted a complete archive and rejected a missing member and a bad gzip checksum. Buildkite schema, NoGo, Gazelle and Buildifier passed. The authenticated download and checker execution run on the CI worker.",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "e880186cf97612deda739c80da9f7b61f8922b2a",
+        "url": "https://github.com/tamird/gvisor/commit/e880186cf",
+        "requestedAt": "2026-12-16T00:41:08.330856+00:00"
+      },
+      "followup": {
+        "sourceHead": "e880186cf97612deda739c80da9f7b61f8922b2a",
+        "owner": "root",
+        "nextAction": "Review the staged archive check.",
+        "recheckCondition": "Tamir’s source decision."
+      },
+      "updatedAt": "2026-12-16T00:41:08.330856+00:00"
     }
   ],
   "edges": [
