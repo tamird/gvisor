@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:05:32.429577+00:00",
+    "updatedAt": "2026-12-16T00:06:50.309452+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -91843,8 +91843,8 @@
       "head": "d3001ecb82071e86ed7fc3bf029c101f389b313e",
       "url": "https://github.com/google/gvisor/pull/17049",
       "title": "Start syscall tests without Bash",
-      "status": "Launcher cleanup published; land before #18680",
-      "updatedAt": "2026-12-15T23:52:08.277913+00:00",
+      "status": "First Pass and lint green; re-review requested",
+      "updatedAt": "2026-12-16T00:06:50.309452+00:00",
       "summary": "Published the syscall runner argument diagnostic and replied to the reviewer.",
       "evidence": [
         {
@@ -91934,12 +91934,12 @@
         "owner": "root",
         "sourceHead": "d3001ecb82071e86ed7fc3bf029c101f389b313e",
         "observedAt": "2026-12-15T10:56:39.086Z",
-        "disposition": "Published the approved launcher cleanup after restoring the ten preexisting keyword-argument comma styles. The three native tests passed before the punctuation-only correction.",
-        "nextAction": "Follow Ryan’s re-review and exact-head CI. Then adapt #18680 after this lands.",
-        "recheckCondition": "New review, terminal required check or merge.",
+        "disposition": "The exact amended head passed First Pass, lint, both Do checks and DCO. Ryan has been re-requested after the requested cleanup. The prior changes-requested state is still present.",
+        "nextAction": "Follow Ryan’s re-review. Adapt #18680 after this merges.",
+        "recheckCondition": "New review or merge.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17049#discussion_r4938444231",
-          "https://github.com/gvisor/gvisor/pull/17049#discussion_r4938444241",
+          "https://buildkite.com/gvisor/first-pass/builds/6084",
+          "https://github.com/gvisor/gvisor/pull/17049#issuecomment-7753811627",
           "https://app.buildbuddy.io/invocation/434d8f72-0b90-457d-a774-dcf108657aa3"
         ],
         "publicationNotice": "https://github.com/gvisor/gvisor/pull/17049#issuecomment-7753811627"
@@ -153911,15 +153911,15 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Dependency-policy amendment published",
-      "updatedAt": "2026-12-15T23:52:08.277913+00:00",
+      "status": "Amendment lint and DCO green; First Pass pending",
+      "updatedAt": "2026-12-16T00:06:50.309452+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
         "observedAt": "2026-12-15T23:02:30.626600+00:00",
         "disposition": "Both policy tests passed on the amendment, and an injected sandbox edge failed with the expected diagnostic. The public description matches the current head. The AMD64 LLVM overlay built all 7,416 wildcard and explicit coverage targets after excluding network plugins. The separate AMD64 TLDK plugin build passed on pinned Ubuntu OCI workers after the default image failed to provide GLIBC_2.27 for declared GNU Make. Both are build-only results. ARM64 is running separately.",
-        "nextAction": "Follow Ryan’s re-review and exact-head CI.",
-        "recheckCondition": "New review or terminal required check.",
+        "nextAction": "Follow the current First Pass and Ryan’s re-review.",
+        "recheckCondition": "Terminal First Pass or new review.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648#discussion_r4938453683",
           "https://app.buildbuddy.io/invocation/c34165ba-e034-4c26-9990-29e366a39caf",
@@ -153944,13 +153944,9 @@
           "evidence": "https://github.com/tamird/gvisor/commit/ed0ed5898"
         },
         "latestFirstPass": {
-          "head": "99cf9b971b93254a656f8f331a5276f7554bde1b",
-          "url": "https://buildkite.com/gvisor/first-pass/builds/6064",
-          "state": "two compile-phase timeouts",
-          "jobs": [
-            "https://buildkite.com/gvisor/first-pass/builds/6064#01a27bba-9db4-423a-86d3-969cbc2e1670",
-            "https://buildkite.com/gvisor/first-pass/builds/6064#01a27bba-9db4-4897-a8f7-2a4800494b0c"
-          ]
+          "head": "884667b42c7e820a0121de05486ea9c02cf00a9a",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/6083",
+          "state": "pending"
         },
         "publicationNotice": "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7753811625"
       },
