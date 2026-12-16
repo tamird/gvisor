@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:53:35.868279+00:00",
+    "updatedAt": "2026-12-16T22:54:32.259748+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -573,14 +573,14 @@
       "group": "bazel",
       "status": "First Pass blocked by Ubuntu package bootstrap",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T22:35:58.704289+00:00",
+      "updatedAt": "2026-12-16T22:54:32.259748+00:00",
       "summary": "Published approved 5e8b77942a as ca4393f506 with DCO. The source trees match.",
       "followup": {
         "owner": "root",
         "sourceHead": "ca4393f50694f9fa14a1d7104050f7d7a8f390b5",
         "observedAt": "2026-12-15T11:33:31.867Z",
         "disposition": "First Pass 6266 exhausted retries for one AMD64 syscall job. The repository pre-command hook could not download rsync 3.2.8-0ubuntu0.22.04.2 from Ubuntu jammy-security and exited 100 before running tests. The other affected shard passed on retry.",
-        "nextAction": "A Buildkite operator can retry the exact head when the package mirror or package index is healthy. Follow Etienne and Ryan’s reviews. The independent ordinary and lockdep uname RBE run remains blocked by the BuildBuddy PubSub failure.",
+        "nextAction": "First Pass 6266 exhausted retries on the Ubuntu rsync mirror error. For RBE, follow BuildBuddy Cloud incident #83 before retrying both uname variants. Etienne and Ryan’s native reviews remain requested.",
         "recheckCondition": "First Pass 6266 completes, a reviewer responds, or an admitted namespace-capable worker becomes available.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6067",
@@ -686,7 +686,8 @@
           "head": "49e98f17f6efa651e1d87c76ce3605d0a4594bb1",
           "url": "https://github.com/tamird/gvisor/commit/49e98f17f6",
           "run": "https://app.buildbuddy.io/invocation/01c07314-1794-44f3-9d64-c91bba9b657b",
-          "result": "Exit 34. BuildBuddy rejected the PubSub connection at runner startup, retried automatically, then hit the same max-clients limit compiling glibc. Zero of two tests executed."
+          "result": "Exit 34. BuildBuddy rejected the PubSub connection at runner startup, retried automatically, then hit the same max-clients limit compiling glibc. Zero of two tests executed.",
+          "incident": "https://github.com/buildbuddy-io/buildbuddy-status/issues/83"
         }
       },
       "settledReviews": [
@@ -156286,7 +156287,7 @@
         "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The current caller shares ordinary and coverage analysis in one AMD64 build. The public LLVM prerequisite still has a red First Pass and requests changes. The coverage prerequisite passed public checks and has three outstanding requests. Neither prerequisite has landed.",
-        "nextAction": "Restore reliable BuildBuddy task-status delivery before rerunning the identical AMD64 wildcard graph. Two attempts completed analysis and then exited 34. The second run reports both missing PubSub streams and a Redis connection timeout. No source diagnostic was identified. Continue independent review and delivery while the wildcard gate is outstanding.",
+        "nextAction": "Follow BuildBuddy Cloud incident #83. After provider mitigation or comparable successful RBE traffic, rerun the retained source and full AMD64 wildcard target set.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
@@ -156353,10 +156354,12 @@
           "observation": "Bazel exited 34 on all three runs. The runner reported ERR max number of clients reached at admission and during glibc compilation. Wildcard results separately captured missing monitored channels and a Redis connection timeout. The smoke executed zero tests. The failures span unrelated actions.",
           "code": "The inspected BuildBuddy path calls CreateMonitoredChannel and returns UNAVAILABLE if the Redis start marker cannot be published: https://github.com/tamird/buildbuddy/blob/e90ce982166eb8910761bf0543cd1fca01ded38f/enterprise/server/remote_execution/execution_server/execution_server.go#L1205",
           "distinction": "BuildBuddy #14035 covers the client losing a completed result or canceling a healthy run after a log-stream reset. These runs have explicit Bazel action failures and observed terminal results. Exact hosted deployment revision and Redis capacity cause remain unverified.",
-          "nextAction": "Correlate the invocation timestamps with service-side Redis connection counts and rejected clients. Once task-status delivery recovers, run the paired uname smoke and resume the single-invocation wildcard gate."
+          "nextAction": "Use the provider’s mitigation or recovery update as the next qualification signal. Avoid another unchanged retry while the incident remains unmitigated.",
+          "incident": "https://github.com/buildbuddy-io/buildbuddy-status/issues/83",
+          "providerStatus": "BuildBuddy opened the intermittent remote execution incident at 21:30:07Z. Its 22:30:25Z update said mitigation rollout was planned. The three failing runs fall inside the public incident window; BuildBuddy has not published a root cause tying each task-status failure to the incident."
         }
       },
-      "updatedAt": "2026-12-16T22:35:14.541493+00:00"
+      "updatedAt": "2026-12-16T22:54:32.259748+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
