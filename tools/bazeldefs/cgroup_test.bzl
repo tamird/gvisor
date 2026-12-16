@@ -42,10 +42,8 @@ def cgroup_v1_variant(test_rule, name, kwargs):
         name = name + "_cgroup_v1",
         **(kwargs | {
             "tags": kwargs.get("tags", []) + ["no-local"],
-            "target_compatible_with": kwargs.get("target_compatible_with", []) + [
-                "@platforms//cpu:x86_64",
-            ] + select({
-                Label("//tools/bazeldefs:rbe"): [],
+            "target_compatible_with": kwargs.get("target_compatible_with", []) + select({
+                Label("//tools/bazeldefs:rbe_amd64"): [],
                 "//conditions:default": ["@platforms//:incompatible"],
             }),
         }),
@@ -56,4 +54,4 @@ _cgroup_v1_py_test, cgroup_v1_py_test_alias = with_cgroup_v1(_py_test).build()
 def py_test(name, **kwargs):
     """Declares a Python test and its cgroup v1 variant."""
     _py_test(name = name, **kwargs)
-    cgroup_v1_variant(_cgroup_v1_py_test, name, kwargs)
+    cgroup_v1_variant(_cgroup_v1_py_test, name, {"main": name + ".py"} | kwargs)

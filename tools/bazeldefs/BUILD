@@ -57,6 +57,12 @@ config_setting(
     define_values = {"rbe": "true"},
 )
 
+config_setting(
+    name = "rbe_amd64",
+    constraint_values = ["@platforms//cpu:x86_64"],
+    define_values = {"rbe": "true"},
+)
+
 bzl_library(
     name = "platforms_bzl",
     srcs = ["platforms.bzl"],
