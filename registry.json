@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:47:40.585469+00:00",
+    "updatedAt": "2026-12-16T22:49:35.235549+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -82522,8 +82522,8 @@
       "title": "Run the ordinary and race startup smokes as Bazel tests",
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
-      "status": "Required checks passed; inline feedback answered",
-      "updatedAt": "2026-12-16T02:47:48.470933+00:00",
+      "status": "Glaze amendment ready for review",
+      "updatedAt": "2026-12-16T22:49:35.235549+00:00",
       "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
       "evidence": [
         {
@@ -82649,7 +82649,7 @@
         "sourceHead": "d2a64a68fbec6cdfbc11bd9d29b166032738f4b2",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
         "disposition": "The published patch removed the RELEASE_TARGET override flagged in review. Explicit Bazel release inputs keep the launcher and Sentry matched. Both smoke variants passed remotely on AMD64 and ARM64, and First Pass 6055 passed.",
-        "nextAction": "Follow the re-requested review from Lucas and the existing requests.",
+        "nextAction": "Review the Glaze amendment before publishing. After delivery, notify Lucas and resolve the addressed threads.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16803#discussion_r4940068718",
           "https://buildkite.com/gvisor/first-pass/builds/6055",
@@ -82922,7 +82922,12 @@
           "relkochta",
           "EtiennePerot",
           "manninglucas"
-        ]
+        ],
+        "glaze": {
+          "head": "68a4a545bf08a009bb8378969914954e77ac1973",
+          "review": "https://github.com/gvisor/gvisor/pull/16803#discussion_r4951521806",
+          "result": "Buildifier and Bazel source-ownership query passed. No Glaze run available. The smoke targets are unchanged apart from the Glaze declaration."
+        }
       },
       "dcoAmendment": {
         "oldHead": "c58f36d4e068c2b0aa31a207fabbb37e25b60472",
@@ -82951,6 +82956,16 @@
         "result": "equivalent",
         "method": "reviewed-context-only",
         "verifiedAt": "2026-12-07T21:11:24.203+00:00"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "68a4a545bf08a009bb8378969914954e77ac1973",
+        "baseHead": "d2a64a68fbec6cdfbc11bd9d29b166032738f4b2",
+        "url": "https://github.com/tamird/gvisor/commit/68a4a545bf08a009bb8378969914954e77ac1973",
+        "title": "Run ordinary and race startup smokes as Bazel tests",
+        "body": "The old race smoke stages an ordinary release and replaces only the\nlauncher, leaving the Sentry uninstrumented. Give the smoke tests the\nmatching Bazel release and run the declared test app in the guest.\nThe unit selection now includes both variants, so the separate smoke\njobs and Make recipes can go away.\n\nThe race executables enable race detection on their own dependencies.\nRemove the global race alias so smoke builds leave the build tools\nuninstrumented. The syscall debugging examples retain the explicit Go\nflags for one-off instrumented runs.\n\nKeep the smoke source out of Glaze's ordinary cmd_test source list.\nThe two smoke targets declare release data and environment that the\nordinary test does not have.\n\nAssisted-by: Codex",
+        "summary": "Buildifier passed. Bazel query confirmed only the ordinary and race smokes and their NoGo wrappers directly list the smoke source. The declaration follows the test/runner convention. Glaze itself was unavailable."
       }
     },
     {
