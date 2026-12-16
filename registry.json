@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:12:45.687644+00:00",
+    "updatedAt": "2026-12-16T04:13:39.393581+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1429,7 +1429,7 @@
         "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
         "observedAt": "2026-12-08T02:01:34.313Z",
         "disposition": "GitHub confirms the squash merge at 7c86aa6cd.",
-        "nextAction": "Use the existing RSEQ toolchain fix for the two compile failures. Compare the failed runtime targets against the matching Buildkite baseline and diagnose the Firecracker pause error separately before changing CI. Consume the AMD64 suite result through its existing completion handoff.",
+        "nextAction": "Carry the qualified target CPU and host descriptor declarations, reuse the RSEQ C++ rule and LLVM runtime fix, and consume the bounded readv run. Establish equivalent suite coverage and wall time before changing CI.",
         "recheckCondition": "Dependent source qualification or a new upstream change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/commit/7c86aa6cd"
@@ -1457,9 +1457,21 @@
           "formatting": "https://app.buildbuddy.io/invocation/ea6265e3-0283-42c0-bccc-09b7cab3de00",
           "disposition": "Buildifier passed. Both uncached ARM64 save/resume affinity targets passed with 14 cases each and no skips, using only the target-declared test.EstimatedCPU property. Independent review found no blocker. The merged execution properties require a concrete dict. No maintained caller uses a select-valued override.",
           "nextAction": "Fold the affinity declaration into the RBE configuration before the checkpoint suites switch workers."
+        },
+        "amd64SaveRestore": {
+          "source": "2523c2dc8410e171415a6e69adafddf59ac84955",
+          "invocation": "https://app.buildbuddy.io/invocation/c909d1ec-e5e2-47de-82a6-54e83d7ce10f",
+          "elapsedBazel": 349.227,
+          "summary": "Bazel reported 543 passing of 562, 550 executed, two RSEQ build failures, seven remote failures and ten skips. Logs show single-CPU affinity and EMFILE pipe failures, and an execution-stream EOF for readv. The outer runner subsequently hit its 20-minute timeout."
+        },
+        "descriptorQualification": {
+          "head": "150fd8a7e5b28c8f930cd296d7c29bc0dc832f56",
+          "invocation": "https://app.buildbuddy.io/invocation/f73e7b73-38e6-420a-a197-993b09f6050d",
+          "formatting": "https://app.buildbuddy.io/invocation/966688c0-adf3-4d46-b37c-2787dcc51682",
+          "description": "Buildifier passed. All four ARM64 save/resume targets passed with target-declared limits, and all 16 shards reported 131072 soft and hard. The pipe /proc reopen subcases skipped."
         }
       },
-      "updatedAt": "2026-12-16T04:12:45.687644+00:00",
+      "updatedAt": "2026-12-16T04:13:39.393581+00:00",
       "summary": "GitHub confirms the squash merge at 7c86aa6cd.",
       "mergedAt": "2026-12-07T20:05:20Z"
     },
