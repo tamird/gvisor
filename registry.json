@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T11:32:37.484230+00:00",
+    "updatedAt": "2026-12-16T11:34:20.048639+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -11098,9 +11098,16 @@
           "evidence": "https://app.buildbuddy.io/invocation/8782a80f-62d0-4ec4-a322-7081313eb6e4",
           "disposition": "One Bazel invocation built the dual-architecture release archives, signing-tools archive and Python distributions, and passed all 2015 selected tests: 380 ordinary unit tests, 362 AMD64 cgroup v1 variants, 362 ARM64 variants, 908 legacy NoGo tests covering both architectures, one offline signing test and two checkpoint affinity smokes. 379 executed and 1636 reused results. Bazel analyzed 3620 top-level targets and 1487622 configured targets in a run that took 726.480 seconds.",
           "limits": "This invocation covers the selected release, unit, NoGo and smoke graph. It does not include the full syscall and checkpoint matrices, specialized GPU and KVM workers, or production publication."
+        },
+        "dualArchitectureBuildFixtures": {
+          "head": "da3a1a53222daa89eda04a26c9fab7fa159619f4",
+          "source": "https://github.com/tamird/gvisor/compare/018ffbc58482cdcdcabc769821519c1640ba91c8...da3a1a53222daa89eda04a26c9fab7fa159619f4",
+          "evidence": "https://app.buildbuddy.io/invocation/5930e8df-d3b1-4f87-9069-f0b25074cb26",
+          "configuredRootFixture": "https://app.buildbuddy.io/invocation/77c398cd-e199-4ee6-b841-7a3123f190ee",
+          "disposition": "Both build-only test targets ran fresh and passed alongside all three dependency-policy tests. The configured query showed the ARM64 Go SDK on the root fixture edge. This adds ARM64 build checks for the same root, image, integration, and benchmark fixtures selected on AMD64; it does not run those test binaries."
         }
       },
-      "updatedAt": "2026-12-16T11:27:00.063229+00:00",
+      "updatedAt": "2026-12-16T11:34:20.048639+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
