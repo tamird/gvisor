@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T19:40:53.770626+00:00",
+    "updatedAt": "2026-12-16T19:48:07.111388+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -9998,7 +9998,7 @@
       "summary": "The live stack is mergeable and already incorporates landed #17929. DCO and First Pass pass at de781ad98. GitHub reports REVIEW_REQUIRED with nybidari and trantoji requested.",
       "number": 15189,
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-08T03:51:16.584Z",
+      "updatedAt": "2026-12-16T19:42:52.380228+00:00",
       "followup": {
         "disposition": "The live stack is mergeable and already incorporates landed #17929. DCO and First Pass pass at de781ad98. GitHub reports REVIEW_REQUIRED with nybidari and trantoji requested.",
         "owner": "root",
@@ -10347,7 +10347,12 @@
           "observationSource": "Verified refreshed provider2026-12-05T14:50:21.827608Z and root native handoff",
           "scope": "Native exact-head approval is distinct from pending maintainer gate; no merge readiness or prerequisite landing inferred"
         },
-        "nativeRebaseNotice": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7495296615"
+        "nativeRebaseNotice": "https://github.com/gvisor/gvisor/pull/15189#issuecomment-7495296615",
+        "bridgeRaceReview": {
+          "reply": "https://github.com/gvisor/gvisor/pull/15189#discussion_r4952084968",
+          "landed": "https://github.com/gvisor/gvisor/pull/17929",
+          "result": "Current head contains the fix. removeNICLocked clears Primary under the same stack lock taken for NICInfo, and detach runs after unlocking."
+        }
       },
       "head": "de781ad98ec6f126ea32639d65cbe8d8f0cd78c6",
       "evidence": [
@@ -67863,7 +67868,7 @@
       "title": "Respect ancestor memory limits in cgroup v2",
       "url": "https://github.com/google/gvisor/pull/16767",
       "status": "open",
-      "updatedAt": "2026-12-16T19:40:53.770626+00:00",
+      "updatedAt": "2026-12-16T19:46:51.812452+00:00",
       "summary": "The runsc integration test creates the host cgroup hierarchy before starting a real guest. With unlimited, larger and smaller leaves under a 512 MiB parent, the guest reports 512, 512 and 384 MiB. The same native cat reports host RAM in all three cgroups; a shared Linux MemTotal assertion would test a different contract.",
       "evidence": [
         {
@@ -67898,16 +67903,18 @@
       "number": 16767,
       "refinement": {
         "before": {
-          "head": "c89f8f55abfe0d08c2bfc836192bd27d0aee7161"
+          "head": "e96ff96ae1a6ce918ad5a96bed529ae63cd30d1b",
+          "base": "918aefd5f3771a161013fb72873d8aa19196e1bc"
         },
         "after": {
-          "head": "8c31f62fe4c148c80771df7f75af484b2a9ce1b5"
+          "head": "5ea2ca0e4c3ba5d75a97f3a69f06fcc9c63e06c3",
+          "base": "918aefd5f3771a161013fb72873d8aa19196e1bc"
         }
       },
       "followup": {
         "sourceHead": "e96ff96ae1a6ce918ad5a96bed529ae63cd30d1b",
         "owner": "root",
-        "nextAction": "Collect the focused exact-source test result, then surface the test amendment for review.",
+        "nextAction": "Review the cgroup memory-limit test amendment, then publish and reply to Trantoji.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
@@ -67946,7 +67953,8 @@
         "reviewFixture": {
           "head": "5ea2ca0e4c3ba5d75a97f3a69f06fcc9c63e06c3",
           "run": "https://github.com/tamird/gvisor/actions/runs/49887215582",
-          "description": "Ancestor clamping, delegated mount root, and missing file versus missing directory."
+          "description": "Ancestor clamping, delegated mount root, and missing file versus missing directory.",
+          "result": "Exact-source AMD64 cgroup_test passed."
         }
       },
       "dcoAmendment": {
@@ -67970,6 +67978,16 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "5ea2ca0e4c3ba5d75a97f3a69f06fcc9c63e06c3",
+        "baseHead": "e96ff96ae1a6ce918ad5a96bed529ae63cd30d1b",
+        "url": "https://github.com/tamird/gvisor/commit/5ea2ca0e4c3ba5d75a97f3a69f06fcc9c63e06c3",
+        "title": "Respect ancestor memory limits in cgroup v2",
+        "body": "A sandbox under a 512 MiB pod can report the host's memory in\n/proc/meminfo when neither its own cgroup nor its immediate parent\nsets a limit. Setting a larger limit on the sandbox itself also hides\nthe pod's ceiling. Linux charges the sandbox to all three cgroups.\n\nUse the smallest memory.max from the sandbox to the root of the visible\ncgroup hierarchy. Check MemTotal from inside a sandbox with an unlimited,\nlarger or smaller leaf limit.",
+        "summary": "Add unit fixtures for an ancestor limit, the delegated mount root, the mount boundary, and missing memory.max versus a missing group. The exact-source AMD64 cgroup test passed and independent review found no issues."
       }
     },
     {
@@ -69053,7 +69071,7 @@
       "url": "https://github.com/google/gvisor/pull/16763",
       "status": "open",
       "summary": "The current public amendment preserves epoll registration IDs across interest changes and skips an unchanged mask. The stream and seqpacket controls passed under Linux and corrected systrap.",
-      "updatedAt": "2026-12-16T19:40:53.770626+00:00",
+      "updatedAt": "2026-12-16T19:48:07.111388+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -69103,10 +69121,11 @@
       ],
       "refinement": {
         "before": {
-          "head": "e1fef1717c9875d137ad593d91dd148aee39df83"
+          "head": "a830f264b812f9f166cc50fe97a24f24db378b34",
+          "base": "deb6b3ea1355ea9798c043cf33bc02804e86ed53"
         },
         "after": {
-          "head": "f79be00464e923f09723fc95fbe036d54b34c87e",
+          "head": "49b8749b91e1792b3d554805ff3198a04f9dad91",
           "base": "deb6b3ea1355ea9798c043cf33bc02804e86ed53"
         }
       },
@@ -69115,7 +69134,7 @@
         "sourceHead": "a830f264b812f9f166cc50fe97a24f24db378b34",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "disposition": "Published the single reviewed amendment.",
-        "nextAction": "Collect the focused exact-source test result, then surface the test amendment for review.",
+        "nextAction": "Review the waiter rollback test amendment, then publish and reply to Lucas.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16763",
           "https://github.com/gvisor/gvisor/pull/16763",
@@ -69154,7 +69173,8 @@
         "reviewFixture": {
           "head": "49b8749b91e1792b3d554805ff3198a04f9dad91",
           "run": "https://github.com/tamird/gvisor/actions/runs/49887340576",
-          "description": "An EventOut waiter forces a mask change, and notification covers both interests to verify rollback."
+          "description": "An EventOut waiter forces a mask change, and notification covers both interests to verify rollback.",
+          "result": "Exact-source AMD64 transport_test passed."
         }
       },
       "dcoAmendment": {
@@ -69178,6 +69198,16 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "49b8749b91e1792b3d554805ff3198a04f9dad91",
+        "baseHead": "a830f264b812f9f166cc50fe97a24f24db378b34",
+        "url": "https://github.com/tamird/gvisor/commit/49b8749b91e1792b3d554805ff3198a04f9dad91",
+        "title": "Keep unchanged host epoll interests armed",
+        "body": "Adding a watcher can leave the set of events requested from the host\nunchanged. Issuing EPOLL_CTL_MOD in that case polls an already-ready\nfile again and can deliver the same edge to another watcher.\n\nRecord the mask installed in host epoll so a still-readable Unix\nlistener delivers one edge to each epoll instance.",
+        "summary": "Force an epoll interest-mask change in the waiter rollback test and notify both masks so a leaked failed waiter still fails the assertion. Exact-source AMD64 transport_test and independent review passed."
       }
     },
     {
