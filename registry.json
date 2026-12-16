@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:28:08.823713+00:00",
+    "updatedAt": "2026-12-16T03:31:51.186307+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154006,19 +154006,21 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass timed out in unit tests and NoGo",
-      "updatedAt": "2026-12-16T03:28:08.823713+00:00",
+      "updatedAt": "2026-12-16T03:31:51.186307+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
         "observedAt": "2026-12-16T01:12:36.449Z",
-        "disposition": "The combined AMD64 cgroup-v2 selection passed 377 of 379 targets. Nvproxy failed on test-time downloads with networking disabled. Boot failed in five cases, all of which passed when selected together on the same source and worker configuration. The focused result narrows the issue to full-suite context or intermittency and does not establish the specific cause.",
-        "nextAction": "Use #18332 for declared NVIDIA inputs. If the boot failure recurs, isolate the preceding boot tests or worker conditions without repeating the entire LLVM unit selection.",
+        "disposition": "The combined AMD64 cgroup-v2 selection passed 377 of 379 targets. Nvproxy failed on network-disabled driver downloads. All five boot failures passed together on the same overlay. A second run passed all nine selected tests, including the nearby host-filesystem and gofer fixtures. The full-suite boot failure remains unexplained.",
+        "nextAction": "Reuse #18332 for declared NVIDIA archives. Investigate the boot failure when a new reproduction or worker evidence is available.",
         "recheckCondition": "A boot reproduction with different test selection or worker evidence, or #18332 lands.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
           "https://app.buildbuddy.io/invocation/9978c08f-96d2-4e21-b62c-d78709d434c6",
           "https://github.com/gvisor/gvisor/pull/18332",
-          "https://github.com/gvisor/gvisor/pull/18294"
+          "https://github.com/gvisor/gvisor/pull/18294",
+          "https://app.buildbuddy.io/invocation/9f562beb-0392-45d2-a800-d86e2593b880",
+          "https://app.buildbuddy.io/invocation/e986e988-57af-4b44-8068-fb5021a9c20c"
         ],
         "firstPass": {
           "head": "2f15e25b528d9863043c14549d0655772f8b7439",
