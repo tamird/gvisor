@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T11:12:30.535357+00:00",
+    "updatedAt": "2026-12-16T11:14:49.656125+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155758,9 +155758,13 @@
         "recheckCondition": "Review or merge of #18697.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6090"
-        ]
+        ],
+        "relatedChange": {
+          "url": "https://github.com/gvisor/gvisor/pull/18703",
+          "disposition": "Test-only selection drops all standalone unit wildcard build roots. The sniffer change separately removes a transitive compile input to CPU-only NoGo and adds explicit runtime data to GPU tests."
+        }
       },
-      "updatedAt": "2026-12-16T01:19:59.769769+00:00"
+      "updatedAt": "2026-12-16T11:14:49.656125+00:00"
     },
     {
       "id": "branch:buildkite-testlogs-without-make",
@@ -155981,9 +155985,13 @@
         "owner": "root",
         "nextAction": "First Pass passed. Await Jing and Ryan’s requested reviews.",
         "disposition": "Three CPU tests passed on the LLVM overlay. Configured runfiles include the executable in sniffer, NCCL and vLLM on the published head. GPU runtime has not been exercised.",
-        "publicFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6100"
+        "publicFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6100",
+        "relatedChange": {
+          "url": "https://github.com/gvisor/gvisor/pull/18697",
+          "disposition": "GPU runfiles remove the sniffer compile dependency from dockerutil, which also affects CPU-only NoGo. The unit CI update drops standalone wildcard build roots, including the sniffer when matched directly."
+        }
       },
-      "updatedAt": "2026-12-16T01:49:47.060340+00:00"
+      "updatedAt": "2026-12-16T11:14:49.656125+00:00"
     },
     {
       "id": "branch:buildbuddy-count-long-eventlog-lines",
@@ -156277,8 +156285,8 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/remote-nftables-tests",
-      "head": "89f0d3123a86472f94e158bc75f4804336688653",
-      "url": "https://github.com/tamird/gvisor/commit/89f0d3123",
+      "head": "275ee1ddf28c57324222062e97c0a9d600172572",
+      "url": "https://github.com/tamird/gvisor/commit/275ee1ddf28c57324222062e97c0a9d600172572",
       "title": "Allow remote execution of nftables syscall tests",
       "group": "rbe",
       "status": "Contributor review requested",
@@ -156286,11 +156294,11 @@
       "contributorReview": {
         "title": "Review remote nftables syscall execution",
         "summary": "Allow remote execution while preserving unsandboxed local runs.",
-        "body": "Buildifier and all three ordinary ptrace and systrap targets passed. The native Linux reference target passed with 263 cases passing and five skips. Those executions used the range-diff-equivalent LLVM overlay. The KVM variant still needs a capable remote worker.\n\nhttps://app.buildbuddy.io/invocation/984850ef-3f42-49b2-ac9e-a69a32efc656\nhttps://app.buildbuddy.io/invocation/99dc3c42-cc1c-4427-b02c-93fb749c1c89",
+        "body": "0372040d43 added `local` and `notap` when it isolated tests from the host ruleset in a private network namespace. The commit does not explain either tag individually. Bazel’s Linux sandbox adds a user namespace. `no-sandbox` lets the native fixture create its private network namespace from the initial user namespace on a capable host. This preserves coverage for packet-mangling cases that can otherwise fail with EPERM and skip, as documented in 7ea66d902e. The upstream `notap` selection stays as it is.\n\nThe amended tree is identical to the previously tested tree. Buildifier and all three ordinary ptrace and systrap targets passed. The native Linux reference target passed with 263 cases passing and five skips. Those executions used the range-diff-equivalent LLVM overlay. The KVM variant still needs a capable remote worker.\n\nhttps://app.buildbuddy.io/invocation/984850ef-3f42-49b2-ac9e-a69a32efc656\nhttps://app.buildbuddy.io/invocation/99dc3c42-cc1c-4427-b02c-93fb749c1c89",
         "kind": "proposal",
         "status": "pending",
-        "head": "89f0d3123a86472f94e158bc75f4804336688653",
-        "url": "https://github.com/tamird/gvisor/commit/89f0d3123",
+        "head": "275ee1ddf28c57324222062e97c0a9d600172572",
+        "url": "https://github.com/tamird/gvisor/commit/275ee1ddf28c57324222062e97c0a9d600172572",
         "requestedAt": "2026-12-16T04:51:48.068027+00:00"
       },
       "followup": {
@@ -156300,9 +156308,10 @@
         "evidence": [
           "https://app.buildbuddy.io/invocation/984850ef-3f42-49b2-ac9e-a69a32efc656",
           "https://app.buildbuddy.io/invocation/99dc3c42-cc1c-4427-b02c-93fb749c1c89"
-        ]
+        ],
+        "sourceHead": "275ee1ddf28c57324222062e97c0a9d600172572"
       },
-      "updatedAt": "2026-12-16T04:51:48.068027+00:00"
+      "updatedAt": "2026-12-16T11:13:37.784737+00:00"
     },
     {
       "id": "branch:buildkite-admission-diagnostics",
@@ -156333,6 +156342,42 @@
         "sourceEvidence": "https://buildkite.com/gvisor/first-pass/builds/1543"
       },
       "updatedAt": "2026-12-16T05:40:37.947817+00:00"
+    },
+    {
+      "id": "pr:18727",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18727,
+      "url": "https://github.com/google/gvisor/pull/18727",
+      "group": "bazel",
+      "status": "open",
+      "head": "2ee1da0d44d13babdd706bd8b6108ff803b274e9",
+      "title": "Show Buildkite failures before agent assignment",
+      "summary": "Report the pre-assignment failure reason from Buildkite job metadata.",
+      "followup": {
+        "owner": "root",
+        "nextAction": "Follow Ryan’s review and required checks.",
+        "recheckCondition": "Native CI or review."
+      },
+      "updatedAt": "2026-12-16T11:14:35.672869+00:00"
+    },
+    {
+      "id": "pr:18728",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18728,
+      "url": "https://github.com/google/gvisor/pull/18728",
+      "group": "rbe",
+      "status": "open",
+      "head": "fcb35e200e7afddbc9ea9121d581887cd19845d3",
+      "title": "Declare descriptor limits for pipe and UDP syscall tests",
+      "summary": "Raise the host descriptor limit for the pipe count and host-network UDP tests.",
+      "followup": {
+        "owner": "root",
+        "nextAction": "Follow Ayush’s review and required checks.",
+        "recheckCondition": "Native CI or review."
+      },
+      "updatedAt": "2026-12-16T11:14:35.672869+00:00"
     }
   ],
   "edges": [
