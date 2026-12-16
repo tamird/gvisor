@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:39:08.296899+00:00",
+    "updatedAt": "2026-12-16T20:39:43.346763+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7963,10 +7963,12 @@
         "nativeSyscallArtifactSmoke": {
           "head": "040b898143b2be9f7bf5aef86783029b3f0d2358",
           "run": "https://app.buildbuddy.io/invocation/ac890279-b75b-4740-a24c-32a5628598ab",
-          "scope": "Exercise the documented AMD64 native syscall target and verify explicit log output paths in the coordinator artifact directory. Delete the captured logs after checking them; the qualification will not upload their contents."
+          "scope": "Exercise the documented AMD64 native syscall target and verify explicit log output paths in the coordinator artifact directory. Delete the captured logs after checking them; the qualification will not upload their contents.",
+          "invocation": "https://app.buildbuddy.io/invocation/74cb1105-ff67-4962-86b4-549bfd25ca40",
+          "disposition": "AMD64 uname_test_native ran uncached and passed. Both files were nonempty at the documented coordinator paths. The script removed them and the runner uploaded zero artifacts."
         }
       },
-      "updatedAt": "2026-12-16T20:39:08.296899+00:00",
+      "updatedAt": "2026-12-16T20:39:43.346763+00:00",
       "head": "040b898143b2be9f7bf5aef86783029b3f0d2358",
       "contributorReview": {
         "kind": "proposal",
