@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T11:34:20.048639+00:00",
+    "updatedAt": "2026-12-16T11:39:08.447308+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145103,7 +145103,7 @@
       "group": "runtime",
       "status": "open",
       "head": "7bc32fdcbc97a20da25c4f0b5fbc1bda70206e9c",
-      "updatedAt": "2026-12-16T11:12:30.535357+00:00",
+      "updatedAt": "2026-12-16T11:39:08.447308+00:00",
       "summary": "Exact #18218 remains39e9c9ff67 and CHANGES_REQUESTED. Allocator #15368 is merged, and required declarations are present on master1354d36585. Milan replied done only to the merge request. Await the author source revision removing the duplicated allocator change and addressing the remaining review; no concern is resolved merely from that acknowledgement.",
       "followup": {
         "owner": "root",
@@ -145111,41 +145111,11 @@
         "curatedAt": "2026-12-05T03:24:39.589094+00:00",
         "stage": "Awaiting the author’s response to the build-graph request",
         "disposition": "Reviewable r2 removes the separate KCFI config. Exact-head Bazel action queries confirm that the default AMD64 and ARM64 uname actions select hermetic Clang, add KCFI, and omit the GCC-only warning. The AMD64 caller-flag control instead selects GCC and keeps the GCC-only warning when the supplied copt matches the sentinel. Independent review also identified AMD64 syscall fixtures that call kernel-provided entry points and should receive targeted runtime coverage.",
-        "nextAction": "Review the exact-head request-changes draft. The original Reviewable discussions remain open.",
+        "nextAction": "Follow Milan’s reply to the approved KCFI caller-flag follow-up.",
         "recheckCondition": "Author reply or new head.",
         "reviewTaskScope": "User-requested review of milantracy-owned PR, not a Tamir-owned source/import delivery.",
         "providerObservationPending": false,
-        "submittedReview": {
-          "head": "39e9c9ff670069d9bc76a4fccc6a00469eee6bcf",
-          "state": "CHANGES_REQUESTED",
-          "review": "https://github.com/gvisor/gvisor/pull/18218#pullrequestreview-6198136283",
-          "submittedAt": "2026-12-04T23:11:35Z",
-          "author": "tamird",
-          "body": "Please address the inline comments. Before enabling KCFI across the syscall shards, can you share one run per ISA showing that the test binary was built with Clang and KCFI, that it ran, and that runsc kept the default toolchain?\n\nPosted by Codex on behalf of @tamird.",
-          "inline": [
-            {
-              "path": "test/util/errno_safe_allocator.cc",
-              "body": "please help me merge https://github.com/gvisor/gvisor/pull/15368 instead?",
-              "url": "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807078648"
-            },
-            {
-              "path": "test/util/test_util.h",
-              "body": "Can we keep this exemption at the libc call sites? RetryEINTR also accepts arbitrary callables, and RetryEINTRPartial forwards its caller-provided callable here. This turns off both indirect-call checks for every instantiation. A direct call through a lambda or a dedicated libc adapter would keep the generic retry helper instrumented.",
-              "url": "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807100210"
-            },
-            {
-              "path": "tools/bazeldefs/cc.bzl",
-              "body": "Can we scope this to the GCC-only warning flags inherited here? For example, .bazelrc sets -Wno-error=maybe-uninitialized. Silencing all unknown warning options also hides misspelled or unsupported Clang flags in future changes.",
-              "url": "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807100301"
-            },
-            {
-              "path": ".bazelrc",
-              "body": "Can we keep the GCC compile check in a dedicated build lane? First Pass runs this config in 20 syscall shards. Each shard expands test/syscalls/..., so the untransitioned GCC binaries are also requested alongside the runnable Clang binaries. An explicit GCC build job would preserve that coverage without coupling it to the sharded test invocation.",
-              "url": "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807100368"
-            }
-          ],
-          "provenance": "Exact native review and comments read back; no new submission"
-        },
+        "submittedReview": "https://reviewable.io/reviews/gvisor/gvisor/18218#gh-4939845573",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18218#pullrequestreview-6198136283",
           "https://github.com/gvisor/gvisor/pull/18218#discussion_r4807078648",
@@ -145190,15 +145160,20 @@
           "runtimeResult": "The declared LLVM overlay passed four fresh AMD64 targets and two fresh ARM64 targets. AMD64 includes the positive and negative time/vsyscall cases. ARM64 ran uname and vDSO clock. Original PR full compilation remains unverified because the remote runner's ambient GCC failed before tests."
         }
       },
-      "contributorReview": {
-        "kind": "review",
-        "status": "pending",
-        "head": "7bc32fdcbc97a20da25c4f0b5fbc1bda70206e9c",
-        "url": "https://github.com/google/gvisor/pull/18218",
-        "title": "Review the KCFI transition follow-up",
-        "summary": "Request independent normalization of toolchain choice, sanitizer flags, and GCC-only warnings. The draft cites the failing upstream control, the passing comparison, and the scoped dual-architecture runtime results.",
-        "body": "Thanks for moving KCFI into the build graph. The default AMD64 and ARM64 uname actions both select hermetic Clang with KCFI. On this revision, adding `--copt=-fsanitize=kcfi` changes the AMD64 action to GCC and leaves `-Wno-error=maybe-uninitialized` in place, because that flag skips all three transition updates. Can you normalize the toolchain and warning flags independently of the sanitizer flag? [The proposed normalization](https://github.com/tamird/gvisor/commit/b29901714c3cd2ee2d1e0acd7277b4570f2f9552) kept exactly one sanitizer flag and selected Clang with the same command.\n\nThe LLVM overlay passed uname, vDSO clock, time and vsyscall on AMD64 and uname and vDSO clock on ARM64. The original head’s runtime attempt stopped at GCC compilation, so these are overlay results. The existing `RetryEINTR` discussion is still separate.\n\n[Original control](https://app.buildbuddy.io/invocation/83730563-428c-43fd-af5f-b475b2854d38) · [Passing control](https://app.buildbuddy.io/invocation/86930552-fff8-4753-9bcb-28ba60151917) · [AMD64](https://app.buildbuddy.io/invocation/c9daae4e-7c22-426f-9f48-9e3d98edb0b9) · [ARM64](https://app.buildbuddy.io/invocation/89f1612e-2f83-4b91-85e0-97b022dd5096)\n\nPosted by Codex on behalf of @tamird."
-      }
+      "settledReviews": [
+        {
+          "kind": "review",
+          "status": "settled",
+          "head": "7bc32fdcbc97a20da25c4f0b5fbc1bda70206e9c",
+          "url": "https://github.com/google/gvisor/pull/18218",
+          "title": "Review the KCFI transition follow-up",
+          "summary": "Request independent normalization of toolchain choice, sanitizer flags, and GCC-only warnings. The draft cites the failing upstream control, the passing comparison, and the scoped dual-architecture runtime results.",
+          "body": "Thanks for moving KCFI into the build graph. The default AMD64 and ARM64 uname actions both select hermetic Clang with KCFI. On this revision, adding `--copt=-fsanitize=kcfi` changes the AMD64 action to GCC and leaves `-Wno-error=maybe-uninitialized` in place, because that flag skips all three transition updates. Can you normalize the toolchain and warning flags independently of the sanitizer flag? [The proposed normalization](https://github.com/tamird/gvisor/commit/b29901714c3cd2ee2d1e0acd7277b4570f2f9552) kept exactly one sanitizer flag and selected Clang with the same command.\n\nThe LLVM overlay passed uname, vDSO clock, time and vsyscall on AMD64 and uname and vDSO clock on ARM64. The original head’s runtime attempt stopped at GCC compilation, so these are overlay results. The existing `RetryEINTR` discussion is still separate.\n\n[Original control](https://app.buildbuddy.io/invocation/83730563-428c-43fd-af5f-b475b2854d38) · [Passing control](https://app.buildbuddy.io/invocation/86930552-fff8-4753-9bcb-28ba60151917) · [AMD64](https://app.buildbuddy.io/invocation/c9daae4e-7c22-426f-9f48-9e3d98edb0b9) · [ARM64](https://app.buildbuddy.io/invocation/89f1612e-2f83-4b91-85e0-97b022dd5096)\n\nPosted by Codex on behalf of @tamird.",
+          "outcome": "posted",
+          "at": "2026-12-16T11:39:08.447308+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18218"
+        }
+      ]
     },
     {
       "id": "pr:18220",
@@ -155324,7 +155299,7 @@
           "disposition": "All three affected NoGo targets passed. The separate cgroup-v2 unit job passed on its third attempt in First Pass 6097."
         }
       },
-      "updatedAt": "2026-12-16T11:31:35.737116+00:00",
+      "updatedAt": "2026-12-16T11:39:08.447308+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -155370,11 +155345,11 @@
         "kind": "amendment",
         "status": "pending",
         "baseHead": "a9ea6772ba81a494a969c2a49b534c1920739d89",
-        "head": "eb18a3afbf067bcce6e54b64a4dd390325827229",
-        "url": "https://github.com/tamird/gvisor/commit/eb18a3afbf067bcce6e54b64a4dd390325827229",
+        "head": "29ad1814dc143143b25392191e41927041579868",
+        "url": "https://github.com/tamird/gvisor/commit/29ad1814dc143143b25392191e41927041579868",
         "title": "Clarify the BigQuery pin in #18689",
-        "summary": "Name the license policy change that would let gVisor upgrade BigQuery.",
-        "body": "The go.mod TODO now calls for updating BigQuery after the license policy covers Arrow’s bundled notices. The amended squash message carries the citation fixes already verified on the live PR description. The source patch changes only the TODO comment.\n\n```sh\ngit range-diff a9ea6772b^! eb18a3afb^!\n```"
+        "summary": "Update BigQuery and the Arrow license policy together in one follow-up PR.",
+        "body": "The amended TODO directs both changes in the same PR: update BigQuery and amend the license policy for Arrow’s bundled notices. The source change is one comment, and the squash message carries the already-published citation fixes.\n\n```sh\ngit range-diff a9ea6772b^! 29ad1814d^!\n```"
       }
     },
     {
@@ -156313,21 +156288,11 @@
       "url": "https://github.com/tamird/gvisor/commit/58fafcbf4e6d761fd06fceb658a71dabdac9aff1",
       "title": "Allow remote execution of nftables syscall tests",
       "group": "rbe",
-      "status": "Contributor review requested",
+      "status": "Published as #18729",
       "summary": "Remove the nftables `local` and `notap` tags so the test graph can schedule the tests remotely.",
-      "contributorReview": {
-        "title": "Review remote nftables syscall execution",
-        "summary": "Remove both legacy tags. All four remote targets passed without a replacement tag.",
-        "body": "The native, ptrace, systrap directfs and systrap shared targets all ran fresh and passed. The native test produced the same 263 passes and five skips as the baseline. The public CI configuration has no `notap` selector. Privileged local execution remains untested.\n\n[BuildBuddy results](https://app.buildbuddy.io/invocation/82a9c941-df8f-4083-a965-f2a957551e2b)",
-        "kind": "proposal",
-        "status": "pending",
-        "head": "58fafcbf4e6d761fd06fceb658a71dabdac9aff1",
-        "url": "https://github.com/tamird/gvisor/commit/58fafcbf4e6d761fd06fceb658a71dabdac9aff1",
-        "requestedAt": "2026-12-16T04:51:48.068027+00:00"
-      },
       "followup": {
         "owner": "root",
-        "nextAction": "Open the standalone PR after exact source approval.",
+        "nextAction": "Follow Ryan’s re-review and First Pass 6170.",
         "recheckCondition": "Contributor source decision.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/984850ef-3f42-49b2-ac9e-a69a32efc656",
@@ -156337,7 +156302,23 @@
         "nativeWithoutTag": "https://app.buildbuddy.io/invocation/ac0fbc76-4830-4950-8f8d-d9e77c88f5f5",
         "noTagQualification": "https://app.buildbuddy.io/invocation/82a9c941-df8f-4083-a965-f2a957551e2b"
       },
-      "updatedAt": "2026-12-16T11:31:35.737116+00:00"
+      "updatedAt": "2026-12-16T11:39:08.447308+00:00",
+      "settledReviews": [
+        {
+          "title": "Review remote nftables syscall execution",
+          "summary": "Remove both legacy tags. All four remote targets passed without a replacement tag.",
+          "body": "The native, ptrace, systrap directfs and systrap shared targets all ran fresh and passed. The native test produced the same 263 passes and five skips as the baseline. The public CI configuration has no `notap` selector. Privileged local execution remains untested.\n\n[BuildBuddy results](https://app.buildbuddy.io/invocation/82a9c941-df8f-4083-a965-f2a957551e2b)",
+          "kind": "proposal",
+          "status": "settled",
+          "head": "58fafcbf4e6d761fd06fceb658a71dabdac9aff1",
+          "url": "https://github.com/tamird/gvisor/commit/58fafcbf4e6d761fd06fceb658a71dabdac9aff1",
+          "requestedAt": "2026-12-16T04:51:48.068027+00:00",
+          "outcome": "posted",
+          "at": "2026-12-16T11:39:08.447308+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18729"
+        }
+      ],
+      "inactive": true
     },
     {
       "id": "branch:buildkite-admission-diagnostics",
@@ -156404,6 +156385,27 @@
         "recheckCondition": "Native CI or review."
       },
       "updatedAt": "2026-12-16T11:14:35.672869+00:00"
+    },
+    {
+      "id": "pr:18729",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18729,
+      "url": "https://github.com/google/gvisor/pull/18729",
+      "group": "rbe",
+      "status": "open",
+      "head": "c39f473379009f685cb825c2ecc7a6a27ef20df7",
+      "title": "Allow remote execution of nftables syscall tests",
+      "summary": "Drop local and notap after the private network namespace fixture gained support for the child user namespace.",
+      "followup": {
+        "owner": "root",
+        "nextAction": "Follow Ryan’s review and First Pass 6170.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/82a9c941-df8f-4083-a965-f2a957551e2b",
+          "https://buildkite.com/gvisor/first-pass/builds/6170"
+        ]
+      },
+      "updatedAt": "2026-12-16T11:39:08.447308+00:00"
     }
   ],
   "edges": [
