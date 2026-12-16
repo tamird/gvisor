@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:50:47.009374+00:00",
+    "updatedAt": "2026-12-16T01:53:11.108025+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -94987,9 +94987,9 @@
       "title": "Check both locks when a listener accepts a SYN",
       "url": "https://github.com/google/gvisor/pull/17109",
       "group": "analysis",
-      "head": "41d93f7e28607eb4ed361f27baf8441513215570",
-      "status": "open",
-      "updatedAt": "2026-12-15T03:02:12.183716+00:00",
+      "head": "ba477f7cb6ba9d70e8e36599ef02601ab2fdc3b5",
+      "status": "Patch-equivalent rebase published; CI pending",
+      "updatedAt": "2026-12-16T01:53:11.108025+00:00",
       "summary": "The callers now find the route before constructing the child endpoint. The constructor always returns it locked, so all three checklocksignore annotations could be removed. Nogo passed for AMD64 and ARM64, and unlocking the child before returning it failed on both. All four forwarder and five listener cases passed.",
       "evidence": [
         {
@@ -95042,9 +95042,9 @@
         }
       ],
       "followup": {
-        "sourceHead": "41d93f7e28607eb4ed361f27baf8441513215570",
+        "sourceHead": "ba477f7cb6ba9d70e8e36599ef02601ab2fdc3b5",
         "owner": "root",
-        "nextAction": "Follow current-head First Pass and Lucas’s review.",
+        "nextAction": "Follow refreshed CI and existing review request.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-15T03:02:12.183716+00:00",
         "recheckCondition": "A required check or reviewer response changes.",
@@ -95060,7 +95060,8 @@
           "https://buildkite.com/gvisor/first-pass/builds/1535",
           "https://buildkite.com/gvisor/first-pass/builds/1535#01a1ead5-7b84-4bc9-bd13-9fc4df39f74b"
         ],
-        "disposition": "Published a patch-equivalent rebase retaining #17195. All four Linux lockdep TCP and NoGo targets passed. GitHub reports mergeable, with Lucas still requested."
+        "disposition": "First Pass 5857 failed only C++ lint for IN_MASK_CREATE in inotify.cc. Rebasing picked up landed fix e54ea04350; range-diff shows the listener-lock patch did not change. Lucas’s request is still active.",
+        "rebaseNotice": "https://github.com/gvisor/gvisor/pull/17109#issuecomment-7756297341"
       },
       "dcoAmendment": {
         "oldHead": "065bb7a8de487c05a87db399dad9dbef03c172a9",
@@ -155464,9 +155465,10 @@
         "evidence": [
           "https://app.buildbuddy.io/invocation/6963f875-b9ba-4981-8d5a-a3a67ad2c750",
           "https://app.buildbuddy.io/invocation/2897a7ce-7fa2-44f8-9c41-2ea37bd7a100"
-        ]
+        ],
+        "reviewRequestDisposition": "GitHub denied the native review request for iain-macdonald and bduffany because the contributing account lacks RequestReviewsByLogin permission. Await upstream review."
       },
-      "updatedAt": "2026-12-16T01:50:47.009374+00:00"
+      "updatedAt": "2026-12-16T01:53:11.108025+00:00"
     }
   ],
   "edges": [
