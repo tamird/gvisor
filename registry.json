@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:41:22.230215+00:00",
+    "updatedAt": "2026-12-16T22:42:46.499775+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155837,7 +155837,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "73397060d4e86438d3e30c6a798ece9d068f5d15",
-        "nextAction": "First Pass 6249 reproduced the master licensecheck compile failure fixed by #18748. Pick up the fix when it lands. Jing’s re-review remains requested.",
+        "nextAction": "Pick up the master licensecheck fix #18748 when it lands. First Pass 6249 hit the shared compile failure. Milan's NoGo wording and pin concerns were answered on the current head and the two GitHub threads are resolved. Native requests already cover Milan, Etienne, Ryan and Ayush.",
         "recheckCondition": "New CI or review result.",
         "nativeReviewRequests": [
           "EtiennePerot",
@@ -155891,9 +155891,14 @@
           "head": "73397060d4e86438d3e30c6a798ece9d068f5d15",
           "run": "https://buildkite.com/gvisor/first-pass/builds/6249",
           "result": "Range-diff preserves the Gazelle, BigQuery, and license-policy patch while keeping landed rules_go 0.66.0 and Buildifier 10.3.0.2. Buildifier and whitespace checks passed."
+        },
+        "pinReadback": {
+          "head": "73397060d4e86438d3e30c6a798ece9d068f5d15",
+          "result": "Go 1.27.4 module selection and the Bazel catalog agree on btree v1.1.3, Prometheus common v0.63.0 and client_model v0.6.2, Cloud Container v1.46.0 and pprof d1b30febd7db. The rules_cc declaration and catalog agree at 0.2.26.",
+          "reply": "https://github.com/gvisor/gvisor/pull/18689#discussion_r4954353393"
         }
       },
-      "updatedAt": "2026-12-16T22:25:14.311066+00:00",
+      "updatedAt": "2026-12-16T22:42:46.499775+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
