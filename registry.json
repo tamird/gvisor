@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T19:38:23.227939+00:00",
+    "updatedAt": "2026-12-16T19:40:53.770626+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -67863,7 +67863,7 @@
       "title": "Respect ancestor memory limits in cgroup v2",
       "url": "https://github.com/google/gvisor/pull/16767",
       "status": "open",
-      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
+      "updatedAt": "2026-12-16T19:40:53.770626+00:00",
       "summary": "The runsc integration test creates the host cgroup hierarchy before starting a real guest. With unlimited, larger and smaller leaves under a 512 MiB parent, the guest reports 512, 512 and 384 MiB. The same native cat reports host RAM in all three cgroups; a shared Linux MemTotal assertion would test a different contract.",
       "evidence": [
         {
@@ -67907,7 +67907,7 @@
       "followup": {
         "sourceHead": "e96ff96ae1a6ce918ad5a96bed529ae63cd30d1b",
         "owner": "root",
-        "nextAction": "Evaluate the requested delegated-root and ancestor-clamping test cases and reply.\n\nFollow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source e96ff96ae1a6ce918ad5a96bed529ae63cd30d1b; observed 2026-11-17T19:29:29.454062+00:00): build 1487 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller. Job metadata still includes pending outcomes; this is a classification of the latest failed attempts, not a claim that every job has terminated.",
+        "nextAction": "Collect the focused exact-source test result, then surface the test amendment for review.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
@@ -67942,7 +67942,12 @@
               ]
             }
           }
-        ]
+        ],
+        "reviewFixture": {
+          "head": "5ea2ca0e4c3ba5d75a97f3a69f06fcc9c63e06c3",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49887215582",
+          "description": "Ancestor clamping, delegated mount root, and missing file versus missing directory."
+        }
       },
       "dcoAmendment": {
         "oldHead": "8c31f62fe4c148c80771df7f75af484b2a9ce1b5",
@@ -69048,7 +69053,7 @@
       "url": "https://github.com/google/gvisor/pull/16763",
       "status": "open",
       "summary": "The current public amendment preserves epoll registration IDs across interest changes and skips an unchanged mask. The stream and seqpacket controls passed under Linux and corrected systrap.",
-      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
+      "updatedAt": "2026-12-16T19:40:53.770626+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -69110,7 +69115,7 @@
         "sourceHead": "a830f264b812f9f166cc50fe97a24f24db378b34",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "disposition": "Published the single reviewed amendment.",
-        "nextAction": "Verify the failed-host-waiter regression and reply.\n\nFollow the upstream checks and maintainer review. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source a830f264b812f9f166cc50fe97a24f24db378b34; observed 2026-11-17T19:29:29.454062+00:00): build 1485 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller. Job metadata still includes pending outcomes; this is a classification of the latest failed attempts, not a claim that every job has terminated.",
+        "nextAction": "Collect the focused exact-source test result, then surface the test amendment for review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16763",
           "https://github.com/gvisor/gvisor/pull/16763",
@@ -69145,7 +69150,12 @@
               ]
             }
           }
-        ]
+        ],
+        "reviewFixture": {
+          "head": "49b8749b91e1792b3d554805ff3198a04f9dad91",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49887340576",
+          "description": "An EventOut waiter forces a mask change, and notification covers both interests to verify rollback."
+        }
       },
       "dcoAmendment": {
         "oldHead": "f79be00464e923f09723fc95fbe036d54b34c87e",
