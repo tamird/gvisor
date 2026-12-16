@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:25:20.548430+00:00",
+    "updatedAt": "2026-12-16T05:26:51.715183+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -6365,7 +6365,7 @@
       "group": "release",
       "status": "Contributor review requested",
       "summary": "Flit now runs with the execution platform’s registered Python. The previous action tried to start a GNU-linked target interpreter on an AMD64 musl worker that lacks its ELF loader. The integrated action used the static execution interpreter and produced the wheel and source distribution. The older combined proposal and wheel-scanner amendment remain on hold.\n\nThe large Bazel release action at b5bd72431 and the wheel scanner amendment at d67495aac are withheld after contributor feedback. The existing setuptools release produced identical file contents across workers, but gzip and tar metadata differed. No catalog amendment is needed for the backend-only experiment. The native uv_build backend requires Python 3.8 or newer, which excludes the package’s supported Python 3.7 source installs.\n\nWith Flit 3.12 and a fixed SOURCE_DATE_EPOCH, both existing release frontends produced byte-identical wheel and source archives on one Linux worker. Each installed offline on actual CPython 3.7.17 with stock-equivalent modules and README. License-Expression preserves Apache-2.0, replacing the legacy License field and classifier. The old setuptools-generated files drop out of the source archive. The overall comparison failed on two other checks. uv left two lockfiles in the stock temporary directory, and Hatchling included a parent .gitignore symlink that uv rejected in this Bazel fixture. The original cross-worker results remain below.\n\nOn feab64aff Bazel calls Flit’s two public build hooks with one pinned build dependency. AMD64 and ARM64 scratch actions produced the wheel and source archive previously installed offline on CPython 3.7.17. Make staged the same bytes with Docker disabled. The default registered Python and standalone license check passed. The wheel has three license paths containing two distinct texts, both cataloged. The versioned Buildkite command at 11013b7d6 ran without Docker and staged the same wheel and source archive. The original caller tried Docker 13 times and failed before creating either file. The comparison supplied a fixed version and registry reply. With the Buildkite Bazelisk prerequisite, the plain make artifacts-python command takes DOCKER_BUILD=false from the job environment. GNU Make selected the same build and copy commands as the tested explicit override.\n\nrules_python 2.4.5 selects uv for the target platform and keeps its toolchain executable alias private. Using uv for a cross build would require another execution-platform adapter. Replacing a literal version in pyproject.toml can also silently lose a release override. The uv experiment did not replace the qualified Flit producer.",
-      "updatedAt": "2026-12-16T05:25:20.548430+00:00",
+      "updatedAt": "2026-12-16T05:26:51.715183+00:00",
       "head": "be90b48140bff63fd99eebd1f1cfa14c1fab7024",
       "evidence": [
         {
@@ -6558,7 +6558,8 @@
           "revisedUrl": "https://github.com/tamird/gvisor/commit/8189793229c662e40b512c0e34d3703e416c2b30",
           "taggedInvocation": "https://app.buildbuddy.io/invocation/925e1f3b-cc47-410a-a3f0-9cb08f5c4ce4",
           "disposition": "The combined Bazel build verified the native archives, signing-tools image, Python wheel and source distribution. The revised tagged caller verified byte-identical Python copies in the date and point release directories, excluded Python files from latest, and selected the expected upload files and APT channels. Remote writes were replaced by fixture functions.",
-          "nextAction": "Existing Flit source review and #16766 delivery remain pending."
+          "nextAction": "The integrated compare has the exact qualified tree and no #16766 dependency. It removes the staging code that #16766 fixes and depends on the builderless release caller. The standalone Flit proposal retains its existing exact review and prerequisite.",
+          "reviewRange": "https://github.com/tamird/gvisor/compare/7d7898fc6900dc47651b2841d5e160f060e71cd0...fea120a66e1c58e38f7a10ff469a7bc74b2f08a8"
         }
       },
       "contributorReview": {
