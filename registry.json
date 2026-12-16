@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T07:29:48.169391+00:00",
+    "updatedAt": "2026-12-16T07:50:10.468932+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10694,9 +10694,15 @@
           "disposition": "Fresh sync_test passed in 23.8 seconds in a disposable network-off AMD64 Firecracker worker on the current LLVM and NVIDIA archive overlay. The fixture recorded all six expected legacy controller bindings and its wrapper exited successfully. The full unit, Docker, and KVM cgroup-v1 selections remain unqualified.",
           "nextAction": "Run the ordinary unit selection on the admitted profile without changing the CI callers.",
           "evidence": "https://app.buildbuddy.io/invocation/396006b6-acb7-46a6-a2da-091b78a9bd37"
+        },
+        "fullCurrentLLVMUnits": {
+          "head": "677fd1a377cfe56e6b58695ce96118e57fd368d2",
+          "disposition": "All 380 targets executed in the AMD64 network-off cgroup-v1 lane. 375 passed. Netgofer failed because the worker did not support AF_INET6 for UDP loopback. The gasket ABI, control, kernfs, and sys integration targets timed out. The timeout cause is unknown.",
+          "nextAction": "Check whether the worker supports IPv6 loopback with external networking disabled, and isolate the four timeouts before another full run.",
+          "evidence": "https://app.buildbuddy.io/invocation/1a696327-3255-418a-b95f-55d32c9bb173"
         }
       },
-      "updatedAt": "2026-12-16T07:29:48.169391+00:00",
+      "updatedAt": "2026-12-16T07:50:10.468932+00:00",
       "recheckCondition": "When with_cfg.bzl #281 merges or releases, compare its frontend API with the qualified carried patch and replace the override in the existing mixed-invocation branch.",
       "head": "d3b378501beed0c357a65e38a0113ca07b4471a9"
     },
