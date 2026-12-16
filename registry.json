@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:02:40.613227+00:00",
+    "updatedAt": "2026-12-16T22:04:44.779898+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -84293,7 +84293,7 @@
       "url": "https://github.com/tamird/gvisor/commit/d9f20819d",
       "group": "analysis",
       "status": "Ordinary unit selection passed on both ISAs; review and LLVM prerequisite pending",
-      "updatedAt": "2026-12-16T22:02:40.613227+00:00",
+      "updatedAt": "2026-12-16T22:04:44.779898+00:00",
       "summary": "Remove the builder image from these CI jobs using the existing native Bazel launcher. This removes image bootstrap and tests the host execution path without changing unrelated Make callers.",
       "evidence": [
         {
@@ -84437,6 +84437,12 @@
           "url": "https://github.com/tamird/gvisor/commit/dee2c0ebc0e39325daf1e68dd76e0d240e9e64f3",
           "pr": "https://github.com/gvisor/gvisor/pull/18697",
           "result": "Parsed pipeline YAML and verified the native First Pass unit command retains --build_tests_only, both unit and NoGo opt out of the builder image, and the LLVM timeout overrides remain in scope. Prior unit and NoGo test receipts remain attached to their original revisions."
+        },
+        "landedGPURunfiles": {
+          "head": "afee82ad82897b057443e665b139992d2b9666e6",
+          "url": "https://github.com/tamird/gvisor/commit/afee82ad82897b057443e665b139992d2b9666e6",
+          "merge": "https://github.com/gvisor/gvisor/commit/8ea2e5f2d15e4e3c7de4f9c8bae5e357d7ae37b2",
+          "result": "All four GPU files match the merged source. The active continuous wildcard run still uses its original source."
         }
       },
       "settledReviews": [
@@ -156569,12 +156575,12 @@
       "number": 18703,
       "url": "https://github.com/google/gvisor/pull/18703",
       "group": "bazel",
-      "status": "Approved; required maintainer status pending",
+      "status": "merged",
       "title": "Load the ioctl sniffer from GPU test runfiles",
       "head": "85b7195004d74cc9ec72d5e065ab8707fb07ef67",
       "followup": {
         "owner": "root",
-        "nextAction": "GitHub counts one of two required maintainer approvals. Jing and Ryan are already requested. Both Buildkite checks passed and existing auto-merge is waiting on maintainer-approval/master.",
+        "nextAction": "Merged. The current builderless unit qualification stack carries the landed GPU runfiles change.",
         "disposition": "Three CPU tests passed on the LLVM overlay. Configured runfiles include the executable in sniffer, NCCL and vLLM on the published head. GPU runtime has not been exercised.",
         "publicFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6100",
         "relatedChange": {
@@ -156589,9 +156595,10 @@
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6241",
           "pipeline": "https://buildkite.com/gvisor/pipeline/builds/57469",
           "statusRun": "https://github.com/gvisor/gvisor/actions/runs/49902237438"
-        }
+        },
+        "mergeCommit": "8ea2e5f2d15e4e3c7de4f9c8bae5e357d7ae37b2"
       },
-      "updatedAt": "2026-12-16T21:39:58.375435+00:00"
+      "updatedAt": "2026-12-16T22:04:44.779898+00:00"
     },
     {
       "id": "branch:buildbuddy-count-long-eventlog-lines",
