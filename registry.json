@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:16:10.333282+00:00",
+    "updatedAt": "2026-12-16T03:18:44.061848+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -43086,7 +43086,7 @@
       "url": "https://github.com/google/gvisor/pull/16770",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-16T01:47:30.049367+00:00",
+      "updatedAt": "2026-12-16T03:18:44.061848+00:00",
       "summary": "Rebased patch-equivalently on current master; conflict cleared and DCO passed. Prior Linux 7.0 native cases passed, while Buildkite 56549 timed out on both new native cases with its kernel version unknown. Fresh checks are pending; Lucas’s approval was dismissed on rebase and his review was re-requested.",
       "evidence": [
         {
@@ -43182,7 +43182,7 @@
         "sourceHead": "ccc24a2e15feff014e3cbd23028554cf375bc80e",
         "observedAt": "2026-12-09T03:45:16Z",
         "disposition": "GitHub again marks the approved head conflicting after c03e81540 changed receive-window tracking. The fork candidate uses RcvAcc for the post-FIN check and preserves the existing test diff. The change of window edge is substantive, so the public head and Lucas’s approval are preserved.",
-        "nextAction": "Qualify the existing FIN cases against current native and netstack workers, then review the semantic delta before proposing a public update.",
+        "nextAction": "The published head cannot take a patch-equivalent rebase. Preserve the approval and review the substantive receive-window candidate after compatible qualification.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16770#discussion_r4544575279",
           "https://github.com/google/gvisor/pull/16770#discussion_r4544575285",
@@ -43204,7 +43204,7 @@
           "https://app.buildbuddy.io/invocation/7ec61585-111f-4e24-8d23-0ea92e5db8bd",
           "https://app.buildbuddy.io/invocation/7d91631c-4dcd-411f-b700-ce77e19c7164"
         ],
-        "mergeable": "MERGEABLE",
+        "mergeable": "CONFLICTING",
         "recheckCondition": "Current-branch compatibility evidence, especially the native worker cases that timed out previously.",
         "curatedAt": "2026-12-05T02:52:53.087895+00:00",
         "attentionDispositions": [
@@ -155388,7 +155388,7 @@
       "number": 18702,
       "url": "https://github.com/google/gvisor/pull/18702",
       "group": "bazel",
-      "status": "open",
+      "status": "First Pass passed; one maintainer approval",
       "head": "6d452734fe1c96dee0232c83d31b222b2df3252a",
       "title": "Upgrade Buildifier to 10.3",
       "summary": "Use explicit paths and keep make-location enabled.",
@@ -155396,10 +155396,16 @@
         "sourceHead": "6d452734fe1c96dee0232c83d31b222b2df3252a",
         "observedAt": "2026-12-16T01:06:32.175Z",
         "owner": "root",
-        "nextAction": "Follow native CI and reviewer assignments.",
-        "recheckCondition": "New CI or review result."
+        "nextAction": "Follow continuous CI and native requests to fvoznika, Ayush and Ryan.",
+        "recheckCondition": "Continuous CI or second approval.",
+        "disposition": "Etienne approved the current head. First Pass 6119, lint and generation passed. Continuous Buildkite pipeline 57405 is active.",
+        "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/6119",
+          "https://buildkite.com/gvisor/pipeline/builds/57405",
+          "https://github.com/gvisor/gvisor/actions/runs/49704946213"
+        ]
       },
-      "updatedAt": "2026-12-16T01:06:53.499759+00:00"
+      "updatedAt": "2026-12-16T03:18:44.061848+00:00"
     },
     {
       "id": "branch:gpu-sniffer-runfiles",
