@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:12:03.709163+00:00",
+    "updatedAt": "2026-12-16T20:13:23.319679+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154681,7 +154681,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T20:12:03.709163+00:00",
+      "updatedAt": "2026-12-16T20:13:23.319679+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
@@ -154816,6 +154816,13 @@
           "head": "2dcfe35b3b8e03216307fdfa6a70626267e36a51",
           "url": "https://github.com/tamird/gvisor/commit/2dcfe35b3b8e03216307fdfa6a70626267e36a51",
           "disposition": "GitHub reports a merge conflict. Conflict simulation isolated tools/bazeldefs/go.bzl. The range-diff against the approved patch shows only trailing commas in Starlark call sites, consistent with the new base. Buildifier and git diff --check passed."
+        },
+        "firstPassTimeoutObservation": {
+          "head": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
+          "job": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28049-15c1-4da6-a902-b2ed4dc739ba",
+          "elapsedMinutes": 55.5,
+          "disposition": "NoGo was still running past the original 55-minute limit. Keep the rollback staged. Completion of one cold attempt alone will not show that the shorter limit is safe.",
+          "existingUnitDependency": "The parent already builds the Clang AST parser as runfiles for nvproxy_driver_parity_test. This required test dependency survives --build_tests_only. Reuse previous BuildBuddy parity qualification and keep the parity test in the graph."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
