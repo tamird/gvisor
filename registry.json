@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:27:40.987225+00:00",
+    "updatedAt": "2026-12-16T20:29:08.337281+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -342,8 +342,8 @@
       "title": "Address remaining feedback from merged pull requests",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18679",
-      "status": "All four patches restored and reviewed",
-      "updatedAt": "2026-12-16T00:29:30.899957+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-16T20:29:08.337281+00:00",
       "summary": "Published the approved merged-review follow-ups, including the syscall README correction from the second pass.",
       "refinement": {
         "before": {
@@ -359,13 +359,14 @@
         "owner": "root",
         "sourceHead": "3e3dd5c33ebda9d8272f331538f85108b00ff6b5",
         "observedAt": "2026-12-16T00:29:30.692878+00:00",
-        "disposition": "GitHub lists all four restored commits. Ryan’s review confirms patch equivalence and passing First Pass including C++ lint.",
-        "nextAction": "Await remaining review or merge.",
-        "recheckCondition": "Exact-head CI or review event.",
+        "disposition": "GitHub records the squash merge of the four-commit review follow-up, including the documentation amendment.",
+        "nextAction": "Delivery complete.",
+        "recheckCondition": "None.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18679/commits",
           "https://github.com/gvisor/gvisor/pull/18679#issuecomment-7749254711"
-        ]
+        ],
+        "mergeCommit": "https://github.com/gvisor/gvisor/commit/6ba4cd75071fec000f41dd1ffe175043144fa6ce"
       },
       "settledReviews": [
         {
@@ -395,21 +396,22 @@
       "title": "Address remaining feedback from merged pull requests",
       "url": "https://github.com/gvisor/gvisor/pull/18679",
       "group": "bazel",
-      "status": "Published as #18679",
+      "status": "merged",
       "summary": "Published the three approved commits. The freeze-credit rename was dropped.",
-      "updatedAt": "2026-12-15T11:19:53.391Z",
+      "updatedAt": "2026-12-16T20:29:08.337281+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "6e3a272202fb19ecc91c2d197e3e1087120fe185",
         "observedAt": "2026-12-15T11:19:53.391Z",
-        "disposition": "Published the three approved commits. The freeze-credit rename was dropped.",
-        "nextAction": "Follow #18679 and its separate documentation amendment decision.",
-        "recheckCondition": "PR review or contributor decision.",
+        "disposition": "The canonical PR #18679 merged all three carried changes plus its syscall-test documentation amendment.",
+        "nextAction": "Delivery complete. Preserve the historical review evidence.",
+        "recheckCondition": "None.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/483791e9-d6fb-46ce-ad55-d35d2468bfb0",
           "https://app.buildbuddy.io/invocation/460e344b-20cb-4fc3-8baa-67b7d5c7ee5b",
           "https://app.buildbuddy.io/invocation/b7ea9000-92d5-46df-bbfb-47697b6e1364"
-        ]
+        ],
+        "mergeCommit": "https://github.com/gvisor/gvisor/commit/6ba4cd75071fec000f41dd1ffe175043144fa6ce"
       },
       "settledReviews": [
         {
@@ -156799,12 +156801,16 @@
       "summary": "Raise the host descriptor limit for the pipe count and host-network UDP tests.",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow Ayush’s pending review and First Pass 6172.",
+        "nextAction": "Await Ayush’s existing native review request. GitHub reports the exact head mergeable and no failing or pending checks in its check rollup.",
         "recheckCondition": "Native CI or review.",
         "sourceHead": "bb84af4d418a989ff557e1f9619a4d555f0d2a8f",
-        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6172"
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6172",
+        "checkpointDependency": {
+          "disposition": "The public patch deduplicates the high nofile argument across pipe, UDP, and the existing ping socket test. The recurring RBE checkpoint suites still need this reviewed change.",
+          "suitePR": "https://github.com/gvisor/gvisor/pull/18276"
+        }
       },
-      "updatedAt": "2026-12-16T11:50:40.991325+00:00"
+      "updatedAt": "2026-12-16T20:29:08.337281+00:00"
     },
     {
       "id": "pr:18729",
