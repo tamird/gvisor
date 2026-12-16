@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:09:10.224452+00:00",
+    "updatedAt": "2026-12-16T21:13:37.158843+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154527,25 +154527,31 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18665,
-      "head": "855fcacd5295b3412e1e16fcaeb2b580921a799c",
+      "head": "de5ec15643ad0b17c5d3fd35117a3030f2a6c633",
       "title": "Declare the website renderer toolchain",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
       "status": "Renderer amendment published",
-      "updatedAt": "2026-12-15T20:08:25.704129+00:00",
+      "updatedAt": "2026-12-16T21:13:37.158843+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "855fcacd5295b3412e1e16fcaeb2b580921a799c",
+        "sourceHead": "de5ec15643ad0b17c5d3fd35117a3030f2a6c633",
         "observedAt": "2026-12-15T16:15:03.765395+00:00",
         "disposition": "Current-head First Pass, lint and AMD64/ARM64 Do checks are green. Replied to the archive timestamp finding after verifying the renderer sets entry mtimes from the declared publication time.",
-        "nextAction": "Follow the existing requests to relkochta and milantracy.",
+        "nextAction": "Follow exact-head First Pass 6247 and existing Ryan and Jing review requests. The approved libcurl follow-up waits for this PR to land.",
         "recheckCondition": "New native feedback or merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18665#discussion_r4935949439",
           "https://github.com/tamird/gvisor/actions/runs/49586007669",
           "https://app.buildbuddy.io/invocation/3300af1e-5905-4d96-bd0d-211e29e58812"
         ],
-        "publicationNotice": "https://github.com/gvisor/gvisor/pull/18665#issuecomment-7744718601"
+        "publicationNotice": "https://github.com/gvisor/gvisor/pull/18665#issuecomment-7744718601",
+        "mergeable": "MERGEABLE",
+        "rendererRebase": {
+          "head": "de5ec15643ad0b17c5d3fd35117a3030f2a6c633",
+          "result": "Buildifier and whitespace checks passed. Range-diff changed only removed legacy website genrule lines.",
+          "run": "https://buildkite.com/gvisor/first-pass/builds/6247"
+        }
       },
       "settledReviews": [
         {
@@ -154620,7 +154626,7 @@
           "postedURL": "https://github.com/google/gvisor/pull/18665"
         }
       ],
-      "summary": "Approved native renderer amendment published with DCO. Its tree matches the qualified source."
+      "summary": "Published a patch-equivalent rebase after #18702 changed the legacy website genrules. The new renderer source is unchanged. DCO passed and GitHub reports mergeable."
     },
     {
       "id": "branch:rules-ruby-native-build-tools",
