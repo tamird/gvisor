@@ -15,16 +15,7 @@
 # limitations under the License.
 set -euo pipefail
 
-if [[ ${1:-} == --inside ]]; then
-  # Fail before the publisher can attempt to install anything.
-  dpkg-sig --help >/dev/null
-  apt-ftparchive --help >/dev/null
-  xz --help >/dev/null
-
-  bash /work/make_test_key.sh /work/fixture.key
-  bash /work/make_apt.sh /work/fixture.key qualification /work/repo \
-    /work/x86_64/runsc.deb /work/aarch64/runsc.deb
-
+if [[ ${1:-} == --verify ]]; then
   verify_home=$(mktemp -d)
   export GNUPGHOME="$verify_home"
   gpg --batch --import /work/fixture.key
@@ -36,7 +27,7 @@ if [[ ${1:-} == --inside ]]; then
   trap 'gpgconf --kill all; rm -rf "$GNUPGHOME"' EXIT
   gpg --batch --import /work/fixture-public.asc
 
-  release=/work/repo/dists/qualification
+  release=/work/repo/dists/nightly
   gpg --verify "$release/Release.gpg" "$release/Release"
   gpg --output /work/unsigned-release --decrypt "$release/InRelease"
   cmp "$release/Release" /work/unsigned-release
@@ -61,25 +52,25 @@ if [[ ${1:-} == --inside ]]; then
 fi
 
 archive=$1
+make_test_key=$2
+publisher=$3
+shift 3
 stage=$(mktemp -d "$TEST_TMPDIR/signing.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
 cp "$0" "$stage/signing_test.sh"
-cp "$2" "$stage/make_test_key.sh"
-cp "$3" "$stage/make_apt.sh"
-shift 3
-for path in "$@"; do
-  [[ ${path##*/} == runsc.deb ]] || continue
-  directory=${path%/*}
-  arch=${directory##*/}
-  mkdir "$stage/$arch"
-  cp "$path" "$stage/$arch/runsc.deb"
-done
-test -s "$stage/x86_64/runsc.deb"
-test -s "$stage/aarch64/runsc.deb"
-
-chown -R 65534:65534 "$stage"
+cp "$make_test_key" "$stage/make_test_key.sh"
 docker load -i "$archive"
-docker run --rm --network=none --user 65534:65534 \
+docker run --rm --pull=never --network=none \
   --mount "type=bind,source=$stage,target=/work" \
-  gvisor.dev/images/release-tools:qualification /work/signing_test.sh --inside
-test "$(stat -c %u "$stage/repo/dists/qualification/InRelease")" -eq 65534
+  gvisor.dev/images/release-tools:qualification /work/make_test_key.sh /work/fixture.key
+
+NIGHTLY=true "$publisher" "$archive" "$stage/fixture.key" "$stage/repo" "$@"
+docker run --rm --pull=never --network=none \
+  --mount "type=bind,source=$stage,target=/work" \
+  gvisor.dev/images/release-tools:qualification /work/signing_test.sh --verify
+for arch in x86_64 aarch64; do
+  (
+    cd "$stage/repo/nightly/latest/$arch"
+    sha512sum --check --strict gvisor.tar.bz2.sha512 gvisor.tar.zstd.sha512
+  )
+done

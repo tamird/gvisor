@@ -49,12 +49,22 @@ steps:
   - <<: *common
     label: ":ship: Release"
     if: build.branch == "master" || (build.tag != null && build.tag =~ /-staging/)
+    env:
+      DOCKER_BUILD: "false"
     commands:
       # Stamps the binaries below with release-<name>.
       - ./.buildkite/scripts/release/tag.sh stage
-      - make BAZEL_OPTIONS=--compilation_mode=opt artifacts-all
-      - make artifacts-python RELEASE_NAME="$$(date -u +%Y.%m.%d.%H%M%S)"
-      - make release RELEASE_NIGHTLY=$$RELEASE_NIGHTLY
+      - |
+        set -e
+        bazel build --compilation_mode=opt //debian:release-archives //debian:signing_tools_archive
+        outputs="$$(bazel info --compilation_mode=opt bazel-bin)"
+        # The Python producer still uses the builder.
+        make DOCKER_BUILD=true artifacts-python RELEASE_NAME="$$(date -u +%Y.%m.%d.%H%M.%S)"
+        shopt -s nullglob
+        NIGHTLY="$${RELEASE_NIGHTLY:-false}" tools/make_release.sh \
+          "$$outputs/debian/signing_tools_docker.tar" repo.key repo \
+          "$$outputs"/debian/release-archives/{x86_64,aarch64}/{runsc.deb,gvisor.tar.bz2,gvisor.tar.zstd} \
+          artifacts/python/*.{whl,tar.gz}
       # `apt update` fails while CDN serves the old `InRelease` with the new
       # `Packages`, so make cache pretty short.
       - (cd repo && gcloud storage cp --recursive --cache-control='public, max-age=45' . gs://gvisor/releases/)

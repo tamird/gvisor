@@ -14,18 +14,25 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-if [[ "$#" -le 2 ]]; then
-  echo "usage: $0 <private-key> <root> <binaries & packages...>"
+if [[ "$#" -le 3 ]]; then
+  echo "usage: $0 <signing-image-archive> <private-key> <root> <binaries & packages...>"
   echo "The environment variable NIGHTLY may be set to control"
   echo "whether the nightly packages are produced or not."
   exit 1
 fi
 
 set -xeo pipefail
-declare -r private_key="$1"
-shift
-declare -r root="$1"
-shift
+signing_archive="$1"
+private_key=$(realpath -e "$2")
+mkdir -p -- "$3"
+root=$(realpath -e "$3")
+shift 3
+
+# Select the image by config digest even if another job loads its tag.
+config=$(tar -xOf "$signing_archive" manifest.json | jq -er 'if length == 1 then .[0].Config else error("expected one signing image") end')
+image_digest=$(tar -xOf "$signing_archive" -- "$config" | sha256sum)
+image_id="sha256:${image_digest%% *}"
+docker load -i "$signing_archive"
 declare -a binaries
 declare -a pkgs
 
@@ -51,23 +58,14 @@ export DEBIAN_FRONTEND=noninteractive
 install_raw() {
   local -r dest="$1"
   local -r include_python="${2:-true}"
+  local binary arch directory name
   for binary in "${binaries[@]}"; do
-    local arch file_info name
-    # Copy the raw file & generate a sha512sum, sorted by architecture.
-    # For tarballs, determine arch from the `runsc` within the tarball.
-    case "${binary}" in
-      *.tar.bz2)
-        arch=$(tar -xjOf "${binary}" runsc | file - | cut -d',' -f2 | awk '{print $NF}' | tr '-' '_')
-        ;;
-      *.tar.zstd)
-        arch=$(tar --zstd -xOf "${binary}" runsc | file - | cut -d',' -f2 | awk '{print $NF}' | tr '-' '_')
-        ;;
-      *.whl|*.tar.gz)
-        arch="python"
-        ;;
-      *)
-        arch=$(file "${binary}" | cut -d',' -f2 | awk '{print $NF}' | tr '-' '_')
-        ;;
+    # The Bazel archive target groups each archive by architecture.
+    directory=${binary%/*}
+    arch=${directory##*/}
+    case "$arch" in
+      x86_64|aarch64|python) ;;
+      *) echo "Unexpected release artifact directory: $binary" >&2; return 1 ;;
     esac
     if [[ "${arch}" == "python" ]] && [[ "${include_python}" != "true" ]]; then
       continue
@@ -81,7 +79,24 @@ install_raw() {
 
 # install_apt installs an apt repository.
 install_apt() {
-  tools/make_apt.sh "${private_key}" "$1" "${root}" "${pkgs[@]}"
+  local pkg name mount_dir changes
+  local -a mounts=() packages=()
+  for pkg in "${pkgs[@]}"; do
+    [[ "$pkg" == *.deb ]] || continue
+    mount_dir="/packages/${#packages[@]}"
+    name=${pkg##*/}
+    mounts+=(--mount "type=bind,source=$(realpath -e "$pkg"),target=$mount_dir/$name,readonly")
+    packages+=("$mount_dir/$name")
+    changes="${pkg%.deb}.changes"
+    if [[ -f "$changes" ]]; then
+      mounts+=(--mount "type=bind,source=$(realpath -e "$changes"),target=$mount_dir/${name%.deb}.changes,readonly")
+    fi
+  done
+  docker run --rm --pull=never --network=none --user "$(id -u):$(id -g)" \
+    --mount "type=bind,source=$private_key,target=/private.key,readonly" \
+    --mount "type=bind,source=$root,target=/repo" \
+    --mount "type=bind,source=$(realpath -e tools/make_apt.sh),target=/make_apt.sh,readonly" \
+    "${mounts[@]}" "$image_id" /make_apt.sh /private.key "$1" /repo "${packages[@]}"
 }
 
 
