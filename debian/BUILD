@@ -2,6 +2,7 @@ load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@rules_img//img:image.bzl", "image_manifest")
 load("@rules_img//img:layer.bzl", "layer_from_tar")
 load("@rules_img//img:load.bzl", "image_load")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("//tools:arch.bzl", "select_arch")
 load("//tools:defs.bzl", "pkg_deb", "pkg_tar", "version")
 load("//tools:release.bzl", "SIDECARS", "release_archives", "release_layout", "release_tars")
@@ -178,4 +179,39 @@ image_load(
     image = ":signing_tools_image",
     tag = "gvisor.dev/images/release-tools:qualification",
     tags = ["manual"],
+)
+
+filegroup(
+    name = "signing_tools_archive",
+    srcs = [":signing_tools"],
+    output_group = "tarball",
+    tags = ["manual"],
+)
+
+sh_test(
+    name = "signing_test",
+    size = "medium",
+    srcs = ["signing_test.sh"],
+    args = [
+        "$(rootpath :signing_tools_archive)",
+        "$(rootpath :make_test_key.sh)",
+        "$(rootpath //tools:make_apt.sh)",
+        "$(rootpaths :release-archives)",
+    ],
+    data = [
+        "make_test_key.sh",
+        ":release-archives",
+        ":signing_tools_archive",
+        "//tools:make_apt.sh",
+    ],
+    exec_properties = {
+        "test.dockerUser": "root",
+        "test.init-dockerd": "true",
+        "test.workload-isolation-type": "firecracker",
+    },
+    tags = ["manual"],
+    target_compatible_with = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
 )
