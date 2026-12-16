@@ -94,6 +94,12 @@ build:rbe-common --define=rbe=true
 build:rbe-common --spawn_strategy=remote
 build:rbe-common --noremote_local_fallback
 build:rbe-common --remote_cache_compression
+build:rbe-common --experimental_remote_cache_chunking
+build:rbe-common --remote_grpc_log=bazel-remote-grpc.log
+build:rbe-common --execution_log_compact_file=execution_log.binpb.zst
+build:rbe-common --noslim_profile
+build:rbe-common --experimental_profile_include_target_label
+build:rbe-common --experimental_profile_include_primary_output
 test:rbe-common --strategy=TestRunner=remote
 
 build:rbe --config=rbe-common

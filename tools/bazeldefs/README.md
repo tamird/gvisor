@@ -44,9 +44,16 @@ bb remote --os=linux --arch=amd64 test --config=rbe-arm64 --config=aarch64 \
 
 Compilation and ordinary tests use OCI workers. Native, ptrace and systrap
 syscall tests request root inside a Firecracker VM with IPv6 enabled. Explicit
-test execution properties take precedence over these defaults. KVM and slimvm
-require separate worker support, and an ARM64 compilation worker does not
-establish ARM64 Firecracker availability.
+test execution properties take precedence over these defaults. Use explicit
+test targets for remote syscall runs. Broad selectors can include KVM and
+slimvm tests that need other workers, and tests tagged `local` such as nftables.
+
+The remote configurations enable cache chunking and write detailed timing
+profiles, `bazel-remote-grpc.log`, and `execution_log.binpb.zst`. With
+`bb remote`, Bazel writes these files on the coordinator. To download the logs
+from the invocation, run Bazel in a `bb remote --script` command and point
+`--remote_grpc_log` and `--execution_log_compact_file` at files under
+`$BUILDBUDDY_ARTIFACTS_DIRECTORY`.
 
 The configuration allows 400 concurrent actions. Coordinator memory and remote
 worker capacity still limit the number of actions that can run at once.
