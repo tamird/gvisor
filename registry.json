@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:16:59.689217+00:00",
+    "updatedAt": "2026-12-16T04:20:32.704617+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1476,9 +1476,23 @@
           "providerNote": "https://github.com/buildbuddy-io/buildbuddy/issues/14558#issuecomment-7758996515",
           "disposition": "The four ARM64 save/resume readv targets passed uncached with the exact bounded allocation patch from #18682. TruncatedAtMax passed in all four variants. No control-socket or EOF error recurred in this run."
         },
-        "descriptorReview": "https://github.com/tamird/gvisor/commit/226c01b51"
+        "descriptorReview": "https://github.com/tamird/gvisor/commit/226c01b51",
+        "buildkiteTiming": {
+          "source": "https://buildkite.com/gvisor/pipeline/builds/57402",
+          "basis": "From the first successful partition starting to the last successful partition finishing. Worker seconds sum all successful partition durations.",
+          "amd64SaveRestore": {
+            "partitions": 20,
+            "elapsedSeconds": 489.771,
+            "workerSeconds": 6116.54
+          },
+          "arm64SaveResume": {
+            "partitions": 10,
+            "elapsedSeconds": 413.685,
+            "workerSeconds": 2653.219
+          }
+        }
       },
-      "updatedAt": "2026-12-16T04:16:59.689217+00:00",
+      "updatedAt": "2026-12-16T04:20:32.704617+00:00",
       "summary": "GitHub confirms the squash merge at 7c86aa6cd.",
       "mergedAt": "2026-12-07T20:05:20Z"
     },
@@ -155493,7 +155507,7 @@
       "number": 18702,
       "url": "https://github.com/google/gvisor/pull/18702",
       "group": "bazel",
-      "status": "First Pass passed; one maintainer approval",
+      "status": "Public CI passed; one maintainer approval",
       "head": "6d452734fe1c96dee0232c83d31b222b2df3252a",
       "title": "Upgrade Buildifier to 10.3",
       "summary": "Use explicit paths and keep make-location enabled.",
@@ -155501,16 +155515,16 @@
         "sourceHead": "6d452734fe1c96dee0232c83d31b222b2df3252a",
         "observedAt": "2026-12-16T01:06:32.175Z",
         "owner": "root",
-        "nextAction": "Follow continuous CI and native requests to fvoznika, Ayush and Ryan.",
-        "recheckCondition": "Continuous CI or second approval.",
-        "disposition": "Etienne approved the current head. First Pass 6119, lint and generation passed. Continuous Buildkite pipeline 57405 is active.",
+        "nextAction": "Await the outstanding native review requests to fvoznika, Ayush and Ryan.",
+        "recheckCondition": "A native review or a new PR head.",
+        "disposition": "Etienne approved the current head. First Pass 6119, lint, generation and continuous Buildkite pipeline 57405 passed. Retried runtime partitions recovered.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6119",
           "https://buildkite.com/gvisor/pipeline/builds/57405",
           "https://github.com/gvisor/gvisor/actions/runs/49704946213"
         ]
       },
-      "updatedAt": "2026-12-16T03:18:44.061848+00:00"
+      "updatedAt": "2026-12-16T04:20:32.704617+00:00"
     },
     {
       "id": "branch:gpu-sniffer-runfiles",
