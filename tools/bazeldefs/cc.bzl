@@ -44,6 +44,8 @@ def cc_unit_test(name, srcs, deps, malloc = None, size = "small"):
         name = name,
         srcs = srcs,
         deps = deps,
+        # The wrapped executable runs from a different runfiles directory.
+        linkstatic = True,
         malloc = malloc,
         size = size,
     )
