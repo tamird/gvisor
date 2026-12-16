@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:42:19.735599+00:00",
+    "updatedAt": "2026-12-16T04:42:47.563535+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -567,7 +567,7 @@
       "group": "bazel",
       "status": "C++ lint cannot find headers; waits for #17049",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T04:38:10.802348+00:00",
+      "updatedAt": "2026-12-16T04:42:47.563535+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
@@ -621,6 +621,11 @@
           "invocation": "https://app.buildbuddy.io/invocation/c4c2eda2-1925-482a-af00-7af003a39a39",
           "summary": "932 of 1,206 selected targets passed. The managed workers lacked /dev/kvm. Eight ptrace and systrap rtnetlink targets failed because their scripts invoke undeclared ip. Four nftables targets are tagged local and could not use the forced remote TestRunner strategy; Bazel reported those as failed to build.",
           "nextAction": "Route KVM actions to verified BYO workers, declare ip as a rtnetlink test input, and qualify a suitable remote runtime for the four explicitly local nftables variants before moving this coverage. Use focused validation for changed inputs."
+        },
+        "nftablesRbeQualification": {
+          "source": "42882c7fbc00169013835a41b30b8260a8c95f04",
+          "invocation": "https://app.buildbuddy.io/invocation/e24614c6-9500-40de-8e8d-06cba90a8905",
+          "summary": "All three uncached ptrace and systrap lockdep nftables targets passed after removing the local tag. The test code and private network namespace setup are unchanged. The KVM variant still needs a KVM-capable worker. The rtnetlink fixtures independently need declared iproute2 and netcat."
         }
       },
       "settledReviews": [
