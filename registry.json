@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:05:49.505219+00:00",
+    "updatedAt": "2026-12-16T21:09:10.224452+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -67992,7 +67992,7 @@
       "title": "Respect ancestor memory limits in cgroup v2",
       "url": "https://github.com/google/gvisor/pull/16767",
       "status": "open",
-      "updatedAt": "2026-12-16T19:46:51.812452+00:00",
+      "updatedAt": "2026-12-16T21:09:10.224452+00:00",
       "summary": "The runsc integration test creates the host cgroup hierarchy before starting a real guest. With unlimited, larger and smaller leaves under a 512 MiB parent, the guest reports 512, 512 and 384 MiB. The same native cat reports host RAM in all three cgroups; a shared Linux MemTotal assertion would test a different contract.",
       "evidence": [
         {
@@ -68038,7 +68038,7 @@
       "followup": {
         "sourceHead": "e96ff96ae1a6ce918ad5a96bed529ae63cd30d1b",
         "owner": "root",
-        "nextAction": "Review the cgroup memory-limit test amendment, then publish and reply to Trantoji.",
+        "nextAction": "Tamir reviews the qualified amendment to add the cgroup memory-limit fixtures. The reviewer has a reply.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
@@ -68079,7 +68079,8 @@
           "run": "https://github.com/tamird/gvisor/actions/runs/49887215582",
           "description": "Ancestor clamping, delegated mount root, and missing file versus missing directory.",
           "result": "Exact-source AMD64 cgroup_test passed."
-        }
+        },
+        "reviewReply": "https://github.com/gvisor/gvisor/pull/16767#discussion_r4953271367"
       },
       "dcoAmendment": {
         "oldHead": "8c31f62fe4c148c80771df7f75af484b2a9ce1b5",
@@ -69195,7 +69196,7 @@
       "url": "https://github.com/google/gvisor/pull/16763",
       "status": "open",
       "summary": "The current public amendment preserves epoll registration IDs across interest changes and skips an unchanged mask. The stream and seqpacket controls passed under Linux and corrected systrap.",
-      "updatedAt": "2026-12-16T19:48:07.111388+00:00",
+      "updatedAt": "2026-12-16T21:09:10.224452+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -69258,7 +69259,7 @@
         "sourceHead": "a830f264b812f9f166cc50fe97a24f24db378b34",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "disposition": "Published the single reviewed amendment.",
-        "nextAction": "Review the waiter rollback test amendment, then publish and reply to Lucas.",
+        "nextAction": "Tamir reviews the qualified amendment to exercise host epoll rollback after an interest change. The reviewer has a reply.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16763",
           "https://github.com/gvisor/gvisor/pull/16763",
@@ -69299,7 +69300,8 @@
           "run": "https://github.com/tamird/gvisor/actions/runs/49887340576",
           "description": "An EventOut waiter forces a mask change, and notification covers both interests to verify rollback.",
           "result": "Exact-source AMD64 transport_test passed."
-        }
+        },
+        "reviewReply": "https://github.com/gvisor/gvisor/pull/16763#discussion_r4953271361"
       },
       "dcoAmendment": {
         "oldHead": "f79be00464e923f09723fc95fbe036d54b34c87e",
@@ -136574,7 +136576,7 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "f74dd224bcb9d6d7f610c187fab7eaad141e0f23",
         "disposition": "Equivalent recovery f74dd224bc and its notice are delivered. Twenty selected lifecycle/helper cases passed on each ISA. First Pass 3939 passed after automatic checkpoint retry; native reviewer and broader platform/performance limits remain separate.",
-        "nextAction": "Review the shared EINTR helper amendment, then publish and reply to Trantoji.",
+        "nextAction": "Tamir reviews the qualified amendment to reuse the existing EINTR helper and preserve the poll deadline. The reviewer has a reply.",
         "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17336#issuecomment-7043294523",
@@ -136856,9 +136858,10 @@
           "provenance": "Root verified exact-build terminal success; no duplicate provider poll or job retry by tracker owner.",
           "limits": "Terminal pass after automatic checkpoint retry; no attribution of a transient failure or claim of flake elimination."
         },
-        "pollQualification": "https://github.com/tamird/gvisor/actions/runs/49886215663"
+        "pollQualification": "https://github.com/tamird/gvisor/actions/runs/49886215663",
+        "reviewReply": "https://github.com/gvisor/gvisor/pull/17336#discussion_r4953267689"
       },
-      "updatedAt": "2026-12-16T19:38:23.227939+00:00",
+      "updatedAt": "2026-12-16T21:09:10.224452+00:00",
       "evidence": [
         {
           "label": "Current-base native candidate, not PR-delivered",
