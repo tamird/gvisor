@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T05:55:33.798907+00:00",
+    "updatedAt": "2026-12-16T05:57:37.041939+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -152177,11 +152177,11 @@
       "repo": "google/gvisor",
       "ref": "review/checklocks-sync-typed-atomics",
       "title": "Use typed atomics for the Gate and SeqCount counters",
-      "status": "open",
+      "status": "Two exact approvals; GitHub merge gate still blocked",
       "head": "6907fed14d48f5f8be1049de2c7edc3e8bfb5228",
       "url": "https://github.com/google/gvisor/pull/18262",
-      "updatedAt": "2026-12-09T10:24:16.891Z",
-      "summary": "Published the approved typed-counter change with DCO. Source is identical to the qualified revision. Benchstat found no significant AMD64 change in five existing workloads.",
+      "updatedAt": "2026-12-16T05:57:37.041939+00:00",
+      "summary": "Jing and Ryan approved the published head. First Pass, main Buildkite, and maintainer approval are green. Native GitHub reports mergeable with merge state BLOCKED and no auto-merge request.",
       "evidence": [
         {
           "label": "Native analyzer comparison on both architectures",
@@ -152202,8 +152202,8 @@
       ],
       "followup": {
         "owner": "root",
-        "nextAction": "Follow exact-head checks and substantive maintainer feedback on #18262.",
-        "recheckCondition": "Required check result, substantive feedback, source change, or merge.",
+        "nextAction": "Follow the existing maintainer merge path. Recheck if GitHub reports a concrete gate, an import, or a new source revision.",
+        "recheckCondition": "Native merge-state, import, or source change.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/6c89fac0-907f-4c0b-a013-cae4f6078ed0",
           "https://app.buildbuddy.io/invocation/4f1960d6-cdb9-45e2-8673-fe8d7dfa685d",
@@ -152213,8 +152213,18 @@
         ],
         "sourceHead": "6907fed14d48f5f8be1049de2c7edc3e8bfb5228",
         "observedAt": "2026-12-09T10:24:16.891Z",
-        "disposition": "Published the approved typed-counter change with DCO. Source is identical to the qualified revision. Benchstat found no significant AMD64 change in five existing workloads.",
-        "mergeable": "MERGEABLE"
+        "disposition": "Both exact-head approvals and the green Buildkite and maintainer checks are verified. The available source checks do not explain GitHub’s remaining merge gate.",
+        "mergeable": "MERGEABLE",
+        "nativeChecks": {
+          "head": "6907fed14d48f5f8be1049de2c7edc3e8bfb5228",
+          "approvedBy": [
+            "milantracy",
+            "relkochta"
+          ],
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/5720",
+          "pipeline": "https://buildkite.com/gvisor/pipeline/builds/57189",
+          "maintainerApproval": "https://github.com/gvisor/gvisor/actions/runs/49356223582"
+        }
       },
       "number": 18262
     },
