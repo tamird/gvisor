@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T11:27:00.063229+00:00",
+    "updatedAt": "2026-12-16T11:32:37.484230+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154469,7 +154469,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass NoGo and cgroup-v2 jobs timed out during compilation",
-      "updatedAt": "2026-12-16T10:30:36.238215+00:00",
+      "updatedAt": "2026-12-16T11:32:37.484230+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
@@ -154668,7 +154668,17 @@
           "at": "2026-12-15T23:52:08.277913+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18648#issuecomment-7753811625"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
+        "head": "08c6676ec44f6527fa1d687326455d40a07ef7c6",
+        "url": "https://github.com/tamird/gvisor/commit/08c6676ec44f6527fa1d687326455d40a07ef7c6",
+        "title": "Review First Pass timeout overrides in #18648",
+        "summary": "Raise the two steps that timed out from 55 to 440 minutes within the LLVM PR.",
+        "body": "First Pass 6083 timed out while compiling C++ for NoGo and cgroup-v2 units. Those are the only steps that get the eightfold override. YAML validation confirmed the other six step definitions still inherit 55 minutes and the retry policy is unchanged. The organization’s maximum timeout is unavailable through the public API, so the effective deadline awaits the public check.\n\n```sh\ngit range-diff 884667b42c^! 08c6676ec^!\n```\n\n[First Pass 6083](https://buildkite.com/gvisor/first-pass/builds/6083)"
+      }
     },
     {
       "id": "pr:18649",
@@ -155307,7 +155317,7 @@
           "disposition": "All three affected NoGo targets passed. The separate cgroup-v2 unit job passed on its third attempt in First Pass 6097."
         }
       },
-      "updatedAt": "2026-12-16T05:48:26.467026+00:00",
+      "updatedAt": "2026-12-16T11:31:35.737116+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -155353,11 +155363,11 @@
         "kind": "amendment",
         "status": "pending",
         "baseHead": "a9ea6772ba81a494a969c2a49b534c1920739d89",
-        "head": "328f00da2ee88436c21f0368e0816f5a832b5819",
-        "url": "https://github.com/tamird/gvisor/commit/328f00da2ee88436c21f0368e0816f5a832b5819",
-        "title": "Fix the Gazelle upgrade’s NoGo diagnostic",
-        "summary": "The amendment only rephrases one license-check error string to satisfy ST1005. All three previously failing NoGo targets passed.",
-        "body": "Review the amendment against the published commit.\n\n```sh\ngit range-diff a9ea6772ba^! 328f00da2e^!\n```\n\nhttps://app.buildbuddy.io/invocation/f8080edf-b047-45a0-8bfc-99cdec8a49af"
+        "head": "eb18a3afbf067bcce6e54b64a4dd390325827229",
+        "url": "https://github.com/tamird/gvisor/commit/eb18a3afbf067bcce6e54b64a4dd390325827229",
+        "title": "Clarify the BigQuery pin in #18689",
+        "summary": "Name the license policy change that would let gVisor upgrade BigQuery.",
+        "body": "The go.mod TODO now calls for updating BigQuery after the license policy covers Arrow’s bundled notices. The amended squash message carries the citation fixes already verified on the live PR description. The source patch changes only the TODO comment.\n\n```sh\ngit range-diff a9ea6772b^! eb18a3afb^!\n```"
       }
     },
     {
@@ -156292,20 +156302,20 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/remote-nftables-tests",
-      "head": "3d834ff08d43e6d9db75a553556ac4c85536c337",
-      "url": "https://github.com/tamird/gvisor/commit/3d834ff08d43e6d9db75a553556ac4c85536c337",
+      "head": "58fafcbf4e6d761fd06fceb658a71dabdac9aff1",
+      "url": "https://github.com/tamird/gvisor/commit/58fafcbf4e6d761fd06fceb658a71dabdac9aff1",
       "title": "Allow remote execution of nftables syscall tests",
       "group": "rbe",
       "status": "Contributor review requested",
-      "summary": "Replace local with no-sandbox so Bazel can run and cache nftables syscall tests remotely.",
+      "summary": "Remove the nftables `local` and `notap` tags so the test graph can schedule the tests remotely.",
       "contributorReview": {
         "title": "Review remote nftables syscall execution",
-        "summary": "Allow remote execution while preserving unsandboxed local runs.",
-        "body": "On the same BuildBuddy native Linux reference path, the test had 263 passes and the same five skips with and without `no-sandbox`. Three remote ptrace and systrap lockdep targets also passed with neither tag. The tag preserves the existing unsandboxed behavior for capable local Linux runners. The available coordinator lacked the capabilities to measure the local sandbox comparison. The commit explains the local hypothesis with the fixture and kernel behavior, and names the original commit that added `local` and `notap` without documenting their individual rationale.\n\n[Native without either tag](https://app.buildbuddy.io/invocation/ac0fbc76-4830-4950-8f8d-d9e77c88f5f5) · [Native with no-sandbox](https://app.buildbuddy.io/invocation/99dc3c42-cc1c-4427-b02c-93fb749c1c89) · [Lockdep without either tag](https://app.buildbuddy.io/invocation/e24614c6-9500-40de-8e8d-06cba90a8905)",
+        "summary": "Remove both legacy tags. All four remote targets passed without a replacement tag.",
+        "body": "The native, ptrace, systrap directfs and systrap shared targets all ran fresh and passed. The native test produced the same 263 passes and five skips as the baseline. The public CI configuration has no `notap` selector. Privileged local execution remains untested.\n\n[BuildBuddy results](https://app.buildbuddy.io/invocation/82a9c941-df8f-4083-a965-f2a957551e2b)",
         "kind": "proposal",
         "status": "pending",
-        "head": "3d834ff08d43e6d9db75a553556ac4c85536c337",
-        "url": "https://github.com/tamird/gvisor/commit/3d834ff08d43e6d9db75a553556ac4c85536c337",
+        "head": "58fafcbf4e6d761fd06fceb658a71dabdac9aff1",
+        "url": "https://github.com/tamird/gvisor/commit/58fafcbf4e6d761fd06fceb658a71dabdac9aff1",
         "requestedAt": "2026-12-16T04:51:48.068027+00:00"
       },
       "followup": {
@@ -156316,10 +156326,11 @@
           "https://app.buildbuddy.io/invocation/984850ef-3f42-49b2-ac9e-a69a32efc656",
           "https://app.buildbuddy.io/invocation/99dc3c42-cc1c-4427-b02c-93fb749c1c89"
         ],
-        "sourceHead": "3d834ff08d43e6d9db75a553556ac4c85536c337",
-        "nativeWithoutTag": "https://app.buildbuddy.io/invocation/ac0fbc76-4830-4950-8f8d-d9e77c88f5f5"
+        "sourceHead": "58fafcbf4e6d761fd06fceb658a71dabdac9aff1",
+        "nativeWithoutTag": "https://app.buildbuddy.io/invocation/ac0fbc76-4830-4950-8f8d-d9e77c88f5f5",
+        "noTagQualification": "https://app.buildbuddy.io/invocation/82a9c941-df8f-4083-a965-f2a957551e2b"
       },
-      "updatedAt": "2026-12-16T11:22:38.374429+00:00"
+      "updatedAt": "2026-12-16T11:31:35.737116+00:00"
     },
     {
       "id": "branch:buildkite-admission-diagnostics",
