@@ -497,6 +497,58 @@ def nogo_test(name, args = [], **kwargs):
         **kwargs
     )
 
+_NativeNogoFindings = provider(fields = ["directories"])
+
+def _native_nogo_aspect_impl(target, ctx):
+    direct = getattr(target[OutputGroupInfo], "nogo_fix", depset()).to_list() if OutputGroupInfo in target else []
+    transitive = []
+    for attr in ("deps", "embed", "library"):
+        deps = getattr(ctx.rule.attr, attr, None)
+        if deps == None:
+            continue
+        if type(deps) != "list":
+            deps = [deps]
+        transitive.extend([dep[_NativeNogoFindings].directories for dep in deps if _NativeNogoFindings in dep])
+    return [_NativeNogoFindings(directories = depset(direct, transitive = transitive))]
+
+_native_nogo_aspect = aspect(
+    implementation = _native_nogo_aspect_impl,
+    attr_aspects = ["deps", "embed", "library"],
+)
+
+def _native_nogo_findings_impl(ctx):
+    reports = []
+    for arch, deps in ctx.split_attr.deps.items():
+        (dep,) = deps
+        inputs = dep[_NativeNogoFindings].directories
+        config_srcs = ctx.attr.config[NogoConfigInfo].srcs
+        findings = ctx.actions.declare_file(ctx.label.name + "." + arch + ".findings")
+        args = ctx.actions.args()
+        args.add("filter")
+        args.add("--native-arch", arch)
+        args.add_all(config_srcs, format_each = "-config=%s")
+        args.add("-output", findings)
+        args.add_all(inputs, expand_directories = False)
+        ctx.actions.run(
+            inputs = depset(config_srcs, transitive = [inputs]),
+            outputs = [findings],
+            executable = ctx.executable._nogo,
+            mnemonic = "NativeNogoFindings",
+            arguments = [args],
+            toolchain = None,
+        )
+        reports.append(findings)
+    return [OutputGroupInfo(nogo_findings = depset(reports))]
+
+native_nogo_findings = rule(
+    implementation = _native_nogo_findings_impl,
+    attrs = {
+        "config": attr.label(mandatory = True, providers = [NogoConfigInfo]),
+        "deps": attr.label_list(aspects = [_native_nogo_aspect], cfg = arch_transition, mandatory = True),
+        "_nogo": attr.label(default = "//tools/nogo:nogo", executable = True, cfg = "exec"),
+    },
+)
+
 def _nogo_aspect_tricorder_impl(target, _ctx):
     if OutputGroupInfo not in target:
         return []

@@ -1,0 +1,23 @@
+groups:
+  - name: fixture
+    regex: "^tools/nogo/parityfixture/"
+    default: false
+  - name: all
+    regex: ".*"
+    default: false
+analyzers:
+  checkaligned:
+    fixture:
+  checkimports:
+    fixture:
+  copylocks:
+    fixture:
+      suppress: ["suppressedCopy"]
+  lostcancel:
+    fixture:
+  nilness:
+    fixture:
+  stdmethods:
+    fixture:
+  structtag:
+    fixture:

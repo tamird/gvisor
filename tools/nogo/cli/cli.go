@@ -18,9 +18,11 @@ package cli
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"go/format"
+	"go/token"
 	"go/types"
 	"io"
 	"os"
@@ -276,10 +278,11 @@ func (b *Bundle) Execute(ctx context.Context, fs *flag.FlagSet, args ...any) sub
 
 // Filter implements subcommands.Command for the "filter" command.
 type Filter struct {
-	Configs flags.StringList
-	Output  string
-	Text    bool
-	Test    bool
+	NativeArch string
+	Configs    flags.StringList
+	Output     string
+	Text       bool
+	Test       bool
 }
 
 // Name implements subcommands.Command.Name.
@@ -304,6 +307,7 @@ func (*Filter) Usage() string {
 
 // SetFlags implements subcommands.Command.SetFlags.
 func (f *Filter) SetFlags(fs *flag.FlagSet) {
+	fs.StringVar(&f.NativeArch, "native-arch", "", "architecture of native NoGo output directories")
 	fs.Var(&f.Configs, "config", "filter configuration files (in JSON format)")
 	fs.StringVar(&f.Output, "output", "", "findings output (in JSON format by default, unless attached to a terminal)")
 	fs.BoolVar(&f.Text, "text", false, "force text format in all cases (even not attached to a terminal)")
@@ -362,6 +366,35 @@ func loadConfigs(filenames []string) (*config.Config, error) {
 	return config, nil
 }
 
+func loadNativeFindings(dir, arch string) (check.FindingSet, error) {
+	data, err := os.ReadFile(filepath.Join(dir, "nogo.json"))
+	if errors.Is(err, os.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var diagnostics []struct {
+		Analyzer string
+		Position token.Position
+		Message  string
+	}
+	if err := json.Unmarshal(data, &diagnostics); err != nil {
+		return nil, err
+	}
+	findings := make(check.FindingSet, 0, len(diagnostics))
+	for _, diagnostic := range diagnostics {
+		findings = append(findings, check.Finding{
+			Category: diagnostic.Analyzer,
+			Position: diagnostic.Position,
+			Message:  diagnostic.Message,
+			GOARCH:   arch,
+			GOOS:     "linux",
+		})
+	}
+	return findings, nil
+}
+
 // Execute implements subcommands.Command.Execute.
 func (f *Filter) Execute(ctx context.Context, fs *flag.FlagSet, args ...any) subcommands.ExitStatus {
 	// Open and merge all configurations.
@@ -390,7 +423,13 @@ func (f *Filter) Execute(ctx context.Context, fs *flag.FlagSet, args ...any) sub
 		// is guaranteed to be safe. This allows us to reuse the same
 		// filter result many times over, because e.g. all standard
 		// library findings will be available to all packages.
-		inputFindings, err := loadFindings(filename)
+		var inputFindings check.FindingSet
+		var err error
+		if f.NativeArch == "" {
+			inputFindings, err = loadFindings(filename)
+		} else {
+			inputFindings, err = loadNativeFindings(filename, f.NativeArch)
+		}
 		if err != nil {
 			return failure("unable to load findings from %q: %v", filename, err)
 		}
