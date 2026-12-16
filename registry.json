@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:10:35.363092+00:00",
+    "updatedAt": "2026-12-16T20:12:03.709163+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154681,13 +154681,13 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T20:09:37.327644+00:00",
+      "updatedAt": "2026-12-16T20:12:03.709163+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "The timeout rollback is prepared on the current LLVM head. Measure terminal NoGo and cgroup-v2 durations before publication. The FD-parking failure did not reproduce in 20 hosted AMD64 repetitions per revision. If it recurs, compare on the affected Buildkite worker.",
+        "nextAction": "Let First Pass 6215 finish on the published head so it records cold-build duration. Then verify the live head and base and publish the prepared formatting-only rebase under the exact lease if still current. The timeout rollback remains separate.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -154810,6 +154810,12 @@
           "llvm": "https://github.com/tamird/gvisor/actions/runs/49892740378",
           "scope": "Same hosted AMD64 workflow and test filter at the exact public head and its parent. Buildkite placement may differ.",
           "result": "20 passes and zero skips on the exact parent and 20 passes and zero skips on the LLVM head. The hosted worker does not reproduce the Buildkite failure."
+        },
+        "preparedRebase": {
+          "base": "ffa68f3957d9fa63035ada52e104f048681dbc84",
+          "head": "2dcfe35b3b8e03216307fdfa6a70626267e36a51",
+          "url": "https://github.com/tamird/gvisor/commit/2dcfe35b3b8e03216307fdfa6a70626267e36a51",
+          "disposition": "GitHub reports a merge conflict. Conflict simulation isolated tools/bazeldefs/go.bzl. The range-diff against the approved patch shows only trailing commas in Starlark call sites, consistent with the new base. Buildifier and git diff --check passed."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
