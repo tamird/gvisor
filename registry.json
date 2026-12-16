@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T11:48:20.064512+00:00",
+    "updatedAt": "2026-12-16T11:51:53.605761+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -278,15 +278,15 @@
       "title": "Consolidate remote Bazel build settings",
       "url": "https://github.com/tamird/gvisor/commit/247e4d1bf685ab191b8ae7b739a87b92c59d81e7",
       "group": "bazel",
-      "status": "Ready for contributor review",
-      "updatedAt": "2026-12-16T11:42:54.478621+00:00",
+      "status": "Published as #18730",
+      "updatedAt": "2026-12-16T11:51:53.605761+00:00",
       "summary": "Enable cache compression, chunking and diagnostics with one remote profile.",
       "followup": {
         "owner": "root",
         "sourceHead": "247e4d1bf685ab191b8ae7b739a87b92c59d81e7",
         "observedAt": "2026-12-15T11:32:14.410Z",
         "disposition": "BuildBuddy preflight passed and the private local capture files were removed.",
-        "nextAction": "Publish the proposal after contributor approval.",
+        "nextAction": "Follow Ryan’s review and required checks.",
         "recheckCondition": "Contributor decision or a changed source revision.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/83117cc7-b99c-43c3-8738-d1f42bbcc67f",
@@ -294,17 +294,6 @@
           "https://app.buildbuddy.io/invocation/4a4dcf4c-bfc2-4aa7-9360-5ffa49e9ba19"
         ],
         "chunking": "A BuildBuddy build of the cached 13,299,872-byte runsc binary logged one SplitBlob request with chunking enabled. The build succeeded. The method count does not establish RPC status or throughput benefit, and this run did not exercise uploads."
-      },
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "247e4d1bf685ab191b8ae7b739a87b92c59d81e7",
-        "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
-        "url": "https://github.com/tamird/gvisor/commit/247e4d1bf685ab191b8ae7b739a87b92c59d81e7",
-        "title": "Review one Bazel remote profile",
-        "summary": "Use one `--config=remote` for cache and diagnostic flags, as Aya does.",
-        "body": "Bazel 9.3.3 accepted all seven flags with a caller-supplied cache endpoint. The profile groups compression, chunking, gRPC and compact action logs, and three profiling flags. Existing remote execution commands supply the backend and authentication.",
-        "requestedAt": "2026-12-15T11:50:57.303Z"
       },
       "settledReviews": [
         {
@@ -318,6 +307,20 @@
           "outcome": "superseded",
           "at": "2026-12-15T11:50:57.303Z",
           "note": "Revised to explain the design."
+        },
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "247e4d1bf685ab191b8ae7b739a87b92c59d81e7",
+          "baseHead": "b0425522ace67cf450fed3636ee9b21ac6896a7e",
+          "url": "https://github.com/tamird/gvisor/commit/247e4d1bf685ab191b8ae7b739a87b92c59d81e7",
+          "title": "Review one Bazel remote profile",
+          "summary": "Use one `--config=remote` for cache and diagnostic flags, as Aya does.",
+          "body": "Bazel 9.3.3 accepted all seven flags with a caller-supplied cache endpoint. The profile groups compression, chunking, gRPC and compact action logs, and three profiling flags. Existing remote execution commands supply the backend and authentication.",
+          "requestedAt": "2026-12-15T11:50:57.303Z",
+          "outcome": "posted",
+          "at": "2026-12-16T11:51:53.605761+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18730"
         }
       ],
       "refinement": {
@@ -327,7 +330,8 @@
         "after": {
           "head": "247e4d1bf685ab191b8ae7b739a87b92c59d81e7"
         }
-      }
+      },
+      "inactive": true
     },
     {
       "id": "pr:18679",
@@ -154462,18 +154466,18 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18648,
-      "head": "884667b42c7e820a0121de05486ea9c02cf00a9a",
+      "head": "6cf72c5a1a9d6f3e4bde97f667b29cd13e2612fa",
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "First Pass NoGo and cgroup-v2 jobs timed out during compilation",
-      "updatedAt": "2026-12-16T11:32:37.484230+00:00",
+      "status": "Timeout amendment published; First Pass pending",
+      "updatedAt": "2026-12-16T11:50:40.991325+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
+        "sourceHead": "6cf72c5a1a9d6f3e4bde97f667b29cd13e2612fa",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "Reuse the combined RBE result in the LLVM review. First Pass 6083 remains a separate exact-head Buildkite timeout. Follow outstanding upstream review and prerequisites.",
+        "nextAction": "Follow First Pass 6173 and Ryan’s re-review. Prepare the 55-minute restoration on the landed squash commit.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -154565,7 +154569,9 @@
             "https://app.buildbuddy.io/invocation/c78c7adb-7912-48fc-a01c-619258942a21",
             "https://buildkite.com/gvisor/first-pass/builds/6090"
           ]
-        }
+        },
+        "timeoutFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6173",
+        "timeoutRestoration": "https://github.com/tamird/gvisor/commit/4ba600ebac6b5eefe5834b5d614b13450889212b"
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
       "settledReviews": [
@@ -154665,18 +154671,21 @@
           "outcome": "posted",
           "at": "2026-12-15T23:52:08.277913+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18648#issuecomment-7753811625"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "baseHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
+          "head": "08c6676ec44f6527fa1d687326455d40a07ef7c6",
+          "url": "https://github.com/tamird/gvisor/commit/08c6676ec44f6527fa1d687326455d40a07ef7c6",
+          "title": "Review First Pass timeout overrides in #18648",
+          "summary": "Raise the two steps that timed out from 55 to 440 minutes within the LLVM PR.",
+          "body": "First Pass 6083 timed out while compiling C++ for NoGo and cgroup-v2 units. Those are the only steps that get the eightfold override. YAML validation confirmed the other six step definitions still inherit 55 minutes and the retry policy is unchanged. The organization’s maximum timeout is unavailable through the public API, so the effective deadline awaits the public check.\n\n```sh\ngit range-diff 884667b42c^! 08c6676ec^!\n```\n\n[First Pass 6083](https://buildkite.com/gvisor/first-pass/builds/6083)",
+          "outcome": "posted",
+          "at": "2026-12-16T11:50:40.991325+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18648"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
-        "head": "08c6676ec44f6527fa1d687326455d40a07ef7c6",
-        "url": "https://github.com/tamird/gvisor/commit/08c6676ec44f6527fa1d687326455d40a07ef7c6",
-        "title": "Review First Pass timeout overrides in #18648",
-        "summary": "Raise the two steps that timed out from 55 to 440 minutes within the LLVM PR.",
-        "body": "First Pass 6083 timed out while compiling C++ for NoGo and cgroup-v2 units. Those are the only steps that get the eightfold override. YAML validation confirmed the other six step definitions still inherit 55 minutes and the retry policy is unchanged. The organization’s maximum timeout is unavailable through the public API, so the effective deadline awaits the public check.\n\n```sh\ngit range-diff 884667b42c^! 08c6676ec^!\n```\n\n[First Pass 6083](https://buildkite.com/gvisor/first-pass/builds/6083)"
-      }
+      ]
     },
     {
       "id": "pr:18649",
@@ -155281,15 +155290,15 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "NoGo correction qualified; amendment review requested",
-      "head": "a9ea6772ba81a494a969c2a49b534c1920739d89",
+      "status": "Approved TODO amendment published",
+      "head": "ec01f6bada618d65e14b0c1369ffebf64c6325cc",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
       "summary": "The Gazelle upgrade keeps the existing BigQuery v1.44.0 dependency and avoids pulling in Arrow.",
       "followup": {
         "owner": "root",
-        "sourceHead": "a9ea6772ba81a494a969c2a49b534c1920739d89",
-        "nextAction": "Follow native CI and reviewer feedback.",
+        "sourceHead": "ec01f6bada618d65e14b0c1369ffebf64c6325cc",
+        "nextAction": "Prepare the BigQuery and Arrow license-policy follow-up. Check Jing’s remaining dependency-drift feedback.",
         "recheckCondition": "New CI or review result.",
         "nativeReviewRequests": [
           "EtiennePerot",
@@ -155313,9 +155322,10 @@
           "invocation": "https://app.buildbuddy.io/invocation/f8080edf-b047-45a0-8bfc-99cdec8a49af",
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6097",
           "disposition": "All three affected NoGo targets passed. The separate cgroup-v2 unit job passed on its third attempt in First Pass 6097."
-        }
+        },
+        "bigQueryReply": "https://github.com/gvisor/gvisor/pull/18689#discussion_r4945328838"
       },
-      "updatedAt": "2026-12-16T11:39:08.447308+00:00",
+      "updatedAt": "2026-12-16T11:50:40.991325+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -155355,18 +155365,21 @@
           "outcome": "posted",
           "at": "2026-12-16T01:06:53.499759+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18689#issuecomment-7755350926"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "baseHead": "a9ea6772ba81a494a969c2a49b534c1920739d89",
+          "head": "29ad1814dc143143b25392191e41927041579868",
+          "url": "https://github.com/tamird/gvisor/commit/29ad1814dc143143b25392191e41927041579868",
+          "title": "Clarify the BigQuery pin in #18689",
+          "summary": "Update BigQuery and the Arrow license policy together in one follow-up PR.",
+          "body": "The amended TODO directs both changes in the same PR: update BigQuery and amend the license policy for Arrow’s bundled notices. The source change is one comment, and the squash message carries the already-published citation fixes.\n\n```sh\ngit range-diff a9ea6772b^! 29ad1814d^!\n```",
+          "outcome": "posted",
+          "at": "2026-12-16T11:50:40.991325+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18689"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "a9ea6772ba81a494a969c2a49b534c1920739d89",
-        "head": "29ad1814dc143143b25392191e41927041579868",
-        "url": "https://github.com/tamird/gvisor/commit/29ad1814dc143143b25392191e41927041579868",
-        "title": "Clarify the BigQuery pin in #18689",
-        "summary": "Update BigQuery and the Arrow license policy together in one follow-up PR.",
-        "body": "The amended TODO directs both changes in the same PR: update BigQuery and amend the license policy for Arrow’s bundled notices. The source change is one comment, and the squash message carries the already-published citation fixes.\n\n```sh\ngit range-diff a9ea6772b^! 29ad1814d^!\n```"
-      }
+      ]
     },
     {
       "id": "pr:bazel-contrib/rules_ruby:475",
@@ -156270,30 +156283,37 @@
       "url": "https://github.com/tamird/gvisor/commit/226c01b51",
       "title": "Declare descriptor limits for pipe and UDP syscall tests",
       "group": "rbe",
-      "status": "Contributor review requested",
+      "status": "Published as #18728",
       "summary": "Set the existing runner descriptor limit for the two suites that hit EMFILE on remote workers.",
-      "contributorReview": {
-        "title": "Review descriptor limits for pipe and UDP syscall tests",
-        "summary": "Use the existing host descriptor-limit argument in the two affected Bazel declarations.",
-        "body": "All four previously failing ARM64 save/resume targets passed on the LLVM overlay, with the requested limit verified in all 16 shards. The standalone commit makes the same two argument changes on master, with clearer prose. Independent review found no blocker. The pipe /proc reopen cases still skip.\n\nhttps://app.buildbuddy.io/invocation/f73e7b73-38e6-420a-a197-993b09f6050d",
-        "kind": "proposal",
-        "status": "pending",
-        "head": "226c01b51c426f3e8459b65e63ab9988ce8178f5",
-        "url": "https://github.com/tamird/gvisor/commit/226c01b51",
-        "requestedAt": "2026-12-16T04:16:59.689217+00:00"
-      },
       "followup": {
         "owner": "root",
         "sourceHead": "226c01b51c426f3e8459b65e63ab9988ce8178f5",
-        "nextAction": "Open the standalone PR after exact source approval.",
+        "nextAction": "Follow the canonical PR #18728.",
         "recheckCondition": "Contributor source review.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/f73e7b73-38e6-420a-a197-993b09f6050d",
           "https://app.buildbuddy.io/invocation/966688c0-adf3-4d46-b37c-2787dcc51682",
           "https://github.com/tamird/gvisor/commit/150fd8a7e"
-        ]
+        ],
+        "publishedURL": "https://github.com/google/gvisor/pull/18728"
       },
-      "updatedAt": "2026-12-16T04:16:59.689217+00:00"
+      "updatedAt": "2026-12-16T11:50:40.991325+00:00",
+      "inactive": true,
+      "settledReviews": [
+        {
+          "title": "Review descriptor limits for pipe and UDP syscall tests",
+          "summary": "Use the existing host descriptor-limit argument in the two affected Bazel declarations.",
+          "body": "All four previously failing ARM64 save/resume targets passed on the LLVM overlay, with the requested limit verified in all 16 shards. The standalone commit makes the same two argument changes on master, with clearer prose. Independent review found no blocker. The pipe /proc reopen cases still skip.\n\nhttps://app.buildbuddy.io/invocation/f73e7b73-38e6-420a-a197-993b09f6050d",
+          "kind": "proposal",
+          "status": "settled",
+          "head": "226c01b51c426f3e8459b65e63ab9988ce8178f5",
+          "url": "https://github.com/tamird/gvisor/commit/226c01b51",
+          "requestedAt": "2026-12-16T04:16:59.689217+00:00",
+          "outcome": "posted",
+          "at": "2026-12-16T11:50:40.586Z",
+          "postedURL": "https://github.com/google/gvisor/pull/18728"
+        }
+      ]
     },
     {
       "id": "branch:remote-nftables-tests",
@@ -156345,26 +156365,33 @@
       "url": "https://github.com/tamird/gvisor/commit/783d81818",
       "group": "bazel",
       "title": "Show Buildkite failures before agent assignment",
-      "status": "Contributor review requested",
+      "status": "Published as #18727",
       "summary": "Report the stack error that explains why Buildkite rejected a job before assigning an agent, and skip the unavailable command log.",
-      "contributorReview": {
-        "title": "Show Buildkite failures before agent assignment",
-        "summary": "Review the exact revision for upstream publication.",
-        "body": "First Pass 1543 returned exit 80 without logs for 29 quota-rejected jobs. Use the failure reason in Buildkite’s job metadata and skip those log downloads. Assigned jobs keep their existing diagnostics.\n\nThe Bazel test passed before documentation and fixture formatting changes. The CLI help and the historical build were checked directly.\n\nhttps://buildkite.com/gvisor/first-pass/builds/1543\nhttps://app.buildbuddy.io/invocation/40be4bc7-1a6c-4087-87c7-aeb27291c950",
-        "kind": "proposal",
-        "status": "pending",
-        "head": "783d8181822c85f34f63c1997bf635fbb3570dff",
-        "url": "https://github.com/tamird/gvisor/commit/783d81818",
-        "requestedAt": "2026-12-16T05:40:37.947817+00:00"
-      },
       "followup": {
         "owner": "root",
-        "nextAction": "Wait for exact source review before opening the upstream PR.",
+        "nextAction": "Follow the canonical PR #18727.",
         "testSource": "9272d4c6e918e87b8e686a96ebe06e411f3bae2a",
         "testInvocation": "https://app.buildbuddy.io/invocation/40be4bc7-1a6c-4087-87c7-aeb27291c950",
-        "sourceEvidence": "https://buildkite.com/gvisor/first-pass/builds/1543"
+        "sourceEvidence": "https://buildkite.com/gvisor/first-pass/builds/1543",
+        "publishedURL": "https://github.com/google/gvisor/pull/18727"
       },
-      "updatedAt": "2026-12-16T05:40:37.947817+00:00"
+      "updatedAt": "2026-12-16T11:50:40.991325+00:00",
+      "inactive": true,
+      "settledReviews": [
+        {
+          "title": "Show Buildkite failures before agent assignment",
+          "summary": "Review the exact revision for upstream publication.",
+          "body": "First Pass 1543 returned exit 80 without logs for 29 quota-rejected jobs. Use the failure reason in Buildkite’s job metadata and skip those log downloads. Assigned jobs keep their existing diagnostics.\n\nThe Bazel test passed before documentation and fixture formatting changes. The CLI help and the historical build were checked directly.\n\nhttps://buildkite.com/gvisor/first-pass/builds/1543\nhttps://app.buildbuddy.io/invocation/40be4bc7-1a6c-4087-87c7-aeb27291c950",
+          "kind": "proposal",
+          "status": "settled",
+          "head": "783d8181822c85f34f63c1997bf635fbb3570dff",
+          "url": "https://github.com/tamird/gvisor/commit/783d81818",
+          "requestedAt": "2026-12-16T05:40:37.947817+00:00",
+          "outcome": "posted",
+          "at": "2026-12-16T11:50:40.586Z",
+          "postedURL": "https://github.com/google/gvisor/pull/18727"
+        }
+      ]
     },
     {
       "id": "pr:18727",
@@ -156391,16 +156418,18 @@
       "number": 18728,
       "url": "https://github.com/google/gvisor/pull/18728",
       "group": "rbe",
-      "status": "open",
-      "head": "fcb35e200e7afddbc9ea9121d581887cd19845d3",
+      "status": "Descriptor limit deduplicated; First Pass pending",
+      "head": "bb84af4d418a989ff557e1f9619a4d555f0d2a8f",
       "title": "Declare descriptor limits for pipe and UDP syscall tests",
       "summary": "Raise the host descriptor limit for the pipe count and host-network UDP tests.",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow Ayush’s review and required checks.",
-        "recheckCondition": "Native CI or review."
+        "nextAction": "Follow Ayush’s pending review and First Pass 6172.",
+        "recheckCondition": "Native CI or review.",
+        "sourceHead": "bb84af4d418a989ff557e1f9619a4d555f0d2a8f",
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6172"
       },
-      "updatedAt": "2026-12-16T11:14:35.672869+00:00"
+      "updatedAt": "2026-12-16T11:50:40.991325+00:00"
     },
     {
       "id": "pr:18729",
@@ -156422,6 +156451,42 @@
         ]
       },
       "updatedAt": "2026-12-16T11:39:08.447308+00:00"
+    },
+    {
+      "id": "branch:restore-first-pass-timeouts",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/restore-first-pass-timeouts",
+      "head": "4ba600ebac6b5eefe5834b5d614b13450889212b",
+      "url": "https://github.com/tamird/gvisor/commit/4ba600eba",
+      "title": "Restore the default First Pass timeouts",
+      "group": "bazel",
+      "status": "Prepared; waits for #18648",
+      "summary": "Remove the two LLVM migration timeout overrides so the jobs inherit 55 minutes again.",
+      "followup": {
+        "owner": "root",
+        "nextAction": "After #18648 lands and its cold-compilation CI result is known, replay the two-line removal onto the squash commit and prepare the follow-up PR.",
+        "prerequisite": "https://github.com/gvisor/gvisor/pull/18648",
+        "evidence": "https://buildkite.com/gvisor/first-pass/builds/6173"
+      },
+      "updatedAt": "2026-12-16T11:50:40.991325+00:00"
+    },
+    {
+      "id": "pr:18730",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18730,
+      "url": "https://github.com/google/gvisor/pull/18730",
+      "group": "bazel",
+      "status": "open",
+      "head": "16dbe8e0fcae75ed92a9bb57555e4383d89410b0",
+      "title": "Add a shared Bazel remote profile",
+      "summary": "Group the remote cache, logging and profiling flags under one profile.",
+      "followup": {
+        "owner": "root",
+        "nextAction": "Follow Ryan’s review and First Pass."
+      },
+      "updatedAt": "2026-12-16T11:51:53.605761+00:00"
     }
   ],
   "edges": [
