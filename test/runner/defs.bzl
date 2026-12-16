@@ -213,7 +213,7 @@ def _syscall_test(
     if platform == "ptrace":
         runner_args.append("--trace")
 
-    kwargs.setdefault("exec_properties", syscall_test_exec_properties(platform))
+    kwargs["exec_properties"] = syscall_test_exec_properties(platform, kwargs.get("exec_properties", {}))
 
     # Call the rule above.
     _runner_test(
