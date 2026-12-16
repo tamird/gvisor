@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:53:11.108025+00:00",
+    "updatedAt": "2026-12-16T01:53:45.422190+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153965,14 +153965,14 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass timed out in unit tests and NoGo",
-      "updatedAt": "2026-12-16T01:44:41.540915+00:00",
+      "updatedAt": "2026-12-16T01:53:45.422190+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "First Pass 6083 timed out compiling C++ in both NoGo and cgroup-v2 units. The NoGo command already uses --build_tests_only. Its dockerutil dependency compiles the embedded GPU ioctl sniffer even for CPU analysis. The runfiles experiment removes that compile-time path and retains the GPU test dependency.",
-        "nextAction": "Use the clean NoGo receipt and isolated namespace-test recovery for the next LLVM integration decision. Public First Pass remains red on the current LLVM PR head.",
-        "recheckCondition": "Prerequisite review or landing, or a new exact-head First Pass result.",
+        "nextAction": "Keep the 906-check NoGo pass. Before claiming a green full unit lane, reconcile the six failed targets with the existing capability worker, declared NVIDIA sources, and default-route inputs used in prior qualification. Preserve public First Pass and review gates.",
+        "recheckCondition": "A prerequisite merges or the six worker/configuration differences are addressed.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648#discussion_r4938453683",
           "https://app.buildbuddy.io/invocation/c34165ba-e034-4c26-9990-29e366a39caf",
@@ -154010,6 +154010,11 @@
           "unit": "https://app.buildbuddy.io/invocation/ce21f42a-f286-499b-9b0a-528514c6052e",
           "nogo": "https://app.buildbuddy.io/invocation/2c895bb3-98cc-457f-96ec-3b18bbf8e156",
           "unitRecovery": "https://app.buildbuddy.io/invocation/b314ec5e-5d9d-4505-ac48-30741cfb5023"
+        },
+        "repairedUnitLane": {
+          "source": "https://github.com/tamird/gvisor/commit/fb1aaf84e",
+          "invocation": "https://app.buildbuddy.io/invocation/005ba41b-f87d-4bc9-9c9b-9ac2cab0c5b1",
+          "disposition": "The full test-only selection completed in 101.159 seconds on BuildBuddy with 373 of 379 passing and 11 executed. specutils is no longer among the failures. The six failures are sandbox, sandboxexec Go and Python, docprocessor, GoogleTest discovery, and trace. The summary identifies targets, not failure assertions. The builderless unit proposal already has evidence for those areas on an overlay with additional inputs and worker routing; no equivalent rerun is warranted."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
