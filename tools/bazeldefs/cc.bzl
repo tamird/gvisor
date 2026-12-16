@@ -44,7 +44,7 @@ def cc_unit_test(name, srcs, deps, malloc = None, size = "small"):
         name = name,
         srcs = srcs,
         deps = deps,
-        # The wrapped executable runs from a different runfiles directory.
+        # The ARM64 launcher could not load shared test libraries.
         linkstatic = True,
         malloc = malloc,
         size = size,
