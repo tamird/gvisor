@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T19:16:39.733860+00:00",
+    "updatedAt": "2026-12-16T19:18:26.883400+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -569,16 +569,16 @@
       "title": "Select lockdep syscall variants from Bazel",
       "url": "https://github.com/google/gvisor/pull/18680",
       "group": "bazel",
-      "status": "C++ lint cannot find headers; waits for #17049",
+      "status": "Launcher prerequisite merged; restack needed",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T13:55:30.166830+00:00",
+      "updatedAt": "2026-12-16T19:18:26.883400+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
         "observedAt": "2026-12-15T11:33:31.867Z",
         "disposition": "Public First Pass 6067 remains red on missing standard C++ headers. The replacement declared clang-tidy entry point passed on AMD64 and ARM64 on its qualification stack. The lockdep PR still needs #17049, whose public First Pass 6084 passed and whose reviewer has been re-requested.",
-        "nextAction": "Wait for the Bash-free launcher in #17049 before restacking the matrix. Reuse the passing declared clang-tidy evidence when treating the public lint failure separately.",
+        "nextAction": "Restack the lockdep matrix on landed launcher #17049. Verify the configured ordinary and lockdep targets before requesting amendment approval.",
         "recheckCondition": "#17049 lands or the full clang-tidy qualification completes.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6067",
@@ -667,7 +667,8 @@
           "affinityResult": "All nine repetitions logged the expected CPU mask. CPU 0 and CPU 1 passed three repetitions each. With both CPUs allowed, CLOCK_BOOTTIME was 5.316 microseconds behind the preceding syscall in one of three repetitions. This identifies a discriminating worker condition without establishing a cause.",
           "hostedUbuntu": "https://github.com/tamird/gvisor/actions/runs/49811745873/job/153470342753",
           "hostedUbuntuResult": "Exact source 7fab73ab3a built on GitHub-hosted Ubuntu 24.04. Bazel ran all three uncached attempts with TestRunner=local. Each stopped before the vDSO assertions because runsc could not create the gofer: fork/exec /proc/self/exe: operation not permitted."
-        }
+        },
+        "launcherMerge": "https://github.com/gvisor/gvisor/commit/ffa68f3957d9fa63035ada52e104f048681dbc84"
       },
       "settledReviews": [
         {
@@ -64482,7 +64483,7 @@
       "head": "cd04fef8fe3cb87a1889347a2902959291dd6824",
       "url": "https://github.com/google/gvisor/pull/16738",
       "status": "open",
-      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
+      "updatedAt": "2026-12-16T19:18:26.883400+00:00",
       "evidence": [
         {
           "label": "One-ACK negative and two-ACK positive Linux/gVisor controls",
@@ -64500,7 +64501,7 @@
       "followup": {
         "sourceHead": "cd04fef8fe3cb87a1889347a2902959291dd6824",
         "owner": "root",
-        "nextAction": "Verify the updated RACK helper signature against the wraparound test and reply.\n\nFollow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "nextAction": "On terminal TCP qualification, review the wraparound fixture adaptation and prepare the amended PR review card.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:04:46.312467+00:00",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
@@ -64508,7 +64509,13 @@
           "https://github.com/gvisor/gvisor/pull/16738",
           "https://github.com/tamird/gvisor/commit/715df78ea05a1b292331a746d50ddeee0690403d",
           "https://github.com/tamird/gvisor/commit/cd04fef8fe3cb87a1889347a2902959291dd6824"
-        ]
+        ],
+        "wraparoundQualification": {
+          "head": "dff5bd4c9353f214f9f0a1182b20c8929b1e78b9",
+          "base": "ffa68f3957d9fa63035ada52e104f048681dbc84",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49882633242",
+          "finding": "https://github.com/gvisor/gvisor/pull/16738#discussion_r4894356898"
+        }
       },
       "dcoAmendment": {
         "oldHead": "715df78ea05a1b292331a746d50ddeee0690403d",
@@ -92269,8 +92276,8 @@
       "head": "d3001ecb82071e86ed7fc3bf029c101f389b313e",
       "url": "https://github.com/google/gvisor/pull/17049",
       "title": "Start syscall tests without Bash",
-      "status": "First Pass and lint green; re-review requested",
-      "updatedAt": "2026-12-16T00:06:50.309452+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-16T19:18:26.883400+00:00",
       "summary": "Published the syscall runner argument diagnostic and replied to the reviewer.",
       "evidence": [
         {
@@ -92361,14 +92368,15 @@
         "sourceHead": "d3001ecb82071e86ed7fc3bf029c101f389b313e",
         "observedAt": "2026-12-15T10:56:39.086Z",
         "disposition": "The exact amended head passed First Pass, lint, both Do checks and DCO. Ryan has been re-requested after the requested cleanup. The prior changes-requested state is still present.",
-        "nextAction": "Follow Ryan’s re-review. Adapt #18680 after this merges.",
+        "nextAction": "Merged. The lockdep matrix can now use the landed launcher.",
         "recheckCondition": "New review or merge.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6084",
           "https://github.com/gvisor/gvisor/pull/17049#issuecomment-7753811627",
           "https://app.buildbuddy.io/invocation/434d8f72-0b90-457d-a774-dcf108657aa3"
         ],
-        "publicationNotice": "https://github.com/gvisor/gvisor/pull/17049#issuecomment-7753811627"
+        "publicationNotice": "https://github.com/gvisor/gvisor/pull/17049#issuecomment-7753811627",
+        "landedCommit": "ffa68f3957d9fa63035ada52e104f048681dbc84"
       }
     },
     {
