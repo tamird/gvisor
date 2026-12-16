@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:55:18.623220+00:00",
+    "updatedAt": "2026-12-16T04:57:41.575268+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -102843,7 +102843,7 @@
       "url": "https://github.com/tamird/gvisor/commit/6cbcb14d9",
       "group": "release",
       "status": "Contributor review requested",
-      "updatedAt": "2026-12-16T04:55:18.623220+00:00",
+      "updatedAt": "2026-12-16T04:57:41.575268+00:00",
       "summary": "Buildkite uses one make release for both presubmit and publication. Bazel stages both Debian packages and all four download archives, plus their checkfiles and the manifest the signing host reads. Compared with the earlier proposal, combining each tarball’s copy and checksum cuts native staging from ten actions to six. Each Debian package takes one copy. Make drops its list of six pathnames and the host checksum pass. Tagged releases stage the wheel and sdist selected for that run.",
       "evidence": [
         {
@@ -103025,6 +103025,11 @@
           "invocation": "https://app.buildbuddy.io/invocation/9f1fd1ba-e2e7-4e54-b880-c42f262d36dc",
           "disposition": "On the LLVM overlay, a disposable key signed the declared AMD64 and ARM64 release packages in the rules_img signing image with networking disabled. The test verified both package signatures, detached and clear-signed Release signatures, and the index and package checksums.",
           "nextAction": "Wire the verified tool image and Bazel archive stage into the production release caller. Keep signing credentials local to that publishing step. Verify channel routing and existing mirror destinations before delivery."
+        },
+        "builderlessReleasePresubmit": {
+          "source": "57d0c8b1e1367fa43c0e32ae12235afc48cce2dd",
+          "url": "https://github.com/tamird/gvisor/commit/57d0c8b1e",
+          "disposition": "The fork replaces the Make artifact and publisher calls with the explicit Bazel signing test. The jobs created under the Buildkite cache tag could skip signing in the old path. YAML validation checked the exact command and job selection. The non-root signer is in qualification. Validate the fork caller and carry it on the landed LLVM toolchain before review."
         }
       },
       "contributorReview": {
