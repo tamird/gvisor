@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T07:54:16.974986+00:00",
+    "updatedAt": "2026-12-16T08:02:34.144384+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10698,14 +10698,17 @@
         "fullCurrentLLVMUnits": {
           "head": "677fd1a377cfe56e6b58695ce96118e57fd368d2",
           "disposition": "All 380 targets executed in the AMD64 network-off cgroup-v1 lane. 375 passed. Netgofer failed because the worker did not support AF_INET6 for UDP loopback. The gasket ABI, control, kernfs, and sys integration targets timed out. The timeout cause is unknown.",
-          "nextAction": "Verify a full lane on the changed worker profile with bounded job concurrency before changing CI callers.",
+          "nextAction": "Reuse the qualified ordinary unit lane in the build graph. Keep Docker and KVM cgroup-v1 qualification separate until their target and worker prerequisites are available.",
           "evidence": "https://app.buildbuddy.io/invocation/1a696327-3255-418a-b95f-55d32c9bb173",
           "recoveryHead": "01134f07c20d5dc091fbed0bbfcaf167343589a9",
           "recoveryEvidence": "https://app.buildbuddy.io/invocation/0bcd6bcc-3948-49e2-a5d6-d9427b5a888a",
-          "recovery": "All five previously failing targets executed and passed with IPv6 enabled and external networking disabled. The four timeouts passed in 2.3 to 4.2 seconds in the focused batch. Scheduling and VM startup remain possible explanations for the earlier timeouts."
+          "recovery": "All five previously failing targets executed and passed with IPv6 enabled and external networking disabled. The four timeouts passed in 2.3 to 4.2 seconds in the focused batch. Scheduling and VM startup remain possible explanations for the earlier timeouts.",
+          "combinedHead": "01134f07c20d5dc091fbed0bbfcaf167343589a9",
+          "combinedEvidence": "https://app.buildbuddy.io/invocation/36cf5dbd-1a0e-4655-85a1-d6cdd6c9cac1",
+          "combinedResult": "All 380 AMD64 cgroup-v1 unit targets passed with IPv6 loopback enabled and external networking disabled. The 24-job run executed 374 targets and reused six cached results. Netgofer was cached from the passing focused run."
         }
       },
-      "updatedAt": "2026-12-16T07:54:16.974986+00:00",
+      "updatedAt": "2026-12-16T08:02:34.144384+00:00",
       "recheckCondition": "When with_cfg.bzl #281 merges or releases, compare its frontend API with the qualified carried patch and replace the override in the existing mixed-invocation branch.",
       "head": "d3b378501beed0c357a65e38a0113ca07b4471a9"
     },
