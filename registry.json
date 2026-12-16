@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T19:48:07.111388+00:00",
+    "updatedAt": "2026-12-16T19:49:11.170365+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -129334,7 +129334,7 @@
       "url": "https://github.com/hermeticbuild/hermetic-launcher/pull/96",
       "group": "bazel",
       "status": "closed",
-      "updatedAt": "2026-11-12T17:08:56Z",
+      "updatedAt": "2026-12-16T19:49:11.170365+00:00",
       "summary": "The contributor withdrew the required-path probe and closed this PR without merging it. Checking for the bootstrap path could still select the wrong release if two runfiles trees both contain that path.",
       "evidence": [
         {
@@ -129349,7 +129349,16 @@
           "label": "Published response on package selection and closure of the probe PR",
           "url": "https://github.com/hermeticbuild/hermetic-launcher/issues/95#issuecomment-6830457613"
         }
-      ]
+      ],
+      "followup": {
+        "owner": "root",
+        "nextAction": "Closed. Keep the caller-side runfiles environment solution in issue #95.",
+        "disposition": "The final revision removed the Starlark flag wiring, so it could not pass the flag to the old prebuilt tools. The inline finding has a direct reply.",
+        "evidence": [
+          "https://github.com/hermeticbuild/hermetic-launcher/issues/95",
+          "https://github.com/hermeticbuild/hermetic-launcher/pull/96#discussion_r4952180699"
+        ]
+      }
     },
     {
       "id": "pr:17568",
