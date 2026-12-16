@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T11:51:53.605761+00:00",
+    "updatedAt": "2026-12-16T11:57:06.749446+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155290,15 +155290,15 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "Approved TODO amendment published",
-      "head": "ec01f6bada618d65e14b0c1369ffebf64c6325cc",
+      "status": "Feedback replied to; aligned pins in qualification",
+      "head": "6ebf468d453b0b42fb47a0acd8c9148967f21012",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Use Gazelle 0.55.0 for cgroups metrics",
       "summary": "The Gazelle upgrade keeps the existing BigQuery v1.44.0 dependency and avoids pulling in Arrow.",
       "followup": {
         "owner": "root",
-        "sourceHead": "ec01f6bada618d65e14b0c1369ffebf64c6325cc",
-        "nextAction": "Prepare the BigQuery and Arrow license-policy follow-up. Check Jing’s remaining dependency-drift feedback.",
+        "sourceHead": "6ebf468d453b0b42fb47a0acd8c9148967f21012",
+        "nextAction": "Qualify the aligned btree, Prometheus common, and rules_cc pins before updating the PR.",
         "recheckCondition": "New CI or review result.",
         "nativeReviewRequests": [
           "EtiennePerot",
@@ -155323,9 +155323,15 @@
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6097",
           "disposition": "All three affected NoGo targets passed. The separate cgroup-v2 unit job passed on its third attempt in First Pass 6097."
         },
-        "bigQueryReply": "https://github.com/gvisor/gvisor/pull/18689#discussion_r4945328838"
+        "bigQueryReply": "https://github.com/gvisor/gvisor/pull/18689#discussion_r4945328838",
+        "alignedPinsSource": "https://github.com/tamird/gvisor/commit/89d51878a8ddbf27805a2333520f05eca9b135d7",
+        "reviewReplies": [
+          "https://reviewable.io/reviews/gvisor/gvisor/18689#gh-4941823426",
+          "https://reviewable.io/reviews/gvisor/gvisor/18689#gh-4941823435"
+        ],
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6175"
       },
-      "updatedAt": "2026-12-16T11:50:40.991325+00:00",
+      "updatedAt": "2026-12-16T11:57:06.749446+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -156487,6 +156493,34 @@
         "nextAction": "Follow Ryan’s review and First Pass."
       },
       "updatedAt": "2026-12-16T11:51:53.605761+00:00"
+    },
+    {
+      "id": "branch:bigquery-1.74-license-policy",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/bigquery-1.74",
+      "head": "457d185becfa4b5873cf76bd55b7f342f164e754",
+      "url": "https://github.com/tamird/gvisor/commit/457d185be",
+      "title": "Upgrade the benchmark tools to BigQuery v1.74.0",
+      "group": "bazel",
+      "status": "Prepared for contributor review; follows #18689",
+      "summary": "Update BigQuery and add an Arrow-specific exception for the cataloged license set.",
+      "contributorReview": {
+        "title": "Review BigQuery and its Arrow license policy together",
+        "summary": "Remove the v1.44.0 replacement and audit Go Arrow under a dependency-specific exact license exception.",
+        "body": "The parser tests compile the benchmark uploader’s BigQuery code and passed with the license-check tests. The full read-only catalog verified 236 dependencies. The policy exception matches Arrow’s exact license set and leaves the global allowlist unchanged. The current branch is based on the earlier #18689 revision and must be replayed after that PR lands.\n\n[Tests](https://app.buildbuddy.io/invocation/ac9639f6-5730-4bb7-9116-59cab409fead) · [Catalog](https://app.buildbuddy.io/invocation/319d9613-f5ca-491e-a67c-e1adc6f6f367)",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "457d185becfa4b5873cf76bd55b7f342f164e754",
+        "url": "https://github.com/tamird/gvisor/commit/457d185be",
+        "requestedAt": "2026-12-16T11:57:06.749446+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "nextAction": "Review the follow-up and replay after #18689 lands.",
+        "prerequisite": "https://github.com/gvisor/gvisor/pull/18689"
+      },
+      "updatedAt": "2026-12-16T11:57:06.749446+00:00"
     }
   ],
   "edges": [
