@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:58:29.002328+00:00",
+    "updatedAt": "2026-12-16T21:00:59.689943+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -70406,13 +70406,13 @@
       "id": "branch:nogo-sandbox-actions",
       "type": "branch",
       "repo": "tamird/gvisor",
-      "ref": "proposal/legacy-nogo-sdk-objdump-bcr",
-      "head": "956d15c904d2fc5aa2f1c4a83a83426f15d4a396",
+      "ref": "review/nogo-sdk-tool-rules-go-066",
+      "head": "d034e7ed996d7ca98b121cce97e82f3dd8f87c8f",
       "title": "Give the legacy NoGo aspect a declared SDK objdump",
-      "url": "https://github.com/tamird/gvisor/commit/956d15c90",
+      "url": "https://github.com/tamird/gvisor/commit/d034e7ed996d7ca98b121cce97e82f3dd8f87c8f",
       "group": "rbe",
       "status": "BCR backport and consumer ready for review",
-      "updatedAt": "2026-12-16T20:58:29.002328+00:00",
+      "updatedAt": "2026-12-16T21:00:59.689943+00:00",
       "summary": "Declare the SDK disassembler once and sandbox legacy analysis while retaining the Tricorder output. Carry the upstream SDK-tool patch on the BCR release.",
       "evidence": [
         {
@@ -70482,10 +70482,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "956d15c904d2fc5aa2f1c4a83a83426f15d4a396",
+        "sourceHead": "d034e7ed996d7ca98b121cce97e82f3dd8f87c8f",
         "observedAt": "2026-12-16T00:51:25.737Z",
         "disposition": "The BCR release replaces the fork archive. The patch matches rules_go #4772, and both consumer fixtures passed.",
-        "nextAction": "Review the carried patch and consumer together.",
+        "nextAction": "Review the 0.66.0 patch and consumer together. The objdump and Checkescape test binary built on the identical source tree. Retain the existing runtime evidence from the earlier stack.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4772",
           "https://github.com/tamird/gvisor/commit/16bc04058",
@@ -70504,32 +70504,32 @@
         "technicalOwner": "Build analysis",
         "recheckCondition": "Tamir’s source decision or a rules_go release including #4772.",
         "currentRulesGoCandidate": {
-          "head": "c90dd27169f4618936c9537a763f6a16523ebe68",
+          "head": "d034e7ed996d7ca98b121cce97e82f3dd8f87c8f",
           "base": "f03fb5bb06f954859bc2457ab73b461de789431d",
-          "url": "https://github.com/tamird/gvisor/commit/c90dd27169f4618936c9537a763f6a16523ebe68",
+          "url": "https://github.com/tamird/gvisor/commit/d034e7ed996d7ca98b121cce97e82f3dd8f87c8f",
           "run": "https://github.com/tamird/gvisor/actions/runs/49903121887",
-          "disposition": "Restacked on rules_go 0.66.0. Refreshed only the carried tool patch context to retain the supplier's FIPS package-list handling. Every original hunk context occurs in the 0.66.0 release. Buildifier passed; exact Bazel build is pending."
+          "disposition": "The declared objdump and Checkescape test binary built successfully on c90dd27169. The current review commit has the same tree and cites the canonical upstream commit. The build did not execute the Checkescape test."
         }
       },
       "refinement": {
         "before": {
-          "head": "16bc040585586db6a49cb8a42ce976e525d022a6",
+          "head": "956d15c904d2fc5aa2f1c4a83a83426f15d4a396",
           "base": "de8dd3a80818e158d19c21ef4cf0bddbd090b098"
         },
         "after": {
-          "head": "956d15c904d2fc5aa2f1c4a83a83426f15d4a396",
-          "base": "de8dd3a80818e158d19c21ef4cf0bddbd090b098"
+          "head": "d034e7ed996d7ca98b121cce97e82f3dd8f87c8f",
+          "base": "f03fb5bb06f954859bc2457ab73b461de789431d"
         }
       },
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "956d15c904d2fc5aa2f1c4a83a83426f15d4a396",
-        "url": "https://github.com/tamird/gvisor/commit/956d15c90",
+        "head": "d034e7ed996d7ca98b121cce97e82f3dd8f87c8f",
+        "baseHead": "f03fb5bb06f954859bc2457ab73b461de789431d",
+        "url": "https://github.com/tamird/gvisor/commit/d034e7ed996d7ca98b121cce97e82f3dd8f87c8f",
         "title": "Give the legacy NoGo aspect a declared SDK objdump",
-        "summary": "Apply the upstream SDK-tool patch to the pinned BCR release and use the declared executable in legacy NoGo.",
-        "body": "Stable patch ID matches rules_go #4772. Bazel resolved the same release ZIP and integrity already in the license catalog. Stack NoGo, the Checkescape fixture and Buildifier passed. Earlier remote qualification used the same SDK patch in a fork archive.",
-        "requestedAt": "2026-12-16T00:51:25.737Z"
+        "summary": "Review the pinned rules_go 0.66.0 patch and legacy NoGo consumer. The disassembler and Checkescape test binary built successfully.",
+        "body": "Build the SDK disassembler once on the execution platform and share it between package and standard-library analysis. This removes the per-action Go command bootstrap and lets Bazel sandbox the analysis. Keep the legacy findings feed for Tricorder.\n\nCarry the SDK tool rule [1] as a patch to rules_go 0.66.0 so the consumer can declare objdump before the rule is released.\n\n[1]: https://github.com/bazel-contrib/rules_go/commit/aec31ccc8\n\nAssisted-by: Codex"
       }
     },
     {
@@ -154783,13 +154783,13 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T20:35:08.730188+00:00",
+      "updatedAt": "2026-12-16T21:00:59.689943+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "Let existing First Pass retries use the cache populated by the cancelled attempts. If they also stop near 60 minutes, the upstream Buildkite operator needs to identify the cancellation source. Retain the prepared formatting-only rebase and hold the timeout rollback.",
+        "nextAction": "Verify the rebased LLVM head with the landed FD-parking fix and preserved systrap linker settings, then update #18648 once the public source and CI transition are safe. Keep the 55-minute timeout rollback staged.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -154914,13 +154914,11 @@
           "result": "20 passes and zero skips on the exact parent and 20 passes and zero skips on the LLVM head. The hosted worker does not reproduce the Buildkite failure."
         },
         "preparedRebase": {
-          "base": "ffa68f3957d9fa63035ada52e104f048681dbc84",
-          "head": "2dcfe35b3b8e03216307fdfa6a70626267e36a51",
-          "url": "https://github.com/tamird/gvisor/commit/2dcfe35b3b8e03216307fdfa6a70626267e36a51",
-          "disposition": "GitHub reports a merge conflict. Conflict simulation isolated tools/bazeldefs/go.bzl. The range-diff against the approved patch shows only trailing commas in Starlark call sites, consistent with the new base. Buildifier and git diff --check passed.",
-          "latestMaster": "f2074258e12f9afead9eadf6c85ba5571bff9313",
-          "latestMasterMergeTree": "7ef9cf3a456f1b87acc989041d4196ed6fc8f718",
-          "baseObservation": "The prepared rebase merges cleanly with master after #18338 and #18717. Keep it staged while the exact-head First Pass retries run. Verify the base again only at delivery."
+          "head": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
+          "base": "f03fb5bb06f954859bc2457ab73b461de789431d",
+          "url": "https://github.com/tamird/gvisor/commit/d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
+          "run": "https://github.com/tamird/gvisor/actions/runs/49903524179",
+          "disposition": "Rebase onto landed #18725. The sysmsg conflict resolution retains -parse_headers and the explicit ELF entry point; FD-parking test corrections remain from master. Buildifier and whitespace checks passed."
         },
         "firstPassTimeoutObservation": {
           "head": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
