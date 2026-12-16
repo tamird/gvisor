@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T19:50:19.743382+00:00",
+    "updatedAt": "2026-12-16T19:52:57.401310+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -63238,7 +63238,7 @@
       "title": "Finish loaded fields before copying their values",
       "url": "https://github.com/google/gvisor/pull/16713",
       "status": "open",
-      "updatedAt": "2026-12-16T19:50:19.743382+00:00",
+      "updatedAt": "2026-12-16T19:52:57.401310+00:00",
       "summary": "The original revision fixed legacy restore ordering. With graph decoding now the default, the same fixture returned success while an enclosing hook copied 0 instead of 2. The amendment finishes the fields before running the enclosing hooks in both readers.\n\nOn a 100,000-file tmpfs checkpoint under a 2 GiB memory limit, warm synchronous Container.Restore measured 212.1 ms for the parent and 215.1 ms for this amendment (12 measurements per arm, p=0.887). All 26 restores, including warmups, succeeded and verified every file. This measurement found no detectable timing difference; it is separate from the earlier synthetic timings.",
       "settledReviews": [
         {
@@ -63306,7 +63306,7 @@
         "sourceHead": "22d2c423892dcb9864dd36b16508abc9beaf63ab",
         "observedAt": "2026-11-17T19:04:46.312467+00:00",
         "disposition": "Approved amendment published on #16713",
-        "nextAction": "Check the pending-work guard and whether the callback-order test fails without deferral, then reply to both findings.\n\nAwait maintainer review of #16713. On current master after #16867, the enclosing hook still copies 0 in place of 2. Six controls passed. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "nextAction": "Use the new direct-struct fixture’s paired result before proposing the review amendment. The original callback-order test passes with graph deferral removed. The reviewer has that result in the inline thread.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43350911692/artifacts/14003753061",
           "https://github.com/google/gvisor/pull/16713",
@@ -63320,7 +63320,15 @@
           "baseline": "https://github.com/tamird/gvisor/actions/runs/49889311034",
           "control": "https://github.com/tamird/gvisor/actions/runs/49889252003",
           "controlSource": "6381856a8e60e96c571a0221b8a8d518d1164657",
-          "scope": "Only TestGraphCallbackOrder. Control reverts exactly the three production graph decoder files and preserves the test. Use the terminal pair to answer whether the fixture detects missing hook deferral."
+          "scope": "Only TestGraphCallbackOrder. Control reverts exactly the three production graph decoder files and preserves the test. Use the terminal pair to answer whether the fixture detects missing hook deferral.",
+          "originalResult": "Both runs executed TestGraphCallbackOrder and passed. It does not distinguish the deferral.",
+          "reply": "https://github.com/gvisor/gvisor/pull/16713#discussion_r4952238149",
+          "strongerFixture": {
+            "head": "c07db26f41a550d57592e1495ac099136293599f",
+            "controlHead": "4ac3fe6c62f6d43f3fd47910703d0966344ffbc0",
+            "baseline": "https://github.com/tamird/gvisor/actions/runs/49889802653",
+            "control": "https://github.com/tamird/gvisor/actions/runs/49889802677"
+          }
         }
       },
       "dcoAmendment": {
