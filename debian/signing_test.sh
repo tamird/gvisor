@@ -77,6 +77,9 @@ done
 test -s "$stage/x86_64/runsc.deb"
 test -s "$stage/aarch64/runsc.deb"
 
+chown -R 65534:65534 "$stage"
 docker load -i "$archive"
-docker run --rm --network=none --mount "type=bind,source=$stage,target=/work" \
+docker run --rm --network=none --user 65534:65534 \
+  --mount "type=bind,source=$stage,target=/work" \
   gvisor.dev/images/release-tools:qualification /work/signing_test.sh --inside
+test "$(stat -c %u "$stage/repo/dists/qualification/InRelease")" -eq 65534
