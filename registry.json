@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:37:50.297363+00:00",
+    "updatedAt": "2026-12-16T21:39:01.222381+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -56617,8 +56617,8 @@
       "title": "Generate bounded secfuzz coverage without a shell",
       "url": "https://github.com/google/gvisor/pull/16604",
       "group": "bazel",
-      "status": "Template simplification in qualification",
-      "updatedAt": "2026-12-16T21:32:52.573987+00:00",
+      "status": "Qualified amendment ready for review",
+      "updatedAt": "2026-12-16T21:39:01.222381+00:00",
       "summary": "Rebased on master and migrated the existing coverage test selection to Bazel’s unit-test configuration. The focused regression passed. The PR is mergeable and four maintainer requests remain active.",
       "evidence": [
         {
@@ -56665,7 +56665,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "848594cb2e5fe120438e27e5a5d8089ce02a6779",
-        "nextAction": "Verify the existing instruction-coverage test and tagged filter seed tests on the simplified generator, then present the amendment for source review and reply to Ryan.",
+        "nextAction": "Review the tested template amendment before replacing the public PR head.",
         "recheckCondition": "Focused source and qualification results are available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16604#discussion_r4922863861",
@@ -56682,8 +56682,9 @@
           "url": "https://github.com/tamird/gvisor/commit/057a6cf79e56729d615f19a78569125fbc97829e",
           "run": "https://github.com/tamird/gvisor/actions/runs/49910128214",
           "review": "https://github.com/gvisor/gvisor/pull/16604#discussion_r4922863861",
-          "result": "Buildifier, gofmt, and whitespace checks passed. Bazel test result pending."
-        }
+          "result": "Both tagged Bazel tests executed and passed on exact source. Independent review found no blocking issues."
+        },
+        "reviewReply": "https://github.com/gvisor/gvisor/pull/16604#discussion_r4953633459"
       },
       "number": 16604,
       "outreachReviewClock": {
@@ -56746,7 +56747,17 @@
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "057a6cf79e56729d615f19a78569125fbc97829e",
+        "baseHead": "848594cb2e5fe120438e27e5a5d8089ce02a6779",
+        "url": "https://github.com/tamird/gvisor/commit/057a6cf79e56729d615f19a78569125fbc97829e",
+        "title": "Generate seccomp fuzz coverage with Bazel templates",
+        "body": "Generate one Go function per BPF instruction and program using\nexpand_template. This removes the shell pipeline and the separate Go\ngenerator. Keep the two coverage tables independent and check both\narray lengths against bpf.MaxInstructions at compile time.\n\nRun the existing instruction-coverage regression in the Bazel unit\ntest configuration with the fuzz build tag.\n\nAssisted-by: Codex",
+        "summary": "The tagged instruction-recording and filter seed tests executed and passed on AMD64. Independent review found no blocking issues. The two distinct tables are verified in the source."
+      }
     },
     {
       "id": "pr:16606",
