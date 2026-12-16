@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:29:30.899957+00:00",
+    "updatedAt": "2026-12-16T00:31:03.778343+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155063,6 +155063,35 @@
         "recheckCondition": "CI or review event."
       },
       "updatedAt": "2026-12-16T00:25:09.579251+00:00"
+    },
+    {
+      "id": "branch:buildkite-testlogs-without-make",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "proposal/buildkite-testlogs-without-make",
+      "head": "9b84005c253b91447ad2367b2201d03df53a277e",
+      "url": "https://github.com/tamird/gvisor/commit/9b84005c2",
+      "group": "bazel",
+      "title": "Read Bazel failure logs directly in Buildkite",
+      "status": "Ready for source review",
+      "summary": "Remove the Make invocation from Buildkite failure reporting.",
+      "contributorReview": {
+        "title": "Read Bazel failure logs directly in Buildkite",
+        "summary": "Read the existing Bazel event file in the post-command hook.",
+        "body": "Remove the sole in-tree caller and the Make target. The shell syntax check passed, and the old and new filters emitted identical paths for failed, flaky and timed-out tests in a Bazel event sample. Native Bazel test jobs must supply the same event file to get failure artifacts.",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "9b84005c253b91447ad2367b2201d03df53a277e",
+        "url": "https://github.com/tamird/gvisor/commit/9b84005c2",
+        "requestedAt": "2026-12-16T00:31:03.778343+00:00"
+      },
+      "followup": {
+        "sourceHead": "9b84005c253b91447ad2367b2201d03df53a277e",
+        "owner": "root",
+        "nextAction": "Review the hook change.",
+        "recheckCondition": "Tamir’s source decision."
+      },
+      "updatedAt": "2026-12-16T00:31:03.778343+00:00"
     }
   ],
   "edges": [
