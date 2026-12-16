@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T02:20:23.283112+00:00",
+    "updatedAt": "2026-12-16T02:23:50.612693+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153306,25 +153306,25 @@
       "repo": "google/gvisor",
       "number": 18343,
       "ref": "review/netfilter-action-landed-base",
-      "head": "c3bae1b33f7035bb7ceb05670b31f7a62a67e70a",
+      "head": "6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
       "title": "Replace the remaining uses of net.IP with netip",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Conflict resolution ready for source review",
-      "updatedAt": "2026-12-16T02:14:21.601008+00:00",
+      "status": "Approved amendment published; mergeable",
+      "updatedAt": "2026-12-16T02:23:50.612693+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
-        "sourceHead": "c3bae1b33f7035bb7ceb05670b31f7a62a67e70a",
-        "nextAction": "Tamir reviews the exact conflict resolution before the public PR is amended.",
-        "recheckCondition": "Source review decision for 6ca280e1f7.",
+        "sourceHead": "6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
+        "nextAction": "Follow current-head required checks and review.",
+        "recheckCondition": "Native CI or review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
           "https://github.com/gvisor/gvisor/pull/14916",
           "https://app.buildbuddy.io/invocation/e87a37da-0e89-4495-804e-df91988a418f"
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
-        "disposition": "GitHub reports a conflict. The fork revision preserves the route family check landed in #14916, the short-header regression cases, and typed address decoding. Independent source review is clear.",
+        "disposition": "GitHub verified the approved route amendment is mergeable. Route tests passed. Ayush and Ryan remain requested.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
       },
       "evidence": [
@@ -153354,19 +153354,22 @@
           "outcome": "approved",
           "approvedAt": "2026-12-09T10:53:22.960Z",
           "approvalSource": "Tamir LGTM; includes source, intended PR publication and DCO"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
+          "baseHead": "c3bae1b33f7035bb7ceb05670b31f7a62a67e70a",
+          "url": "https://github.com/tamird/gvisor/commit/6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
+          "title": "Review #18343 on current master",
+          "summary": "Keep #14916’s route-family error ordering while removing net.IP.",
+          "body": "The route lookup checks the family byte before reading the full header. This preserves EOPNOTSUPP for an unsupported family and EINVAL for a short IPv4 or IPv6 header. The lookup still returns netip.Addr and preserves IPv4-mapped IPv6. The existing route test passed on BuildBuddy, and the independent source review found no issues.",
+          "reviewCommand": "git range-diff c3bae1b33f7035bb7ceb05670b31f7a62a67e70a^! 6ca280e1f7c633cf1caba51ee7c879bddf9ee996^!",
+          "outcome": "posted",
+          "at": "2026-12-16T02:23:50.612693+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18343#issuecomment-7756882679"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
-        "baseHead": "c3bae1b33f7035bb7ceb05670b31f7a62a67e70a",
-        "url": "https://github.com/tamird/gvisor/commit/6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
-        "title": "Review #18343 on current master",
-        "summary": "Keep #14916’s route-family error ordering while removing net.IP.",
-        "body": "The route lookup checks the family byte before reading the full header. This preserves EOPNOTSUPP for an unsupported family and EINVAL for a short IPv4 or IPv6 header. The lookup still returns netip.Addr and preserves IPv4-mapped IPv6. The existing route test passed on BuildBuddy, and the independent source review found no issues.",
-        "reviewCommand": "git range-diff c3bae1b33f7035bb7ceb05670b31f7a62a67e70a^! 6ca280e1f7c633cf1caba51ee7c879bddf9ee996^!"
-      }
+      ]
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
@@ -155487,7 +155490,7 @@
       "url": "https://github.com/tamird/gvisor/commit/d550ffc9b",
       "group": "bazel",
       "title": "Restore the test network namespace only after unshare succeeds",
-      "status": "Ready for source review",
+      "status": "Published as #18712",
       "followup": {
         "owner": "root",
         "nextAction": "Publish standalone on source approval.",
@@ -155496,17 +155499,23 @@
           "https://app.buildbuddy.io/invocation/b314ec5e-5d9d-4505-ac48-30741cfb5023"
         ]
       },
-      "updatedAt": "2026-12-16T01:32:06.606835+00:00",
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "d550ffc9b67954bfb4049f4f478845df896cb673",
-        "url": "https://github.com/tamird/gvisor/commit/d550ffc9b",
-        "title": "Open the namespace test cleanup PR",
-        "summary": "Register the restore defer only after unshare succeeds, so a capability-denied skip cannot attempt setns and fail.",
-        "body": "The exact changed file was tested on the same LLVM overlay and remote worker class. Before the fix the denied unshare was followed by a failing setns. After it, the namespace case skipped cleanly and specutils_test passed. Independent source review found no issues.",
-        "requestedAt": "2026-12-16T01:32:00Z"
-      }
+      "updatedAt": "2026-12-16T02:23:50.612693+00:00",
+      "inactive": true,
+      "settledReviews": [
+        {
+          "kind": "proposal",
+          "status": "settled",
+          "head": "d550ffc9b67954bfb4049f4f478845df896cb673",
+          "url": "https://github.com/tamird/gvisor/commit/d550ffc9b",
+          "title": "Open the namespace test cleanup PR",
+          "summary": "Register the restore defer only after unshare succeeds, so a capability-denied skip cannot attempt setns and fail.",
+          "body": "The exact changed file was tested on the same LLVM overlay and remote worker class. Before the fix the denied unshare was followed by a failing setns. After it, the namespace case skipped cleanly and specutils_test passed. Independent source review found no issues.",
+          "requestedAt": "2026-12-16T01:32:00Z",
+          "outcome": "posted",
+          "at": "2026-12-16T02:23:50.612693+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18712"
+        }
+      ]
     },
     {
       "id": "pr:buildbuddy-io/buildbuddy:14579",
@@ -155528,6 +155537,29 @@
         "reviewRequestDisposition": "GitHub denied the native review request for iain-macdonald and bduffany because the contributing account lacks RequestReviewsByLogin permission. Await upstream review."
       },
       "updatedAt": "2026-12-16T01:53:11.108025+00:00"
+    },
+    {
+      "id": "pr:18712",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18712,
+      "url": "https://github.com/google/gvisor/pull/18712",
+      "group": "bazel",
+      "status": "open",
+      "title": "Restore the test network namespace only after unshare succeeds",
+      "head": "1db0ee7a37cf41edca7fd58f6c818cb525f2301a",
+      "summary": "Register namespace restoration after successful unshare so restricted workers skip cleanly.",
+      "followup": {
+        "sourceHead": "1db0ee7a37cf41edca7fd58f6c818cb525f2301a",
+        "owner": "root",
+        "nextAction": "Follow First Pass and Etienne’s review.",
+        "recheckCondition": "Native CI or review.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/b314ec5e-5d9d-4505-ac48-30741cfb5023",
+          "https://github.com/gvisor/gvisor/pull/18712#issuecomment-7756888975"
+        ]
+      },
+      "updatedAt": "2026-12-16T02:23:50.612693+00:00"
     }
   ],
   "edges": [
