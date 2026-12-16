@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:29:08.337281+00:00",
+    "updatedAt": "2026-12-16T20:30:23.393329+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156578,19 +156578,21 @@
       "url": "https://github.com/tamird/gvisor/commit/b898ee184",
       "group": "bazel",
       "title": "Build the UBI 10 init test image with Bazel",
-      "status": "Published as #18717",
+      "status": "merged",
       "summary": "Assemble the pinned UBI 10 init fixture in Bazel for AMD64 and ARM64.",
       "followup": {
         "sourceHead": "b898ee184fb230862b89f0e6f9ad294d404971a7",
         "owner": "root",
-        "nextAction": "Follow the canonical PR.",
-        "recheckCondition": "A new obligation is recorded on this item.",
+        "nextAction": "Delivery complete.",
+        "recheckCondition": "None.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/09285d38-5573-44f5-bd83-e2d66f9fad4c"
         ],
-        "upstream": "https://github.com/gvisor/gvisor/pull/18717"
+        "upstream": "https://github.com/gvisor/gvisor/pull/18717",
+        "disposition": "GitHub confirms #18717 merged the pinned Bazel archive change.",
+        "mergeCommit": "https://github.com/gvisor/gvisor/commit/f2074258e12f9afead9eadf6c85ba5571bff9313"
       },
-      "updatedAt": "2026-12-16T03:44:40.448699+00:00",
+      "updatedAt": "2026-12-16T20:30:23.393329+00:00",
       "inactive": true,
       "settledReviews": [
         {
@@ -156615,16 +156617,16 @@
       "number": 18717,
       "url": "https://github.com/google/gvisor/pull/18717",
       "group": "bazel",
-      "status": "open",
+      "status": "merged",
       "title": "Build the UBI 10 init test image with Bazel",
       "head": "a19bc77da3cbeefbdff2f34e92786fe38d227143",
       "summary": "Build both pinned UBI 10 init test image archives in Bazel.",
       "followup": {
         "owner": "root",
         "sourceHead": "a19bc77da3cbeefbdff2f34e92786fe38d227143",
-        "nextAction": "Follow public CI and the native review requests to shailend-g and relkochta.",
-        "recheckCondition": "Public CI, a native review, or a new PR head.",
-        "disposition": "Both Bazel archives retained their image config digests and tag. The existing TestSystemdUBI10Init passed on the published AMD64 source against a Docker host with cgroup v2. The ARM64 archive was verified without a boot test.",
+        "nextAction": "Image migration complete. The integration runtime suite still needs a declared Docker worker and the full set of systemd image inputs when its caller moves into Bazel.",
+        "recheckCondition": "The owning integration runtime caller migrates to a declared Docker worker.",
+        "disposition": "Merged. Bazel materializes both pinned UBI 10 image manifests under the existing image tag. The native systemd boot fixture passed during qualification.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/09285d38-5573-44f5-bd83-e2d66f9fad4c",
           "https://github.com/tamird/gvisor/actions/runs/49714082037",
@@ -156635,9 +156637,10 @@
           "plan": "2554863aee7914c4d7beaddf3b796d618f0e475e",
           "run": "https://github.com/tamird/gvisor/actions/runs/49714082037",
           "notice": "https://github.com/gvisor/gvisor/pull/18717#issuecomment-7758797100"
-        }
+        },
+        "mergeCommit": "https://github.com/gvisor/gvisor/commit/f2074258e12f9afead9eadf6c85ba5571bff9313"
       },
-      "updatedAt": "2026-12-16T04:05:13.259701+00:00"
+      "updatedAt": "2026-12-16T20:30:23.393329+00:00"
     },
     {
       "id": "branch:syscall-descriptor-limits",
