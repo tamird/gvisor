@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T09:46:33.073694+00:00",
+    "updatedAt": "2026-12-16T09:47:25.446320+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10940,7 +10940,7 @@
       "title": "Configure cgroup profiles per test target",
       "url": "https://github.com/tamird/gvisor/tree/rbe-cgroup-test-selection",
       "group": "rbe",
-      "status": "Full AMD64 mixed cgroup unit graph passed on the build-setting revision",
+      "status": "Mixed cgroup units qualified and independently reviewed",
       "summary": "The integrated fork ran 21 cgroup-v1 test owners and two ordinary controls remotely and uncached, with mount and cleanup evidence and one existing Python skip. The later eight-lane cohort passed all 330 unit-v1 owners and the complete cgroup-v1 runtime owner; its parent failed on a PIDFD selftest timeout. Source: https://github.com/tamird/gvisor/commit/5b649d476. Bounded runtime evidence: https://app.buildbuddy.io/invocation/daf277fd-0641-43a8-98ec-25b3fce05558. with_cfg 1.1.0 and upstream main lack the outer test frontend extension used to set run_under on the actual TestRunner. Release: https://github.com/fmeum/with_cfg.bzl/releases/tag/v1.1.0.",
       "followup": {
         "branchRefObservation": {
@@ -10955,8 +10955,8 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Complete independent review of 023c868405. Public delivery depends on the with_cfg test frontend and LLVM base.",
-        "recheckCondition": "Independent review changes the candidate, or the with_cfg frontend or LLVM base lands.",
+        "nextAction": "Wait for with_cfg.bzl #281 and LLVM #18648. When both prerequisites land, reconcile the fork override and base, verify the resulting source, and present the exact delivery decision.",
+        "recheckCondition": "with_cfg.bzl #281 or gVisor #18648 changes head or state, or an equivalent frontend or LLVM prerequisite lands.",
         "observedAt": "2026-11-17T19:58:24.544967+00:00",
         "curatedAt": "2026-12-06T10:08:35.286975+00:00",
         "testFrontendSupplier": {
@@ -11045,10 +11045,15 @@
             "head": "023c868405731c961958ddaae14f0ebaf9f6c2f3",
             "evidence": "https://app.buildbuddy.io/invocation/879be4fe-100d-40ce-8422-e274a032c234",
             "disposition": "One Bazel invocation passed all 742 targets, including 362 cgroup v1 companions and 380 ordinary targets. Bazel executed 369 tests and reused 373 results."
+          },
+          "buildSettingReview": {
+            "head": "023c868405731c961958ddaae14f0ebaf9f6c2f3",
+            "disposition": "Independent correctness, fixture and adoption follow-up found no remaining source blocker. The eventual PR description should explain that the companion owns run_under and verifies outer mount and cgroup v2 subtree state. Worker disposal clears remaining VM-wide bindings. The positive-path tests do not cover rejected worker admission, partial mount failure or cancellation.",
+            "invocation": "bazel test --lockfile_mode=off --config=rbe --config=unit-tests --//tools/bazeldefs:mixed_cgroup_tests --build_tests_only --jobs=100 --test_env=CGROUPV2=true --test_output=errors"
           }
         }
       },
-      "updatedAt": "2026-12-16T09:46:33.073694+00:00",
+      "updatedAt": "2026-12-16T09:47:25.446320+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
