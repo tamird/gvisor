@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:16:04.894829+00:00",
+    "updatedAt": "2026-12-16T20:17:36.781838+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -891,21 +891,35 @@
       "group": "rbe",
       "status": "CI green; one exact-head approval",
       "head": "16549867ed77588e862acfadc0acb1892f8b8492",
-      "updatedAt": "2026-12-16T01:59:09.711567+00:00",
+      "updatedAt": "2026-12-16T20:17:36.781838+00:00",
       "summary": "Approved rules_go 0.66.0 amendment published with DCO. Rebase request answered; Trantoji and Parth requested. Required checks are running.",
       "followup": {
         "owner": "root",
         "sourceHead": "16549867ed77588e862acfadc0acb1892f8b8492",
         "observedAt": "2026-12-14T11:29:51.034295Z",
         "disposition": "Ryan approved the exact rules_go 0.66.0 head. First Pass 6102 is green. Parth, Trantoji, Jing, and Ayush are already requested.",
-        "nextAction": "Await the second maintainer approval and merge. Preserve the NoGo cutover's other prerequisites.",
+        "nextAction": "Wait for the remaining qualifying maintainer approval. GitHub shows two approvals at the current head, but the required maintainer check reports one of two. Jing and Ayush already have native requests.",
         "recheckCondition": "Reviewer response, required-check change, or merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18258",
           "https://github.com/gvisor/gvisor/pull/18258#issuecomment-7697157729"
         ],
         "mergeable": "MERGEABLE",
-        "reviewEvidence": "https://github.com/gvisor/gvisor/pull/18258#pullrequestreview-6363231628"
+        "reviewEvidence": "https://github.com/gvisor/gvisor/pull/18258#pullrequestreview-6363231628",
+        "approvalGate": {
+          "requiredStatus": "https://github.com/gvisor/gvisor/actions/runs/49691614806",
+          "description": "Maintainer approvals: 1, needs 2.",
+          "currentHeadApprovals": [
+            "relkochta",
+            "shayonj"
+          ],
+          "requested": [
+            "parth-opensrc",
+            "trantoji",
+            "milantracy",
+            "ayushr2"
+          ]
+        }
       }
     },
     {
@@ -156187,7 +156201,7 @@
         "sourceHead": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
         "observedAt": "2026-12-16T00:45:17.134Z",
         "disposition": "Published the approved documentation clarification with common analyzer flag input resolution. The existing custom NoGo fixture passed. CodeRabbit reviewed bafb89ac8 and flagged the scope of _base. The published head a0fb6b1d5 already states that file filters go under _base and flags go under the receiving analyzer. There are no unresolved inline threads.",
-        "nextAction": "Await rules_go maintainer review. GitHub denied the native review request to Fabian because the account lacks RequestReviewsByLogin permission. The package archive follow-up waits for this PR to land.",
+        "nextAction": "Await rules_go maintainer review and an upstream same-head retry of the Windows permission failures if needed. The custom NoGo fixture passed on both Windows versions. GitHub denied the native request to Fabian for lack of RequestReviewsByLogin permission. The package-archive follow-up remains behind this PR.",
         "recheckCondition": "A maintainer review, native assignment, or new PR head.",
         "evidence": [
           "https://github.com/tamird/rules_go/commit/a0fb6b1d5",
@@ -156201,9 +156215,16 @@
           "baseline": "https://buildkite.com/bazel/rules-go-golang/builds/9471",
           "disposition": "Windows Bazel 8 and 9 both report Access is denied in the external golang.org/x/sys eventlog and registry tests. Build 9471 used a tree identical to the candidate's parent and passed both exact targets using cached results. Build 9483 canceled the scheduled parent runs. Neither run is a fresh matched control.",
           "nextAction": "Obtain a matched Windows control before treating the failure as caused by the amendment."
+        },
+        "windowsPublicChecks": {
+          "head": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
+          "disposition": "The changed custom NoGo fixture passed in both Windows jobs. The red build comes from permission errors in Windows service event-log installation (TestLog) and registry writes (TestModTimeZeroValue). Current master also has failing Windows jobs, but its logs do not establish the same two errors.",
+          "bazel8": "https://buildkite.com/bazel/rules-go-golang/builds/9485#01a27c9b-ba01-423b-a998-891b7d9b28e8",
+          "bazel9": "https://buildkite.com/bazel/rules-go-golang/builds/9485#01a27c9b-ba01-4b4f-8122-b2b098627584",
+          "master": "https://buildkite.com/bazel/rules-go-golang/builds/9483"
         }
       },
-      "updatedAt": "2026-12-16T05:54:25.027994+00:00",
+      "updatedAt": "2026-12-16T20:17:36.781838+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
