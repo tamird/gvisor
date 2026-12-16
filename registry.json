@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:53:35.915963+00:00",
+    "updatedAt": "2026-12-16T00:57:27.173527+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154868,12 +154868,12 @@
       "url": "https://github.com/tamird/gvisor/commit/f701ae2de",
       "group": "analysis",
       "title": "Move Go source checks to rules_go NoGo",
-      "status": "Held before first cutover: Tricorder feed compatibility",
+      "status": "Structured NoGo proof passes; Tricorder bridge pending",
       "followup": {
         "owner": "root",
         "stage": "Internal consumer verification",
-        "nextAction": "Verify Tricorder feed retirement or native findings ingestion with the internal consumer before removing aspect registrations.",
-        "recheckCondition": "Verified Tricorder integration or confirmed retirement of the feed.",
+        "nextAction": "Compare the public Tricorder output for both architectures using a native adapter against the existing controlled legacy fixture. Verify internal ingestion before removing legacy registrations.",
+        "recheckCondition": "Public per-architecture parity and internal consumption evidence.",
         "evidence": [
           "https://github.com/gvisor/gvisor/commit/a0c167447",
           "https://github.com/gvisor/gvisor/commit/5a25e47ce",
@@ -154881,9 +154881,11 @@
         ],
         "sourceHead": "f701ae2de69fc5a83524f3a24ddfc9ace7d33dc9",
         "curatedAt": "2026-12-15T22:39:18.350939+00:00",
-        "disposition": "A controlled stdmethods finding reached the public tricorder output on both AMD64 and ARM64 before the cutover and neither after it. Both variants built. Internal ingestion is unverified."
+        "disposition": "The rules_go prototype writes analyzer, repository-relative position and message into its existing diagnostic output directory. The normal validation failure still reports findings, and the output-only fixture retrieved all three expected diagnostics with validations disabled. Neither public Tricorder-output parity nor internal ingestion is established.",
+        "observedAt": "2026-12-16T00:57:26.699Z",
+        "structuredFindingsPrototype": "https://github.com/tamird/rules_go/commit/96dc19295"
       },
-      "updatedAt": "2026-12-15T23:07:56.622796+00:00"
+      "updatedAt": "2026-12-16T00:57:27.173527+00:00"
     },
     {
       "id": "branch:rules-go-nogo-package-archive",
