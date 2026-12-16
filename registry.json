@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T09:02:23.082823+00:00",
+    "updatedAt": "2026-12-16T09:19:48.750410+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10940,7 +10940,7 @@
       "title": "Configure cgroup profiles per test target",
       "url": "https://github.com/tamird/gvisor/tree/rbe-cgroup-test-selection",
       "group": "rbe",
-      "status": "Mixed AMD64 unit graph passes remotely on the LLVM overlay",
+      "status": "Full mixed AMD64 unit graph qualified with TestRunner-only routing",
       "summary": "The integrated fork ran 21 cgroup-v1 test owners and two ordinary controls remotely and uncached, with mount and cleanup evidence and one existing Python skip. The later eight-lane cohort passed all 330 unit-v1 owners and the complete cgroup-v1 runtime owner; its parent failed on a PIDFD selftest timeout. Source: https://github.com/tamird/gvisor/commit/5b649d476. Bounded runtime evidence: https://app.buildbuddy.io/invocation/daf277fd-0641-43a8-98ec-25b3fce05558. with_cfg 1.1.0 and upstream main lack the outer test frontend extension used to set run_under on the actual TestRunner. Release: https://github.com/fmeum/with_cfg.bzl/releases/tag/v1.1.0.",
       "followup": {
         "branchRefObservation": {
@@ -10955,7 +10955,7 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Qualify the full graph using the narrower TestRunner-only worker routing, then surface the reviewable source including the supplier dependency. Docker and KVM lanes remain separate.",
+        "nextAction": "Extract the qualified worker routing and unit graph for source review. Public delivery still depends on the test frontend supplier. Docker and KVM cgroup-v1 lanes remain separate.",
         "recheckCondition": "Recheck after the standalone suite preserves the current target inventory and passes one fresh cgroup-v1 test with placement and cleanup evidence, or an upstream outer test frontend becomes available.",
         "observedAt": "2026-11-17T19:58:24.544967+00:00",
         "curatedAt": "2026-12-06T10:08:35.286975+00:00",
@@ -11019,10 +11019,18 @@
             "source": "https://github.com/tamird/gvisor/commit/0cd1cfa4ee1eab57b5840956f21d30d8c019346d",
             "evidence": "https://app.buildbuddy.io/invocation/75eebb1b-a30f-4bea-839f-2ebf71972625",
             "disposition": "One Bazel invocation remotely passed all 742 targets: all 380 baseline targets and all 362 Go and Python legacy cgroup companions. Bazel executed 369 targets and reused 373 results. The 18 configuration-independent checks ran once. This covers AMD64 ordinary unit tests on the fork overlay."
+          },
+          "fullTestOnlyRouting": {
+            "head": "0a43848ea66d5ffe078f148ded57cb6c24ff8b8b",
+            "source": "https://github.com/tamird/gvisor/commit/0a43848ea66d5ffe078f148ded57cb6c24ff8b8b",
+            "invocation": "https://app.buildbuddy.io/invocation/96e27d3a-f0fa-4650-ba4c-1eac97cea76b",
+            "disposition": "One Bazel invocation passed all 742 AMD64 ordinary unit targets. All 362 v1 companions and seven baseline targets executed, with 373 baseline results cached. Compiler actions use the ordinary worker profile. The routing sample verifies that only the v1 TestRunner requests disposable Firecracker.",
+            "elapsedSeconds": 790.008,
+            "timingScope": "Observed qualification time with the available cache state. No matched speed comparison."
           }
         }
       },
-      "updatedAt": "2026-12-16T09:02:23.082823+00:00",
+      "updatedAt": "2026-12-16T09:19:48.750410+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
