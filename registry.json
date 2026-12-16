@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T13:30:59.104455+00:00",
+    "updatedAt": "2026-12-16T13:36:35.679246+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -571,7 +571,7 @@
       "group": "bazel",
       "status": "C++ lint cannot find headers; waits for #17049",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-16T11:46:12.435658+00:00",
+      "updatedAt": "2026-12-16T13:36:35.679246+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
@@ -653,6 +653,14 @@
           "evidence": "https://app.buildbuddy.io/invocation/0df118d1-c420-41dd-ba9d-e5162e562666",
           "disposition": "940 of 941 managed AMD64 lockdep targets passed, including all nine rtnetlink, three nftables, and nineteen readv matches. The systrap directfs vDSO clock test failed ordering assertions for CLOCK_MONOTONIC and CLOCK_BOOTTIME. KVM and slimvm were outside the selected worker scope.",
           "recheckCondition": "Isolate the exact-head vDSO clock failure before changing the suite or rerunning the full graph."
+        },
+        "vdsoClockControls": {
+          "head": "7fab73ab3a6996492ed872974e8a05e0b2d4e4dd",
+          "systrapOrdinary": "https://app.buildbuddy.io/invocation/3fa2e228-34d5-4c44-a200-a358fdc52da4",
+          "systrapLockdep": "https://app.buildbuddy.io/invocation/cc2428eb-a744-4b8d-bf5b-f3dd077b34b4",
+          "nativeAndPtrace": "https://app.buildbuddy.io/invocation/674bc094-2ed3-4310-8ec8-c5e010dc2203",
+          "disposition": "The systrap directfs clock-ordering assertions failed on all three uncached ordinary runs at the same source. All three focused lockdep repetitions passed after the full managed lockdep suite hit the same failure. Native and ptrace passed all three repetitions each. No cause or platform-wide exclusion has been justified.",
+          "nextAction": "Preserve the 940 passing full-suite targets. Diagnose the systrap clock failure without treating lockdep as a prerequisite or dropping the test."
         }
       },
       "settledReviews": [
@@ -155290,19 +155298,20 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "Combined Gazelle, BigQuery, and pin alignment in qualification",
-      "head": "6ebf468d453b0b42fb47a0acd8c9148967f21012",
+      "status": "Combined Gazelle and BigQuery published; First Pass pending",
+      "head": "5da6219d5a88c31925e2f59100a1e68a5c7a22ba",
       "ref": "delivery/gazelle-0.55.0",
-      "title": "Use Gazelle 0.55.0 for cgroups metrics",
+      "title": "Upgrade Gazelle to 0.55.0 and align Go dependencies",
       "summary": "The Gazelle upgrade keeps the existing BigQuery v1.44.0 dependency and avoids pulling in Arrow.",
       "followup": {
         "owner": "root",
-        "sourceHead": "6ebf468d453b0b42fb47a0acd8c9148967f21012",
-        "nextAction": "Verify the combined amendment, then put Gazelle, BigQuery, and the scoped Arrow policy on this PR.",
+        "sourceHead": "5da6219d5a88c31925e2f59100a1e68a5c7a22ba",
+        "nextAction": "Follow Jing’s re-review and First Pass 6182.",
         "recheckCondition": "New CI or review result.",
         "nativeReviewRequests": [
           "EtiennePerot",
-          "relkochta"
+          "relkochta",
+          "milantracy"
         ],
         "disposition": "Published the combined manifest and license-check amendment, replied with Go export and 229-license evidence, and re-requested Milan.",
         "evidence": [
@@ -155329,13 +155338,19 @@
           "https://reviewable.io/reviews/gvisor/gvisor/18689#gh-4941823426",
           "https://reviewable.io/reviews/gvisor/gvisor/18689#gh-4941823435"
         ],
-        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6175",
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6182",
         "combinedSource": "https://github.com/tamird/gvisor/commit/1acf97e9e67185d841d7ec8f73942f068a1e0f0a",
         "combinedQualificationSource": "https://github.com/tamird/gvisor/commit/b4e65b10019aa46623af1f8759fc45d92e64ff43",
         "alignedSharedModules": 153,
-        "alignedExplicitBazelDeclarations": 25
+        "alignedExplicitBazelDeclarations": 25,
+        "approvedSource": "https://github.com/tamird/gvisor/commit/1acf97e9e67185d841d7ec8f73942f068a1e0f0a",
+        "combinedExactLicenseAudit": "https://app.buildbuddy.io/invocation/61e36643-3e7e-4b67-85bc-ead03edd2cb5",
+        "combinedBuildAndTests": [
+          "https://app.buildbuddy.io/invocation/640bff96-3ff4-4db4-ae66-44c916ee853d",
+          "https://app.buildbuddy.io/invocation/b0c313f4-8eef-4e2c-b6ce-d68657ed95bd"
+        ]
       },
-      "updatedAt": "2026-12-16T13:30:59.104455+00:00",
+      "updatedAt": "2026-12-16T13:36:35.679246+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
