@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T06:45:26.382831+00:00",
+    "updatedAt": "2026-12-16T06:50:55.085615+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154294,14 +154294,14 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass NoGo and cgroup-v2 jobs timed out during compilation",
-      "updatedAt": "2026-12-16T06:45:26.382831+00:00",
+      "updatedAt": "2026-12-16T06:50:55.085615+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
         "observedAt": "2026-12-16T01:12:36.449Z",
-        "disposition": "The combined AMD64 cgroup-v2 selection passed 377 of 379 targets. Nvproxy failed on network-disabled driver downloads. All five boot failures passed together on the same overlay. A second run passed all nine selected tests, including the nearby host-filesystem and gofer fixtures. The full-suite boot failure remains unexplained.",
-        "nextAction": "Reuse #18332 for declared NVIDIA archives. Investigate the boot failure when a new reproduction or worker evidence is available.",
-        "recheckCondition": "A boot reproduction with different test selection or worker evidence, or #18332 lands.",
+        "disposition": "The combined AMD64 cgroup-v2 unit lane passed all 380 targets on 5684e3cc26 with declared NVIDIA archives. Bazel executed 11 targets, including the previously failing boot test, and reused 369 cached results. NVIDIA parity also passed in a fresh isolated run on the same source. The cause of the earlier boot failure remains unknown.",
+        "nextAction": "Reuse the combined RBE result in the LLVM review. First Pass 6083 remains a separate exact-head Buildkite timeout. Follow outstanding upstream review and prerequisites.",
+        "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
           "https://app.buildbuddy.io/invocation/9978c08f-96d2-4e21-b62c-d78709d434c6",
@@ -154365,10 +154365,11 @@
         },
         "nvidiaArchivePrerequisite": {
           "head": "323a56c31ce792445b33856594799f5ab1058a21",
-          "disposition": "The current #18332 patch applied unchanged to the LLVM overlay. The isolated NVIDIA ABI parity target executed remotely and passed in 66.8 seconds using the declared driver archives. This qualifies the previously failing target. The combined unit lane remains unverified.",
+          "disposition": "The unchanged #18332 patch and the LLVM overlay at 5684e3cc26 passed the isolated NVIDIA parity test and the full AMD64 cgroup-v2 unit lane. The combined run reused the NVIDIA test result and executed the previously failing boot test.",
           "evidence": [
             "https://github.com/gvisor/gvisor/pull/18332",
-            "https://app.buildbuddy.io/invocation/f0055253-1de8-4f1c-9d30-c18b8938a1db"
+            "https://app.buildbuddy.io/invocation/f0055253-1de8-4f1c-9d30-c18b8938a1db",
+            "https://app.buildbuddy.io/invocation/563bc49c-7f60-418c-9159-f6505d1b03b3"
           ],
           "qualificationHead": "5684e3cc26501aeaeeb1ef17ba0b49fbb2d76110"
         }
