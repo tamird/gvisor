@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:51:53.995280+00:00",
+    "updatedAt": "2026-12-16T22:52:44.264222+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153066,8 +153066,8 @@
       "title": "Configure the TLDK Sentry dependency check in Bazel",
       "url": "https://github.com/google/gvisor/pull/18261",
       "summary": "Published the approved analysis-test transition with DCO and verified identical source trees.",
-      "status": "Approved amendment published",
-      "updatedAt": "2026-12-16T22:47:40.585469+00:00",
+      "status": "First Pass blocked by Ubuntu package bootstrap",
+      "updatedAt": "2026-12-16T22:52:44.264222+00:00",
       "links": [
         {
           "label": "gVisor #18261",
@@ -153097,7 +153097,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c015776dff99c41ff68cd09f5c2a8034ebda96e1",
-        "nextAction": "Follow exact-head CI and Ryan’s native re-review request. His finding has a verified reply and is resolved.",
+        "nextAction": "First Pass 6269 exhausted pipeline-upload retries before tests. The repository pre-command hook could not download the same rsync package that blocked #18680. Retry this exact head once the package mirror or package index is healthy. Ryan’s re-review is requested.",
         "recheckCondition": "New native feedback or required-check outcome.",
         "curatedAt": "2026-12-06T23:07:17.955Z",
         "stage": "Published",
@@ -153115,6 +153115,10 @@
           "configuredGraph": "https://app.buildbuddy.io/invocation/bc536130-77c1-4aab-a501-2c052fb1d4c5",
           "result": "All three existing dependency tests executed and passed. The final source has a docstring-only change after the test run. Configured query on final source confirmed the analysis-test transition on the tested plugin target. Independent reviewers found no blocking source issues.",
           "reply": "https://github.com/gvisor/gvisor/pull/18261#discussion_r4954403918"
+        },
+        "firstPass": {
+          "url": "https://buildkite.com/gvisor/first-pass/builds/6269",
+          "result": "Pipeline upload failed before Bazel with APT exit 100, HTTP 404 for rsync 3.2.8-0ubuntu0.22.04.2 from jammy-security."
         }
       },
       "number": 18261,
@@ -157133,13 +157137,13 @@
       "number": 18728,
       "url": "https://github.com/google/gvisor/pull/18728",
       "group": "rbe",
-      "status": "Approved amendment published",
+      "status": "First Pass passed; re-review requested",
       "head": "77ed4b8795e8f97fe41a74ba592a8e0578f9b634",
       "title": "Declare descriptor limits for pipe and UDP syscall tests",
       "summary": "Published approved d2ff799ddf as 77ed4b8795 with DCO. The source trees match.",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow exact-head CI and native re-review.",
+        "nextAction": "First Pass 6260 passed on the amended head. Follow Ayush’s active native re-review request.",
         "recheckCondition": "Native CI or review.",
         "sourceHead": "77ed4b8795e8f97fe41a74ba592a8e0578f9b634",
         "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6172",
@@ -157164,7 +157168,7 @@
           "result": "Three targets executed and passed. All 14 affected cases ran and passed with no skips among those cases. Declared worker and LLVM overlay; tested fixture files match the exact proposal."
         }
       },
-      "updatedAt": "2026-12-16T22:24:29.738537+00:00",
+      "updatedAt": "2026-12-16T22:52:44.264222+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -157375,13 +157379,13 @@
       "number": 18749,
       "url": "https://github.com/google/gvisor/pull/18749",
       "group": "bazel",
-      "status": "open",
+      "status": "First Pass passed; review requested",
       "head": "846ab0cd46a9ddbd06f83575a591764a6536b1af",
       "title": "Remove the obsolete Buildifier repository warning suppression",
       "followup": {
-        "nextAction": "Follow First Pass and native review requests to Fábio and Ayush."
+        "nextAction": "First Pass 6267 passed on the published head. Follow native review requests to Fábio and Ayush."
       },
-      "updatedAt": "2026-12-16T22:24:29.738537+00:00"
+      "updatedAt": "2026-12-16T22:52:44.264222+00:00"
     }
   ],
   "edges": [
