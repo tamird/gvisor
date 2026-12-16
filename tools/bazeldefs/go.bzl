@@ -4,7 +4,7 @@ load("@bazel_gazelle//:def.bzl", _gazelle = "gazelle")
 load("@bazel_lib//lib:run_binary.bzl", _run_binary = "run_binary")
 load("@io_bazel_rules_go//go:def.bzl", "GoArchive", "GoInfo", "GoLibrary", _go_binary = "go_binary", _go_context = "go_context", _go_cross_binary = "go_cross_binary", _go_library = "go_library", _go_path = "go_path", _go_reset_target = "go_reset_target", _go_rule = "go_rule", _go_test = "go_test")
 load("@io_bazel_rules_go//proto:def.bzl", _go_grpc_library = "go_grpc_library", _go_proto_library = "go_proto_library")
-load("@with_cfg.bzl//:with_cfg.bzl", "with_cfg")
+load("@with_cfg.bzl//:with_cfg.bzl", "frontend_test", "with_cfg")
 load("//tools/bazeldefs:defs.bzl", "MUSL_PLATFORM_BY_ARCH", "select_arch", "select_system")
 
 gazelle = _gazelle
@@ -212,7 +212,41 @@ def go_library(name, bazel_cgo = False, bazel_cdeps = [], bazel_clinkopts = [], 
         **kwargs
     )
 
-def go_test(name, static = False, pure = False, library = None, **kwargs):
+def _cgroup_v1_settings(settings, _attr):
+    return {
+        "//command_line_option:extra_execution_platforms": [
+            str(Label("//tools/bazeldefs:rbe_linux_amd64_cgroup_v1")),
+        ],
+        "//command_line_option:run_under": "//test/rbe:cgroup_v1",
+        "//command_line_option:test_env": [
+            value
+            for value in settings["//command_line_option:test_env"]
+            if value.split("=", 1)[0] != "CGROUPV2"
+        ] + ["CGROUPV2=false"],
+    }
+
+_cgroup_v1_transition = transition(
+    implementation = _cgroup_v1_settings,
+    inputs = ["//command_line_option:test_env"],
+    outputs = [
+        "//command_line_option:extra_execution_platforms",
+        "//command_line_option:run_under",
+        "//command_line_option:test_env",
+    ],
+)
+
+_cgroup_v1_frontend_test = rule(
+    implementation = lambda ctx: ctx.super(),
+    parent = frontend_test,
+    cfg = _cgroup_v1_transition,
+)
+
+_cgroup_v1_go_test, _cgroup_v1_go_test_alias = with_cfg(
+    _go_test,
+    test_frontend = _cgroup_v1_frontend_test,
+).build()
+
+def go_test(name, static = False, pure = False, library = None, cgroup_v1 = False, **kwargs):
     """Build a go test.
 
     Args:
@@ -220,6 +254,7 @@ def go_test(name, static = False, pure = False, library = None, **kwargs):
         static: build a static binary.
         pure: should it be built without cgo.
         library: the library to embed.
+        cgroup_v1: declare an AMD64 RBE companion using legacy cgroups.
         **kwargs: rest of the arguments to pass to _go_test.
     """
     if pure:
@@ -241,6 +276,20 @@ def go_test(name, static = False, pure = False, library = None, **kwargs):
         name = name,
         **kwargs
     )
+    if cgroup_v1:
+        _cgroup_v1_go_test(
+            name = name + "_cgroup_v1",
+            **(kwargs | {
+                "tags": kwargs.get("tags", []) + ["no-local"],
+                "target_compatible_with": kwargs.get("target_compatible_with", []) + [
+                    "@platforms//cpu:x86_64",
+                ] + select({
+                    "//tools/bazeldefs:rbe": [],
+                    "//conditions:default": ["@platforms//:incompatible"],
+                }),
+            })
+        )
+
 
 def go_rule(rule, implementation, **kwargs):
     """Wraps a rule definition with Go attributes.

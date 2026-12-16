@@ -1,4 +1,3 @@
-load(":cgroup_test.bzl", "cgroup_v1_go_test")
 load("//tools:defs.bzl", "go_library", "go_test")
 
 package(
@@ -51,23 +50,14 @@ go_library(
     ],
 )
 
-_TEST_SRCS = [
-    "gate_test.go",
-    "rwmutex_test.go",
-    "seqcount_test.go",
-]
-
 go_test(
     name = "sync_test",
     size = "small",
-    srcs = _TEST_SRCS,
+    cgroup_v1 = True,
+    srcs = [
+        "gate_test.go",
+        "rwmutex_test.go",
+        "seqcount_test.go",
+    ],
     embed = [":sync"],
-)
-
-cgroup_v1_go_test(
-    name = "sync_test_cgroup_v1",
-    size = "small",
-    srcs = _TEST_SRCS,
-    embed = [":sync"],
-    tags = ["manual", "no-local"],
 )
