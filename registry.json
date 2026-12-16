@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T14:02:37.786720+00:00",
+    "updatedAt": "2026-12-16T14:44:08.288383+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155854,9 +155854,10 @@
         "relatedChange": {
           "url": "https://github.com/gvisor/gvisor/pull/18703",
           "disposition": "Test-only selection drops all standalone unit wildcard build roots. The sniffer change separately removes a transitive compile input to CPU-only NoGo and adds explicit runtime data to GPU tests."
-        }
+        },
+        "selectionRelationship": "Independent of #18703. This PR removes standalone wildcard build roots from First Pass units. It cannot remove the sniffer when a selected test or analyzer reaches it transitively. The source merges cleanly with the LLVM timeout amendment 9b7189900 and retains --build_tests_only in the 440-minute unit job."
       },
-      "updatedAt": "2026-12-16T11:14:49.656125+00:00"
+      "updatedAt": "2026-12-16T14:44:08.288383+00:00"
     },
     {
       "id": "branch:buildkite-testlogs-without-make",
@@ -156081,9 +156082,10 @@
         "relatedChange": {
           "url": "https://github.com/gvisor/gvisor/pull/18697",
           "disposition": "GPU runfiles remove the sniffer compile dependency from dockerutil, which also affects CPU-only NoGo. The unit CI update drops standalone wildcard build roots, including the sniffer when matched directly."
-        }
+        },
+        "selectionRelationship": "Independent of #18697. This PR removes the transitive sniffer compile dependency from dockerutil and declares it as GPU test data. It cannot remove standalone roots from First Pass wildcard selection. Both changes may land independently."
       },
-      "updatedAt": "2026-12-16T11:14:49.656125+00:00"
+      "updatedAt": "2026-12-16T14:44:08.288383+00:00"
     },
     {
       "id": "branch:buildbuddy-count-long-eventlog-lines",
