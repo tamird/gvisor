@@ -16,6 +16,8 @@ bazel_dep(name = "yq.bzl", version = "0.4.0")
 bazel_dep(name = "rules_pkg", version = "1.0.1")
 bazel_dep(name = "tar.bzl", version = "0.10.9")
 bazel_dep(name = "rules_distroless", version = "0.9.4")
+# Fix _REGEX_NELTS when Clang compiles the APT image assembly tools.
+bazel_dep(name = "gawk", version = "5.4.0.bcr.3")
 bazel_dep(name = "rules_img", version = "0.3.23")
 bazel_dep(name = "rules_cc", version = "0.2.25")
 bazel_dep(name = "llvm", version = "0.8.27")
