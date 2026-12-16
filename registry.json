@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:52:07.810470+00:00",
+    "updatedAt": "2026-12-16T20:55:40.567988+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -48872,19 +48872,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/declared-go-coverage",
-      "head": "b796849b025a95b3c62ec674bb59baaeed4376a7",
+      "head": "a888727b61776febfb4803ba44d5a2a97a304cff",
       "title": "Build runsc and Sentry coverage binaries with rules_go",
       "url": "https://github.com/google/gvisor/pull/16507",
       "group": "bazel",
       "status": "First Pass and DCO passed; maintainer review pending",
       "summary": "Rebased onto master using its existing with_cfg.bzl version instead of adding the older pin. All four coverage binaries linked for both target architectures on RBE with the LLVM prerequisite.",
-      "updatedAt": "2026-12-16T20:52:07.810470+00:00",
+      "updatedAt": "2026-12-16T20:55:40.567988+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "b796849b025a95b3c62ec674bb59baaeed4376a7",
+        "sourceHead": "a888727b61776febfb4803ba44d5a2a97a304cff",
         "observedAt": "2026-12-15T22:45:58.854201+00:00",
         "disposition": "First Pass 5820, both architecture smoke checks, lint and DCO passed at the current head. Prior LLVM qualification linked all four coverage binaries for both ISAs. This PR removes build_cover.sh and its toolchain script.",
-        "nextAction": "Verify the corrected carry patch analyzes all four coverage targets on rules_go 0.66.0. The previous exact-source attempt stopped during patch application. After analysis, compare the amended carry patch against the approved coverage behavior before publishing.",
+        "nextAction": "GitHub verified the published equivalent rebase is mergeable and DCO passed. Etienne, Ryan, and Parth are already requested. Follow public CI and the declared LLVM build of the four coverage binaries.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -50481,6 +50481,20 @@
           "run": "https://github.com/tamird/gvisor/actions/runs/49901988062",
           "disposition": "The first valid analysis found a supplier patch mismatch: rules_go 0.66.0 now builds the coverage list in cover_srcs. Apply the same per-library source selection at that assignment and preserve the new _generated_cover_srcs path. Both patch contexts match the published rules_go 0.66.0 sources.",
           "previousRun": "https://github.com/tamird/gvisor/actions/runs/49901639987"
+        },
+        "publication": {
+          "head": "a888727b61776febfb4803ba44d5a2a97a304cff",
+          "base": "1956c9a9a59af77e52234fc502ba97ad47d0e4dd",
+          "previousHead": "b796849b025a95b3c62ec674bb59baaeed4376a7",
+          "dco": "SUCCESS",
+          "mergeability": "MERGEABLE",
+          "qualification": "https://github.com/tamird/gvisor/actions/runs/49901988062",
+          "disposition": "The carried patch applies to rules_go 0.66.0 and all four configured targets analyzed. Independent review found the coverage shim was already present in 0.65 and the replay preserves per-library generated-source selection and the new upstream shim handling. PR description matches the head commit."
+        },
+        "llvmLinkQualification": {
+          "head": "20727dec4200ceb176a8d99097933339ca745de2",
+          "url": "https://github.com/tamird/gvisor/commit/20727dec4200ceb176a8d99097933339ca745de2",
+          "scope": "Build the ordinary and race runsc and Sentry coverage binaries on declared LLVM. Configured-target analysis has already passed separately."
         }
       },
       "evidence": [
