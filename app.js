@@ -1021,6 +1021,7 @@ function mergeDescription(pr) {
   return branch + current + (pr.mergeable === "UNKNOWN" ? observed : ` · checked ${date(pr.conflictCheckedAt || pr.mergeabilityCheckedAt || pr.checkedAt)} · head ${pr.head.slice(0, 9)} · base ${pr.base?.slice(0, 9) || "not recorded"}`);
 }
 function withConflictResult(pr) {
+  if (pr.status === "merged") return pr;
   const result = conflictResults.get(prIdentity(pr));
   if (!result) return pr;
   if (Date.parse(result.checkedAt) <= Date.parse(pr.mergeabilityCheckedAt || pr.checkedAt)) {
@@ -2814,8 +2815,12 @@ function applyLive(snapshot, nextRegistry = registry) {
     return { ...node, workStates: stateRecords(snapshot, node) };
   }), ids = new Map(nodes.map((node) => [node.id, node])), aliases = new Map();
   for (const original of mergedURLs ? [] : [...snapshot.prs, ...(snapshot.resolved || [])]) {
-    const pr = withConflictResult(original);
-    const id = prIdentity(pr), existing = ids.get(id);
+    const id = prIdentity(original), existing = ids.get(id);
+    const checked = withConflictResult(original);
+    // A verified merge at this head is terminal even if the provider
+    // snapshot was collected before it.
+    const pr = existing?.status === "merged" && existing.head && existing.head === checked.head
+      ? { ...checked, status: "merged" } : checked;
     const branch = pr.ref && pr.headRepo ? nodes.find((node) => node.type === "branch" && node.repo === pr.headRepo &&
       (node.ref === pr.ref || node.settledReviews?.some((review) => review.kind === "proposal" &&
         ["approved", "executed", "posted"].includes(review.outcome) && review.postedURL === pr.url &&

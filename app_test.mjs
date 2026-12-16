@@ -1001,6 +1001,42 @@ test('branch issue decisions survive source promotion until settled', () => {
   }
 });
 
+test('a stale snapshot does not reopen a PR merged at its exact head', () => {
+  const context = client(), head = 'a'.repeat(40);
+  const provider = { ...attentionNode().github, head, status: 'open' };
+  const curated = { id: 'pr:1', type: 'pr', number: 1, repo: 'google/gvisor',
+    url: provider.url, head, status: 'merged' };
+  context.registryInput = { ...context.registryInput, nodes: [curated], edges: [], groups: [] };
+  context.snapshotInput.prs = [provider];
+  context.document = { getElementById: () => ({ scrollTop: 0, scrollLeft: 0, querySelectorAll: () => [], scrollTo() {} }) };
+  const status = () => vm.runInContext(`
+    updateRegistryControls = render = setFreshness = () => {};
+    applyLive(snapshotInput, registryInput);
+    model.nodes[0].github.status;
+  `, context);
+
+  assert.equal(status(), 'merged');
+  provider.head = 'b'.repeat(40);
+  assert.equal(status(), 'open');
+  provider.head = head;
+  curated.status = 'closed';
+  assert.equal(status(), 'open');
+  curated.status = 'merged';
+  delete curated.head;
+  assert.equal(status(), 'open');
+
+  curated.head = head;
+  context.providerInput = provider;
+  context.reread = { head, status: 'open', state: 'CONFLICTING', checkedAt: '2026-12-17T00:00:00Z' };
+  vm.runInContext('conflictResults.set(prIdentity(providerInput), reread)', context);
+  assert.equal(status(), 'merged');
+  assert.equal(vm.runInContext('withConflictResult(model.nodes[0].github).status', context), 'merged');
+  context.reread.head = 'b'.repeat(40);
+  assert.equal(status(), 'open');
+  provider.status = 'merged';
+  assert.equal(status(), 'merged');
+});
+
 test('promotion uses an exact-head branch refinement when the PR comparison is stale', () => {
   const before = 'a'.repeat(40), after = 'b'.repeat(40), old = 'c'.repeat(40), earlier = 'd'.repeat(40);
   const branchRefinement = { before: { head: before }, after: { head: after } };
