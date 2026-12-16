@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T06:16:46.610151+00:00",
+    "updatedAt": "2026-12-16T06:29:29.065450+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1547,9 +1547,14 @@
           "remoteCacheHits": 3873,
           "summary": "562 of 562 ordinary AMD64 save/restore Bazel test targets ran and passed with test-result caching disabled on the combined overlay."
         },
-        "combinedTimingComparison": "Bazel elapsed 710.068 s for AMD64 and 539.570 s for ARM64. Buildkite master build 57402 took 489.771 s and 413.685 s from first successful partition start to last finish, respectively. Different revisions, workers and timing boundaries prevent a matched comparison. Both ordinary selections passed on BuildBuddy."
+        "combinedTimingComparison": "Bazel elapsed 710.068 s for AMD64 and 539.570 s for ARM64. Buildkite master build 57402 took 489.771 s and 413.685 s from first successful partition start to last finish, respectively. Different revisions, workers and timing boundaries prevent a matched comparison. Both ordinary selections passed on BuildBuddy.",
+        "combinedReleaseCheckpointGraph": {
+          "source": "08a1bf2e1e2ebc35fcf9975857c3f4570bacba9b",
+          "invocation": "https://app.buildbuddy.io/invocation/d3a44dbd-a3f3-4ff2-8803-483325b9be45",
+          "disposition": "Two AMD64 checkpoint tests ran and passed in the same Bazel invocation as the release artifact targets and the offline signing test. The earlier full suite results are retained separately."
+        }
       },
-      "updatedAt": "2026-12-16T04:28:39.618739+00:00",
+      "updatedAt": "2026-12-16T06:29:29.065450+00:00",
       "summary": "GitHub confirms the squash merge at 7c86aa6cd.",
       "mergedAt": "2026-12-07T20:05:20Z"
     },
@@ -102881,7 +102886,7 @@
       "url": "https://github.com/tamird/gvisor/commit/6cbcb14d9",
       "group": "release",
       "status": "Contributor review requested",
-      "updatedAt": "2026-12-16T05:20:38.982703+00:00",
+      "updatedAt": "2026-12-16T06:29:29.065450+00:00",
       "summary": "Buildkite uses one make release for both presubmit and publication. Bazel stages both Debian packages and all four download archives, plus their checkfiles and the manifest the signing host reads. Compared with the earlier proposal, combining each tarball’s copy and checksum cuts native staging from ten actions to six. Each Debian package takes one copy. Make drops its list of six pathnames and the host checksum pass. Tagged releases stage the wheel and sdist selected for that run.",
       "evidence": [
         {
@@ -103087,6 +103092,16 @@
           "invocation": "https://app.buildbuddy.io/invocation/b7411045-930f-4c7c-90b3-16f44e9f9f23",
           "disposition": "The actual nightly publisher passed with Bazel-declared jq and a disposable signing key. Verified signatures and APT index/package hashes for both architectures and the SHA512 checksums of all four native release archives.",
           "nextAction": "Verify the tagged Python output handoff offline on the integrated caller. LLVM #18648 and the existing license work still govern source delivery."
+        },
+        "combinedReleaseCheckpointGraph": {
+          "source": "08a1bf2e1e2ebc35fcf9975857c3f4570bacba9b",
+          "invocation": "https://app.buildbuddy.io/invocation/d3a44dbd-a3f3-4ff2-8803-483325b9be45",
+          "disposition": "One Bazel test invocation built and materialized the AMD64 and ARM64 Debian packages, signing image, Python wheel and Python source distribution. It also executed and passed offline signing, affinity save/restore and readv save/resume. The signing test alone selects BuildBuddy’s pinned Docker-capable image.",
+          "earlierRun": {
+            "source": "155e8d9d0059aff4353983ad35f9e6ea85e48494",
+            "invocation": "https://app.buildbuddy.io/invocation/ba8b8a85-fa96-48ff-8624-e54574902039",
+            "disposition": "Five of six top-level targets built. The affinity save and readv save/resume tests passed. The signing action never started because the Firecracker guest panicked after init exited. Bazel reported remote workspace sync failure and exit 34. The post-build artifact file check was skipped."
+          }
         }
       },
       "contributorReview": {
