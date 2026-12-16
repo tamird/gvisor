@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:06:48.147368+00:00",
+    "updatedAt": "2026-12-16T20:08:14.436190+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -88711,13 +88711,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-16T20:05:11.702385+00:00",
+      "updatedAt": "2026-12-16T20:08:14.436190+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
         "observedAt": "2026-12-09T10:53:22.960Z",
         "disposition": "One-commit fork amendment is functionally qualified and independently reviewed; corrected forwarding performance remains inconclusive.",
-        "nextAction": "Verify the new peer-MTU raw frame test on Linux before running it under gVisor. Preserve the forwarding benchmark hold.",
+        "nextAction": "Verify the focused veth fixture on native Linux. The wrapped target failed at setup_container before any GoogleTest case could execute. Use the direct fixture result, then test under gVisor if native actually passes. Keep the performance hold.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -89024,7 +89024,9 @@
           "native": "https://github.com/tamird/gvisor/actions/runs/49891350359",
           "scope": "Adds a peer-MTU receive boundary netlink syscall fixture and uses MTU 9000 for endpoint independence. Native Linux must execute this fixture before interpreting a gVisor result.",
           "nativeRetry": "https://github.com/tamird/gvisor/actions/runs/49892304337",
-          "nativeFirstFailure": "The test runner rejected the GoogleTest flag before executing any test. Retry the native target without that flag."
+          "nativeFirstFailure": "The test runner rejected the GoogleTest flag before executing any test. Retry the native target without that flag.",
+          "nativeRetryOutcome": "The runner hit EACCES launching setup_container before executing a test case.",
+          "nativeDirect": "https://github.com/tamird/gvisor/actions/runs/49892963219"
         }
       },
       "refinement": {
@@ -155550,7 +155552,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "5da6219d5a88c31925e2f59100a1e68a5c7a22ba",
-        "nextAction": "Follow Jing’s re-review and First Pass 6182.",
+        "nextAction": "Jing’s changes-requested review is the remaining review blocker. Jing already has a native re-review request. Shayon approved this exact head and both public Buildkite checks, license-check and DCO passed.",
         "recheckCondition": "New CI or review result.",
         "nativeReviewRequests": [
           "EtiennePerot",
@@ -155592,9 +155594,15 @@
         "combinedBuildAndTests": [
           "https://app.buildbuddy.io/invocation/640bff96-3ff4-4db4-ae66-44c916ee853d",
           "https://app.buildbuddy.io/invocation/b0c313f4-8eef-4e2c-b6ce-d68657ed95bd"
-        ]
+        ],
+        "currentReview": {
+          "head": "5da6219d5a88c31925e2f59100a1e68a5c7a22ba",
+          "approval": "shayonj",
+          "reviewRequested": "milantracy",
+          "evidence": "https://github.com/gvisor/gvisor/pull/18689/checks"
+        }
       },
-      "updatedAt": "2026-12-16T13:36:35.679246+00:00",
+      "updatedAt": "2026-12-16T20:08:14.436190+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
