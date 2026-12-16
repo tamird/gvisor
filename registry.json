@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T11:46:12.435658+00:00",
+    "updatedAt": "2026-12-16T11:48:20.064512+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -11103,7 +11103,8 @@
           "source": "https://github.com/tamird/gvisor/compare/688df5f94f0c651a1971c97d1be89debfe00f354...018ffbc58482cdcdcabc769821519c1640ba91c8",
           "evidence": "https://app.buildbuddy.io/invocation/8782a80f-62d0-4ec4-a322-7081313eb6e4",
           "disposition": "One Bazel invocation built the dual-architecture release archives, signing-tools archive and Python distributions, and passed all 2015 selected tests: 380 ordinary unit tests, 362 AMD64 cgroup v1 variants, 362 ARM64 variants, 908 legacy NoGo tests covering both architectures, one offline signing test and two checkpoint affinity smokes. 379 executed and 1636 reused results. Bazel analyzed 3620 top-level targets and 1487622 configured targets in a run that took 726.480 seconds.",
-          "limits": "This invocation covers the selected release, unit, NoGo and smoke graph. It does not include the full syscall and checkpoint matrices, specialized GPU and KVM workers, or production publication."
+          "limits": "This invocation covers the selected release, unit, NoGo and smoke graph. It does not include the full syscall and checkpoint matrices, specialized GPU and KVM workers, or production publication.",
+          "command": "set -eu\ntargets=(\n  //debian:release-archives\n  //debian:signing_tools_archive\n  //debian:signing_test\n  //sandboxexec/sandbox/python:dist\n  //test/syscalls:affinity_test_runsc_systrap_directfs_save\n  //test/syscalls:affinity_test_runsc_systrap_directfs_save_resume\n)\nflags=(--lockfile_mode=off --loading_phase_threads=4)\nmapfile -t nogo < <(bazel --host_jvm_args=-Xmx8g query \"${flags[@]}\" 'kind(\".*_test rule\", attr(tags, \"(^|[^A-Za-z0-9_-])nogo($|[^A-Za-z0-9_-])\", //...))')\n(( ${#nogo[@]} >= 906 ))\nbazel --host_jvm_args=-Xmx8g test \"${flags[@]}\" --config=rbe --config=unit-tests --//tools/bazeldefs:mixed_cgroup_tests --//tools/bazeldefs:arm64_test_variants --jobs=60 --keep_going --test_tag_filters=-requires-kvm --build_tag_filters=-network_plugins --test_env=CGROUPV2=true --test_output=errors \"${targets[@]}\" \"${nogo[@]}\""
         },
         "dualArchitectureBuildFixtures": {
           "head": "da3a1a53222daa89eda04a26c9fab7fa159619f4",
@@ -11111,9 +11112,18 @@
           "evidence": "https://app.buildbuddy.io/invocation/5930e8df-d3b1-4f87-9069-f0b25074cb26",
           "configuredRootFixture": "https://app.buildbuddy.io/invocation/77c398cd-e199-4ee6-b841-7a3123f190ee",
           "disposition": "Both build-only test targets ran fresh and passed alongside all three dependency-policy tests. The configured query showed the ARM64 Go SDK on the root fixture edge. This adds ARM64 build checks for the same root, image, integration, and benchmark fixtures selected on AMD64; it does not run those test binaries."
+        },
+        "dualArchitectureCppUtilities": {
+          "head": "171d1bb4455a5897f4a69bafd36da213717de4c3",
+          "qualifiedHead": "68201bdf626d3bfc047e3636537eea8f8d4c41e9",
+          "source": "https://github.com/tamird/gvisor/compare/da3a1a53222daa89eda04a26c9fab7fa159619f4...171d1bb4455a5897f4a69bafd36da213717de4c3",
+          "evidence": "https://app.buildbuddy.io/invocation/957ac8f8-ac3f-4188-98e3-6861ffac33bb",
+          "placement": "https://app.buildbuddy.io/invocation/3b8cb0f8-4246-4c50-88f2-6a894b65e4a3",
+          "disposition": "Six C++ utility tests join the unit selection and have opt-in ARM64 companions. All 12 ran fresh and passed. The ARM64 proc utility companion selected the ARM64 execution platform. Independent review found no blocker; the tracked revision changes only the launcher comment after the tested source.",
+          "limits": "The 12-test run used declared LLVM RBE. The broader 2015-test result is from the earlier graph; the builder-image toolchain has not been checked with the C++ test linking change."
         }
       },
-      "updatedAt": "2026-12-16T11:34:20.048639+00:00",
+      "updatedAt": "2026-12-16T11:48:20.064512+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
