@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:00:37.610635+00:00",
+    "updatedAt": "2026-12-16T03:02:13.357024+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -567,19 +567,20 @@
       "group": "bazel",
       "status": "C++ lint cannot find headers; waits for #17049",
       "reviewDecision": "REVIEW_REQUIRED",
-      "updatedAt": "2026-12-15T23:48:15.964614+00:00",
+      "updatedAt": "2026-12-16T03:02:13.357024+00:00",
       "summary": "Move lockdep selection into Bazel without losing the full AMD64 lockdep coverage introduced by #17980.",
       "followup": {
         "owner": "root",
         "sourceHead": "8fecbf0dca8d2557f5bc0018a40917c2a61a9bab",
         "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "Exact First Pass 6067 exhausted its clang-tidy retries on missing standard C++ headers. The retried container test passed. The replacement lint aspect is under full AMD64 and ARM64 qualification.",
-        "nextAction": "After #17049 lands, rebase the lockdep variant and verify ordinary, lockdep and First Pass selection. Recheck the lint failure against the ongoing declared-input qualification.",
+        "disposition": "Public First Pass 6067 remains red on missing standard C++ headers. The replacement declared clang-tidy entry point passed on AMD64 and ARM64 on its qualification stack. The lockdep PR still needs #17049, whose public First Pass 6084 passed and whose reviewer has been re-requested.",
+        "nextAction": "Wait for the Bash-free launcher in #17049 before restacking the matrix. Reuse the passing declared clang-tidy evidence when treating the public lint failure separately.",
         "recheckCondition": "#17049 lands or the full clang-tidy qualification completes.",
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/6067#01a27bda-a48d-4939-be30-a1e8e395982e",
-          "https://app.buildbuddy.io/invocation/3b5243e2-c749-4f36-a00c-dc880bc4faea",
-          "https://app.buildbuddy.io/invocation/246f2146-cb8c-4702-9411-624ce0bba606"
+          "https://buildkite.com/gvisor/first-pass/builds/6067",
+          "https://buildkite.com/gvisor/first-pass/builds/6084",
+          "https://app.buildbuddy.io/invocation/636696cd-649b-405d-ba11-ecb984628fa1",
+          "https://app.buildbuddy.io/invocation/db6ae041-36a0-46bd-bb06-692908ae88c7"
         ],
         "unitSelection": {
           "sourceHead": "be39a6bcc13e267d17a411e3d68a58f91d40d08a",
@@ -155546,21 +155547,23 @@
       "number": 18712,
       "url": "https://github.com/google/gvisor/pull/18712",
       "group": "bazel",
-      "status": "open",
+      "status": "Required CI passed; review requested",
       "title": "Restore the test network namespace only after unshare succeeds",
       "head": "1db0ee7a37cf41edca7fd58f6c818cb525f2301a",
       "summary": "Register namespace restoration after successful unshare so restricted workers skip cleanly.",
       "followup": {
         "sourceHead": "1db0ee7a37cf41edca7fd58f6c818cb525f2301a",
         "owner": "root",
-        "nextAction": "Follow First Pass and Etienne’s review.",
-        "recheckCondition": "Native CI or review.",
+        "nextAction": "Follow the verified review requests to Etienne Perot and Lucas Manning.",
+        "recheckCondition": "Native review or head change.",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/6117",
           "https://app.buildbuddy.io/invocation/b314ec5e-5d9d-4505-ac48-30741cfb5023",
           "https://github.com/gvisor/gvisor/pull/18712#issuecomment-7756888975"
-        ]
+        ],
+        "disposition": "First Pass 6117 passed, along with both Do checks, lint, generation, file headers and DCO."
       },
-      "updatedAt": "2026-12-16T02:23:50.612693+00:00"
+      "updatedAt": "2026-12-16T03:02:13.357024+00:00"
     },
     {
       "id": "branch:bazel-compatibility-images",
