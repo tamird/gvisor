@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T09:47:25.446320+00:00",
+    "updatedAt": "2026-12-16T09:52:33.847929+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -9777,9 +9777,18 @@
             "https://app.buildbuddy.io/invocation/63d42d5a-20fe-453a-9487-252554b4a854",
             "https://app.buildbuddy.io/invocation/aed8c707-4a6d-4fc9-b406-8d37730aeff1"
           ]
+        },
+        "rootTestRBE": {
+          "sourceHead": "023c868405731c961958ddaae14f0ebaf9f6c2f3",
+          "disposition": "BuildBuddy built the root test and declared Alpine archive in one invocation. An earlier network-off VM run proved native runc, Alpine loading, bind mounts and owned daemon teardown. gVisor execution remains to be qualified.",
+          "nextAction": "Reuse the owned daemon and register the declared gVisor release with runsc install before qualifying the root test.",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/b298c7cf-38c9-45ce-8346-d18900eb8d89",
+            "https://github.com/tamird/gvisor/actions/runs/44514481247"
+          ]
         }
       },
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00"
+      "updatedAt": "2026-12-16T09:52:33.847929+00:00"
     },
     {
       "id": "branch:lockdep-syscall-matrix",
