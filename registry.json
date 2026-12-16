@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:31:02.097790+00:00",
+    "updatedAt": "2026-12-16T04:31:41.818512+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -102821,7 +102821,7 @@
       "url": "https://github.com/tamird/gvisor/commit/6cbcb14d9",
       "group": "release",
       "status": "Contributor review requested",
-      "updatedAt": "2026-12-16T02:17:50.943650+00:00",
+      "updatedAt": "2026-12-16T04:31:41.818512+00:00",
       "summary": "Buildkite uses one make release for both presubmit and publication. Bazel stages both Debian packages and all four download archives, plus their checkfiles and the manifest the signing host reads. Compared with the earlier proposal, combining each tarball’s copy and checksum cuts native staging from ten actions to six. Each Debian package takes one copy. Make drops its list of six pathnames and the host checksum pass. Tagged releases stage the wheel and sdist selected for that run.",
       "evidence": [
         {
@@ -102965,7 +102965,7 @@
         "sourceHead": "6cbcb14d9706952a5ad4fc4ba00cf88e54af9d0b",
         "observedAt": "2026-11-12T08:41:06+00:00",
         "disposition": "Both production and presubmit consume the same Bazel stage through the existing builder. The full GNU build verified the native label and all six production outputs. On AMD64 and ARM64 the independent and staged builds produced identical archive data. Replacing only the changelog date reproduced all four original Debian control hashes. The separate date fix is #16587.",
-        "nextAction": "Review this candidate and the separate release label and Flit changes. The architecture prerequisite #16490 has merged. The Flit change still awaits #16766, whose re-import is owned by Carzh.",
+        "nextAction": "Review the staged publisher and separate release label. Keep Flit adoption behind Carzh’s #16766 re-import and merge. The publisher’s fixture still needs the no-builder signing and indexing path qualified against the current declared release archives.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43176426328/artifacts/13925627434",
           "https://github.com/tamird/gvisor/actions/runs/43182484719/artifacts/13927860727",
@@ -102984,7 +102984,13 @@
           "owner": "root"
         },
         "technicalOwner": "Release packaging",
-        "recheckCondition": "Contributor source decision or a remaining prerequisite lands."
+        "recheckCondition": "Contributor source decision or a remaining prerequisite lands.",
+        "flitPrerequisite": {
+          "sourceHead": "0cba97076a190364b6d941135b167263f01f74ba",
+          "url": "https://github.com/gvisor/gvisor/pull/16766",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/1863",
+          "disposition": "Carzh approved the exact head. Xinzhong and zkoopmans are requested. Three First Pass jobs timed out during compilation, with no source failure identified in those job diagnostics. Carzh owns the re-import."
+        }
       },
       "contributorReview": {
         "kind": "proposal",
