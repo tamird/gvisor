@@ -1,10 +1,12 @@
 """C++ rules."""
 
+load("@bazel_skylib//rules:native_binary.bzl", "native_test")
 load("@com_github_grpc_grpc//bazel:cc_grpc_library.bzl", _cc_grpc_library = "cc_grpc_library")
 load("@com_google_protobuf//bazel:cc_proto_library.bzl", _cc_proto_library = "cc_proto_library")
 load("@llvm//toolchain/runtimes:cc_runtime_binary.bzl", "cc_runtime_stage0_binary", "cc_runtime_stage1_hosted_binary")
 load("@rules_cc//cc:defs.bzl", _cc_binary = "cc_binary", _cc_library = "cc_library", _cc_test = "cc_test")
 load(":defs.bzl", "transition_allowlist")
+load(":test_variants.bzl", "arm64_variant", "with_arm64")
 
 def cc_library(**kwargs):
     """Wraps _cc_library and deduplicates deps.
@@ -33,6 +35,22 @@ gtest = "@com_google_googletest//:gtest"
 gbenchmark = "@com_google_benchmark//:benchmark"
 gbenchmark_internal = "@com_google_benchmark//:benchmark"
 grpcpp = "@com_github_grpc_grpc//:grpc++"
+
+_arm64_cc_unit_test, arm64_cc_unit_test_alias = with_arm64(native_test).build()
+
+def cc_unit_test(name, srcs, deps, malloc = None, size = "small"):
+    """Builds a native C++ unit test and its ARM64 companion."""
+    _cc_test(
+        name = name,
+        srcs = srcs,
+        deps = deps,
+        malloc = malloc,
+        size = size,
+    )
+    arm64_variant(_arm64_cc_unit_test, name, {
+        "size": size,
+        "src": ":" + name,
+    })
 
 def _cc_flags_supplier_impl(_ctx):
     variables = platform_common.TemplateVariableInfo({

@@ -1,4 +1,5 @@
-load("//tools:defs.bzl", "cc_library", "cc_test", "coreutil", "default_net_util", "gbenchmark", "gbenchmark_internal", "select_gtest", "select_system")
+load("//tools:defs.bzl", "cc_library", "coreutil", "default_net_util", "gbenchmark", "gbenchmark_internal", "select_gtest", "select_system")
+load("//tools/bazeldefs:cc.bzl", "cc_unit_test")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -94,7 +95,7 @@ cc_library(
     ],
 )
 
-cc_test(
+cc_unit_test(
     name = "proc_util_test",
     size = "small",
     srcs = ["proc_util_test.cc"],
@@ -127,7 +128,7 @@ cc_library(
     ],
 )
 
-cc_test(
+cc_unit_test(
     name = "fs_util_test",
     size = "small",
     srcs = ["fs_util_test.cc"],
@@ -181,7 +182,7 @@ cc_library(
     ],
 )
 
-cc_test(
+cc_unit_test(
     name = "mount_util_test",
     size = "small",
     srcs = ["mount_util_test.cc"],
@@ -249,7 +250,7 @@ cc_library(
     ],
 )
 
-cc_test(
+cc_unit_test(
     name = "posix_error_test",
     size = "small",
     srcs = ["posix_error_test.cc"],
@@ -359,7 +360,7 @@ cc_library(
     ],
 )
 
-cc_test(
+cc_unit_test(
     name = "test_util_test",
     size = "small",
     srcs = ["test_util_test.cc"],
@@ -474,7 +475,7 @@ cc_library(
     ],
 )
 
-cc_test(
+cc_unit_test(
     name = "errno_safe_allocator_test",
     size = "small",
     srcs = ["errno_safe_allocator_test.cc"],
