@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:56:28.369860+00:00",
+    "updatedAt": "2026-12-16T01:59:09.711567+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -802,22 +802,23 @@
       "title": "Update rules_go for native NoGo",
       "url": "https://github.com/google/gvisor/pull/18258",
       "group": "rbe",
-      "status": "CI green; maintainer review pending",
+      "status": "CI green; one exact-head approval",
       "head": "16549867ed77588e862acfadc0acb1892f8b8492",
-      "updatedAt": "2026-12-15T20:34:59.949528+00:00",
+      "updatedAt": "2026-12-16T01:59:09.711567+00:00",
       "summary": "Approved rules_go 0.66.0 amendment published with DCO. Rebase request answered; Trantoji and Parth requested. Required checks are running.",
       "followup": {
         "owner": "root",
         "sourceHead": "16549867ed77588e862acfadc0acb1892f8b8492",
         "observedAt": "2026-12-14T11:29:51.034295Z",
-        "disposition": "The rules_go 0.66.0 upgrade is mergeable and its current-head checks are green. Native requests are confirmed for Milan, Trantoji and Parth.",
-        "nextAction": "Follow native review. The fork NoGo cutover already uses this source as a prerequisite.",
+        "disposition": "Ryan approved the exact rules_go 0.66.0 head. First Pass 6102 is green. Parth, Trantoji, Jing, and Ayush are already requested.",
+        "nextAction": "Await the second maintainer approval and merge. Preserve the NoGo cutover's other prerequisites.",
         "recheckCondition": "Reviewer response, required-check change, or merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18258",
           "https://github.com/gvisor/gvisor/pull/18258#issuecomment-7697157729"
         ],
-        "mergeable": "MERGEABLE"
+        "mergeable": "MERGEABLE",
+        "reviewEvidence": "https://github.com/gvisor/gvisor/pull/18258#pullrequestreview-6363231628"
       }
     },
     {
@@ -143860,16 +143861,16 @@
       "url": "https://github.com/google/gvisor/pull/17930",
       "group": "runtime",
       "status": "open",
-      "head": "157fd980561910864642e1ea95df3ca903f3ae60",
-      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
+      "head": "054e7f2501c190872aff78d85535792ac04351e8",
+      "updatedAt": "2026-12-16T01:59:09.711567+00:00",
       "summary": "Exact #17930 4ee0c3653a has a delivered COMMENTED follow-up6200525367. Attach/mmap/GRO fixes are acknowledged; kerumeto owns the requested failure-cleanup and redundant stack-move test disposition. The earlier proposed APPROVE card is superseded, no source/merge approval is granted and no Tamir decision remains.",
       "followup": {
         "owner": "root",
-        "sourceHead": "157fd980561910864642e1ea95df3ca903f3ae60",
+        "sourceHead": "054e7f2501c190872aff78d85535792ac04351e8",
         "observedAt": "2026-12-14T01:25:15.105498+00:00",
         "curatedAt": "2026-12-05T04:47:58.721531+00:00",
-        "disposition": "Exact #17930 4ee0c3653a has a delivered COMMENTED follow-up6200525367. Attach/mmap/GRO fixes are acknowledged; kerumeto owns the requested failure-cleanup and redundant stack-move test disposition. The earlier proposed APPROVE card is superseded, no source/merge approval is granted and no Tamir decision remains.",
-        "nextAction": "The author’s new head is a patch-equivalent rebase. The existing safe test cleanup and stack-move test request remain with the author.",
+        "disposition": "The current range adds detach-before-Close cleanup, removes the redundant stack-move test, and includes further receive-buffer and EOF changes. The old author-action note is superseded.",
+        "nextAction": "Review the current receive-buffer and EOF delta before deciding whether the remaining threads are resolved.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17930",
           "https://github.com/tamird/gvisor/compare/abfa80485...2dcd7b797",
