@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:31:41.818512+00:00",
+    "updatedAt": "2026-12-16T04:32:51.460293+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7798,9 +7798,13 @@
           "https://app.buildbuddy.io/invocation/f079d58b-357b-4f14-90b3-76d2bf360196",
           "https://app.buildbuddy.io/invocation/944e166a-4078-48c7-bfee-65551345b6f2"
         ],
-        "sourceHead": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c"
+        "sourceHead": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
+        "affinityCapacity": {
+          "url": "https://github.com/tamird/gvisor/commit/3148581ed3",
+          "disposition": "The two-CPU declaration is stacked on the reviewed configuration as a fork commit. Range-diff shows the same three-file edits as the checkpoint-qualified change. The runner call is at a different location because the review base predates the launcher migration. Validate the final integration against the landed base before delivering."
+        }
       },
-      "updatedAt": "2026-12-16T04:03:21.087287+00:00",
+      "updatedAt": "2026-12-16T04:32:51.460293+00:00",
       "head": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
       "contributorReview": {
         "kind": "proposal",
