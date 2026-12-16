@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:19:59.769769+00:00",
+    "updatedAt": "2026-12-16T01:22:00.526268+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153959,14 +153959,14 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass timed out in unit tests and NoGo",
-      "updatedAt": "2026-12-16T01:12:37.308257+00:00",
+      "updatedAt": "2026-12-16T01:22:00.526268+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "First Pass 6083 timed out compiling C++ in both NoGo and cgroup-v2 units. The NoGo command already uses --build_tests_only. Its dockerutil dependency compiles the embedded GPU ioctl sniffer even for CPU analysis. The runfiles experiment removes that compile-time path and retains the GPU test dependency.",
-        "nextAction": "Use the exact sniffer runfiles qualification and the First Pass build-scope PR to address the repeated timeouts.",
-        "recheckCondition": "Terminal sniffer qualification or #18697 changes.",
+        "nextAction": "Consume the BuildBuddy terminal receipt for the cgroup-v2 units and NoGo on the combined LLVM, test-only selector, and GPU runfiles branch.",
+        "recheckCondition": "Terminal result for 090925fb8 or a prerequisite PR event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648#discussion_r4938453683",
           "https://app.buildbuddy.io/invocation/c34165ba-e034-4c26-9990-29e366a39caf",
@@ -153994,7 +153994,13 @@
           "https://buildkite.com/gvisor/first-pass/builds/6083#01a27c1e-cacb-400b-915b-a6a1940c9803",
           "https://buildkite.com/gvisor/first-pass/builds/6083#01a27c1e-cacc-4e21-9e6c-2d57fbd56e50"
         ],
-        "publicationNotice": "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7753811625"
+        "publicationNotice": "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7753811625",
+        "qualification": {
+          "source": "https://github.com/tamird/gvisor/commit/090925fb8",
+          "selector": "https://github.com/gvisor/gvisor/pull/18697",
+          "sniffer": "https://github.com/gvisor/gvisor/pull/18703",
+          "disposition": "BuildBuddy qualification started. Its worker and cache settings differ from public Buildkite First Pass."
+        }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
       "settledReviews": [
@@ -155050,9 +155056,18 @@
           "https://github.com/gvisor/gvisor/pull/18648",
           "https://github.com/gvisor/gvisor/pull/16507",
           "https://github.com/tamird/gvisor/commit/16bc04058"
-        ]
+        ],
+        "remainingReleaseWorkflow": {
+          "disposition": "The Buildkite Release tests are distinct from wildcard compilation. Bazel already produces both architectures through debian:release-archives. The remaining release steps generate a test key, build APT metadata, and sign packages. make_apt.sh installs missing apt-utils, dpkg-sig and xz-utils at runtime.",
+          "nextAction": "Separate the declared package and index build from CI signing and publication. Match the existing repository test with fixture signing material before replacing the release job.",
+          "evidence": [
+            "https://github.com/gvisor/gvisor/blob/de8dd3a808/.buildkite/pipeline.yaml#L299-L309",
+            "https://github.com/gvisor/gvisor/blob/de8dd3a808/debian/BUILD#L94-L109",
+            "https://github.com/gvisor/gvisor/blob/de8dd3a808/tools/make_apt.sh#L35-L56"
+          ]
+        }
       },
-      "updatedAt": "2026-12-16T00:26:43.422979+00:00"
+      "updatedAt": "2026-12-16T01:22:00.526268+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
