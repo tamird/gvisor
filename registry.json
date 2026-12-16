@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:23:56.303299+00:00",
+    "updatedAt": "2026-12-16T21:24:46.673637+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154812,7 +154812,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "Timeout amendment published; First Pass pending",
-      "updatedAt": "2026-12-16T21:05:49.505219+00:00",
+      "updatedAt": "2026-12-16T21:24:46.673637+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
@@ -154977,6 +154977,11 @@
           "head": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
           "run": "https://github.com/tamird/gvisor/actions/runs/49903524179",
           "disposition": "Every TestStartFDParking subcase passed uncached, including CPU_idle_state_cap. The tested head retains the upstream systrap linker settings."
+        },
+        "firstPassMirrorEvidence": {
+          "head": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
+          "job": "https://buildkite.com/gvisor/first-pass/builds/6246#01a280b0-a50a-40bd-a207-b36cfd436044",
+          "result": "Syscall shard 5 attempt 2 exited 100 in the repository pre-command hook. Ubuntu jammy-security published a Packages.xz size that did not match the Release index. No syscall test ran in that attempt. Use the existing automatic retry, and treat unit and NoGo outcomes separately."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
