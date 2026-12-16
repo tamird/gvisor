@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:36:58.295112+00:00",
+    "updatedAt": "2026-12-16T03:41:34.018498+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -57598,8 +57598,8 @@
       "title": "Update rules_python to 2.4.5",
       "url": "https://github.com/tamird/gvisor/commit/32bf2915538481adcfddd866650318cbfec441c7",
       "group": "bazel",
-      "status": "Delivered",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Merged as #16693",
+      "updatedAt": "2026-12-16T03:41:34.018498+00:00",
       "summary": "Merged in #16693: Bazel writes the unstamped tar and Debian writer metadata directly.",
       "evidence": [
         {
@@ -57655,9 +57655,15 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Reconcile delivered branch with terminal PR; preserve branch history and approval.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "nextAction": "History only.",
+        "recheckCondition": "A new obligation is recorded on this item.",
+        "disposition": "Upstream merged this work at ba1947269.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/commit/ba1947269",
+          "https://github.com/gvisor/gvisor/pull/16693"
+        ]
+      },
+      "inactive": true
     },
     {
       "id": "branch:package-version-status",
@@ -69562,8 +69568,8 @@
       "title": "Provide the c-ares configuration header without host utilities",
       "url": "https://github.com/tamird/bazel-central-registry/commit/e9e2f1f23",
       "group": "bazel",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
-      "status": "Published",
+      "updatedAt": "2026-12-16T03:41:34.018498+00:00",
+      "status": "Merged as #11519",
       "summary": "Without cp on the Bazel client, both headers on gVisor’s selected c-ares and one on BCR 1.34.9 fail. The registry revision replaces the remaining copy with a symlink. Both Linux architectures produced the same header bytes and built the library on scratch workers.",
       "evidence": [
         {
@@ -69611,9 +69617,15 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Reconcile delivered branch with terminal PR; preserve branch history and approval.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "nextAction": "History only.",
+        "recheckCondition": "A new obligation is recorded on this item.",
+        "disposition": "Upstream merged this work at 7b0673809.",
+        "evidence": [
+          "https://github.com/bazelbuild/bazel-central-registry/commit/7b0673809",
+          "https://github.com/bazelbuild/bazel-central-registry/pull/11519"
+        ]
+      },
+      "inactive": true
     },
     {
       "id": "pr:16850",
@@ -81231,8 +81243,8 @@
       "title": "Keep gVisor’s default Linux headers local to its root module",
       "url": "https://github.com/tamird/gvisor/commit/d85bc40fd",
       "group": "bazel",
-      "status": "Published",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Merged as #16804",
+      "updatedAt": "2026-12-16T03:41:34.018498+00:00",
       "summary": "Delivered in #16804. A project importing gVisor cannot query the header repository because only gVisor’s own root applies the patch that defines configure. Scope its 6.18 selection to the root and keep the header repository available to consumers.",
       "evidence": [
         {
@@ -81282,9 +81294,15 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Watch for reapproval of df7f8f67a and an import that includes it. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
-      }
+        "nextAction": "History only.",
+        "recheckCondition": "A new obligation is recorded on this item.",
+        "disposition": "Upstream merged this work at 31ae9274a.",
+        "evidence": [
+          "https://github.com/gvisor/gvisor/commit/31ae9274a",
+          "https://github.com/gvisor/gvisor/pull/16804"
+        ]
+      },
+      "inactive": true
     },
     {
       "id": "pr:16867",
@@ -99416,8 +99434,8 @@
       "head": "d81096ecce6877b6dcb4a00686e68198752153aa",
       "title": "Verify that runsc prints the version supplied by Bazel",
       "url": "https://github.com/tamird/gvisor/commit/d81096ecc",
-      "status": "Delivered",
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00",
+      "status": "Merged as #17169",
+      "updatedAt": "2026-12-16T03:41:34.018498+00:00",
       "summary": "The test now compares the version printed by the built runsc with Bazel’s STABLE_VERSION. It accepts Buildkite’s alphabetic tag, its dirty form and a downstream stamp. It rejects the same executable when that stamp belongs to a different build. All eleven controls behaved as expected on both architectures.",
       "evidence": [
         {
@@ -99449,10 +99467,12 @@
         "owner": "root",
         "sourceHead": "d81096ecce6877b6dcb4a00686e68198752153aa",
         "observedAt": "2026-11-07T03:08:22+00:00",
-        "disposition": "The runsc version stamp regression test is open upstream.",
-        "nextAction": "Follow #17169 for review.",
+        "disposition": "Upstream merged this work at 16618a585.",
+        "nextAction": "History only.",
         "evidence": [
-          "https://github.com/google/gvisor/blob/70008149c/.buildkite/hooks/pre-command#L65-L74"
+          "https://github.com/google/gvisor/blob/70008149c/.buildkite/hooks/pre-command#L65-L74",
+          "https://github.com/gvisor/gvisor/commit/16618a585",
+          "https://github.com/gvisor/gvisor/pull/17169"
         ],
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -99473,7 +99493,7 @@
           "owner": "root"
         },
         "technicalOwner": "Upstream review",
-        "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings."
+        "recheckCondition": "A new obligation is recorded on this item."
       },
       "refinement": {
         "before": {
@@ -99499,7 +99519,8 @@
           "at": "2026-11-07T03:08:22+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/17169"
         }
-      ]
+      ],
+      "inactive": true
     },
     {
       "id": "branch:fuse-file-storage",
