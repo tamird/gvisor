@@ -15,6 +15,7 @@ bazel_dep(name = "bazel_lib", version = "3.4.0")
 bazel_dep(name = "yq.bzl", version = "0.4.0")
 bazel_dep(name = "rules_pkg", version = "1.0.1")
 bazel_dep(name = "tar.bzl", version = "0.10.9")
+bazel_dep(name = "rules_distroless", version = "0.9.4")
 bazel_dep(name = "rules_img", version = "0.3.23")
 bazel_dep(name = "rules_cc", version = "0.2.25")
 bazel_dep(name = "llvm", version = "0.8.27")
@@ -1158,3 +1159,51 @@ go_deps.gazelle_override(
     ],
     path = "k8s.io/apimachinery",
 )
+
+# Pinned tools for signing and indexing the staged Debian packages.
+release_apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
+release_apt.sources_list(
+    architectures = [
+        "amd64",
+        "arm64",
+    ],
+    components = [
+        "main",
+        "universe",
+    ],
+    suites = [
+        "jammy",
+        "jammy-updates",
+        "jammy-security",
+    ],
+    types = ["deb"],
+    uris = ["https://snapshot.ubuntu.com/ubuntu/20260928T000000Z"],
+)
+
+release_apt.install(
+    dependency_set = "release_tools",
+    packages = [
+        "apt-utils:amd64",
+        "bash:amd64",
+        "bzip2:amd64",
+        "coreutils:amd64",
+        "diffutils:amd64",
+        "dpkg:amd64",
+        "dpkg-sig:amd64",
+        "file:amd64",
+        "gnupg:amd64",
+        "grep:amd64",
+        "gzip:amd64",
+        "make:amd64",
+        "mawk:amd64",
+        "tar:amd64",
+        "xz-utils:amd64",
+        "zstd:amd64",
+    ],
+    suites = [
+        "jammy",
+        "jammy-updates",
+        "jammy-security",
+    ],
+)
+use_repo(release_apt, "release_tools")
