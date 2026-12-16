@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T20:23:54.930037+00:00",
+    "updatedAt": "2026-12-16T20:26:07.804210+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7936,16 +7936,17 @@
           "base": "2dcfe35b3b8e03216307fdfa6a70626267e36a51",
           "url": "https://github.com/tamird/gvisor/commit/b1749455c3c0b5ba052d17910fad22c7d57602da",
           "invocation": "https://app.buildbuddy.io/invocation/e03f36ca-6f7a-481a-a962-55323fc741de",
-          "disposition": "Fold the two-CPU affinity request and property merging into the RBE proposal and keep the landed Bash-free launcher. Buildifier and git diff --check passed. Both ARM64 affinity save/resume variants are under exact-source qualification."
+          "disposition": "Both exact-source ARM64 systrap affinity save/resume targets executed uncached and passed. BuildBuddy reported 1518 remote processes. The source integrates the two-CPU requirement with the landed Bash-free launcher."
         },
         "sharedRemoteDiagnostics": {
-          "source": "db6c997088810e4d6bc68698dda9c14389e4bce8",
-          "url": "https://github.com/tamird/gvisor/commit/db6c997088810e4d6bc68698dda9c14389e4bce8",
-          "disposition": "Put cache chunking, gRPC and compact execution logs, and the detailed timing profile on the shared remote config. Both generated log paths are ignored. Bazel 9.3.3 recognizes all six flags. The earlier ARM64 affinity invocation captured the parent and cannot qualify this config change.",
-          "nextAction": "Use the next necessary remote run to verify actual artifact generation and chunked transfer compatibility before replacing the review card."
+          "source": "f1a336d242822ae12b9207fdb18b93e9dd7ad419",
+          "url": "https://github.com/tamird/gvisor/commit/f1a336d242822ae12b9207fdb18b93e9dd7ad419",
+          "disposition": "The README explains how to collect coordinator log artifacts and why broad syscall selections still need additional workers and removal of local-only dependencies. The AMD64 diagnostic smoke was dispatched on the same flags before the README-only amendment.",
+          "nextAction": "Verify the AMD64 smoke and both nonempty logs, then replace the older source review card with the combined proposal.",
+          "run": "https://app.buildbuddy.io/invocation/d3c8c067-8a3f-4ad7-b1d0-a0d769b162f1"
         }
       },
-      "updatedAt": "2026-12-16T20:23:54.930037+00:00",
+      "updatedAt": "2026-12-16T20:26:07.804210+00:00",
       "head": "b9e7708f7087161c720dfbe5a68fd1c9aa18967c",
       "contributorReview": {
         "kind": "proposal",
