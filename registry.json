@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:28:24.419710+00:00",
+    "updatedAt": "2026-12-16T00:29:30.899957+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -338,8 +338,8 @@
       "title": "Address remaining feedback from merged pull requests",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18679",
-      "status": "All four original patches restored on current master",
-      "updatedAt": "2026-12-15T21:17:17.681023+00:00",
+      "status": "All four patches restored and reviewed",
+      "updatedAt": "2026-12-16T00:29:30.899957+00:00",
       "summary": "Published the approved merged-review follow-ups, including the syscall README correction from the second pass.",
       "refinement": {
         "before": {
@@ -354,9 +354,9 @@
       "followup": {
         "owner": "root",
         "sourceHead": "3e3dd5c33ebda9d8272f331538f85108b00ff6b5",
-        "observedAt": "2026-12-15T11:33:31.867Z",
-        "disposition": "The first rebase incorrectly cherry-picked only the tip. Restored four unchanged patches and verified their DCO and GitHub commit list. Auto-merge is still on, both reviewer requests are present, and First Pass is pending.",
-        "nextAction": "Follow First Pass and Ryan and Ayush’s review on the restored head.",
+        "observedAt": "2026-12-16T00:29:30.692878+00:00",
+        "disposition": "GitHub lists all four restored commits. Ryan’s review confirms patch equivalence and passing First Pass including C++ lint.",
+        "nextAction": "Await remaining review or merge.",
         "recheckCondition": "Exact-head CI or review event.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18679/commits",
@@ -997,14 +997,14 @@
       "title": "Keep test shard rotation within its partition",
       "url": "https://github.com/google/gvisor/pull/18320",
       "group": "rbe",
-      "status": "Held after review",
-      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
+      "status": "Closure proposed after review",
+      "updatedAt": "2026-12-16T00:29:30.899957+00:00",
       "summary": "Published as #18320 with DCO and verified native reviewer assignments.",
       "followup": {
         "owner": "root",
-        "observedAt": "2026-12-15T02:24:47.177375+00:00",
+        "observedAt": "2026-12-16T00:29:30.692878+00:00",
         "disposition": "Buildkite varies the partition environment while invoking the same Bazel target labels. With one Bazel shard per partition this patch makes every single-test target run on partition 1, regressing #18112. Reply posted.",
-        "nextAction": "Keep #18112's distribution. Revisit this proposal only if a caller with distinct labels for the same partitioned test list is identified.",
+        "nextAction": "Review the closure proposal.",
         "recheckCondition": "New native feedback or a verified distinct-label caller.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18320#issuecomment-7749254694",
@@ -1038,7 +1038,17 @@
           "label": "Published fork source",
           "url": "https://github.com/tamird/gvisor/commit/6e5da4a3d"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "closure",
+        "status": "pending",
+        "head": "0ce39ed8471fb7f3b5c2c34ca3da13ef74c4f935",
+        "url": "https://github.com/google/gvisor/pull/18320",
+        "title": "Close the test shard rotation proposal",
+        "summary": "Buildkite keeps the target label fixed across partitions. This patch regresses the single-test distribution fixed by #18112.",
+        "body": "Close this PR to preserve single-test distribution. Revisit if a supported caller uses distinct labels for partitions of one test list.",
+        "requestedAt": "2026-12-16T00:29:30.692878+00:00"
+      }
     },
     {
       "id": "pr:18321",
