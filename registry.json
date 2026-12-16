@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:23:31.891928+00:00",
+    "updatedAt": "2026-12-16T03:28:08.823713+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154006,17 +154006,17 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass timed out in unit tests and NoGo",
-      "updatedAt": "2026-12-16T03:23:31.891928+00:00",
+      "updatedAt": "2026-12-16T03:28:08.823713+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "884667b42c7e820a0121de05486ea9c02cf00a9a",
         "observedAt": "2026-12-16T01:12:36.449Z",
-        "disposition": "The complete AMD64 cgroup-v2 run found 379 targets. It passed 377, including sandbox, and failed two. Nvproxy checksums tried to download drivers from a network-disabled worker. Boot reported a gofer-disconnect timeout and four fixture failures because FD 253 was already occupied. The overlay already contains #18294, so its stdin fix alone does not explain this recurrence.",
-        "nextAction": "Use the existing declared NVIDIA inputs work in #18332 for nvproxy. Investigate boot fixture ownership independently before repeating the combined selection.",
-        "recheckCondition": "A changed NVIDIA input path or boot test fixture with focused qualification.",
+        "disposition": "The combined AMD64 cgroup-v2 selection passed 377 of 379 targets. Nvproxy failed on test-time downloads with networking disabled. Boot failed in five cases, all of which passed when selected together on the same source and worker configuration. The focused result narrows the issue to full-suite context or intermittency and does not establish the specific cause.",
+        "nextAction": "Use #18332 for declared NVIDIA inputs. If the boot failure recurs, isolate the preceding boot tests or worker conditions without repeating the entire LLVM unit selection.",
+        "recheckCondition": "A boot reproduction with different test selection or worker evidence, or #18332 lands.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
-          "https://app.buildbuddy.io/invocation/bff8280e-a51f-4b02-9f30-28d41675edf5",
+          "https://app.buildbuddy.io/invocation/9978c08f-96d2-4e21-b62c-d78709d434c6",
           "https://github.com/gvisor/gvisor/pull/18332",
           "https://github.com/gvisor/gvisor/pull/18294"
         ],
