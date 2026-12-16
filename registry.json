@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T04:51:48.068027+00:00",
+    "updatedAt": "2026-12-16T04:54:01.857403+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -54284,8 +54284,8 @@
           "url": "https://app.buildbuddy.io/invocation/ac6766ce-ae1d-4007-aca1-5c4a148fd244"
         }
       ],
-      "updatedAt": "2026-12-15T19:38:14.715777+00:00",
-      "status": "Amendment published; re-review requested",
+      "updatedAt": "2026-12-16T04:54:01.857403+00:00",
+      "status": "CI green; one exact-head approval",
       "summary": "Tamir confirmed the rebase to Etienne.\n\nEtienne requested a rebase. The updated head 05cb2e390 applies to deb6b3ea1.\n\nBazel expands a small loader file instead of copying the generator and editing Go sources with shell tools. All eight loader actions matched their expected files; the AMD64 usage test compared both generated filters against freshly compiled BPF. The separate action that runs the generator is unchanged.\n\nIn matched optimized builds, all nine executables per architecture were byte-identical. The original loader for one filter invoked grep 366 times. Across each release build the number of observed grep invocations fell from 1,964 to four on AMD64 and from 2,012 to four on ARM64.\n\nAll 14 pairs of generator outputs matched across AMD64 and ARM64 when comparing #17317 alone with #17317 plus this change. The two empty fastbuild stubs still use the host marker. This comparison covered generator output only. The full Go export was not run.",
       "refinement": {
         "before": {
@@ -54300,8 +54300,8 @@
         "owner": "root",
         "sourceHead": "918a3afe75ba9b50affda42ac73b4a925a50bf38",
         "observedAt": "2026-12-08T09:24:56.641Z",
-        "disposition": "Published the approved source amendment with DCO. Native readback confirmed the new head and Ryan’s renewed request after replying inline.",
-        "nextAction": "Follow exact-head CI and Ryan’s review.",
+        "disposition": "Ryan approved 918a3afe7. First Pass 6024 and continuous pipeline 57355 passed. Native review readback shows no unresolved threads and four outstanding reviewer requests.",
+        "nextAction": "Await the second maintainer approval.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16590#issuecomment-6766521802",
           "https://github.com/google/gvisor/pull/16590#issuecomment-6758509238",
@@ -153673,7 +153673,7 @@
       "title": "Qualify KVM and GPU tests on private BuildBuddy executors",
       "url": "https://github.com/tamird/gvisor/tree/review/pilot-boot-image",
       "status": "KVM action exposed procfs policy conflict",
-      "updatedAt": "2026-12-15T23:15:46.765762+00:00",
+      "updatedAt": "2026-12-16T04:54:01.857403+00:00",
       "summary": "A private Spot N2 worker registered with BuildBuddy and ran the real KVM boot test without skips. Exact AppArmor mount and pivot rules let runsc reach gofer root setup. The diagnostic test then showed `mkdir /proc/fs/proc: permission denied`: the Moby-derived `/proc` write deny also matches runsc’s tmpfs staging path. A path-only allow cannot override that deny. The pinned OCI executor separately marks `/proc/fs` read-only, but the security effect of carving the deny has not been verified. Three terminal smoke receipts are retained; no worker, disk, NAT or router remains. GPU smoke and #18313 privileged behavior remain unverified. Managed RBE built both CUDA smoke inputs, with their digests retained. The GPU host still needs a validated driver and CDI setup.",
       "followup": {
         "owner": "root",
@@ -153714,13 +153714,18 @@
           "diagnosticWorkflow": "https://app.buildbuddy.io/invocation/4a3987f2-6a31-4eaa-9b0b-01fa8f515988",
           "diagnosticBazelInvocation": "https://app.buildbuddy.io/invocation/5c8d9485-0d6c-4a80-ae9c-7c1fc054064d"
         },
-        "disposition": "The KVM diagnostic reached gofer staging and was denied while creating a directory in the pre-pivot tmpfs. The same literal /proc/fs also names the distinct post-pivot proc-FD mount. GPU binaries built, but the GPU workload has not run and has no observed equivalent failure.",
+        "disposition": "Both private-worker diagnostics reached gofer setup and stopped at the same staging permission denial. The CUDA job reached the test runner but never reached vectorAdd. The current #18313 head still uses the staging path from those diagnostics.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/3240ec5d-4ef9-46fa-b767-df61efa30495",
           "https://github.com/gvisor/gvisor/commit/b16cad135",
           "https://github.com/gvisor/gvisor/commit/c7da74998",
           "https://app.buildbuddy.io/invocation/360a3f58-ee10-4b33-bead-1a1bc3905691"
-        ]
+        ],
+        "lockdepWorkerDemand": {
+          "source": "88a6c52694c79316bbe53c7679033faf3a160c5d",
+          "invocation": "https://app.buildbuddy.io/invocation/c4c2eda2-1925-482a-af00-7af003a39a39",
+          "disposition": "The managed worker did not expose /dev/kvm. Apply the verified AMD64 KVM pool placement only once its actual sandbox boot has passed. The existing funded pilot limit and teardown conditions continue to apply."
+        }
       },
       "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
       "links": [
