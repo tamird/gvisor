@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T14:01:25.168577+00:00",
+    "updatedAt": "2026-12-16T14:02:37.786720+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -11139,9 +11139,13 @@
           "placement": "https://app.buildbuddy.io/invocation/3b8cb0f8-4246-4c50-88f2-6a894b65e4a3",
           "disposition": "Six C++ utility tests join the unit selection and have opt-in ARM64 companions. All 12 ran fresh and passed. The ARM64 proc utility companion selected the ARM64 execution platform. Independent review found no blocker; the tracked revision changes only the launcher comment after the tested source.",
           "limits": "The 12-test run used declared LLVM RBE. The broader 2015-test result is from the earlier graph; the builder-image toolchain has not been checked with the C++ test linking change."
+        },
+        "cacheKeyMigration": {
+          "review": "https://github.com/gvisor/gvisor/pull/18659#issuecomment-7773269855",
+          "nextAction": "When removing the Make unit and container callers, verify that configured cgroup v1 and v2 test actions cannot reuse one another’s cached result. Current unit transition sets CGROUPV2=false explicitly. The current container Make recipe still passes the host mode."
         }
       },
-      "updatedAt": "2026-12-16T11:48:20.064512+00:00",
+      "updatedAt": "2026-12-16T14:02:37.786720+00:00",
       "head": "0db5008e34e96b57be34499eae18e3795059fb7b"
     },
     {
@@ -154928,20 +154932,21 @@
       "head": "b79fa51968f10669a864f053930e212b507e54f4",
       "group": "bazel",
       "status": "closed",
-      "updatedAt": "2026-12-15T02:02:30.811081+00:00",
+      "updatedAt": "2026-12-16T14:02:37.786720+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b79fa51968f10669a864f053930e212b507e54f4",
         "observedAt": "2026-12-15T02:02:30.811081+00:00",
         "disposition": "Ryan closed the removal because CGROUPV2 keeps shared-cache test results distinct by host cgroup mode. Tests can observe the mode through sysfs independently of the variable.",
-        "nextAction": "Preserve the cache input in native unit-test migration.",
+        "nextAction": "Closed. The mixed cgroup Bazel work owns migration of the cache distinction before retiring its Make callers.",
         "recheckCondition": "A replacement cache input is available.",
         "nativeReviewRequests": [
           "fvoznika",
           "relkochta"
         ],
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18659#pullrequestreview-6342953524"
+          "https://github.com/gvisor/gvisor/pull/18659#pullrequestreview-6342953524",
+          "https://github.com/gvisor/gvisor/pull/18659#issuecomment-7773269855"
         ],
         "stage": "closed"
       },
