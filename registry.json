@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T03:48:05.084847+00:00",
+    "updatedAt": "2026-12-16T03:52:05.633277+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1429,13 +1429,24 @@
         "sourceHead": "c322f088ac2d05856653664ef88993cb943bd324",
         "observedAt": "2026-12-08T02:01:34.313Z",
         "disposition": "GitHub confirms the squash merge at 7c86aa6cd.",
-        "nextAction": "Reuse the landed Bazel checkpoint suites in the recurring matrix.",
+        "nextAction": "On the native syscall launcher, qualify each existing checkpoint suite on its corresponding architecture in one Bazel invocation. Compare complete results and wall time with the existing Buildkite partitions before changing CI.",
         "recheckCondition": "Dependent source qualification or a new upstream change.",
         "evidence": [
           "https://github.com/gvisor/gvisor/commit/7c86aa6cd"
-        ]
+        ],
+        "checkpointQualification": {
+          "source": "https://github.com/gvisor/gvisor/commit/84aee69b5",
+          "ordinary": "Upstream Bazel query selected 562 save/restore targets with 905 native shards and 609 save/resume targets with 1,019 native shards.",
+          "paired": "The separate lockdep overlay doubled those counts. The queries measured selection, without running the suites.",
+          "buildkite": "On master build 57402 all 20 AMD64 save/restore partitions passed (median 294.3 s, max 489.8 s). All 10 ARM64 save/resume partitions passed (median 264.0 s, max 361.3 s).",
+          "evidence": [
+            "https://app.buildbuddy.io/invocation/92b9d312-da5d-4b6e-8a56-25ac339b8d6f",
+            "https://app.buildbuddy.io/invocation/039b45d6-9874-47bd-995c-523bda4e3ffb",
+            "https://buildkite.com/gvisor/pipeline/builds/57402"
+          ]
+        }
       },
-      "updatedAt": "2026-12-08T02:01:34.313Z",
+      "updatedAt": "2026-12-16T03:52:05.633277+00:00",
       "summary": "GitHub confirms the squash merge at 7c86aa6cd.",
       "mergedAt": "2026-12-07T20:05:20Z"
     },
