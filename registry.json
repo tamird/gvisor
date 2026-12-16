@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:39:58.375435+00:00",
+    "updatedAt": "2026-12-16T21:41:21.830395+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153653,13 +153653,13 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "35eb3ea399adab1d5b9cf7c4c9150ba5bbae3e00",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-16T21:22:52.648261+00:00",
-      "status": "Equivalent rebase published; First Pass pending",
+      "updatedAt": "2026-12-16T21:41:21.830395+00:00",
+      "status": "First Pass blocked by master compile failure",
       "summary": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "35eb3ea399adab1d5b9cf7c4c9150ba5bbae3e00",
-        "nextAction": "Follow First Pass 6250, the license audit, and Ayush’s outstanding native re-review request. The prior feedback threads already have replies and are resolved.",
+        "nextAction": "First Pass 6250 reproduced the master licensecheck_test compile regression in unit and NoGo jobs. Pick up the standalone fix after it lands, then follow the new public checks and Ayush’s existing review request.",
         "recheckCondition": "A substantive reviewer response or change to the PR head.",
         "stage": "Amendment delivered",
         "curatedAt": "2026-12-14T22:10:52.779179+00:00",
@@ -153673,6 +153673,14 @@
           "head": "35eb3ea399adab1d5b9cf7c4c9150ba5bbae3e00",
           "run": "https://buildkite.com/gvisor/first-pass/builds/6250",
           "result": "Preserved the archive declarations, parity tests and license records. The module query now comes from merged #16589. Buildifier and whitespace checks passed."
+        },
+        "masterCompileFix": {
+          "head": "fb8dc5b45f2ff6ce3063666738aff68d94e988f0",
+          "url": "https://github.com/tamird/gvisor/commit/fb8dc5b45f2ff6ce3063666738aff68d94e988f0",
+          "jobs": [
+            "https://buildkite.com/gvisor/first-pass/builds/6250#01a280c5-fc63-4b05-a2ab-f72b972f62e8",
+            "https://buildkite.com/gvisor/first-pass/builds/6250#01a280bd-a95b-4422-a5ab-d506365774cf"
+          ]
         }
       },
       "evidence": [
