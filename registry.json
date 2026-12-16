@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T10:06:04.874920+00:00",
+    "updatedAt": "2026-12-16T10:07:07.271832+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -672,16 +672,16 @@
       "title": "Restore the root test process after rejoining a systemd scope",
       "url": "https://github.com/gvisor/gvisor/pull/18678",
       "group": "bazel",
-      "status": "Published; public CI and review pending",
-      "updatedAt": "2026-12-15T10:56:39.086Z",
+      "status": "Merged as #18678",
+      "updatedAt": "2026-12-16T10:07:07.271832+00:00",
       "summary": "Restore the test process to its original cgroup before Docker removes the scope. This prevents the next posture test from failing.",
       "followup": {
         "owner": "root",
         "sourceHead": "810676f4b5613de57c7af7b71709384d54cee230",
         "observedAt": "2026-12-15T10:56:39.086Z",
-        "disposition": "Verified publication and native review requests on #18678.",
-        "nextAction": "Follow public CI and review.",
-        "recheckCondition": "New CI outcome or reviewer feedback.",
+        "disposition": "GitHub confirms #18678 merged as 50be13593eb8c79e3514db9afc3f72a040f654fb.",
+        "nextAction": "Delivery complete. Reuse the native systemd root-suite run as a baseline for the builderless migration.",
+        "recheckCondition": "A source-bound root-suite regression.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18678",
           "https://github.com/tamird/gvisor/actions/runs/49474860818"
@@ -9788,10 +9788,12 @@
             "https://app.buildbuddy.io/invocation/771cd886-4220-4c14-a8f9-5f6c5fed0f76",
             "https://app.buildbuddy.io/invocation/0227e99c-8d53-403b-a800-12413bfe74ba"
           ],
-          "prototypeHead": "5c81858d5da42efe2a09f6b50cf539ac84d09c01"
+          "prototypeHead": "5c81858d5da42efe2a09f6b50cf539ac84d09c01",
+          "systemdBaseline": "The native AMD64 qualification for merged #18678 passed TestSystemdCgroupJoinTwice and both Docker posture cases on a systemd host.",
+          "systemdEvidence": "https://github.com/tamird/gvisor/actions/runs/49474860818"
         }
       },
-      "updatedAt": "2026-12-16T10:06:04.874920+00:00"
+      "updatedAt": "2026-12-16T10:07:07.271832+00:00"
     },
     {
       "id": "branch:lockdep-syscall-matrix",
