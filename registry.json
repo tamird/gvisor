@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T13:47:27.896795+00:00",
+    "updatedAt": "2026-12-16T13:53:46.683246+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44348,14 +44348,14 @@
       "url": "https://github.com/google/gvisor/pull/16419",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-09T10:24:16.891Z",
+      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
       "summary": "Ayush reports a second ssthresh cut during RACK repair without cumulative ACK progress and lost threshold on TCP_CONGESTION reselection. Reproduce both cases; repair the congestion-control state contract and targeted wire tests, then qualify affected performance before amending.",
       "followup": {
         "owner": "root",
         "sourceHead": "4fcc431aa6a5cb6312869424a4164f9f51b0907b",
         "observedAt": "2026-12-09T10:24:16.891Z",
         "disposition": "Ayush reports a second ssthresh cut during RACK repair without cumulative ACK progress and lost threshold on TCP_CONGESTION reselection.",
-        "nextAction": "Reproduce both cases; repair the congestion-control state contract and targeted wire tests, then qualify affected performance before amending.",
+        "nextAction": "Verify Ayush’s latest Reno reselection finding before preparing the amendment.\n\nReproduce both cases; repair the congestion-control state contract and targeted wire tests, then qualify affected performance before amending.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16419",
           "https://github.com/google/gvisor/pull/16419#discussion_r4504268180",
@@ -56476,7 +56476,7 @@
       "url": "https://github.com/google/gvisor/pull/16604",
       "group": "bazel",
       "status": "open",
-      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
       "summary": "Rebased on master and migrated the existing coverage test selection to Bazel’s unit-test configuration. The focused regression passed. The PR is mergeable and four maintainer requests remain active.",
       "evidence": [
         {
@@ -56523,7 +56523,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "848594cb2e5fe120438e27e5a5d8089ce02a6779",
-        "nextAction": "Compare generated fuzz coverage and compile cost using ordinary project checks, then prepare the reduced revision.",
+        "nextAction": "Reply to Ryan with the qualified generator simplification.\n\nCompare generated fuzz coverage and compile cost using ordinary project checks, then prepare the reduced revision.",
         "recheckCondition": "Focused source and qualification results are available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16604#discussion_r4922863861",
@@ -63195,7 +63195,7 @@
       "title": "Finish loaded fields before copying their values",
       "url": "https://github.com/google/gvisor/pull/16713",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:46.312467+00:00",
+      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
       "summary": "The original revision fixed legacy restore ordering. With graph decoding now the default, the same fixture returned success while an enclosing hook copied 0 instead of 2. The amendment finishes the fields before running the enclosing hooks in both readers.\n\nOn a 100,000-file tmpfs checkpoint under a 2 GiB memory limit, warm synchronous Container.Restore measured 212.1 ms for the parent and 215.1 ms for this amendment (12 measurements per arm, p=0.887). All 26 restores, including warmups, succeeded and verified every file. This measurement found no detectable timing difference; it is separate from the earlier synthetic timings.",
       "settledReviews": [
         {
@@ -63263,7 +63263,7 @@
         "sourceHead": "22d2c423892dcb9864dd36b16508abc9beaf63ab",
         "observedAt": "2026-11-17T19:04:46.312467+00:00",
         "disposition": "Approved amendment published on #16713",
-        "nextAction": "Await maintainer review of #16713. On current master after #16867, the enclosing hook still copies 0 in place of 2. Six controls passed. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "nextAction": "Check the pending-work guard and whether the callback-order test fails without deferral, then reply to both findings.\n\nAwait maintainer review of #16713. On current master after #16867, the enclosing hook still copies 0 in place of 2. Six controls passed. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/43350911692/artifacts/14003753061",
           "https://github.com/google/gvisor/pull/16713",
@@ -64476,7 +64476,7 @@
       "head": "cd04fef8fe3cb87a1889347a2902959291dd6824",
       "url": "https://github.com/google/gvisor/pull/16738",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:46.312467+00:00",
+      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
       "evidence": [
         {
           "label": "One-ACK negative and two-ACK positive Linux/gVisor controls",
@@ -64494,7 +64494,7 @@
       "followup": {
         "sourceHead": "cd04fef8fe3cb87a1889347a2902959291dd6824",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
+        "nextAction": "Verify the updated RACK helper signature against the wraparound test and reply.\n\nFollow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Follow remaining published-head checks.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:04:46.312467+00:00",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
@@ -67793,7 +67793,7 @@
       "title": "Respect ancestor memory limits in cgroup v2",
       "url": "https://github.com/google/gvisor/pull/16767",
       "status": "open",
-      "updatedAt": "2026-11-17T19:04:48.755399+00:00",
+      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
       "summary": "The runsc integration test creates the host cgroup hierarchy before starting a real guest. With unlimited, larger and smaller leaves under a 512 MiB parent, the guest reports 512, 512 and 384 MiB. The same native cat reports host RAM in all three cgroups; a shared Linux MemTotal assertion would test a different contract.",
       "evidence": [
         {
@@ -67837,7 +67837,7 @@
       "followup": {
         "sourceHead": "e96ff96ae1a6ce918ad5a96bed529ae63cd30d1b",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source e96ff96ae1a6ce918ad5a96bed529ae63cd30d1b; observed 2026-11-17T19:29:29.454062+00:00): build 1487 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller. Job metadata still includes pending outcomes; this is a classification of the latest failed attempts, not a claim that every job has terminated.",
+        "nextAction": "Evaluate the requested delegated-root and ancestor-clamping test cases and reply.\n\nFollow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source e96ff96ae1a6ce918ad5a96bed529ae63cd30d1b; observed 2026-11-17T19:29:29.454062+00:00): build 1487 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller. Job metadata still includes pending outcomes; this is a classification of the latest failed attempts, not a claim that every job has terminated.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
@@ -68978,7 +68978,7 @@
       "url": "https://github.com/google/gvisor/pull/16763",
       "status": "open",
       "summary": "The current public amendment preserves epoll registration IDs across interest changes and skips an unchanged mask. The stream and seqpacket controls passed under Linux and corrected systrap.",
-      "updatedAt": "2026-11-17T19:04:46.312467+00:00",
+      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
       "settledReviews": [
         {
           "kind": "proposal",
@@ -69040,7 +69040,7 @@
         "sourceHead": "a830f264b812f9f166cc50fe97a24f24db378b34",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "disposition": "Published the single reviewed amendment.",
-        "nextAction": "Follow the upstream checks and maintainer review. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source a830f264b812f9f166cc50fe97a24f24db378b34; observed 2026-11-17T19:29:29.454062+00:00): build 1485 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller. Job metadata still includes pending outcomes; this is a classification of the latest failed attempts, not a claim that every job has terminated.",
+        "nextAction": "Verify the failed-host-waiter regression and reply.\n\nFollow the upstream checks and maintainer review. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source a830f264b812f9f166cc50fe97a24f24db378b34; observed 2026-11-17T19:29:29.454062+00:00): build 1485 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller. Job metadata still includes pending outcomes; this is a classification of the latest failed attempts, not a claim that every job has terminated.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16763",
           "https://github.com/gvisor/gvisor/pull/16763",
@@ -80650,7 +80650,7 @@
       "url": "https://github.com/google/gvisor/pull/16844",
       "group": "runtime",
       "status": "merged",
-      "updatedAt": "2026-12-15T08:55:12.602498+00:00",
+      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
       "summary": "Merged as 3f5d058de. Exact #16844 12a05ca112 First Pass 4053 passed; initial root/cgroup failures both have retry: passed and remain history. Both Do architectures and DCO are green, all required gates green at root 10:41Z verification. Native review remains required with existing Lucas/trantoji requests; no new approval, outreach or source-cause inference.",
       "evidence": [
         {
@@ -80709,7 +80709,7 @@
         "sourceHead": "12a05ca11269b0a90db364d2dc75cffa03e4e6f1",
         "observedAt": "2026-12-15T08:55:12.602498+00:00",
         "disposition": "Merged as 3f5d058de.",
-        "nextAction": "No remaining source or CI action for the merged PR.",
+        "nextAction": "Check whether the merged change still carries the unnecessary lock-order flag. If so, include it in the merged-review follow-up and reply to Ryan.\n\nNo remaining source or CI action for the merged PR.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/f94ef5459",
           "https://github.com/tamird/gvisor/actions/runs/42845639897/artifacts/13779167816",
@@ -88565,13 +88565,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-09T10:53:22.960Z",
+      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "299a4bf8f489b96c7d148e1fa9f2d7c7171925d4",
         "observedAt": "2026-12-09T10:53:22.960Z",
         "disposition": "One-commit fork amendment is functionally qualified and independently reviewed; corrected forwarding performance remains inconclusive.",
-        "nextAction": "Source is approved. Preserve the performance hold; obtain stable representative forwarding evidence on a concrete changed control before public amendment.",
+        "nextAction": "Reply to Jing’s three inline findings with the exact qualified changes and the remaining benchmark gate.\n\nSource is approved. Preserve the performance hold; obtain stable representative forwarding evidence on a concrete changed control before public amendment.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16957",
           "https://github.com/tamird/gvisor/commit/fea7e15b6",
@@ -103796,7 +103796,7 @@
       "url": "https://github.com/google/gvisor/pull/17195",
       "group": "runtime",
       "status": "merged",
-      "updatedAt": "2026-12-15T01:56:32Z",
+      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
       "summary": "Rebased the same cookie hashing behavior onto upstream netip. The TCP unit and all four end-to-end shards passed. The PR description attributes benchmark results to the pre-netip revision. GitHub reports mergeable.",
       "evidence": [
         {
@@ -103836,7 +103836,7 @@
         "sourceHead": "8743e0f42d0cc9143daa99d6ced480ebd75b0c98",
         "observedAt": "2026-12-15T02:45:09.376385+00:00",
         "disposition": "Merged as 787cc8d22.",
-        "nextAction": "No open PR action.",
+        "nextAction": "Check the concurrency comment in the merged source. If stale, include it in the merged-review follow-up and reply to Ryan.\n\nNo open PR action.",
         "evidence": [
           "https://github.com/gvisor/gvisor/commit/787cc8d22b12543391a208c3b3af397fc7d8ed88",
           "https://github.com/google/gvisor/pull/17195",
@@ -128984,7 +128984,7 @@
       "group": "bazel",
       "status": "open",
       "summary": "Approved amendment published at f4395a599b with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
-      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
       "head": "f4395a599bfba392f7b72616dc858175d4bc7a20",
       "evidence": [
         {
@@ -129089,7 +129089,7 @@
         "sourceHead": "f4395a599bfba392f7b72616dc858175d4bc7a20",
         "observedAt": "2026-12-15T14:20:44.837226+00:00",
         "disposition": "Public head f4395a599 conflicts with master in tools/BUILD. Fork candidate a2ee51a707 drops the coverage SDK wiring on top of #16507 and keeps the root-only Gazelle policy in MODULE.bazel. The root checkout and a separate consuming Bazel module built seqnum.",
-        "nextAction": "Root rechecks when #16507 lands, then prepares the substantive amendment for source review.",
+        "nextAction": "Replied that the proposed amendment drops the tools/BUILD edit. https://github.com/gvisor/gvisor/pull/17555#discussion_r4946943020\n\nRoot rechecks when #16507 lands, then prepares the substantive amendment for source review.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16507",
           "https://github.com/tamird/gvisor/commit/a2ee51a707",
@@ -136304,7 +136304,7 @@
         "owner": "approved_rebase_queue",
         "sourceHead": "f74dd224bcb9d6d7f610c187fab7eaad141e0f23",
         "disposition": "Equivalent recovery f74dd224bc and its notice are delivered. Twenty selected lifecycle/helper cases passed on each ISA. First Pass 3939 passed after automatic checkpoint retry; native reviewer and broader platform/performance limits remain separate.",
-        "nextAction": "Follow remaining exact-head native checks and the existing reviewer/integration conditions. First Pass is terminal passed; do not manually retry or infer all checks/reviews passed.",
+        "nextAction": "Check poll EINTR handling and reply to the inline suggestion.\n\nFollow remaining exact-head native checks and the existing reviewer/integration conditions. First Pass is terminal passed; do not manually retry or infer all checks/reviews passed.",
         "recheckCondition": "Remaining exact-head native CI/review/landing event or substantive independent blocker changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17336#issuecomment-7043294523",
@@ -136587,7 +136587,7 @@
           "limits": "Terminal pass after automatic checkpoint retry; no attribution of a transient failure or claim of flake elimination."
         }
       },
-      "updatedAt": "2026-12-04T16:04:18.856931+00:00",
+      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
       "evidence": [
         {
           "label": "Current-base native candidate, not PR-delivered",
@@ -136626,14 +136626,14 @@
       "title": "Run coverage builds on their required CPU",
       "url": "https://github.com/google/gvisor/pull/17853",
       "status": "open",
-      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
       "summary": "Equivalent #17853 rebase cca395c8f is MERGEABLE with DCO and First Pass 4051 SUCCESS. Milan old approval was dismissed and a new native request verified alongside xinzhong. Main coverage lanes are outside First Pass; older coverage evidence stays bound to 3e39c3a0c. Factual notice is posted; no duplicate source/review action.",
       "followup": {
         "owner": "root",
         "sourceHead": "cca395c8f555c16f22736fde3443838442418551",
         "mergeable": "MERGEABLE",
         "disposition": "Equivalent #17853 rebase cca395c8f is MERGEABLE with DCO and First Pass 4051 SUCCESS. Milan old approval was dismissed and a new native request verified alongside xinzhong. Main coverage lanes are outside First Pass; older coverage evidence stays bound to 3e39c3a0c. Factual notice is posted; no duplicate source/review action.",
-        "nextAction": "Root follows Milan/xinzhong review and actual required main-pipeline coverage on exact cca395c8f. Retain earlier coverage on its tested old head, no repeated rebase, manual retry or notification.",
+        "nextAction": "Check execution-platform Go SDK selection and the Linux toolchain constraints on the published head, then reply to both findings.\n\nRoot follows Milan/xinzhong review and actual required main-pipeline coverage on exact cca395c8f. Retain earlier coverage on its tested old head, no repeated rebase, manual retry or notification.",
         "recheckCondition": "New exact-head review or required main-pipeline/coverage outcome.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17853",
@@ -148234,7 +148234,7 @@
       "url": "https://github.com/google/gvisor/pull/18229",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-05T04:16:33.804352+00:00",
+      "updatedAt": "2026-12-16T13:53:46.683246+00:00",
       "summary": "Exact #18229 6476c37da7 has13successful checks, including both Do/DCO/FirstPass, and only Go build/push skipped. Native MERGEABLE/REVIEW_REQUIRED; existing reviewer requests remain. Approved opening is delivered; historical hardware/current strict/default-lint scopes stay separate.",
       "followup": {
         "owner": "root",
@@ -148242,7 +148242,7 @@
         "curatedAt": "2026-12-05T04:16:33.804352+00:00",
         "stage": "Published; collected native checks passed; review pending",
         "disposition": "Exact #18229 6476c37da7 has13successful checks, including both Do/DCO/FirstPass, and only Go build/push skipped. Native MERGEABLE/REVIEW_REQUIRED; existing reviewer requests remain. Approved opening is delivered; historical hardware/current strict/default-lint scopes stay separate.",
-        "nextAction": "Root follows existing #18229 reviewer feedback on this exact head. No renewed source decision, duplicate outreach/qualification, source refresh or merge.",
+        "nextAction": "Respond to the request for a VFIO hardware result with verified evidence or the exact worker blocker.\n\nRoot follows existing #18229 reviewer feedback on this exact head. No renewed source decision, duplicate outreach/qualification, source refresh or merge.",
         "recheckCondition": "Substantive reviewer/source change or actual new native failure.",
         "publication": {
           "url": "https://github.com/gvisor/gvisor/pull/18229",
