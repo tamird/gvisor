@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:37:31.918480+00:00",
+    "updatedAt": "2026-12-16T22:41:22.230215+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153042,8 +153042,8 @@
       "title": "Configure the TLDK Sentry dependency check in Bazel",
       "url": "https://github.com/google/gvisor/pull/18261",
       "summary": "Approved amendment published. Both dependency checks passed on AMD64 and ARM64. GitHub reports mergeable and Lucas and Zachary remain requested.",
-      "status": "Amendment published",
-      "updatedAt": "2026-12-15T20:46:08.775287+00:00",
+      "status": "Qualified analysis-test amendment ready for review",
+      "updatedAt": "2026-12-16T22:41:22.230215+00:00",
       "links": [
         {
           "label": "gVisor #18261",
@@ -153073,7 +153073,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "1f042f2fc56f06399857a3437011aa4651ed661a",
-        "nextAction": "Follow required checks and maintainer review.",
+        "nextAction": "Review the qualified amendment, then publish and reply to Ryan in the existing thread.",
         "recheckCondition": "New native feedback or required-check outcome.",
         "curatedAt": "2026-12-06T23:07:17.955Z",
         "stage": "Published",
@@ -153083,7 +153083,14 @@
           "https://app.buildbuddy.io/invocation/5297bc9a-b97a-4cfe-8cbe-dc1e25432cef",
           "https://app.buildbuddy.io/invocation/a42ba834-04ce-4b3b-ac5c-54ecd36ace16"
         ],
-        "mergeable": "MERGEABLE"
+        "mergeable": "MERGEABLE",
+        "analysisTestTransition": {
+          "head": "3b08a8f0368fc4dc575711d28da3e532d47e2fbc",
+          "thread": "https://github.com/gvisor/gvisor/pull/18261#discussion_r4953990299",
+          "tests": "https://app.buildbuddy.io/invocation/ba60cbfb-913e-4756-b528-22b2d7d7ca46",
+          "configuredGraph": "https://app.buildbuddy.io/invocation/bc536130-77c1-4aab-a501-2c052fb1d4c5",
+          "result": "All three existing dependency tests executed and passed. The final source has a docstring-only change after the test run. Configured query on final source confirmed the analysis-test transition on the tested plugin target. Independent reviewers found no blocking source issues."
+        }
       },
       "number": 18261,
       "evidence": [
@@ -153122,7 +153129,17 @@
           "at": "2026-12-15T20:46:08.775287+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18261#discussion_r4936399914"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "3b08a8f0368fc4dc575711d28da3e532d47e2fbc",
+        "baseHead": "1f042f2fc56f06399857a3437011aa4651ed661a",
+        "url": "https://github.com/tamird/gvisor/commit/3b08a8f0368fc4dc575711d28da3e532d47e2fbc",
+        "title": "Configure the TLDK Sentry dependency check in Bazel",
+        "body": "Check the TLDK Sentry alongside the standard and race binaries in one\nBazel invocation. Share the Sentry dependency allowlist.\n\nThe dependency check became an analysis test in #17284. Apply an\nanalysis-test transition to the targets it inspects. The plugin build\nand the dependency check use the same TLDK and cgo settings.\n\nAssisted-by: Codex",
+        "summary": "BuildBuddy executed all three dependency tests successfully under default Bazel limits. The only later source change was a factory docstring, and configured query on the review head confirmed the analysis-test transition attaches to the plugin Sentry target."
+      }
     },
     {
       "id": "branch:sandboxsetup-overlay-fixture",
