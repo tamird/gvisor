@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T22:04:44.779898+00:00",
+    "updatedAt": "2026-12-16T22:09:55.456904+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -1054,14 +1054,14 @@
       "title": "Use netip for runsc network configuration",
       "url": "https://github.com/google/gvisor/pull/18311",
       "group": "runtime",
-      "status": "open",
-      "summary": "Amendment published and verified at c0ac8651d.",
-      "updatedAt": "2026-12-14T01:25:15.105498+00:00",
+      "status": "Merged",
+      "summary": "Merged upstream as 9dcd3b0575.",
+      "updatedAt": "2026-12-16T22:09:55.456904+00:00",
       "head": "c0ac8651dab6431759d69b1c0128692938455816",
       "followup": {
         "owner": "root",
         "sourceHead": "c0ac8651dab6431759d69b1c0128692938455816",
-        "nextAction": "Wait for a second maintainer review before starting the final net.IP cleanup.",
+        "nextAction": "Remaining net.IP cleanup is already open as #18343.",
         "recheckCondition": "Second maintainer review or merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18311",
@@ -156237,21 +156237,21 @@
       "url": "https://github.com/tamird/gvisor/commit/cb5fcc1e5",
       "group": "bazel",
       "title": "Upgrade Buildifier to 10.3",
-      "status": "Published as #18702",
-      "summary": "Upgrade Buildifier and resolve every make-location warning.",
+      "status": "Merged",
+      "summary": "Merged upstream as 70b889d773.",
       "followup": {
         "sourceHead": "cb5fcc1e56eb6aef467a30b37c65e1522d588f2d",
         "owner": "root",
         "observedAt": "2026-12-16T00:23:37.758Z",
         "disposition": "Buildifier lint and configured AMD64 action analysis passed. Independent source review found no blockers.",
-        "nextAction": "Wait for the upstream maintainer-approval/master check on #18702. Review requests already cover Fábio, Ayush and Ryan.",
+        "nextAction": "History only.",
         "recheckCondition": "The maintainer approval check completes or #18702 receives new feedback.",
         "evidence": [
           "https://registry.bazel.build/modules/buildifier_prebuilt/10.3.0.2",
           "https://github.com/bazel-contrib/buildtools/commit/9361c679a"
         ]
       },
-      "updatedAt": "2026-12-16T06:36:40.126042+00:00",
+      "updatedAt": "2026-12-16T22:09:55.456904+00:00",
       "refinement": {
         "before": {
           "head": "a177d1f61f7646cc4716f01a55d5eb6ca19801e6",
@@ -156510,15 +156510,15 @@
       "number": 18702,
       "url": "https://github.com/google/gvisor/pull/18702",
       "group": "bazel",
-      "status": "Public CI passed; one maintainer approval",
+      "status": "Merged",
       "head": "6d452734fe1c96dee0232c83d31b222b2df3252a",
       "title": "Upgrade Buildifier to 10.3",
-      "summary": "Use explicit paths and keep make-location enabled.",
+      "summary": "Merged upstream as 70b889d773.",
       "followup": {
         "sourceHead": "6d452734fe1c96dee0232c83d31b222b2df3252a",
         "observedAt": "2026-12-16T01:06:32.175Z",
         "owner": "root",
-        "nextAction": "Await the outstanding native review requests to fvoznika, Ayush and Ryan.",
+        "nextAction": "The separate review card for removing the obsolete canonical-repository suppression remains pending.",
         "recheckCondition": "A native review or a new PR head.",
         "disposition": "Etienne approved the current head. First Pass 6119, lint, generation and continuous Buildkite pipeline 57405 passed. Retried runtime partitions recovered.",
         "evidence": [
@@ -156527,7 +156527,7 @@
           "https://github.com/gvisor/gvisor/actions/runs/49704946213"
         ]
       },
-      "updatedAt": "2026-12-16T04:20:32.704617+00:00"
+      "updatedAt": "2026-12-16T22:09:55.456904+00:00"
     },
     {
       "id": "branch:gpu-sniffer-runfiles",
