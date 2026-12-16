@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T01:49:47.060340+00:00",
+    "updatedAt": "2026-12-16T01:50:47.009374+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155391,17 +155391,7 @@
       "url": "https://github.com/tamird/buildbuddy/commit/e90ce9821",
       "group": "bazel",
       "title": "Count long lines in event log chunks",
-      "status": "Ready for source review",
-      "contributorReview": {
-        "title": "Open the BuildBuddy event log fix",
-        "summary": "Count newlines without a scanner token limit. A long test-output line currently interrupts bb remote and causes the client to cancel the qualification.",
-        "body": "The existing response-size fixture now uses 80 KiB lines in both read directions. The eventlog Bazel test passed. Both changed source files are byte-identical to the validated checkout after rebasing onto current master.",
-        "kind": "proposal",
-        "status": "pending",
-        "head": "e90ce982166eb8910761bf0543cd1fca01ded38f",
-        "url": "https://github.com/tamird/buildbuddy/commit/e90ce9821",
-        "requestedAt": "2026-12-16T01:30:19.635093+00:00"
-      },
+      "status": "Published as BuildBuddy #14579",
       "followup": {
         "owner": "root",
         "nextAction": "Publish upstream on source approval.",
@@ -155410,7 +155400,23 @@
           "https://app.buildbuddy.io/invocation/2897a7ce-7fa2-44f8-9c41-2ea37bd7a100"
         ]
       },
-      "updatedAt": "2026-12-16T01:30:19.635093+00:00"
+      "updatedAt": "2026-12-16T01:50:47.009374+00:00",
+      "inactive": true,
+      "settledReviews": [
+        {
+          "title": "Open the BuildBuddy event log fix",
+          "summary": "Count newlines without a scanner token limit. A long test-output line currently interrupts bb remote and causes the client to cancel the qualification.",
+          "body": "The existing response-size fixture now uses 80 KiB lines in both read directions. The eventlog Bazel test passed. Both changed source files are byte-identical to the validated checkout after rebasing onto current master.",
+          "kind": "proposal",
+          "status": "settled",
+          "head": "e90ce982166eb8910761bf0543cd1fca01ded38f",
+          "url": "https://github.com/tamird/buildbuddy/commit/e90ce9821",
+          "requestedAt": "2026-12-16T01:30:19.635093+00:00",
+          "outcome": "posted",
+          "at": "2026-12-16T01:50:47.009374+00:00",
+          "postedURL": "https://github.com/buildbuddy-io/buildbuddy/pull/14579"
+        }
+      ]
     },
     {
       "id": "branch:specutils-restore-after-unshare",
@@ -155441,6 +155447,26 @@
         "body": "The exact changed file was tested on the same LLVM overlay and remote worker class. Before the fix the denied unshare was followed by a failing setns. After it, the namespace case skipped cleanly and specutils_test passed. Independent source review found no issues.",
         "requestedAt": "2026-12-16T01:32:00Z"
       }
+    },
+    {
+      "id": "pr:buildbuddy-io/buildbuddy:14579",
+      "type": "pr",
+      "repo": "buildbuddy-io/buildbuddy",
+      "number": 14579,
+      "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14579",
+      "group": "bazel",
+      "status": "open",
+      "head": "e90ce982166eb8910761bf0543cd1fca01ded38f",
+      "title": "Count long lines in event log chunks",
+      "followup": {
+        "owner": "root",
+        "nextAction": "Follow upstream CI and reviewer feedback.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/6963f875-b9ba-4981-8d5a-a3a67ad2c750",
+          "https://app.buildbuddy.io/invocation/2897a7ce-7fa2-44f8-9c41-2ea37bd7a100"
+        ]
+      },
+      "updatedAt": "2026-12-16T01:50:47.009374+00:00"
     }
   ],
   "edges": [
