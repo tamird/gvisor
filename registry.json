@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T21:41:21.830395+00:00",
+    "updatedAt": "2026-12-16T21:42:57.905470+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156955,13 +156955,13 @@
       "number": 18728,
       "url": "https://github.com/google/gvisor/pull/18728",
       "group": "rbe",
-      "status": "Review feedback amendment in qualification",
+      "status": "Qualified amendment ready for review",
       "head": "bb84af4d418a989ff557e1f9619a4d555f0d2a8f",
       "title": "Declare descriptor limits for pipe and UDP syscall tests",
       "summary": "Raise the host descriptor limit for the pipe count and host-network UDP tests.",
       "followup": {
         "owner": "root",
-        "nextAction": "Read the existing BuildBuddy qualification on the pinned OCI execution platform. Confirm PipeFdCount and the UDP exhaustion cases execute without capability skips before source review.",
+        "nextAction": "Review the qualified amendment to address Ayush’s two findings. After approval, publish it and notify Ayush in both native review threads.",
         "recheckCondition": "Native CI or review.",
         "sourceHead": "bb84af4d418a989ff557e1f9619a4d555f0d2a8f",
         "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6172",
@@ -156982,10 +156982,21 @@
           ],
           "hostedResult": "Declared LLVM compiled all targets. Hosted runner refused RLIMIT_NOFILE increase and gofer creation, and native UDP skipped because the range remained wide.",
           "runner": "https://app.buildbuddy.io/invocation/53d7712b-d25c-462d-b14f-f85f56f73795",
-          "hostedRun": "https://github.com/tamird/gvisor/actions/runs/49907608962"
+          "hostedRun": "https://github.com/tamird/gvisor/actions/runs/49907608962",
+          "result": "Three targets executed and passed. All 14 affected cases ran and passed with no skips among those cases. Declared worker and LLVM overlay; tested fixture files match the exact proposal."
         }
       },
-      "updatedAt": "2026-12-16T21:27:15.182981+00:00"
+      "updatedAt": "2026-12-16T21:42:57.905470+00:00",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "d2ff799ddf2629de538b277a301f9e8b68eeed20",
+        "baseHead": "bb84af4d418a989ff557e1f9619a4d555f0d2a8f",
+        "url": "https://github.com/tamird/gvisor/commit/d2ff799ddf2629de538b277a301f9e8b68eeed20",
+        "title": "Bound resources in pipe and UDP exhaustion tests",
+        "body": "PipeFdCount used thousands of distinct pipes to grow the descriptor\ntable. That could exhaust the host pipe-page budget and make concurrent\npipe resize tests fail. Duplicate one descriptor to fill the table,\nthen allocate a pipe across the 65,535/65,536 boundary.\n\nLimit ephemeral ports in the private host-network namespace. Require\nthe UDP tests to observe connect and bind exhaustion, including when\nallocation succeeds at both endpoints of the inclusive port range.\n\nAssisted-by: Codex",
+        "summary": "BuildBuddy on the declared LLVM and OCI overlay executed and passed all six native PipeFdCount variants and four UDP exhaustion cases each on native and systrap host networking. The tested source diff matches the candidate. Independent review found no blockers."
+      }
     },
     {
       "id": "pr:18729",
