@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T00:18:08.043456+00:00",
+    "updatedAt": "2026-12-16T00:19:31.568673+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -14212,7 +14212,7 @@
       "group": "bazel",
       "status": "Rebased with approvals preserved; CI pending",
       "head": "c573f31c99ea8b94c590bc9ec1f282696df42e38",
-      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "updatedAt": "2026-12-16T00:19:31.568673+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "number": 15370,
       "reviewDecision": null,
@@ -14446,25 +14446,16 @@
       "followup": {
         "owner": "root",
         "sourceHead": "c573f31c99ea8b94c590bc9ec1f282696df42e38",
-        "observedAt": "2026-12-15T17:35:40.596Z",
-        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
-        "nextAction": "Follow the existing required checks on the rebased head and handle any new failures or review feedback.",
+        "observedAt": "2026-12-16T00:19:31.085Z",
+        "disposition": "The current diff has neither the tools/nogo/defs.bzl change nor go_has_archive. Replied on Ryan’s exact inline thread with the verified removal. GitHub review decision remains APPROVED.",
+        "nextAction": "Follow required checks and any reviewer response.",
         "evidence": [
-          "https://github.com/tamird/gvisor/compare/4c00d64a2...95322f057",
-          "https://app.buildbuddy.io/invocation/9dd3180c-0665-4eb2-b2bb-808b41426d6f",
-          "https://app.buildbuddy.io/invocation/1e81a252-df61-43c8-b9ef-e92f595c2556",
-          "https://app.buildbuddy.io/invocation/b251a172-9d64-4050-a554-4f89c3ed34c0",
-          "https://app.buildbuddy.io/invocation/69c7ecee-6591-46f3-bc43-5784470bc759",
-          "https://github.com/gvisor/gvisor/pull/15370#discussion_r4833912560",
-          "https://github.com/tamird/gvisor/commit/9c3953836",
-          "https://app.buildbuddy.io/invocation/ce076165-bda3-4f0f-9211-cda88a60ebaf",
-          "https://github.com/tamird/gvisor/commit/3181c1547",
-          "https://app.buildbuddy.io/invocation/562f8c75-0917-4ecd-a4e3-5502cb4e757d",
-          "https://app.buildbuddy.io/invocation/ae120f28-47ac-4090-814a-d2415649957d",
-          "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7529635658"
+          "https://github.com/gvisor/gvisor/pull/15370#discussion_r4833912569",
+          "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938913736",
+          "https://github.com/gvisor/gvisor/pull/15370#issuecomment-7743986839"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
+        "recheckCondition": "New feedback, CI result or merge.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
