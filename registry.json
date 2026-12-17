@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T01:22:45.619032+00:00",
+    "updatedAt": "2026-12-17T01:25:43.440846+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155077,14 +155077,14 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "Rebased onto licensecheck fix; First Pass pending",
-      "updatedAt": "2026-12-17T00:43:04.520889+00:00",
+      "status": "First Pass retry pending after state timeout and FD parking failure",
+      "updatedAt": "2026-12-17T01:25:43.440846+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c7a07539c2df5f8bb574364bdec5f691c3122843",
         "observedAt": "2026-12-16T01:12:36.449Z",
-        "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "Collect First Pass 6285. The old state and segment timeouts remain separate from the licensecheck fix. Keep the timeout rollback staged until the affected tests complete and the timing is understood.",
+        "disposition": "The cgroup-v2 unit shard timed out at the state test binary’s 60-second deadline with TestRandomGraphs active for 58 seconds. TestStartFDParking/link_files also found zero sidecars. The eightfold Buildkite job timeout leaves the Bazel test deadline unchanged. Retry pending.",
+        "nextAction": "Collect the existing cgroup-v2 unit retry on First Pass 6285. Keep the timeout rollback staged. If the retry fails, diagnose each test separately before proposing a source amendment.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -155260,7 +155260,7 @@
           "base": "3b71e7e23efedc40cee82e7423ba898966da315b",
           "source": "https://github.com/gvisor/gvisor/pull/18748",
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6285",
-          "result": "Patch-equivalent rebase. Public title and description match the commit. DCO passed; First Pass pending."
+          "result": "The cgroup-v2 unit shard timed out at the state test binary’s 60-second deadline with TestRandomGraphs active for 58 seconds. TestStartFDParking/link_files also found zero sidecars. The eightfold Buildkite job timeout leaves the Bazel test deadline unchanged. Retry pending."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
@@ -156004,7 +156004,7 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "Rebased onto licensecheck fix; First Pass pending",
+      "status": "First Pass passed; awaiting re-review",
       "head": "8eb768cf365c218616d6b59352896d7f1809d2d5",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Upgrade Gazelle to 0.55.0 and align Go dependencies",
@@ -156012,14 +156012,14 @@
       "followup": {
         "owner": "root",
         "sourceHead": "8eb768cf365c218616d6b59352896d7f1809d2d5",
-        "nextAction": "Collect First Pass 6283 and existing native re-review. The published patch is unchanged, including the previously addressed NoGo and dependency pin feedback.",
+        "nextAction": "Await existing native re-review. The published patch includes the previously addressed NoGo and dependency pin feedback.",
         "recheckCondition": "New CI or review result.",
         "nativeReviewRequests": [
           "EtiennePerot",
           "relkochta",
           "milantracy"
         ],
-        "disposition": "Published the combined manifest and license-check amendment, replied with Go export and 229-license evidence, and re-requested Milan.",
+        "disposition": "First Pass 6283 passed at the published head. The cgroup-v2 container shard passed on retry.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8b37052fd",
           "https://app.buildbuddy.io/invocation/3df66a3e-43e6-4172-b4e0-5ccc3097ef1b",
@@ -156077,10 +156077,10 @@
           "base": "3b71e7e23efedc40cee82e7423ba898966da315b",
           "source": "https://github.com/gvisor/gvisor/pull/18748",
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6283",
-          "result": "Patch-equivalent rebase. Public title and description match the commit. DCO passed; First Pass pending."
+          "result": "First Pass 6283 passed at the published head. The cgroup-v2 container shard passed on retry."
         }
       },
-      "updatedAt": "2026-12-17T00:43:04.520889+00:00",
+      "updatedAt": "2026-12-17T01:25:43.440846+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
