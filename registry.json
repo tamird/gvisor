@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T17:59:39.801796+00:00",
+    "updatedAt": "2026-12-17T18:16:47.524617+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145804,7 +145804,7 @@
       "ref": "review/webhook-published-manifest",
       "head": "aeae4fdd3197751a156a931c5575acb1a609b112",
       "status": "CI green; maintainer approval pending",
-      "updatedAt": "2026-12-17T17:40:51.346980+00:00",
+      "updatedAt": "2026-12-17T18:16:47.524617+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "evidence": [
         {
@@ -145824,8 +145824,8 @@
         "owner": "root",
         "sourceHead": "aeae4fdd3197751a156a931c5575acb1a609b112",
         "curatedAt": "2026-12-08T22:11:42.720750+00:00",
-        "stage": "Feedback revision prepared",
-        "nextAction": "Verify loading through a non-default socket and verify manifest selection with distinct host and build caches. Native Make dry run confirmed command expansion.",
+        "stage": "Revise image migration",
+        "nextAction": "Reuse the established rules_img archive workflow with host Docker. Move manifest matching out of Make and coordinate with the website image migration, the other docker_image caller, so the rule can be deleted.",
         "recheckCondition": "Maintainer review, source change or PR state change.",
         "publication": {
           "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
@@ -145895,18 +145895,7 @@
           "at": "2026-12-08T22:11:42.720750+00:00",
           "note": "Published as 143873e2b; native DCO passed. https://github.com/gvisor/gvisor/pull/16963#issuecomment-7532840984"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "53567658d9d5352fa7d7d308f5cde4ea898aa64f",
-        "baseHead": "aeae4fdd3197751a156a931c5575acb1a609b112",
-        "title": "Pin the webhook deployment to the published image for this build",
-        "summary": "Pass the Docker socket mounted by the Bazel wrapper to the image loader. Read the selected image manifest inside the Bazel environment and pipe it to host jq for digest validation.",
-        "body": "Pass the Docker socket mounted by the Bazel wrapper to the image loader. Read the selected image manifest inside the Bazel environment and pipe it to host jq for digest validation.\n\nVerify loading through a non-default socket and verify manifest selection with distinct host and build caches. Native Make dry run confirmed command expansion.",
-        "requestedAt": "2026-12-17T17:40:51.022Z",
-        "url": "https://github.com/tamird/gvisor/commit/53567658d9d5352fa7d7d308f5cde4ea898aa64f"
-      }
+      ]
     },
     {
       "id": "pr:18218",
@@ -158253,25 +158242,30 @@
       "url": "https://github.com/google/gvisor/pull/18762",
       "group": "release",
       "status": "open",
-      "head": "b9e2d3ee975b63472837e050a70fa940f2060029",
+      "head": "fb7e94a9a67258fc1b1ed2ea364fd5f9b39e9550",
       "title": "Run clang-tidy as Bazel actions",
       "followup": {
         "owner": "root",
-        "nextAction": "Validate //tools:lint_test on Linux and publish the stale label cleanup after source approval.",
-        "stage": "Source failure diagnosed"
+        "nextAction": "Verify First Pass and GitHub Actions on fb7e94a9a6. Ryan is requested.",
+        "stage": "Published"
       },
-      "updatedAt": "2026-12-17T17:59:39.801796+00:00",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "fb7e94a9a67258fc1b1ed2ea364fd5f9b39e9550",
-        "baseHead": "b9e2d3ee975b63472837e050a70fa940f2060029",
-        "title": "Run clang-tidy as Bazel actions",
-        "summary": "Remove the obsolete Python clang-tidy runner from lint_test runfiles and remove its dedicated fixture. First Pass 6343 and GitHub Actions failed during Bazel package loading on that stale label.",
-        "body": "Remove the obsolete Python clang-tidy runner from lint_test runfiles and remove its dedicated fixture. First Pass 6343 and GitHub Actions failed during Bazel package loading on that stale label.",
-        "url": "https://github.com/tamird/gvisor/commit/fb7e94a9a67258fc1b1ed2ea364fd5f9b39e9550",
-        "requestedAt": "2026-12-17T17:59:39.430Z"
-      }
+      "updatedAt": "2026-12-17T18:16:47.524617+00:00",
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "fb7e94a9a67258fc1b1ed2ea364fd5f9b39e9550",
+          "baseHead": "b9e2d3ee975b63472837e050a70fa940f2060029",
+          "title": "Run clang-tidy as Bazel actions",
+          "summary": "Remove the obsolete Python clang-tidy runner from lint_test runfiles and remove its dedicated fixture. First Pass 6343 and GitHub Actions failed during Bazel package loading on that stale label.",
+          "body": "Remove the obsolete Python clang-tidy runner from lint_test runfiles and remove its dedicated fixture. First Pass 6343 and GitHub Actions failed during Bazel package loading on that stale label.",
+          "url": "https://github.com/tamird/gvisor/commit/fb7e94a9a67258fc1b1ed2ea364fd5f9b39e9550",
+          "requestedAt": "2026-12-17T17:59:39.430Z",
+          "outcome": "posted",
+          "at": "2026-12-17T18:16:47.524617+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18762"
+        }
+      ]
     }
   ],
   "edges": [
