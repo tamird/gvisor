@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T03:41:56.044222+00:00",
+    "updatedAt": "2026-12-17T03:45:28.913314+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -38961,14 +38961,14 @@
       "title": "Update Protobuf and gRPC together",
       "url": "https://github.com/google/gvisor/pull/16254",
       "group": "bazel",
-      "status": "Published Protobuf and gRPC upgrade; race NoGo blocked",
+      "status": "Etienne approved; race NoGo blocked by cached objdump failure",
       "summary": "Published the approved gRPC 1.86.1 and Protobuf 37.0 upgrade against the registered BCR releases. The current head is mergeable and DCO passed. The license verifier accepted 228 dependencies.",
       "followup": {
         "owner": "root",
         "sourceHead": "ead8f24fe449ca05f4c63bdae5850c5c428d7690",
         "observedAt": "2026-12-15T01:39:49.201242+00:00",
         "disposition": "Published the approved upgrade after BCR merged gRPC #12423 and Protobuf #12290. Registered archive URLs and digests match the existing pins. Rebase preserved the landed cpplint license record; all 228 dependency licenses passed verification.",
-        "nextAction": "Follow the shared declared SDK objdump fix and maintainer re-review. Recheck First Pass after the fix is available.",
+        "nextAction": "Ryan and Ayush already have native review requests. Recheck First Pass when the shared declared SDK objdump fix can run on this PR.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/5435ecb4d2d8c8d739bac274221c0a636e276649",
           "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
@@ -39111,9 +39111,14 @@
           "build": "https://buildkite.com/gvisor/first-pass/builds/6299",
           "result": "All three NoGo attempts failed. The last test log reproduced the cached objdump text-file-busy error.",
           "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions"
+        },
+        "maintainerApproval": {
+          "reviewer": "EtiennePerot",
+          "head": "ead8f24fe449ca05f4c63bdae5850c5c428d7690",
+          "url": "https://github.com/gvisor/gvisor/pull/16254#pullrequestreview-6384608689"
         }
       },
-      "updatedAt": "2026-12-17T03:28:14.088502+00:00",
+      "updatedAt": "2026-12-17T03:45:28.913314+00:00",
       "refinement": {
         "before": {
           "head": "6c330bf066b45334570a16b293a135fc167951b2",
