@@ -105,16 +105,36 @@ go_library(
     ],
 )
 
+_KVM_TEST_SRCS = [
+    "kvm_amd64_test.go",
+    "kvm_amd64_test.s",
+    "kvm_arm64_test.go",
+    "kvm_safecopy_test.go",
+    "kvm_test.go",
+    "virtual_map_test.go",
+]
+
+_KVM_TEST_DEPS = [
+    "//pkg/abi/linux",
+    "//pkg/cpuid",
+    "//pkg/eventfd",
+    "//pkg/hostarch",
+    "//pkg/hostsyscall",
+    "//pkg/memutil",
+    "//pkg/ring0",
+    "//pkg/ring0/pagetables",
+    "//pkg/safecopy",
+    "//pkg/sentry/arch",
+    "//pkg/sentry/arch/fpu",
+    "//pkg/sentry/platform",
+    "//pkg/sentry/platform/kvm/testutil",
+    "//pkg/sentry/time",
+    "@org_golang_x_sys//unix:go_default_library",
+]
+
 go_test(
     name = "kvm_test",
-    srcs = [
-        "kvm_amd64_test.go",
-        "kvm_amd64_test.s",
-        "kvm_arm64_test.go",
-        "kvm_safecopy_test.go",
-        "kvm_test.go",
-        "virtual_map_test.go",
-    ],
+    srcs = _KVM_TEST_SRCS,
     library = ":kvm",
     # FIXME(gvisor.dev/issue/3374): Not working with all build systems.
     nogo = False,
@@ -124,35 +144,12 @@ go_test(
         "nogotsan",
         "requires-kvm",
     ],
-    deps = [
-        "//pkg/abi/linux",
-        "//pkg/cpuid",
-        "//pkg/eventfd",
-        "//pkg/hostarch",
-        "//pkg/hostsyscall",
-        "//pkg/memutil",
-        "//pkg/ring0",
-        "//pkg/ring0/pagetables",
-        "//pkg/safecopy",
-        "//pkg/sentry/arch",
-        "//pkg/sentry/arch/fpu",
-        "//pkg/sentry/platform",
-        "//pkg/sentry/platform/kvm/testutil",
-        "//pkg/sentry/time",
-        "@org_golang_x_sys//unix:go_default_library",
-    ],
+    deps = _KVM_TEST_DEPS,
 )
 
 go_test(
     name = "kvm_cgo_test",
-    srcs = [
-        "kvm_amd64_test.go",
-        "kvm_amd64_test.s",
-        "kvm_arm64_test.go",
-        "kvm_safecopy_test.go",
-        "kvm_test.go",
-        "virtual_map_test.go",
-    ],
+    srcs = _KVM_TEST_SRCS,
     library = ":kvm",
     # FIXME(gvisor.dev/issue/3374): Not working with all build systems.
     nogo = False,
@@ -160,21 +157,32 @@ go_test(
         "nogotsan",
         "requires-kvm",
     ],
-    deps = [
-        "//pkg/abi/linux",
-        "//pkg/cpuid",
-        "//pkg/eventfd",
-        "//pkg/hostarch",
-        "//pkg/hostsyscall",
-        "//pkg/memutil",
-        "//pkg/ring0",
-        "//pkg/ring0/pagetables",
-        "//pkg/safecopy",
-        "//pkg/sentry/arch",
-        "//pkg/sentry/arch/fpu",
-        "//pkg/sentry/platform",
-        "//pkg/sentry/platform/kvm/testutil",
-        "//pkg/sentry/time",
-        "@org_golang_x_sys//unix:go_default_library",
+    deps = _KVM_TEST_DEPS,
+)
+
+# The remote worker supplies /dev/kvm. Its pool is specific to AMD64.
+go_test(
+    name = "kvm_rbe_test",
+    srcs = _KVM_TEST_SRCS,
+    architectures = [],
+    exec_compatible_with = ["@platforms//cpu:x86_64"],
+    exec_properties = {
+        "test.Pool": "gvisor-kvm",
+        "test.dockerUser": "root",
+        "test.network": "off",
+        "test.use-self-hosted-executors": "true",
+        "test.workload-isolation-type": "oci",
+    },
+    library = ":kvm",
+    nogo = False,
+    pure = True,
+    tags = [
+        "nogotsan",
+        "requires-kvm",
     ],
+    target_compatible_with = select({
+        "//tools/bazeldefs:rbe": ["@platforms//cpu:x86_64"],
+        "//conditions:default": ["@platforms//:incompatible"],
+    }),
+    deps = _KVM_TEST_DEPS,
 )
