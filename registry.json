@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T02:11:37.417917+00:00",
+    "updatedAt": "2026-12-17T02:23:19.894475+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -82562,7 +82562,7 @@
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
       "status": "Glaze amendment ready for review",
-      "updatedAt": "2026-12-16T22:49:35.235549+00:00",
+      "updatedAt": "2026-12-17T02:23:19.894475+00:00",
       "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
       "evidence": [
         {
@@ -82688,7 +82688,7 @@
         "sourceHead": "d2a64a68fbec6cdfbc11bd9d29b166032738f4b2",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
         "disposition": "The published patch removed the RELEASE_TARGET override flagged in review. Explicit Bazel release inputs keep the launcher and Sentry matched. Both smoke variants passed remotely on AMD64 and ARM64, and First Pass 6055 passed.",
-        "nextAction": "Review the Glaze amendment before publishing. After delivery, notify Lucas and resolve the addressed threads.",
+        "nextAction": "Tamir to review 68a4a545b. After approval, publish the Glaze amendment and resolve the addressed thread.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16803#discussion_r4940068718",
           "https://buildkite.com/gvisor/first-pass/builds/6055",
@@ -82966,7 +82966,10 @@
           "head": "68a4a545bf08a009bb8378969914954e77ac1973",
           "review": "https://github.com/gvisor/gvisor/pull/16803#discussion_r4951521806",
           "result": "Buildifier and Bazel source-ownership query passed. No Glaze run available. The smoke targets are unchanged apart from the Glaze declaration."
-        }
+        },
+        "reviewerReplies": [
+          "https://github.com/gvisor/gvisor/pull/16803#discussion_r4956318097"
+        ]
       },
       "dcoAmendment": {
         "oldHead": "c58f36d4e068c2b0aa31a207fabbb37e25b60472",
@@ -118265,7 +118268,7 @@
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-16T23:49:22.659623+00:00",
+      "updatedAt": "2026-12-17T02:23:19.894475+00:00",
       "summary": "Approved timer-wakeup amendment is live and GitHub reports mergeable. TCP, delayed ACK, ACK timing and RACK passed on the amendment.",
       "evidence": [
         {
@@ -118342,7 +118345,7 @@
         "sourceHead": "a9c579685e406aefe866f702d738ff647aeb848e",
         "observedAt": "2026-12-06T14:43:00.762021+00:00",
         "disposition": "Approved timer-wakeup amendment is live and GitHub reports mergeable. TCP, delayed ACK, ACK timing and RACK passed on the amendment.",
-        "nextAction": "Tamir to review the amendment. After approval, publish it and reply to both review threads.",
+        "nextAction": "Tamir to review 9d1171d11. Both keepalive cases passed on Ubuntu. After approval, publish the amendment and resolve the two addressed threads.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -118430,7 +118433,11 @@
           "ubuntuPlan": "208ff75fbd",
           "ubuntuSetup": "Exact source and IPv6 accept_dad preflight passed.",
           "ubuntuResult": "Bazel ran TestKeepaliveReenable on Ubuntu 22.04 and both cases passed (native Linux 4.09s, Netstack 4.10s). The workflow failed afterward because its log match rejected the test wrapper's leading control byte. The tested LLVM overlay has the identical packetimpact test source."
-        }
+        },
+        "reviewerReplies": [
+          "https://github.com/gvisor/gvisor/pull/17286#discussion_r4956318107",
+          "https://github.com/gvisor/gvisor/pull/17286#discussion_r4956318105"
+        ]
       },
       "settledReviews": [
         {
@@ -126738,7 +126745,7 @@
       "url": "https://github.com/google/gvisor/pull/17486",
       "group": "tests",
       "status": "Qualified prewarmer assertion amendment ready for review",
-      "updatedAt": "2026-12-16T23:05:46.824721+00:00",
+      "updatedAt": "2026-12-17T02:23:19.894475+00:00",
       "summary": "The test measures the three dup3 calls in the child after checking the inherited descriptor-table capacity. It compares direct and prewarmed medians when the direct child still needs to expand its table.",
       "evidence": [
         {
@@ -126757,7 +126764,7 @@
       "followup": {
         "sourceHead": "a6e905cadd2b04651a2e8dd91b223377b91a2ef9",
         "owner": "root",
-        "nextAction": "Review the amended minimum-saving assertion, then publish and reply to Kerumeto.",
+        "nextAction": "Tamir to review b5079b0e7. After approval, publish the minimum-saving assertion and resolve the addressed thread.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:05:00.391405+00:00",
         "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
@@ -126772,7 +126779,10 @@
           "initialRun": "https://app.buildbuddy.io/invocation/7e189954-35e2-4148-8c63-babff6110fe0",
           "run": "https://app.buildbuddy.io/invocation/1aae9564-149b-417e-a3ea-07ddb391e6f4",
           "result": "The ambient compiler run failed in the systrap genrule before tests. The declared LLVM run reported one uncached target executed and passed in 1.3 seconds. The test and helper sources match the review candidate. The log does not show the per-case medians."
-        }
+        },
+        "reviewerReplies": [
+          "https://github.com/gvisor/gvisor/pull/17486#discussion_r4956318111"
+        ]
       },
       "dcoAmendment": {
         "oldHead": "997f8b37e43ec66fb94ae2d4394168d1685dac8c",
@@ -153863,13 +153873,13 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "375355506d49a6bd014a95071015788fd5c6e0a7",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-17T01:37:06.367852+00:00",
+      "updatedAt": "2026-12-17T02:23:19.894475+00:00",
       "status": "Driver amendment ready; First Pass hits objdump cache failure",
       "summary": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "375355506d49a6bd014a95071015788fd5c6e0a7",
-        "nextAction": "Review the module-fragment amendment. First Pass 6284 failed in legacy Checkescape’s objdump lookup. Keep the existing declared SDK objdump fix separate and rerun First Pass after it is available.",
+        "nextAction": "Tamir to review 120dcc251. After approval, publish the driver module fragment. Track the First Pass Checkescape objdump failure separately.",
         "recheckCondition": "A substantive reviewer response or change to the PR head.",
         "stage": "Amendment delivered",
         "curatedAt": "2026-12-14T22:10:52.779179+00:00",
@@ -153911,7 +153921,10 @@
           "log": "https://storage.googleapis.com/gvisor-buildkite/01a28173-3769-484a-be6b-706ca7ce049e/01a28180-46b5-423d-b1ae-ec686eba6b29/home/agent-121726-005608/.cache/bazel/_bazel_agent-121726-005608/3a66c6e0ed784178d5f3ccbbc0e8f57f/execroot/_main/bazel-out/k8-fastbuild/testlogs/runsc/cmd/sentry/gvisor_sentry-race_nogo/test.log",
           "result": "First Pass 6284 reached NoGo and the NVIDIA parity and source-updater NoGo targets passed. The race Sentry NoGo test failed three times. Its final log shows Checkescape invoking go tool objdump, which failed with text file busy from the shared .checkescape-gocache. The container test passed on retry.",
           "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions"
-        }
+        },
+        "reviewerReplies": [
+          "https://github.com/gvisor/gvisor/pull/18332#issuecomment-7792751921"
+        ]
       },
       "evidence": [
         {
