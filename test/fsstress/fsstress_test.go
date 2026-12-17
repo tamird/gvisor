@@ -23,6 +23,7 @@ import (
 	"math/rand"
 	"os"
 	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/containerd/containerd/v2/pkg/archive"
@@ -94,6 +95,36 @@ func unpackRootfs(t *testing.T, path string) string {
 	return root
 }
 
+func checkGuestMount(t *testing.T, sb *sandbox.Sandbox, target, wantMount, wantFS string) {
+	t.Helper()
+	result, err := sb.Exec(t.Context(), []string{"/bin/cat", "/proc/self/mountinfo"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result.ExitCode != 0 {
+		t.Fatalf("read guest mountinfo: exit %d: %s", result.ExitCode, result.Stderr)
+	}
+	var mountpoint, filesystem string
+	for line := range strings.SplitSeq(result.Stdout, "\n") {
+		mount, fs, found := strings.Cut(line, " - ")
+		fields := strings.Fields(mount)
+		if !found || len(fields) < 5 {
+			continue
+		}
+		point := fields[4]
+		if point != "/" && point != target && !strings.HasPrefix(target, point+"/") {
+			continue
+		}
+		if len(point) >= len(mountpoint) {
+			mountpoint = point
+			filesystem, _, _ = strings.Cut(fs, " ")
+		}
+	}
+	if mountpoint != wantMount || filesystem != wantFS {
+		t.Fatalf("guest path %q uses %q at %q, want %q at %q", target, filesystem, mountpoint, wantFS, wantMount)
+	}
+}
+
 func TestFsstress(t *testing.T) {
 	if *imagePath == "" {
 		t.Fatal("the -image flag must name the fsstress image archive")
@@ -113,14 +144,17 @@ func TestFsstress(t *testing.T) {
 	for _, name := range []string{"Gofer", "GoferShared", "Tmpfs"} {
 		t.Run(name, func(t *testing.T) {
 			target, operations := "/test", "500"
+			mountpoint, filesystem := "/", "overlay"
 			var mounts []sandbox.Mount
 			switch name {
 			case "GoferShared":
+				mountpoint, filesystem = target, "9p"
 				mounts = append(mounts, sandbox.Mount{
 					Type: sandbox.MountTypeBind, Source: t.TempDir(), Destination: target,
 				})
 			case "Tmpfs":
 				target, operations = "/tmp", "5000"
+				mountpoint, filesystem = target, "tmpfs"
 				mounts = append(mounts, sandbox.Mount{
 					Type: sandbox.MountTypeTmpfs, Source: "tmpfs", Destination: target,
 				})
@@ -138,6 +172,7 @@ func TestFsstress(t *testing.T) {
 					t.Error(err)
 				}
 			})
+			checkGuestMount(t, sb, target, mountpoint, filesystem)
 			seed := strconv.FormatUint(uint64(rand.Uint32()), 10)
 			args := []string{"/run.sh", "-d", target, "-n", operations, "-p", "20", "-s", seed, "-X"}
 			t.Log(args)
