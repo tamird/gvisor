@@ -30,7 +30,7 @@ def test_architecture_tags(architectures, tags):
     return tags + ["rbe-has-%s-variant" % architecture for architecture in architectures]
 
 def test_architecture_variants(name, architectures, test_rules, kwargs):
-    """Adds explicit, manual variants from the original test's complete attributes.
+    """Adds architecture variants from the original test's complete attributes.
 
     Args:
         name: Original test name; variants append an architecture suffix.
@@ -60,5 +60,8 @@ def test_architecture_variants(name, architectures, test_rules, kwargs):
             Label("@platforms//os:linux"),
             _ARCHITECTURES[architecture].constraint,
         ]
-        attributes["tags"] = attributes.get("tags", []) + ["manual"]
+        # The AMD64 coordinator's ordinary targets already cover AMD64.
+        # Keep the explicit AMD64 labels available for focused invocations.
+        if architecture == "amd64":
+            attributes["tags"] = attributes.get("tags", []) + ["manual"]
         test_rules[architecture](name = name + "_" + architecture, **attributes)
