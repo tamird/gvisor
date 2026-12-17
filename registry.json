@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T18:16:47.524617+00:00",
+    "updatedAt": "2026-12-17T18:20:37.649521+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145804,28 +145804,20 @@
       "ref": "review/webhook-published-manifest",
       "head": "aeae4fdd3197751a156a931c5575acb1a609b112",
       "status": "CI green; maintainer approval pending",
-      "updatedAt": "2026-12-17T18:16:47.524617+00:00",
-      "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
+      "updatedAt": "2026-12-17T18:20:37.649521+00:00",
+      "summary": "Build the webhook archive with rules_img and stream it to host Docker. The deployment script checks the published image config against the manifest from the Bazel build before pinning its registry digest.",
       "evidence": [
         {
-          "label": "Delivered equivalent source",
-          "url": "https://github.com/tamird/gvisor/commit/bdce24975e732d7fe55696f742a793a79a9779c1"
-        },
-        {
-          "label": "Rebase notice",
-          "url": "https://github.com/gvisor/gvisor/pull/16963#issuecomment-7420315686"
-        },
-        {
-          "label": "Approved change published",
-          "url": "https://github.com/gvisor/gvisor/pull/16963#issuecomment-7532840984"
+          "label": "Combined website and webhook migration removes docker_image",
+          "url": "https://github.com/tamird/gvisor/commit/c0d5a60e24d3f1e1fa480e9f3e227e231c8e392b"
         }
       ],
       "followup": {
         "owner": "root",
         "sourceHead": "aeae4fdd3197751a156a931c5575acb1a609b112",
         "curatedAt": "2026-12-08T22:11:42.720750+00:00",
-        "stage": "Revise image migration",
-        "nextAction": "Reuse the established rules_img archive workflow with host Docker. Move manifest matching out of Make and coordinate with the website image migration, the other docker_image caller, so the rule can be deleted.",
+        "stage": "Amendment ready for review",
+        "nextAction": "Review the archive and manifest changes. Bazel analysis passed for both webhook targets. The manifest fixture passed for OCI and Docker schema 2 and rejected stale configs.",
         "recheckCondition": "Maintainer review, source change or PR state change.",
         "publication": {
           "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
@@ -145895,7 +145887,18 @@
           "at": "2026-12-08T22:11:42.720750+00:00",
           "note": "Published as 143873e2b; native DCO passed. https://github.com/gvisor/gvisor/pull/16963#issuecomment-7532840984"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "4df9242c09867664cc725a74ae3a90ee965018f6",
+        "baseHead": "aeae4fdd3197751a156a931c5575acb1a609b112",
+        "title": "Build and pin the webhook image from declared Bazel artifacts",
+        "summary": "Build the webhook archive with rules_img and stream it to host Docker. The deployment script checks the published image config against the manifest from the Bazel build before pinning its registry digest.",
+        "body": "Build the webhook archive with rules_img and stream it to host Docker. The deployment script checks the published image config against the manifest from the Bazel build before pinning its registry digest.",
+        "requestedAt": "2026-12-17T18:20:37.171Z",
+        "url": "https://github.com/tamird/gvisor/commit/4df9242c09867664cc725a74ae3a90ee965018f6"
+      }
     },
     {
       "id": "pr:18218",
@@ -156443,13 +156446,13 @@
       "group": "bazel",
       "status": "Blocked on renderer toolchain dependencies",
       "summary": "Assemble the website image in Bazel. Load the archive into the host daemon only for serving or publishing.",
-      "updatedAt": "2026-12-15T18:21:04.854000+00:00",
+      "updatedAt": "2026-12-17T18:20:37.649521+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b3d4d6c7a2860923e0a970a79c4d588f86653ede",
         "observedAt": "2026-12-15T16:29:31.255875+00:00",
         "disposition": "The declared compiler and Ruby overlay passes archive generation and host serving. The approved renderer amendment is published as #18665 at 855fcacd5. The revised Ruby supplier a34e31d19 now passes the real Linux native-gem build; Windows qualification remains active.",
-        "nextAction": "Follow #18665 review, #18648 and the Ruby and foreign_cc suppliers. Once prerequisites land, validate the standalone website image without the carry overlay.",
+        "nextAction": "After #18665 and #16963 land, publish the website image conversion with the docker_image deletion. The combined range is on review/remove-docker-image. macOS website analysis fails because the pinned Node 12.15.0 has no darwin_arm64 release.",
         "recheckCondition": "Renderer or compiler prerequisite lands, or the supplier qualification enables the next delivery.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/e2fd4792-7920-493d-ba5a-3081326f20b6",
@@ -156457,8 +156460,15 @@
           "https://github.com/gvisor/gvisor/pull/18648",
           "https://github.com/gvisor/gvisor/pull/18665",
           "https://app.buildbuddy.io/invocation/dac0223e-6dea-4c5e-99bc-2db610615240"
-        ]
-      }
+        ],
+        "stage": "Combined image migration prepared"
+      },
+      "evidence": [
+        {
+          "label": "Combined website and webhook migration removes docker_image",
+          "url": "https://github.com/tamird/gvisor/commit/c0d5a60e24d3f1e1fa480e9f3e227e231c8e392b"
+        }
+      ]
     },
     {
       "id": "branch:passt-netip-build",
