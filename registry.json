@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T00:22:30.207735+00:00",
+    "updatedAt": "2026-12-17T00:26:24.667460+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156340,7 +156340,7 @@
         "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The current caller shares ordinary and coverage analysis in one AMD64 build. The public LLVM prerequisite still has a red First Pass and requests changes. The coverage prerequisite passed public checks and has three outstanding requests. Neither prerequisite has landed.",
-        "nextAction": "Reuse the 7,418-target Bazel result for compile qualification. For artifact delivery, request the intended release labels or output groups explicitly. The wildcard CLI download failed on the tracked .buildkite/first-pass.yaml source file.",
+        "nextAction": "Reuse the full wildcard compile result. The source-only //:buildkite_pipelines command reproduces the CLI download error independently. Use explicit generated outputs to qualify artifact delivery.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
@@ -156408,6 +156408,15 @@
             "bazelExit": 0,
             "cliExit": 1,
             "result": "Bazel built all 7,418 selected targets in 515.55s, with 2,002 remote processes and 15,536 remote cache hits. The missing 1,896-byte CAS blob matched the SHA-256 and size of the tracked .buildkite/first-pass.yaml at the exact source. The CLI opens each output before reading CAS and left an empty local copy. Compile qualification passed. Generated-artifact retrieval was not verified by this run."
+          },
+          "sourceDownloadProbe": {
+            "head": "3d93576b75387660dffc53d00e378cc1219aaed0",
+            "driver": "https://app.buildbuddy.io/invocation/4b5409ea-ba1b-4fc9-8023-7194a43a1c3a",
+            "invocation": "https://app.buildbuddy.io/invocation/53700a90-27d5-4dfc-b68d-2346a0765c0a",
+            "bazelExit": 0,
+            "cliExit": 1,
+            "command": "bb remote --os=linux --arch=amd64 build --config=x86_64 --config=rbe --remote_download_outputs=minimal -- //:buildkite_pipelines",
+            "result": "The source-only filegroup completes with one internal action in 15.10s. The client then returns CAS NotFound for the exact .buildkite/first-pass.yaml digest and size from the full wildcard run."
           }
         },
         "buildBuddyTaskStatusCapacity": {
@@ -156426,7 +156435,7 @@
           "providerStatus": "BuildBuddy opened the intermittent remote execution incident at 21:30:07Z. Its 22:30:25Z update said mitigation rollout was planned. The three failing runs fall inside the public incident window; BuildBuddy has not published a root cause tying each task-status failure to the incident."
         }
       },
-      "updatedAt": "2026-12-17T00:22:30.207735+00:00"
+      "updatedAt": "2026-12-17T00:26:24.667460+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
