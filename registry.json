@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T13:26:22.515504+00:00",
+    "updatedAt": "2026-12-17T13:27:05.740700+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10660,13 +10660,14 @@
           "ownedDockerIntegration": {
             "source": "https://github.com/tamird/gvisor/commit/89a49ba795",
             "base": "a7e278b805",
-            "runtimeProof": "https://app.buildbuddy.io/invocation/ddd41bae-89b1-421e-bdff-6aeb563edad5",
-            "result": "TestExecCapabilities passed with a declared Alpine archive, the owned Docker fixture from the root-test qualification, and worker networking off. The successor exposes this proof target to the AMD64 remote wildcard and keeps suite exit status through cleanup.",
-            "nextAction": "Fold the fixture into the full PR graph. Expand by declaring remaining suite images and runtime configurations, then compare coverage against the complete Buildkite integration and image suites."
+            "runtimeProof": "https://app.buildbuddy.io/invocation/3692aafc-3929-4c03-b64c-8bc7faa9d761",
+            "wildcardProof": "https://app.buildbuddy.io/invocation/60aebb90-ebbb-4233-b3ea-48d522f26765",
+            "result": "TestExecCapabilities passed uncached with a declared Alpine archive, a private Docker daemon, network off and a disposable AMD64 Firecracker VM. The AMD64 remote wildcard selects the test.",
+            "nextAction": "Fold the fixture into the full PR graph and declare the remaining suite images and runtime configurations before replacing the existing Buildkite integration and image suites."
           }
         }
       },
-      "updatedAt": "2026-12-17T13:26:22.515504+00:00"
+      "updatedAt": "2026-12-17T13:27:05.740700+00:00"
     },
     {
       "id": "pr:15437",
