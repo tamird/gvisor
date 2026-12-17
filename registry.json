@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T16:39:13.893522+00:00",
+    "updatedAt": "2026-12-17T16:55:16.448597+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -83789,15 +83789,19 @@
       "type": "pr",
       "repo": "bazel-contrib/rules_go",
       "ref": "feat/go-sdk-tool",
-      "head": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
+      "head": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
       "number": 4772,
       "title": "Let modules request Go SDK tools for build actions",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4772",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-17T16:39:13.893522+00:00",
-      "summary": "Build all requested commands from SDK source. This removes ambiguous bin and pkg/tool matches, including for pack and covdata, and drops the bootstrap exception. SDK, module, baseline coverage and Buildifier tests passed on macOS.",
+      "updatedAt": "2026-12-17T16:55:16.448597+00:00",
+      "summary": "Build requested commands from SDK sources, removing the ambiguous prebuilt lookup.",
       "evidence": [
+        {
+          "label": "Buildkite for 9472e2476",
+          "url": "https://buildkite.com/bazel/rules-go-golang/builds/9492"
+        },
         {
           "label": "Duplicate SDK command review",
           "url": "https://github.com/bazel-contrib/rules_go/pull/4772#pullrequestreview-6395294756"
@@ -83885,15 +83889,29 @@
           "outcome": "posted",
           "at": "2026-12-17T16:13:19.950224+00:00",
           "postedURL": "https://github.com/bazel-contrib/rules_go/pull/4772"
+        },
+        {
+          "status": "settled",
+          "kind": "amendment",
+          "head": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
+          "baseHead": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
+          "url": "https://github.com/tamird/rules_go/commit/9472e24766f32600b703e7a0bf8c42b2d2f086c4",
+          "title": "Let modules request Go SDK tools for build actions",
+          "requestedAt": "2026-12-17T16:39:12Z",
+          "summary": "Build all requested commands from SDK source. This removes ambiguous bin and pkg/tool matches, including for pack and covdata, and drops the bootstrap exception. SDK, module, baseline coverage and Buildifier tests passed on macOS.",
+          "body": "**What type of PR is this?**\n\nFeature\n\n**What does this PR do? Why is it needed?**\n\ngVisor’s Checkescape analyzer disassembles Go archives. Its GOROOT contains standard library archives, so `go tool objdump` can fail with `no such tool \"objdump\"`. [Go 1.25](https://go.dev/doc/go1.25#go-command) builds some commands on demand. Giving every analyzer sandbox a full SDK and private cache can repeat the same compilation for every package.\n\nThe analyzer’s own module can now request an executable:\n\n```starlark\ngo_sdk = use_extension(\"@rules_go//go:extensions.bzl\", \"go_sdk\")\ngo_sdk.tools(names = [\"objdump\"])\nuse_repo(go_sdk, \"go_sdk_tools\")\n```\n\nIts rule can use `@go_sdk_tools//:objdump` with `executable = True, cfg = \"exec\"`. The extension creates `go_sdk_tools` only when a module requests a command. With no requests, that name stays available for an existing SDK. The extension combines requests across modules, inspired by [hermetic-llvm’s backend registration](https://github.com/hermeticbuild/hermetic-llvm/blob/acf7745359b83f0eb8f31c1d1d81480ebb0d67e2/extensions/llvm.bzl#L255-L261). [Development-only requests](https://github.com/hermeticbuild/hermetic-llvm/pull/892) stay out of downstream builds.\n\n[As Fabian suggested](https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6597471154), each SDK builds the requested commands from source alongside the builder, sharing its Go build cache. This also handles SDKs with copies of a command in both `bin` and `pkg/tool`. Ordinary `go_binary` targets would also need rules for [cmd/internal and vendored packages outside std](https://github.com/bazel-contrib/rules_go/issues/4535#issuecomment-3719534519). The toolchain now looks up `pack`, `covdata` and requested commands in one map. SDK repository rules always include the first two for compilation and baseline coverage, even when callers specify extra tools. Custom `go_toolchain` targets can still supply them individually.\n\n`go_tool_binary` previously declared two fixed command outputs. It now takes a list so both Unix and Windows can build the requested commands in the same action as the builder. Each additional source build costs time on a cold bootstrap and can block compilation if it fails, even if no action uses the command. In an earlier comparison on darwin/arm64 with Bazel 9.3.1 and Go 1.26.7, median cold critical paths over three runs were 5.86 s by default, 6.94 s with objdump in bootstrap and 9.53 s with a separate objdump action.\n\n**Which issue does this PR address?**\n\nFixes #4535.\n\n**Other notes for review**\n\nThe integration test loads a rule from a dependency that requests objdump and checks its disassembly of a Linux ARM64 archive. The SDK version test uses `go_sdk_tools` as an SDK name without any command requests. The build_stdlib, from_go_mod_file, baseline coverage and Buildifier tests passed on macOS.\n\nPrepared by Codex on behalf of @tamird.",
+          "outcome": "posted",
+          "at": "2026-12-17T16:55:16.448597+00:00",
+          "postedURL": "https://github.com/bazel-contrib/rules_go/pull/4772"
         }
       ],
       "followup": {
-        "owner": "Tamir",
-        "sourceHead": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
-        "observedAt": "2026-12-17T16:39:12Z",
-        "disposition": "Build all requested commands from SDK source. This removes ambiguous bin and pkg/tool matches, including for pack and covdata, and drops the bootstrap exception. SDK, module, baseline coverage and Buildifier tests passed on macOS.",
-        "nextAction": "Review 9472e2476 against fa58095f4.",
-        "recheckCondition": "Amendment decision or public head change.",
+        "owner": "root",
+        "sourceHead": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
+        "observedAt": "2026-12-17T16:55:16Z",
+        "disposition": "Published 9472e2476 and verified the PR description. Buildkite 9492 pending. GitHub still grants read access only and no native reviewer is assigned.",
+        "nextAction": "Check Buildkite 9492 on completion and address review feedback.",
+        "recheckCondition": "CI completes, a maintainer responds or review-request permissions change.",
         "evidence": [
           "https://buildkite.com/bazel/rules-go-golang/builds/9489",
           "https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-7810867708",
@@ -83902,8 +83920,8 @@
           "https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6602869919"
         ],
         "mergeable": "MERGEABLE",
-        "stage": "Amendment ready for review",
-        "curatedAt": "2026-12-17T16:39:12Z",
+        "stage": "Awaiting CI and maintainer review",
+        "curatedAt": "2026-12-17T16:55:16Z",
         "nativeReviewRequest": {
           "reviewer": "fmeum",
           "operation": "POST requested_reviewers",
@@ -83911,18 +83929,13 @@
           "viewerPermission": "READ",
           "observedAt": "2026-12-17T15:25:39Z",
           "recheckCondition": "Maintainer response or a change in native repository permissions."
+        },
+        "publicQualification": {
+          "head": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
+          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9492",
+          "result": "PENDING",
+          "mergeable": "MERGEABLE"
         }
-      },
-      "contributorReview": {
-        "status": "pending",
-        "kind": "amendment",
-        "head": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
-        "baseHead": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
-        "url": "https://github.com/tamird/rules_go/commit/9472e24766f32600b703e7a0bf8c42b2d2f086c4",
-        "title": "Let modules request Go SDK tools for build actions",
-        "requestedAt": "2026-12-17T16:39:12Z",
-        "summary": "Build all requested commands from SDK source. This removes ambiguous bin and pkg/tool matches, including for pack and covdata, and drops the bootstrap exception. SDK, module, baseline coverage and Buildifier tests passed on macOS.",
-        "body": "**What type of PR is this?**\n\nFeature\n\n**What does this PR do? Why is it needed?**\n\ngVisor’s Checkescape analyzer disassembles Go archives. Its GOROOT contains standard library archives, so `go tool objdump` can fail with `no such tool \"objdump\"`. [Go 1.25](https://go.dev/doc/go1.25#go-command) builds some commands on demand. Giving every analyzer sandbox a full SDK and private cache can repeat the same compilation for every package.\n\nThe analyzer’s own module can now request an executable:\n\n```starlark\ngo_sdk = use_extension(\"@rules_go//go:extensions.bzl\", \"go_sdk\")\ngo_sdk.tools(names = [\"objdump\"])\nuse_repo(go_sdk, \"go_sdk_tools\")\n```\n\nIts rule can use `@go_sdk_tools//:objdump` with `executable = True, cfg = \"exec\"`. The extension creates `go_sdk_tools` only when a module requests a command. With no requests, that name stays available for an existing SDK. The extension combines requests across modules, inspired by [hermetic-llvm’s backend registration](https://github.com/hermeticbuild/hermetic-llvm/blob/acf7745359b83f0eb8f31c1d1d81480ebb0d67e2/extensions/llvm.bzl#L255-L261). [Development-only requests](https://github.com/hermeticbuild/hermetic-llvm/pull/892) stay out of downstream builds.\n\n[As Fabian suggested](https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6597471154), each SDK builds the requested commands from source alongside the builder, sharing its Go build cache. This also handles SDKs with copies of a command in both `bin` and `pkg/tool`. Ordinary `go_binary` targets would also need rules for [cmd/internal and vendored packages outside std](https://github.com/bazel-contrib/rules_go/issues/4535#issuecomment-3719534519). The toolchain now looks up `pack`, `covdata` and requested commands in one map. SDK repository rules always include the first two for compilation and baseline coverage, even when callers specify extra tools. Custom `go_toolchain` targets can still supply them individually.\n\n`go_tool_binary` previously declared two fixed command outputs. It now takes a list so both Unix and Windows can build the requested commands in the same action as the builder. Each additional source build costs time on a cold bootstrap and can block compilation if it fails, even if no action uses the command. In an earlier comparison on darwin/arm64 with Bazel 9.3.1 and Go 1.26.7, median cold critical paths over three runs were 5.86 s by default, 6.94 s with objdump in bootstrap and 9.53 s with a separate objdump action.\n\n**Which issue does this PR address?**\n\nFixes #4535.\n\n**Other notes for review**\n\nThe integration test loads a rule from a dependency that requests objdump and checks its disassembly of a Linux ARM64 archive. The SDK version test uses `go_sdk_tools` as an SDK name without any command requests. The build_stdlib, from_go_mod_file, baseline coverage and Buildifier tests passed on macOS.\n\nPrepared by Codex on behalf of @tamird."
       }
     },
     {
@@ -152834,14 +152847,18 @@
       "repo": "bazel-contrib/rules_go",
       "number": 4821,
       "ref": "proposal/nogo-analyzer-suites",
-      "head": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
+      "head": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
       "title": "Register analyzer suites in nogo",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4821",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-17T16:39:13.893522+00:00",
-      "summary": "Show modernize.Suite in Setup and document analyzer_suites and its configuration. Move pointer deduplication out of the template into Go. The nolint and custom fixtures passed.",
+      "updatedAt": "2026-12-17T16:55:16.448597+00:00",
+      "summary": "Document modernize.Suite and collect the analyzers in Go. The rebase of 9475e2b91 over #4844 only changed deleted prose.",
       "evidence": [
+        {
+          "label": "Buildkite for 3b35a0ce1",
+          "url": "https://buildkite.com/bazel/rules-go-golang/builds/9494"
+        },
         {
           "label": "Source review and recommendations",
           "url": "https://github.com/tamird/gvisor/blob/gh-pages/rules-go-review.md#4821"
@@ -152880,31 +152897,43 @@
         }
       ],
       "followup": {
-        "owner": "Tamir",
-        "sourceHead": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
-        "stage": "Amendment ready for review",
-        "nextAction": "Review 9475e2b91 against 4edec08fc.",
-        "recheckCondition": "Amendment decision or public head change.",
-        "curatedAt": "2026-12-17T16:39:12Z",
-        "observedAt": "2026-12-17T16:39:12Z",
+        "owner": "root",
+        "sourceHead": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
+        "stage": "Awaiting CI and maintainer review",
+        "nextAction": "Check Buildkite 9494 on completion and address review feedback.",
+        "recheckCondition": "CI completes, a maintainer responds or review-request permissions change.",
+        "curatedAt": "2026-12-17T16:55:16Z",
+        "observedAt": "2026-12-17T16:55:16Z",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4821#pullrequestreview-6208627967",
           "https://github.com/bazel-contrib/rules_go/pull/4821#discussion_r4815229550",
           "https://app.buildbuddy.io/invocation/9438e4a2-0e20-4010-82cf-501d41717b5e"
         ],
-        "disposition": "Show modernize.Suite in Setup and document analyzer_suites and its configuration. Move pointer deduplication out of the template into Go. The nolint and custom fixtures passed."
+        "disposition": "Published 3b35a0ce1 and verified the PR description. Buildkite 9494 pending. GitHub still grants read access only and no native reviewer is assigned.",
+        "mergeable": "MERGEABLE",
+        "publicQualification": {
+          "head": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
+          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9494",
+          "result": "PENDING",
+          "mergeable": "MERGEABLE"
+        }
       },
-      "contributorReview": {
-        "status": "pending",
-        "kind": "amendment",
-        "head": "9475e2b91ec6d44bf6cf39d4c83e7a85e361140e",
-        "baseHead": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
-        "url": "https://github.com/tamird/rules_go/commit/9475e2b91ec6d44bf6cf39d4c83e7a85e361140e",
-        "title": "Register analyzer suites in nogo",
-        "requestedAt": "2026-12-17T16:39:12Z",
-        "summary": "Show modernize.Suite in Setup and document analyzer_suites and its configuration. Move pointer deduplication out of the template into Go. The nolint and custom fixtures passed.",
-        "body": "The x/tools modernize package exports [modernize.Suite](https://github.com/golang/tools/blob/v0.51.0/go/analysis/passes/modernize/modernize.go#L31-L57), a slice that\nincludes analyzers with no public name. Let a nogo target map a Go\nlibrary label to the name of its exported suite.\n\n```starlark\nnogo(\n    name = \"modernize_nogo\",\n    analyzer_suites = {\"@org_golang_x_tools//go/analysis/passes/modernize\": \"Suite\"},\n    visibility = [\"//visibility:public\"],\n)\n```\n\nEach member runs as a root with its own diagnostics, configuration and nolint directives.\n\nCollect the individual analyzers and suites in registration order.\nRegister the same pointer only once so a suite can overlap with vet.\nReject distinct archives sharing an import path when suites are\nconfigured so the suite comes from the selected library.\n\nPrepared by Codex on behalf of @tamird."
-      }
+      "settledReviews": [
+        {
+          "status": "settled",
+          "kind": "amendment",
+          "head": "9475e2b91ec6d44bf6cf39d4c83e7a85e361140e",
+          "baseHead": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
+          "url": "https://github.com/tamird/rules_go/commit/9475e2b91ec6d44bf6cf39d4c83e7a85e361140e",
+          "title": "Register analyzer suites in nogo",
+          "requestedAt": "2026-12-17T16:39:12Z",
+          "summary": "Show modernize.Suite in Setup and document analyzer_suites and its configuration. Move pointer deduplication out of the template into Go. The nolint and custom fixtures passed.",
+          "body": "The x/tools modernize package exports [modernize.Suite](https://github.com/golang/tools/blob/v0.51.0/go/analysis/passes/modernize/modernize.go#L31-L57), a slice that\nincludes analyzers with no public name. Let a nogo target map a Go\nlibrary label to the name of its exported suite.\n\n```starlark\nnogo(\n    name = \"modernize_nogo\",\n    analyzer_suites = {\"@org_golang_x_tools//go/analysis/passes/modernize\": \"Suite\"},\n    visibility = [\"//visibility:public\"],\n)\n```\n\nEach member runs as a root with its own diagnostics, configuration and nolint directives.\n\nCollect the individual analyzers and suites in registration order.\nRegister the same pointer only once so a suite can overlap with vet.\nReject distinct archives sharing an import path when suites are\nconfigured so the suite comes from the selected library.\n\nPrepared by Codex on behalf of @tamird.",
+          "outcome": "posted",
+          "at": "2026-12-17T16:55:16.448597+00:00",
+          "postedURL": "https://github.com/bazel-contrib/rules_go/pull/4821"
+        }
+      ]
     },
     {
       "id": "pr:bazel-contrib/rules_go:4822",
@@ -153250,6 +153279,10 @@
       "status": "open",
       "evidence": [
         {
+          "label": "Buildkite for 61ee19a93",
+          "url": "https://buildkite.com/bazel/rules-go-golang/builds/9493"
+        },
+        {
           "label": "Combined #4825 on #4824 · 12 targets passed",
           "url": "https://github.com/tamird/rules_go/commit/a2dbe5b677c10ee8f605099d03deca89b356a2f1"
         },
@@ -153291,40 +153324,45 @@
         }
       ],
       "followup": {
-        "owner": "Tamir",
-        "sourceHead": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
-        "observedAt": "2026-12-17T16:39:12Z",
-        "curatedAt": "2026-12-17T16:39:12Z",
-        "nextAction": "Review 61ee19a93 against 32634d3a2. When one lands, use the tested a2dbe5b67 integration to share env.stdlibDir across compilation, linking and NoGo.",
-        "recheckCondition": "Amendment decision or public head change.",
-        "stage": "Amendment ready for review",
-        "disposition": "Preserve inherited GOROOT, scope the dummy root to linking, remove the parent environment snapshot and share target archive lookup. All 11 builder tests passed, including the two-command regression test.",
+        "owner": "root",
+        "sourceHead": "61ee19a939869fe0738240f0d3f583483b52b85b",
+        "observedAt": "2026-12-17T16:55:16Z",
+        "curatedAt": "2026-12-17T16:55:16Z",
+        "nextAction": "Check Buildkite 9493 on completion and address review feedback. Use a2dbe5b67 to reconcile #4824 and #4825 when one lands.",
+        "recheckCondition": "CI completes, a maintainer responds or review-request permissions change.",
+        "stage": "Awaiting CI and maintainer review",
+        "disposition": "Published 61ee19a93 and verified the PR description. Buildkite 9493 pending. GitHub still grants read access only and no native reviewer is assigned.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4824",
           "https://buildkite.com/bazel/rules-go-golang/builds/9474"
         ],
         "publicQualification": {
-          "head": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
-          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9474",
-          "result": "SUCCESS",
-          "mergeable": "MERGEABLE",
-          "unresolvedThreads": 0
-        }
+          "head": "61ee19a939869fe0738240f0d3f583483b52b85b",
+          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9493",
+          "result": "PENDING",
+          "mergeable": "MERGEABLE"
+        },
+        "mergeable": "MERGEABLE"
       },
-      "head": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
-      "updatedAt": "2026-12-17T16:39:13.893522+00:00",
-      "summary": "Preserve inherited GOROOT, scope the dummy root to linking, remove the parent environment snapshot and share target archive lookup. All 11 builder tests passed, including the two-command regression test.",
-      "contributorReview": {
-        "status": "pending",
-        "kind": "amendment",
-        "head": "61ee19a939869fe0738240f0d3f583483b52b85b",
-        "baseHead": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
-        "url": "https://github.com/tamird/rules_go/commit/61ee19a939869fe0738240f0d3f583483b52b85b",
-        "title": "Scope builder environment settings to child commands",
-        "requestedAt": "2026-12-17T16:39:12Z",
-        "summary": "Preserve inherited GOROOT, scope the dummy root to linking, remove the parent environment snapshot and share target archive lookup. All 11 builder tests passed, including the two-command regression test.",
-        "body": "The launcher and builders use process-wide environment changes to\nconfigure subprocesses. The linker even needs a temporary GOROOT to\nkeep the path embedded in the binary reproducible.\n\nAppend overrides to each command's inherited environment. Keep the\ntarget Go root separate from the SDK that runs the tools and share\nthe archive directory calculation between compilation and linking.\nWhen -goroot is omitted, preserve the caller's GOROOT. Limit the\nsynthetic root to the linker command.\n\nCheck that a second command sees the target root and that neither\ncommand changes the parent's environment.\n\nPrepared by Codex on behalf of @tamird."
-      }
+      "head": "61ee19a939869fe0738240f0d3f583483b52b85b",
+      "updatedAt": "2026-12-17T16:55:16.448597+00:00",
+      "summary": "Preserve inherited GOROOT and limit the synthetic root to the linker.",
+      "settledReviews": [
+        {
+          "status": "settled",
+          "kind": "amendment",
+          "head": "61ee19a939869fe0738240f0d3f583483b52b85b",
+          "baseHead": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+          "url": "https://github.com/tamird/rules_go/commit/61ee19a939869fe0738240f0d3f583483b52b85b",
+          "title": "Scope builder environment settings to child commands",
+          "requestedAt": "2026-12-17T16:39:12Z",
+          "summary": "Preserve inherited GOROOT, scope the dummy root to linking, remove the parent environment snapshot and share target archive lookup. All 11 builder tests passed, including the two-command regression test.",
+          "body": "The launcher and builders use process-wide environment changes to\nconfigure subprocesses. The linker even needs a temporary GOROOT to\nkeep the path embedded in the binary reproducible.\n\nAppend overrides to each command's inherited environment. Keep the\ntarget Go root separate from the SDK that runs the tools and share\nthe archive directory calculation between compilation and linking.\nWhen -goroot is omitted, preserve the caller's GOROOT. Limit the\nsynthetic root to the linker command.\n\nCheck that a second command sees the target root and that neither\ncommand changes the parent's environment.\n\nPrepared by Codex on behalf of @tamird.",
+          "outcome": "posted",
+          "at": "2026-12-17T16:55:16.448597+00:00",
+          "postedURL": "https://github.com/bazel-contrib/rules_go/pull/4824"
+        }
+      ]
     },
     {
       "id": "branch:rules-go-unused-nolint",
@@ -157225,16 +157263,16 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4825",
       "group": "analysis",
       "status": "open",
-      "head": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
+      "head": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
       "title": "Expose target SDK archives through nogo analyzer flags",
-      "summary": "Require linux_arm64 archives in the cross-target fixture and document the flag JSON. The standalone and combined custom tests passed on macOS. The published Windows x/sys failures remain unattributed.",
+      "summary": "Require Linux ARM64 archives in the custom fixture and document the analyzer flag.",
       "followup": {
-        "owner": "Tamir",
-        "sourceHead": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
-        "observedAt": "2026-12-17T16:39:12Z",
-        "disposition": "Require linux_arm64 archives in the cross-target fixture and document the flag JSON. The standalone and combined custom tests passed on macOS. The published Windows x/sys failures remain unattributed.",
-        "nextAction": "Review 6ba20261f against a0fb6b1d5. When one lands, use the tested a2dbe5b67 integration to share env.stdlibDir across compilation, linking and NoGo.",
-        "recheckCondition": "Amendment decision or public head change.",
+        "owner": "root",
+        "sourceHead": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
+        "observedAt": "2026-12-17T16:55:16Z",
+        "disposition": "Published 6ba20261f and verified the PR description. Buildkite 9491 pending. GitHub still grants read access only and no native reviewer is assigned.",
+        "nextAction": "Check Buildkite 9491 on completion and address review feedback. Use a2dbe5b67 to reconcile #4824 and #4825 when one lands.",
+        "recheckCondition": "CI completes, a maintainer responds or review-request permissions change.",
         "evidence": [
           "https://github.com/tamird/rules_go/commit/a0fb6b1d5",
           "https://github.com/bazel-contrib/rules_go/pull/4825#issuecomment-7756597618",
@@ -157255,10 +157293,17 @@
           "bazel9": "https://buildkite.com/bazel/rules-go-golang/builds/9485#01a27c9b-ba01-4b4f-8122-b2b098627584",
           "master": "https://buildkite.com/bazel/rules-go-golang/builds/9483"
         },
-        "stage": "Amendment ready for review",
-        "curatedAt": "2026-12-17T16:39:12Z"
+        "stage": "Awaiting CI and maintainer review",
+        "curatedAt": "2026-12-17T16:55:16Z",
+        "mergeable": "MERGEABLE",
+        "publicQualification": {
+          "head": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
+          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9491",
+          "result": "PENDING",
+          "mergeable": "MERGEABLE"
+        }
       },
-      "updatedAt": "2026-12-17T16:39:13.893522+00:00",
+      "updatedAt": "2026-12-17T16:55:16.448597+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -157273,9 +157318,27 @@
           "outcome": "posted",
           "at": "2026-12-16T02:08:45.214240+00:00",
           "postedURL": "https://github.com/bazel-contrib/rules_go/pull/4825#issuecomment-7756597618"
+        },
+        {
+          "status": "settled",
+          "kind": "amendment",
+          "head": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
+          "baseHead": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
+          "url": "https://github.com/tamird/rules_go/commit/6ba20261f24d2e0168efc1092cc0471f6bc33d38",
+          "title": "Expose target SDK archives through nogo analyzer flags",
+          "requestedAt": "2026-12-17T16:39:12Z",
+          "summary": "Require linux_arm64 archives in the cross-target fixture and document the flag JSON. The standalone and combined custom tests passed on macOS. The published Windows x/sys failures remain unattributed.",
+          "body": "A layout analyzer such as gVisor's checkconst may need internal/abi.Type even when the package\nunder analysis does not import internal/abi. In that case the\npackage's import configuration can omit the archive.\n\nPass the declared standard library directory in the nogo parameter\nfile and resolve `${stdlib_dir}` in analyzer flags. Use the target Go\nroot and compiler install suffix to select the archives.\n\nFor a layout analyzer with a `stdlib-dir` flag, the configuration is\n\n```json\n{\"layout\": {\"analyzer_flags\": {\"stdlib-dir\": \"${stdlib_dir}\"}}}\n```\n\nBuild the fixture for Linux ARM64 and require the analyzer to receive\nthe target directory and open internal/abi.a there.\n\nPrepared by Codex on behalf of @tamird.",
+          "outcome": "posted",
+          "at": "2026-12-17T16:55:16.448597+00:00",
+          "postedURL": "https://github.com/bazel-contrib/rules_go/pull/4825"
         }
       ],
       "evidence": [
+        {
+          "label": "Buildkite for 6ba20261f",
+          "url": "https://buildkite.com/bazel/rules-go-golang/builds/9491"
+        },
         {
           "label": "Combined #4825 on #4824 · 12 targets passed",
           "url": "https://github.com/tamird/rules_go/commit/a2dbe5b677c10ee8f605099d03deca89b356a2f1"
@@ -157284,18 +157347,7 @@
           "label": "Source review and recommendations",
           "url": "https://github.com/tamird/gvisor/blob/gh-pages/rules-go-review.md#4825"
         }
-      ],
-      "contributorReview": {
-        "status": "pending",
-        "kind": "amendment",
-        "head": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
-        "baseHead": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
-        "url": "https://github.com/tamird/rules_go/commit/6ba20261f24d2e0168efc1092cc0471f6bc33d38",
-        "title": "Expose target SDK archives through nogo analyzer flags",
-        "requestedAt": "2026-12-17T16:39:12Z",
-        "summary": "Require linux_arm64 archives in the cross-target fixture and document the flag JSON. The standalone and combined custom tests passed on macOS. The published Windows x/sys failures remain unattributed.",
-        "body": "A layout analyzer such as gVisor's checkconst may need internal/abi.Type even when the package\nunder analysis does not import internal/abi. In that case the\npackage's import configuration can omit the archive.\n\nPass the declared standard library directory in the nogo parameter\nfile and resolve `${stdlib_dir}` in analyzer flags. Use the target Go\nroot and compiler install suffix to select the archives.\n\nFor a layout analyzer with a `stdlib-dir` flag, the configuration is\n\n```json\n{\"layout\": {\"analyzer_flags\": {\"stdlib-dir\": \"${stdlib_dir}\"}}}\n```\n\nBuild the fixture for Linux ARM64 and require the analyzer to receive\nthe target directory and open internal/abi.a there.\n\nPrepared by Codex on behalf of @tamird."
-      }
+      ]
     },
     {
       "id": "pr:18701",

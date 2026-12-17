@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-17T15:29:36.746896+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-17T16:39:13.893522+00:00",
+  "registryDate": "2026-12-17T16:55:16.448597+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -577578,20 +577578,20 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4772",
       "status": "open",
       "ref": "feat/go-sdk-tool",
-      "head": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
+      "head": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
       "base": "245cfa979cdc9201393bf7ce27d6f72edd9ee0d2",
-      "branchHead": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
+      "branchHead": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
       "mergeable": "MERGEABLE",
       "mergeState": "BLOCKED",
-      "mergeabilityCheckedAt": "2026-12-17T16:40:57.690608+00:00",
-      "headCommittedAt": "2026-12-17T16:09:46Z",
+      "mergeabilityCheckedAt": "2026-12-17T16:54:54.895502+00:00",
+      "headCommittedAt": "2026-12-17T16:31:30Z",
       "headHistoryComplete": true,
-      "headRebasedFrom": "4841d45c6c2c320eec308192b1da381a508a2768",
-      "headIntroducedAt": "2026-12-17T16:13:04Z",
+      "headRebasedFrom": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
+      "headIntroducedAt": "2026-12-17T16:53:54Z",
       "headOwner": "tamird",
       "headRepo": "tamird/rules_go",
       "authorLogin": "tamird",
-      "updatedAt": "2026-12-17T16:22:00Z",
+      "updatedAt": "2026-12-17T16:54:12Z",
       "createdAt": "2026-11-02T16:24:08Z",
       "mergedAt": null,
       "closedAt": null,
@@ -577648,9 +577648,9 @@
             "kind": "comment",
             "id": "IC_kwDOAzdJo88AAAAB0ZA-9Q",
             "url": "https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-7810858741",
-            "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/score-v1/4-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/score-v1/4.svg\" width=\"300\" alt=\"Review score 4/5 · Low merge risk\"></picture>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **🔵 Low** · up to `fa580`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c\",\"coveredCommitId\":\"fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c\",\"kind\":\"reviewed\"} -->\n\nArchitecture review (observed): A dependency module can make an optional SDK command a prerequisite for ordinary Go compilation. This requires an active request and a selected SDK with matching command sources, no selected prebuilt binary, and a command build that fails. The shared bootstrap builds the command before the rules_go builder and fails the entire action if that step fails, even when no action references go_sdk_tools. At the merge base, the optional command could not block that builder. Reusing a shipped binary or skipping a command absent from the SDK avoids this specific failure, but documenting extra cold-build work does not account for losing failure isolation when sources are present.\n\nCode review before architecture findings — The change adds opt-in Go SDK command requests and keeps `pack` and `covdata` available by default. No concrete merge-blocking risk was found.\n\n[View Merge Risk details in Change Stack](https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4772/overview?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n<!-- final_review_risk_end -->\n<details>\n<summary><strong>Security architecture risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-normal-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Moderate</strong> · up to <code>fa580</code> · Partial coverage</summary>\n<dl>\n<dd>\n<br>\n\n<!-- architecture_review_start -->\n<!-- architecture_review_label\n### Security Architecture Review\n\n**Security architecture risk:** **🟡 Moderate** · up to `fa580`\n-->\n\n<!-- architecture_review_partial_coverage -->\n\nThis rating uses incomplete evidence for repository context, architecture impact, and source inspection.\n\nA dependency can make ordinary Go builds fail by requesting an SDK command that the selected SDK has source for but cannot compile. The documented tradeoff is extra work on a cold build; the additional risk is that compilation and any checks attached to it cannot run until the request is removed or the SDK is made compatible. A first active request can also conflict with an existing SDK named go_sdk_tools, even when the root does not use the new tools. The demonstrated exposure is build availability, not sensitive data.\n\nThis update kept the earlier architecture findings open. See [the earlier review](https://github.com/bazel-contrib/rules_go/pull/4772#pullrequestreview-6394474379).\n\n**Architecture findings**\n- **Minor · reliability · observed:** A dependency module can make an optional SDK command a prerequisite for ordinary Go compilation. This requires an active request and a selected SDK with matching command sources, no selected prebuilt binary, and a command build that fails. The shared bootstrap builds the command before the rules_go builder and fails the entire action if that step fails, even when no action references go_sdk_tools. At the merge base, the optional command could not block that builder. Reusing a shipped binary or skipping a command absent from the SDK avoids this specific failure, but documenting extra cold-build work does not account for losing failure isolation when sources are present.\n- **Minor · architecture · inferred:** A dependency can still claim an extension repository name already assigned to the root’s SDK. The head preserves the documented go_sdk_tools SDK name when there are no command requests. But the first nonempty request, including one from a dependency, declares a tool repository under that same name before the extension processes the root’s named host or download SDK. Both declarations use the same extension namespace, so declining to import the generated tools or changing a local use_repo alias does not avoid the conflict. Default SDK names do not collide. The affected root must remove the activating request or rename its explicit SDK repository and update its imports and references.\n- **Trivial · reliability · inferred:** The generated SDK package now requires exactly one prebuilt match when either supported path exists. For a host or wrapped SDK that has pack or covdata in both bin and pkg/tool for its platform, the one-element unpack fails while loading the SDK package, before the builder can run. This does not require any go_sdk.tools request: the repository adds both names by default. The merge base built those commands from source and did not require the operator to remove a second installed copy.\n\n[View findings in the submitted review](https://github.com/bazel-contrib/rules_go/pull/4772#pullrequestreview-6395294756)\n\n<details>\n<summary><strong>Security review details</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Security Blast Radius**\n- _inferred_ — A request affects the SDKs generated by the same go_sdk extension, not just the requester’s targets. A bootstrap failure blocks consumers that need the affected builder; a repository name conflict occurs at the shared extension boundary. Neither requires an ordinary build target to reference the requested command.\n\n**Trust Boundaries and Controls**\n- _observed_ — The request supplies an alphanumeric command name, not a URL, source label, or shell fragment. Resolution uses fixed paths within the selected SDK. The bootstrap keeps module lookup and automatic toolchain switching disabled, and the executable target checks toolchain compatibility before exposing the file. These controls constrain what can be selected; they do not isolate command build failures.\n\n**Public contracts**\n- _observed_ — A consumer imports go_sdk_tools, declares an executable attribute with cfg = \"exec\", and passes it to its action. The rule rejects a mismatched SDK or a toolchain without the named command. Custom go_toolchain declarations still accept individual pack and covdata attributes; pack remains required through one of the two interfaces.\n\n**Resilience and Maintainability Implications**\n- _inferred_ — A module author can mark development-only requests with dev_dependency so they do not flow downstream. For an active request, an entirely absent command fails only when a consumer selects it, but matching sources that fail to compile block the shared builder. Removing the tool from an action or retrying the same failing inputs does not restore compilation; the operator must change the active request or the SDK. For a host SDK with duplicate prebuilt matches, recovery requires selecting a different SDK or leaving only one matching binary.\n\n**Rollout and rollback**\n- _inferred_ — Before adding or upgrading a dependency that requests SDK tools, a root using an explicit SDK name must check the generated repository names and verify that the requested commands work with its selected SDKs on the relevant execution platforms. The extension does not wait for root approval before accepting requests. Renaming the SDK restores name resolution; selecting a compatible SDK or removing the request restores bootstrap. Reverting rules_go to a version without the tools tag also requires reverting module declarations that use it.\n\n</dd>\n</dl>\n</details>\n<!-- architecture_review_end -->\n\n</dd>\n</dl>\n</details>\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- coderabbit_walkthrough_overview_removed -->\n\n**Changes: Go SDK command executable flow**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Collect requests and generate SDK targets** <br> `go/private/extensions.bzl`, `go/private/sdk.bzl`, `go/private/sdk_build_defs.bzl`, `go/private/BUILD.sdk.bazel`, `go/private/experimental/BUILD.bootstrap.sdk.bazel`|The `go_sdk` extension combines and validates requested command names, then passes them to SDK repositories. Repository rules select available prebuilt binaries or command sources and create targets for selected tools.|\n|**Build requested commands with the SDK builder** <br> `go/private/rules/binary.bzl`, `go/private/rules/binary_wrapper.sh`|The builder accepts a list of requested command outputs and builds them in the same action as the main builder, replacing fixed `pack` and `covdata` outputs.|\n|**Expose SDK tools through toolchains and actions** <br> `go/private/go_toolchain.bzl`, `go/private/rules/sdk.bzl`, `go/private/rules/BUILD.bazel`, `go/private/actions/*`|The toolchain stores executables in an SDK tools map. The `go_sdk_tool` rule exposes a selected executable, and compile and baseline coverage actions use tools from the map.|\n|**Validate and document SDK tool use** <br> `tests/core/build_stdlib/build_stdlib_test.go`, `tests/core/from_go_mod_file/from_go_mod_file_test.go`, `docs/go/core/bzlmod.md`|The stdlib test requests `objdump` and checks disassembly output. The Bzlmod guide describes requesting and using SDK command targets. The from-go.mod fixture uses `go_sdk_tools` as its SDK name.|\n\n<!-- change_assessment_start -->\n**Estimated code review effort:** 3 (Moderate) | ~25 minutes\n\n<!-- change_assessment_commit:\"fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature · **Severity of issue fixed:** Medium\n<!-- change_assessment_end -->\n\n### Sequence Diagram(s)\n\n```mermaid\nsequenceDiagram\n  participant Module\n  participant Extension\n  participant SDKRepository\n  participant Builder\n  participant AnalyzerRule\n  Module->>Extension: Request objdump\n  Extension->>SDKRepository: Pass requested tool name\n  SDKRepository->>Builder: Declare output if no binary is available\n  Builder-->>SDKRepository: Build objdump executable\n  SDKRepository-->>AnalyzerRule: Provide SDK tool target\n  AnalyzerRule->>AnalyzerRule: Run objdump on compilation archive\n```\n\n**Possibly related issues**\n\n- [bazel-contrib/rules_go#4789](https://github.com/bazel-contrib/rules_go/issues/4789): The issue asks for a supported way to use the SDK `gofmt` binary. This PR adds a general mechanism for requesting named SDK command targets, but the supplied details do not establish whether `gofmt` is available through it.\n\n**Suggested reviewers:** `fmeum`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\n<dl>\n<dd>\n<br>\n\n| Check | Explanation |\n| :- | :- |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Title check | The title 'Let modules request Go SDK tools for build actions' matches the main change: the new go_sdk.tools tag in go/private/extensions.bzl lets modules request SDK executables, and go_sdk_tool and … |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Description check | The description states the PR type (Feature), explains the gVisor Checkescape problem with objdump and GOROOT, shows the go_sdk.tools usage, and describes the changes to go_tool_binary, the toolchain … |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Linked Issues check | [`#4535`] Issue `#4535` asks for a supported way for actions to run Go SDK tools such as objdump when GOROOT is the rules_go stdlib output tree. The issue lists alternatives and does not require a specifi… |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Out of Scope Changes check | The changes connect to the objective of exposing requested SDK tools to actions:<br>- `go/private/rules/binary.bzl`, `binary_wrapper.sh`: `go_tool_binary` builds requested commands (`out_tools`) in the b… |\n\n<details>\n<summary><strong>Full details: Title check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe title 'Let modules request Go SDK tools for build actions' matches the main change: the new go_sdk.tools tag in go/private/extensions.bzl lets modules request SDK executables, and go_sdk_tool and go_tool_binary changes support this. It is specific and concise, and a teammate scanning history would understand the primary change.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Description check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe description states the PR type (Feature), explains the gVisor Checkescape problem with objdump and GOROOT, shows the go_sdk.tools usage, and describes the changes to go_tool_binary, the toolchain tool map, and tests. It is closely related to the changeset.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Linked Issues check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\n[`#4535`] Issue `#4535` asks for a supported way for actions to run Go SDK tools such as objdump when GOROOT is the rules_go stdlib output tree. The issue lists alternatives and does not require a specific one. The PR implements the first-class specific-tool approach:\n- `go_sdk.tools(names = [...])` in `go/private/extensions.bzl` records requests across modules. It deduplicates and sorts them, and it creates `@go_sdk_tools` only when a request exists.\n- `go_sdk_tool` in `go/private/rules/sdk.bzl` creates an executable for each requested tool. It fails when the SDK does not provide the named tool.\n- `go/private/sdk_build_defs.bzl` and `go/private/sdk.bzl` reuse SDK-shipped binaries. They build missing commands alongside the builder, which shares its Go build cache.\n- `tests/core/build_stdlib/build_stdlib_test.go` (`TestSDKTool`) builds an analyzer rule that runs the SDK `objdump` on a linux_arm64 archive. It checks the disassembly output.\n- `tests/core/from_go_mod_file` confirms that `go_sdk_tools` remains usable as an SDK name when no requests exist.\nThe implementation covers the requested behavior. Remaining uncertainty: this assessment relies on the supplied summary and PR description. It does not include a direct line-level read of each changed file.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Out of Scope Changes check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe changes connect to the objective of exposing requested SDK tools to actions:\n- `go/private/rules/binary.bzl`, `binary_wrapper.sh`: `go_tool_binary` builds requested commands (`out_tools`) in the builder action. This replaces the fixed `pack` and `covdata` outputs.\n- `go/private/go_toolchain.bzl`, `go/private/actions/compilepkg.bzl`, `go/private/actions/baseline_coverage.bzl`: `pack` and `covdata` move into one tool map. The compile and coverage actions read from that map. This supports the single-map lookup described in the PR and keeps the existing toolchain behavior.\n- `go/private/sdk.bzl`, `go/private/BUILD.sdk.bazel`, `go/private/experimental/BUILD.bootstrap.sdk.bazel`: these pass the `tools` list into SDK repository rules. They are needed for the new mechanism.\n- `docs/go/core/bzlmod.md`: documents the new `go_sdk.tools` usage. This is documentation for the feature.\n- `go/private/rules/BUILD.bazel`: adds the dependency needed by the new `go_sdk_tool` rule.\n- Tests: `TestSDKTool` and the `from_go_mod_file` fixture change verify the new behavior.\nNo change was found that lacks a concrete connection to the feature. This assessment relies on the summary and PR description, not a full diff read.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- operational_warnings_start -->\n\n\n<!-- operational-warnings:start -->\n> [!WARNING]\n>\n> <!-- This is an auto-generated comment: all tool run failures by coderabbit.ai -->\n> \n> <!-- operational-warning:github:start -->\n> Some tools did not complete. Review the errors below.\n> \n> <details>\n> <summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/wrench-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/wrench.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> golangci-lint (2.15.0)</strong></summary>\n> <dl>\n> <dd>\n> <br>\n> \n> level=error msg=\"Running error: context loading failed: failed to load packages: failed to load packages: failed to load with go/packages: err: exit status 1: stderr: go: error reading go.mod: missing module declaration. To specify the module path:\\n\\tgo mod edit -module=example.com/mod\\n\"\n> \n> \n> \n> \n> </dd>\n> </dl>\n> </details>\n> <!-- operational-warning:end -->\n> \n> <!-- end of auto-generated comment: all tool run failures by coderabbit.ai -->\n> \n> \n> <!-- This is an auto-generated comment: resource warnings by coderabbit.ai -->\n> \n> <!-- operational-warning:github:start -->\n> Library-specific context is unavailable for one or more selected manifests.\n> <!-- operational-warning:end -->\n> \n> <!-- end of auto-generated comment: resource warnings by coderabbit.ai -->\n<!-- operational-warnings:end -->\n\n<!-- operational_warnings_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=bazel-contrib/rules_go&utm_content=4772)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->\n\n<!-- verify_invitation_start -->\n### CodeRabbit Verify\n\n<!-- verify-organization-approval -->\n<!-- verify-funding-notice:start -->\nVerify is unavailable. [View billing](<https://app.coderabbit.ai/settings/billing/usage?orgId=48262b2a-9fca-46f1-8f14-55b4e12c12c2&orgProvider=github>)\n<!-- verify-funding-notice:end -->\n<!-- verify_invitation_end -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4772?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->",
+            "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4772?cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review in progress by coderabbit.ai -->\n\n> [!NOTE]\n> <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-dark.gif\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"><img width=\"491\" alt=\"CodeRabbit ASCII loading animation\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"></picture>\n> \n> Currently processing new changes in this PR. This may take a few minutes, please wait...\n\n<details>\n<summary><strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Review info</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: Unavailable\n- **Branch**: Unavailable\n- **File**: No configuration file from this repository applied\n- **Commit**: Unavailable\n- **Layers**: Central YAML; Path: `.coderabbit.yaml`\n- **Review profile**: QUIET\n- **Plan**: Advanced\n- **Run ID**: `d1fc3bff-bd10-4a0d-b169-cdd14d26ea47`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c and 9472e24766f32600b703e7a0bf8c42b2d2f086c4.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 3</strong></summary>\n<dl>\n<dd>\n<br>\n\n* `docs/go/core/bzlmod.md`\n* `go/private/experimental/BUILD.bootstrap.sdk.bazel`\n* `go/private/sdk_build_defs.bzl`\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- end of auto-generated comment: review in progress by coderabbit.ai -->\n\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- coderabbit_walkthrough_overview_removed -->\n\n**Changes: Go SDK command executable flow**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Collect requests and generate SDK targets** <br> `go/private/extensions.bzl`, `go/private/sdk.bzl`, `go/private/sdk_build_defs.bzl`, `go/private/BUILD.sdk.bazel`, `go/private/experimental/BUILD.bootstrap.sdk.bazel`|The `go_sdk` extension combines and validates requested command names, then passes them to SDK repositories. Repository rules select available prebuilt binaries or command sources and create targets for selected tools.|\n|**Build requested commands with the SDK builder** <br> `go/private/rules/binary.bzl`, `go/private/rules/binary_wrapper.sh`|The builder accepts a list of requested command outputs and builds them in the same action as the main builder, replacing fixed `pack` and `covdata` outputs.|\n|**Expose SDK tools through toolchains and actions** <br> `go/private/go_toolchain.bzl`, `go/private/rules/sdk.bzl`, `go/private/rules/BUILD.bazel`, `go/private/actions/*`|The toolchain stores executables in an SDK tools map. The `go_sdk_tool` rule exposes a selected executable, and compile and baseline coverage actions use tools from the map.|\n|**Validate and document SDK tool use** <br> `tests/core/build_stdlib/build_stdlib_test.go`, `tests/core/from_go_mod_file/from_go_mod_file_test.go`, `docs/go/core/bzlmod.md`|The stdlib test requests `objdump` and checks disassembly output. The Bzlmod guide describes requesting and using SDK command targets. The from-go.mod fixture uses `go_sdk_tools` as its SDK name.|\n\n<!-- change_assessment_start -->\n\n\n**Estimated code review effort:** 3 (Moderate) | ~25 minutes\n\n<!-- change_assessment_commit:\"fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature · **Severity of issue fixed:** Medium\n<!-- change_assessment_end -->\n\n### Sequence Diagram(s)\n\n```mermaid\nsequenceDiagram\n  participant Module\n  participant Extension\n  participant SDKRepository\n  participant Builder\n  participant AnalyzerRule\n  Module->>Extension: Request objdump\n  Extension->>SDKRepository: Pass requested tool name\n  SDKRepository->>Builder: Declare output if no binary is available\n  Builder-->>SDKRepository: Build objdump executable\n  SDKRepository-->>AnalyzerRule: Provide SDK tool target\n  AnalyzerRule->>AnalyzerRule: Run objdump on compilation archive\n```\n\n**Possibly related issues**\n\n- [bazel-contrib/rules_go#4789](https://github.com/bazel-contrib/rules_go/issues/4789): The issue asks for a supported way to use the SDK `gofmt` binary. This PR adds a general mechanism for requesting named SDK command targets, but the supplied details do not establish whether `gofmt` is available through it.\n\n**Suggested reviewers:** `fmeum`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<details>\n<summary><strong>Security architecture risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-normal-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Moderate</strong> · up to <code>fa580</code> · Partial coverage</summary>\n<dl>\n<dd>\n<br>\n\n<!-- architecture_review_start -->\n<!-- architecture_review_label\n### Security Architecture Review\n\n**Security architecture risk:** **🟡 Moderate** · up to `fa580`\n-->\n\n<!-- architecture_review_partial_coverage -->\n\nThis rating uses incomplete evidence for repository context, architecture impact, and source inspection.\n\nA dependency can make ordinary Go builds fail by requesting an SDK command that the selected SDK has source for but cannot compile. The documented tradeoff is extra work on a cold build; the additional risk is that compilation and any checks attached to it cannot run until the request is removed or the SDK is made compatible. A first active request can also conflict with an existing SDK named go_sdk_tools, even when the root does not use the new tools. The demonstrated exposure is build availability, not sensitive data.\n\nThis update kept the earlier architecture findings open. See [the earlier review](https://github.com/bazel-contrib/rules_go/pull/4772#pullrequestreview-6394474379).\n\n**Architecture findings**\n- **Minor · reliability · observed:** A dependency module can make an optional SDK command a prerequisite for ordinary Go compilation. This requires an active request and a selected SDK with matching command sources, no selected prebuilt binary, and a command build that fails. The shared bootstrap builds the command before the rules_go builder and fails the entire action if that step fails, even when no action references go_sdk_tools. At the merge base, the optional command could not block that builder. Reusing a shipped binary or skipping a command absent from the SDK avoids this specific failure, but documenting extra cold-build work does not account for losing failure isolation when sources are present.\n- **Minor · architecture · inferred:** A dependency can still claim an extension repository name already assigned to the root’s SDK. The head preserves the documented go_sdk_tools SDK name when there are no command requests. But the first nonempty request, including one from a dependency, declares a tool repository under that same name before the extension processes the root’s named host or download SDK. Both declarations use the same extension namespace, so declining to import the generated tools or changing a local use_repo alias does not avoid the conflict. Default SDK names do not collide. The affected root must remove the activating request or rename its explicit SDK repository and update its imports and references.\n- **Trivial · reliability · inferred:** The generated SDK package now requires exactly one prebuilt match when either supported path exists. For a host or wrapped SDK that has pack or covdata in both bin and pkg/tool for its platform, the one-element unpack fails while loading the SDK package, before the builder can run. This does not require any go_sdk.tools request: the repository adds both names by default. The merge base built those commands from source and did not require the operator to remove a second installed copy.\n\n[View findings in the submitted review](https://github.com/bazel-contrib/rules_go/pull/4772#pullrequestreview-6395294756)\n\n<details>\n<summary><strong>Security review details</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Security Blast Radius**\n- _inferred_ — A request affects the SDKs generated by the same go_sdk extension, not just the requester’s targets. A bootstrap failure blocks consumers that need the affected builder; a repository name conflict occurs at the shared extension boundary. Neither requires an ordinary build target to reference the requested command.\n\n**Trust Boundaries and Controls**\n- _observed_ — The request supplies an alphanumeric command name, not a URL, source label, or shell fragment. Resolution uses fixed paths within the selected SDK. The bootstrap keeps module lookup and automatic toolchain switching disabled, and the executable target checks toolchain compatibility before exposing the file. These controls constrain what can be selected; they do not isolate command build failures.\n\n**Public contracts**\n- _observed_ — A consumer imports go_sdk_tools, declares an executable attribute with cfg = \"exec\", and passes it to its action. The rule rejects a mismatched SDK or a toolchain without the named command. Custom go_toolchain declarations still accept individual pack and covdata attributes; pack remains required through one of the two interfaces.\n\n**Resilience and Maintainability Implications**\n- _inferred_ — A module author can mark development-only requests with dev_dependency so they do not flow downstream. For an active request, an entirely absent command fails only when a consumer selects it, but matching sources that fail to compile block the shared builder. Removing the tool from an action or retrying the same failing inputs does not restore compilation; the operator must change the active request or the SDK. For a host SDK with duplicate prebuilt matches, recovery requires selecting a different SDK or leaving only one matching binary.\n\n**Rollout and rollback**\n- _inferred_ — Before adding or upgrading a dependency that requests SDK tools, a root using an explicit SDK name must check the generated repository names and verify that the requested commands work with its selected SDKs on the relevant execution platforms. The extension does not wait for root approval before accepting requests. Renaming the SDK restores name resolution; selecting a compatible SDK or removing the request restores bootstrap. Reverting rules_go to a version without the tools tag also requires reverting module declarations that use it.\n\n</dd>\n</dl>\n</details>\n<!-- architecture_review_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\n<dl>\n<dd>\n<br>\n\n| Check | Explanation |\n| :- | :- |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Title check | The title 'Let modules request Go SDK tools for build actions' matches the main change: the new go_sdk.tools tag in go/private/extensions.bzl lets modules request SDK executables, and go_sdk_tool and … |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Description check | The description states the PR type (Feature), explains the gVisor Checkescape problem with objdump and GOROOT, shows the go_sdk.tools usage, and describes the changes to go_tool_binary, the toolchain … |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Linked Issues check | [`#4535`] Issue `#4535` asks for a supported way for actions to run Go SDK tools such as objdump when GOROOT is the rules_go stdlib output tree. The issue lists alternatives and does not require a specifi… |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Out of Scope Changes check | The changes connect to the objective of exposing requested SDK tools to actions:<br>- `go/private/rules/binary.bzl`, `binary_wrapper.sh`: `go_tool_binary` builds requested commands (`out_tools`) in the b… |\n\n<details>\n<summary><strong>Full details: Title check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe title 'Let modules request Go SDK tools for build actions' matches the main change: the new go_sdk.tools tag in go/private/extensions.bzl lets modules request SDK executables, and go_sdk_tool and go_tool_binary changes support this. It is specific and concise, and a teammate scanning history would understand the primary change.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Description check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe description states the PR type (Feature), explains the gVisor Checkescape problem with objdump and GOROOT, shows the go_sdk.tools usage, and describes the changes to go_tool_binary, the toolchain tool map, and tests. It is closely related to the changeset.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Linked Issues check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\n[`#4535`] Issue `#4535` asks for a supported way for actions to run Go SDK tools such as objdump when GOROOT is the rules_go stdlib output tree. The issue lists alternatives and does not require a specific one. The PR implements the first-class specific-tool approach:\n- `go_sdk.tools(names = [...])` in `go/private/extensions.bzl` records requests across modules. It deduplicates and sorts them, and it creates `@go_sdk_tools` only when a request exists.\n- `go_sdk_tool` in `go/private/rules/sdk.bzl` creates an executable for each requested tool. It fails when the SDK does not provide the named tool.\n- `go/private/sdk_build_defs.bzl` and `go/private/sdk.bzl` reuse SDK-shipped binaries. They build missing commands alongside the builder, which shares its Go build cache.\n- `tests/core/build_stdlib/build_stdlib_test.go` (`TestSDKTool`) builds an analyzer rule that runs the SDK `objdump` on a linux_arm64 archive. It checks the disassembly output.\n- `tests/core/from_go_mod_file` confirms that `go_sdk_tools` remains usable as an SDK name when no requests exist.\nThe implementation covers the requested behavior. Remaining uncertainty: this assessment relies on the supplied summary and PR description. It does not include a direct line-level read of each changed file.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Out of Scope Changes check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe changes connect to the objective of exposing requested SDK tools to actions:\n- `go/private/rules/binary.bzl`, `binary_wrapper.sh`: `go_tool_binary` builds requested commands (`out_tools`) in the builder action. This replaces the fixed `pack` and `covdata` outputs.\n- `go/private/go_toolchain.bzl`, `go/private/actions/compilepkg.bzl`, `go/private/actions/baseline_coverage.bzl`: `pack` and `covdata` move into one tool map. The compile and coverage actions read from that map. This supports the single-map lookup described in the PR and keeps the existing toolchain behavior.\n- `go/private/sdk.bzl`, `go/private/BUILD.sdk.bazel`, `go/private/experimental/BUILD.bootstrap.sdk.bazel`: these pass the `tools` list into SDK repository rules. They are needed for the new mechanism.\n- `docs/go/core/bzlmod.md`: documents the new `go_sdk.tools` usage. This is documentation for the feature.\n- `go/private/rules/BUILD.bazel`: adds the dependency needed by the new `go_sdk_tool` rule.\n- Tests: `TestSDKTool` and the `from_go_mod_file` fixture change verify the new behavior.\nNo change was found that lacks a concrete connection to the feature. This assessment relies on the summary and PR description, not a full diff read.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- operational_warnings_start -->\n\n<!-- This is an auto-generated comment: resource warnings by coderabbit.ai -->\n\n> [!WARNING]\n> Library-specific context is unavailable for one or more selected manifests.\n\n<!-- end of auto-generated comment: resource warnings by coderabbit.ai -->\n\n<!-- operational_warnings_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=bazel-contrib/rules_go&utm_content=4772)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->\n\n<!-- verify_invitation_start -->\n### CodeRabbit Verify\n\n<!-- verify-organization-approval -->\n<!-- verify-funding-notice:start -->\nVerify is unavailable. [View billing](<https://app.coderabbit.ai/settings/billing/usage?orgId=48262b2a-9fca-46f1-8f14-55b4e12c12c2&orgProvider=github>)\n<!-- verify-funding-notice:end -->\n<!-- verify_invitation_end -->",
             "createdAt": "2026-12-17T15:25:07Z",
-            "updatedAt": "2026-12-17T16:22:00Z",
+            "updatedAt": "2026-12-17T16:54:08Z",
             "author": {
               "login": "coderabbitai",
               "__typename": "Bot"
@@ -577712,20 +577712,10 @@
         "complete": true,
         "contexts": [
           {
-            "id": "SC_kwDOAzdJo88AAAAOaTZrmA",
-            "name": "buildkite/rules-go-golang",
-            "state": "PENDING",
-            "url": "https://buildkite.com/bazel/rules-go-golang/builds/9489",
-            "description": "Build #9489 started",
-            "app": null,
-            "kind": "status",
-            "purpose": "validation"
-          },
-          {
-            "id": "CR_kwDOAzdJo88AAAAj9qbl6A",
+            "id": "CR_kwDOAzdJo88AAAAj-H06fA",
             "name": "CodeRabbit",
-            "state": "SUCCESS",
-            "url": "https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4772?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA",
+            "state": "IN_PROGRESS",
+            "url": "https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4772",
             "kind": "check-run",
             "app": "coderabbitai",
             "appSlug": "coderabbitai",
@@ -577734,6 +577724,16 @@
             "workflowId": null,
             "runNumber": null,
             "runAttempt": null,
+            "purpose": "validation"
+          },
+          {
+            "id": "SC_kwDOAzdJo88AAAAOaXsc9w",
+            "name": "buildkite/rules-go-golang",
+            "state": "PENDING",
+            "url": "https://buildkite.com/bazel/rules-go-golang/builds/9492",
+            "description": "Build #9492 started",
+            "app": null,
+            "kind": "status",
             "purpose": "validation"
           }
         ]
@@ -577761,7 +577761,7 @@
       ],
       "filesComplete": true,
       "fileChanges": {
-        "head": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
+        "head": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
         "complete": true,
         "items": [
           {
@@ -577790,7 +577790,7 @@
           },
           {
             "path": "go/private/experimental/BUILD.bootstrap.sdk.bazel",
-            "additions": 2,
+            "additions": 1,
             "deletions": 0,
             "changeType": "MODIFIED"
           },
@@ -577838,7 +577838,7 @@
           },
           {
             "path": "go/private/sdk_build_defs.bzl",
-            "additions": 29,
+            "additions": 19,
             "deletions": 16,
             "changeType": "MODIFIED"
           },
@@ -577857,29 +577857,29 @@
         ]
       },
       "reviewOpinions": {
-        "head": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
+        "head": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
         "complete": true,
         "items": []
       },
-      "additions": 261,
+      "additions": 250,
       "deletions": 60,
       "changedFiles": 15,
       "reviewDecision": null,
       "approvedHead": null,
       "approvedAt": null,
-      "checkedAt": "2026-12-17T16:40:57.690608+00:00",
+      "checkedAt": "2026-12-17T16:54:54.895502+00:00",
       "importsComplete": true,
       "imports": [],
       "importPolicy": "none",
       "mergeabilityObservation": {
         "state": "MERGEABLE",
-        "head": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
+        "head": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
         "base": "245cfa979cdc9201393bf7ce27d6f72edd9ee0d2",
-        "checkedAt": "2026-12-17T16:40:57.690608+00:00"
+        "checkedAt": "2026-12-17T16:54:54.895502+00:00"
       },
       "publicImportDisposition": {
         "binding": {
-          "sourceHead": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
+          "sourceHead": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
           "approvedHead": null,
           "currentApproval": false,
           "complete": true,
@@ -578097,20 +578097,20 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4821",
       "status": "open",
       "ref": "proposal/nogo-analyzer-suites",
-      "head": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
+      "head": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
       "base": "245cfa979cdc9201393bf7ce27d6f72edd9ee0d2",
-      "branchHead": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
+      "branchHead": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
       "mergeable": "MERGEABLE",
-      "mergeState": "UNKNOWN",
-      "mergeabilityCheckedAt": "2026-12-17T15:29:36.342952+00:00",
-      "headCommittedAt": "2026-12-06T19:46:51Z",
+      "mergeState": "BLOCKED",
+      "mergeabilityCheckedAt": "2026-12-17T16:54:54.896058+00:00",
+      "headCommittedAt": "2026-12-17T16:54:29Z",
       "headHistoryComplete": true,
-      "headRebasedFrom": "533a92c70871ccd8b82d9c055a3ae63f5fe4d5ec",
-      "headIntroducedAt": "2026-12-06T19:56:41Z",
+      "headRebasedFrom": "9475e2b91ec6d44bf6cf39d4c83e7a85e361140e",
+      "headIntroducedAt": "2026-12-17T16:54:37Z",
       "headOwner": "tamird",
       "headRepo": "tamird/rules_go",
       "authorLogin": "tamird",
-      "updatedAt": "2026-12-15T22:35:19Z",
+      "updatedAt": "2026-12-17T16:54:44Z",
       "createdAt": "2026-12-06T04:55:48Z",
       "mergedAt": null,
       "closedAt": null,
@@ -578143,9 +578143,9 @@
             "kind": "comment",
             "id": "IC_kwDOAzdJo88AAAABvCqIwg",
             "url": "https://github.com/bazel-contrib/rules_go/pull/4821#issuecomment-7451871426",
-            "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4821?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- recent_review_status_start -->\n\nNo actionable comments were generated in the recent review.\n\n<!-- recent_review_status_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe nogo rule now accepts Go libraries that export analyzer slices. The generator validates suite symbols, registers suite members alongside regular analyzers, and removes duplicate analyzer pointers while preserving first-registration order. The fixture and documentation cover suite configuration.\n\n**Changes: Analyzer suite registration**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Suite dependency and command wiring** <br> `go/private/rules/nogo.bzl`|The rule adds the `analyzer_suites` attribute, includes suite archives in analyzer dependencies, and passes each archive import path and configured symbol to the generator.|\n|**Suite parsing and analyzer registration** <br> `go/tools/builders/generate_nogo_main.go`, `tests/core/nogo/nolint/nolint_test.go`, `go/nogo.rst`|The generator validates suite specifications and exported identifiers, registers suite members, and removes duplicate analyzer pointers while retaining their first-seen order. The fixture configures a suite, and the documentation describes suite registration and member naming.|\n\n<!-- change_assessment_start -->\n**Estimated code review effort:** 3 (Moderate) | ~20 minutes\n\n<!-- change_assessment_commit:\"4edec08fc96aad80b3a8316805bbc68aa1f2eeb3\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n\n### Sequence Diagram(s)\n\n```mermaid\nsequenceDiagram\n  participant NogoRule as _nogo_impl\n  participant Generator as generate_nogo_main\n  participant GeneratedBinary as Generated nogo binary\n  participant SuiteLibrary as Go suite library\n  NogoRule->>Generator: Pass suite import path and exported symbol\n  Generator->>GeneratedBinary: Generate imports and analyzer registration\n  GeneratedBinary->>SuiteLibrary: Reference the exported analyzer slice\n  SuiteLibrary-->>GeneratedBinary: Provide analyzer pointers\n```\n\n**Possibly related issues**\n\n- bazel-contrib/rules_go#4719: Both changes address registering multiple analyzers from one library with nogo; this PR adds support for libraries that export analyzer slices.\n\n**Suggested reviewers:** `jayconrod`, `fmeum`, `go-maintainers`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · up to <code>4edec</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `4edec`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"4edec08fc96aad80b3a8316805bbc68aa1f2eeb3\",\"coveredCommitId\":\"4edec08fc96aad80b3a8316805bbc68aa1f2eeb3\",\"kind\":\"reviewed\"} -->\n\nThis change lets nogo register analyzer suites, so each analyzer in an exported slice runs and is configured on its own. No concrete merge-blocking problem was found. Direct analyzer dependencies still work, and overlapping registrations are deduplicated.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Security architecture risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · up to <code>4edec</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- architecture_review_start -->\n<!-- architecture_review_label\n### Security Architecture Review\n\n**Security architecture risk:** **⚪ Minimal** · up to `4edec`\n-->\n\nWhen suites are configured, NoGo rejects different analyzer archives that share a Go import path instead of silently running a suite from the wrong library. Reusing the same archive is allowed, and configurations that use only direct analyzers keep their existing behavior.\n\n<details>\n<summary><strong>Security review details</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Security Blast Radius**\n- _inferred_ — The selection check applies to one configured NoGo target. The effect of a refused configuration can extend to the Go builds that rely on that target for analysis.\n\n**Trust Boundaries and Controls**\n- _observed_ — The Bazel target definition supplies the labels and symbol names. At the handoff from label-based selection to import-path-based registration, NoGo checks archive file identity across direct and suite analyzer selections whenever analyzer_suites is nonempty.\n\n**Public contracts**\n- _observed_ — The optional analyzer_suites attribute maps a Go library label to the name of its exported analyzer slice. Suite members use their own analyzer names for configuration and nolint directives.\n\n**Dependencies**\n- _observed_ — The shared Go dependency helper still keeps the first archive for each import path. NoGo checks for conflicts among its selected analyzer archives before calling that helper when suites are configured.\n\n**Data and control flow**\n- _observed_ — The rule derives the Go import path from the selected label’s GoArchive provider and passes it with the requested symbol to the generator. The generator checks that the symbol is an exported Go identifier and emits a reference to it in the imported package.\n\n**Resilience and Maintainability Implications**\n- _observed_ — A conflicting selection fails during Bazel analysis with the import path and both archive owners. No replacement NoGo binary is produced by that target analysis. The check is scoped to configured analyzer archives and does not change shared deduplication for direct-only configurations.\n\n**Rollout and rollback**\n- _inferred_ — Adoption is opt-in through the NoGo target definition. Bazel checks archive conflicts during analysis on the first build that uses the suite-enabled target. If it refuses the configuration, the target owner must select nonconflicting archives or revert the suite configuration; the rule does not choose another archive on the owner's behalf.\n\n</dd>\n</dl>\n</details>\n<!-- architecture_review_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\n<dl>\n<dd>\n<br>\n\n|         Check name         |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :------------------------ | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n|         Title check        | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The title \"Register analyzer suites in nogo\" matches the main change. The PR adds an analyzer_suites attribute to the nogo rule, and the generator registers the exported suite slices, such as moderniz… |\n|      Description check     | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The description states that the x/tools modernize package exports modernize.Suite and that each suite member is registered as a root. It also states the goal of per-analyzer diagnostics, NoGo configur… |\n|     Linked Issues check    | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n| Out of Scope Changes check | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n\n<details>\n<summary><strong>Full details: Title check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe title \"Register analyzer suites in nogo\" matches the main change. The PR adds an analyzer_suites attribute to the nogo rule, and the generator registers the exported suite slices, such as modernize.Suite, as analyzers. The title is short, specific, and free of vague terms.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Description check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe description states that the x/tools modernize package exports modernize.Suite and that each suite member is registered as a root. It also states the goal of per-analyzer diagnostics, NoGo configuration, and in-source suppressions without adapter packages. These points match the changes to nogo.bzl, generate_nogo_main.go, the docs, and the nolint test fixture.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests (beta)</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- recent_review_start -->\n\n<h6>\n<details>\n<summary><strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"12\" height=\"12\" align=\"absmiddle\" alt=\"\"></picture> Recent review info</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- review_info_content -->\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: Unavailable\n- **Branch**: Unavailable\n- **File**: No configuration file from this repository applied\n- **Commit**: Unavailable\n- **Layers**: Central YAML; Path: `.coderabbit.yaml`\n- **Review profile**: QUIET\n- **Plan**: Advanced\n- **Run ID**: `ebcb4558-7886-41b5-ae56-b6871c51c997`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between 533a92c70871ccd8b82d9c055a3ae63f5fe4d5ec and 4edec08fc96aad80b3a8316805bbc68aa1f2eeb3.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n* `go/private/rules/nogo.bzl`\n\n</dd>\n</dl>\n</details>\n\n**Included review availability:** This review used your included allowance. Your plan provides up to 10 included reviews per hour; 9 remain after this review.\n\n</dd>\n</dl>\n</details>\n</h6>\n\n<!-- recent_review_end -->",
+            "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4821?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- recent_review_status_start -->\n\nNo actionable comments were generated in the recent review.\n\n<!-- recent_review_status_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- coderabbit_walkthrough_overview_removed -->\n\n**Changes: Analyzer suite registration**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Suite dependency and command wiring** <br> `go/private/rules/nogo.bzl`|The rule adds the `analyzer_suites` attribute, includes suite archives in analyzer dependencies, and passes each archive import path and configured symbol to the generator.|\n|**Suite parsing and analyzer registration** <br> `go/tools/builders/generate_nogo_main.go`, `tests/core/nogo/nolint/nolint_test.go`, `go/nogo.rst`|The generator validates suite specifications and exported identifiers, registers suite members, and removes duplicate analyzer pointers while retaining their first-seen order. The fixture configures a suite, and the documentation describes suite registration and member naming.|\n\n<!-- change_assessment_start -->\n\n\n\n\n**Estimated code review effort:** 3 (Moderate) | ~20 minutes\n\n<!-- change_assessment_commit:\"4edec08fc96aad80b3a8316805bbc68aa1f2eeb3\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n\n### Sequence Diagram(s)\n\n```mermaid\nsequenceDiagram\n  participant NogoRule as _nogo_impl\n  participant Generator as generate_nogo_main\n  participant GeneratedBinary as Generated nogo binary\n  participant SuiteLibrary as Go suite library\n  NogoRule->>Generator: Pass suite import path and exported symbol\n  Generator->>GeneratedBinary: Generate imports and analyzer registration\n  GeneratedBinary->>SuiteLibrary: Reference the exported analyzer slice\n  SuiteLibrary-->>GeneratedBinary: Provide analyzer pointers\n```\n\n**Possibly related issues**\n\n- bazel-contrib/rules_go#4719: Both changes address registering multiple analyzers from one library with nogo; this PR adds support for libraries that export analyzer slices.\n\n**Suggested reviewers:** `jayconrod`, `fmeum`, `go-maintainers`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<details>\n<summary><strong>Security architecture risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · up to <code>4edec</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- architecture_review_start -->\n<!-- architecture_review_label\n### Security Architecture Review\n\n**Security architecture risk:** **⚪ Minimal** · up to `4edec`\n-->\n\nWhen suites are configured, NoGo rejects different analyzer archives that share a Go import path instead of silently running a suite from the wrong library. Reusing the same archive is allowed, and configurations that use only direct analyzers keep their existing behavior.\n\n<details>\n<summary><strong>Security review details</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Security Blast Radius**\n- _inferred_ — The selection check applies to one configured NoGo target. The effect of a refused configuration can extend to the Go builds that rely on that target for analysis.\n\n**Trust Boundaries and Controls**\n- _observed_ — The Bazel target definition supplies the labels and symbol names. At the handoff from label-based selection to import-path-based registration, NoGo checks archive file identity across direct and suite analyzer selections whenever analyzer_suites is nonempty.\n\n**Public contracts**\n- _observed_ — The optional analyzer_suites attribute maps a Go library label to the name of its exported analyzer slice. Suite members use their own analyzer names for configuration and nolint directives.\n\n**Dependencies**\n- _observed_ — The shared Go dependency helper still keeps the first archive for each import path. NoGo checks for conflicts among its selected analyzer archives before calling that helper when suites are configured.\n\n**Data and control flow**\n- _observed_ — The rule derives the Go import path from the selected label’s GoArchive provider and passes it with the requested symbol to the generator. The generator checks that the symbol is an exported Go identifier and emits a reference to it in the imported package.\n\n**Resilience and Maintainability Implications**\n- _observed_ — A conflicting selection fails during Bazel analysis with the import path and both archive owners. No replacement NoGo binary is produced by that target analysis. The check is scoped to configured analyzer archives and does not change shared deduplication for direct-only configurations.\n\n**Rollout and rollback**\n- _inferred_ — Adoption is opt-in through the NoGo target definition. Bazel checks archive conflicts during analysis on the first build that uses the suite-enabled target. If it refuses the configuration, the target owner must select nonconflicting archives or revert the suite configuration; the rule does not choose another archive on the owner's behalf.\n\n</dd>\n</dl>\n</details>\n<!-- architecture_review_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\n<dl>\n<dd>\n<br>\n\n|         Check name         |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :------------------------ | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n|         Title check        | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The title \"Register analyzer suites in nogo\" matches the main change. The PR adds an analyzer_suites attribute to the nogo rule, and the generator registers the exported suite slices, such as moderniz… |\n|      Description check     | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The description states that the x/tools modernize package exports modernize.Suite and that each suite member is registered as a root. It also states the goal of per-analyzer diagnostics, NoGo configur… |\n|     Linked Issues check    | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n| Out of Scope Changes check | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n\n<details>\n<summary><strong>Full details: Title check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe title \"Register analyzer suites in nogo\" matches the main change. The PR adds an analyzer_suites attribute to the nogo rule, and the generator registers the exported suite slices, such as modernize.Suite, as analyzers. The title is short, specific, and free of vague terms.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Description check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe description states that the x/tools modernize package exports modernize.Suite and that each suite member is registered as a root. It also states the goal of per-analyzer diagnostics, NoGo configuration, and in-source suppressions without adapter packages. These points match the changes to nogo.bzl, generate_nogo_main.go, the docs, and the nolint test fixture.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=bazel-contrib/rules_go&utm_content=4821)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->\n\n<!-- verify_invitation_start -->\n### CodeRabbit Verify\n\n<!-- verify-organization-approval -->\n<!-- verify-funding-notice:start -->\nVerify is unavailable. [View billing](<https://app.coderabbit.ai/settings/billing/usage?orgId=48262b2a-9fca-46f1-8f14-55b4e12c12c2&orgProvider=github>)\n<!-- verify-funding-notice:end -->\n<!-- verify_invitation_end -->\n<!-- recent_review_start -->\n\n<h6>\n<details>\n<summary><strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"12\" height=\"12\" align=\"absmiddle\" alt=\"\"></picture> Recent review info</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- review_info_content -->\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: Unavailable\n- **Branch**: Unavailable\n- **File**: No configuration file from this repository applied\n- **Commit**: Unavailable\n- **Layers**: Central YAML; Path: `.coderabbit.yaml`\n- **Review profile**: QUIET\n- **Plan**: Advanced\n- **Run ID**: `ebcb4558-7886-41b5-ae56-b6871c51c997`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between 533a92c70871ccd8b82d9c055a3ae63f5fe4d5ec and 4edec08fc96aad80b3a8316805bbc68aa1f2eeb3.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n* `go/private/rules/nogo.bzl`\n\n</dd>\n</dl>\n</details>\n\n**Included review availability:** This review used your included allowance. Your plan provides up to 10 included reviews per hour; 9 remain after this review.\n\n</dd>\n</dl>\n</details>\n</h6>\n\n<!-- recent_review_end -->",
             "createdAt": "2026-12-06T04:56:06Z",
-            "updatedAt": "2026-12-06T20:00:26Z",
+            "updatedAt": "2026-12-17T16:54:44Z",
             "author": {
               "login": "coderabbitai",
               "__typename": "Bot"
@@ -578229,33 +578229,18 @@
         ]
       },
       "checks": {
-        "state": "SUCCESS",
-        "total": 2,
-        "reportedTotal": 2,
+        "state": "PENDING",
+        "total": 1,
+        "reportedTotal": 1,
         "supersededContexts": [],
         "complete": true,
         "contexts": [
           {
-            "id": "CR_kwDOAzdJo88AAAAiC6coLA",
-            "name": "CodeRabbit",
-            "state": "SUCCESS",
-            "url": "https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4821?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA",
-            "kind": "check-run",
-            "app": "coderabbitai",
-            "appSlug": "coderabbitai",
-            "appId": "A_kwHOB96YWc4ABU2s",
-            "workflow": null,
-            "workflowId": null,
-            "runNumber": null,
-            "runAttempt": null,
-            "purpose": "validation"
-          },
-          {
-            "id": "SC_kwDOAzdJo88AAAAOKEyhfw",
+            "id": "SC_kwDOAzdJo88AAAAOaXxQlQ",
             "name": "buildkite/rules-go-golang",
-            "state": "SUCCESS",
-            "url": "https://buildkite.com/bazel/rules-go-golang/builds/9428",
-            "description": "Build #9428 passed (41 minutes, 19 seconds)",
+            "state": "PENDING",
+            "url": "https://buildkite.com/bazel/rules-go-golang/builds/9494",
+            "description": "Build #9494 started",
             "app": null,
             "kind": "status",
             "purpose": "validation"
@@ -578266,30 +578251,74 @@
         "complete": true,
         "items": []
       },
+      "files": [
+        "go/nogo.rst",
+        "go/private/rules/nogo.bzl",
+        "go/tools/builders/generate_nogo_main.go",
+        "go/tools/builders/nogo_main.go",
+        "tests/core/nogo/nolint/nolint_test.go"
+      ],
+      "filesComplete": true,
+      "fileChanges": {
+        "head": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
+        "complete": true,
+        "items": [
+          {
+            "path": "go/nogo.rst",
+            "additions": 31,
+            "deletions": 7,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/private/rules/nogo.bzl",
+            "additions": 23,
+            "deletions": 4,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/generate_nogo_main.go",
+            "additions": 35,
+            "deletions": 18,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/nogo_main.go",
+            "additions": 16,
+            "deletions": 0,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "tests/core/nogo/nolint/nolint_test.go",
+            "additions": 24,
+            "deletions": 1,
+            "changeType": "MODIFIED"
+          }
+        ]
+      },
       "reviewOpinions": {
-        "head": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
+        "head": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
         "complete": true,
         "items": []
       },
-      "additions": 102,
-      "deletions": 23,
-      "changedFiles": 4,
+      "additions": 129,
+      "deletions": 30,
+      "changedFiles": 5,
       "reviewDecision": null,
       "approvedHead": null,
       "approvedAt": null,
-      "checkedAt": "2026-12-17T15:29:36.342952+00:00",
+      "checkedAt": "2026-12-17T16:54:54.896058+00:00",
+      "importsComplete": true,
+      "imports": [],
+      "importPolicy": "none",
       "mergeabilityObservation": {
         "state": "MERGEABLE",
-        "head": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
+        "head": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
         "base": "245cfa979cdc9201393bf7ce27d6f72edd9ee0d2",
-        "checkedAt": "2026-12-17T15:29:36.342952+00:00"
+        "checkedAt": "2026-12-17T16:54:54.896058+00:00"
       },
-      "importsComplete": true,
-      "importPolicy": "none",
-      "imports": [],
       "publicImportDisposition": {
         "binding": {
-          "sourceHead": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
+          "sourceHead": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
           "approvedHead": null,
           "currentApproval": false,
           "complete": true,
@@ -578549,20 +578578,20 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4824",
       "status": "open",
       "ref": "review/child-command-environments-next",
-      "head": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+      "head": "61ee19a939869fe0738240f0d3f583483b52b85b",
       "base": "245cfa979cdc9201393bf7ce27d6f72edd9ee0d2",
-      "branchHead": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+      "branchHead": "61ee19a939869fe0738240f0d3f583483b52b85b",
       "mergeable": "MERGEABLE",
-      "mergeState": "UNKNOWN",
-      "mergeabilityCheckedAt": "2026-12-17T15:29:36.342952+00:00",
-      "headCommittedAt": "2026-12-14T11:22:36Z",
+      "mergeState": "BLOCKED",
+      "mergeabilityCheckedAt": "2026-12-17T16:54:54.896127+00:00",
+      "headCommittedAt": "2026-12-17T16:29:55Z",
       "headHistoryComplete": true,
-      "headRebasedFrom": "30352ec8aba61b463f64a6a33095af32dff1eb66",
-      "headIntroducedAt": "2026-12-14T11:22:47Z",
+      "headRebasedFrom": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+      "headIntroducedAt": "2026-12-17T16:53:55Z",
       "headOwner": "tamird",
       "headRepo": "tamird/rules_go",
       "authorLogin": "tamird",
-      "updatedAt": "2026-12-14T11:23:12Z",
+      "updatedAt": "2026-12-17T16:54:25Z",
       "createdAt": "2026-12-06T17:41:14Z",
       "mergedAt": null,
       "closedAt": null,
@@ -578595,9 +578624,9 @@
             "kind": "comment",
             "id": "IC_kwDOAzdJo88AAAABvMJgvA",
             "url": "https://github.com/bazel-contrib/rules_go/pull/4824#issuecomment-7461822652",
-            "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4824?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: d4855a8d99c4dc77ee2d04b1db59b44b29005085\n> - Latest commit, not reviewed: 32634d3a21cef94da4a56a173788b3ed7bbc29d6\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- recent_review_status_start -->\n\nNo actionable comments were generated in the recent review.\n\n<!-- recent_review_status_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- coderabbit_walkthrough_overview_removed -->\n\n**Changes: Builder subprocess environments**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Environment snapshot and command setup** <br> `go/tools/builders/env.go`|The `env` object captures the action environment, builds subprocess environments from `parentEnv`, `childEnv`, and command overrides, and stores compiler and linker settings in `childEnv`.|\n|**Compile and cgo environment inputs** <br> `go/tools/builders/asm.go`, `go/tools/builders/cgo2.go`, `go/tools/builders/cgo2_test.go`, `go/tools/builders/compilepkg.go`, `go/tools/builders/importcfg.go`|Compile and cgo paths use configured GOROOT and GOOS values. Import configuration builders receive `env`, cgo receives command-specific environment overrides, and tests pass environment values explicitly.|\n|**Linking and builder tool environment use** <br> `go/tools/builders/baseline_coverage.go`, `go/tools/builders/generate_test_main.go`, `go/tools/builders/info.go`, `go/tools/builders/link.go`, `go/tools/builders/nogo.go`, `go/tools/builders/preprofile.go`|These builder tools use `checkFlags`, environment lookups, child environment settings, or env-based command construction.|\n|**Standard-library environment setup** <br> `go/tools/builders/fips.go`, `go/tools/builders/stdlib.go`, `go/tools/builders/stdliblist.go`|Standard-library builders configure Go, compiler, cache, and cgo settings through `env`. FIPS path selection receives the mode as an argument.|\n\n**Go binary runner commands**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Workspace command environment** <br> `go/tools/go_bin_runner/main.go`|Go environment collection and module-edit commands use the child environment. `workspaceCommand` sets the working directory and command environment.|\n\n<!-- change_assessment_start -->\n\n\n\n\n\n\n\n\n**Estimated code review effort:** 3 (Moderate) | ~25 minutes\n\n<!-- change_assessment_commit:\"d4855a8d99c4dc77ee2d04b1db59b44b29005085\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Refactor\n<!-- change_assessment_end -->\n\n**Suggested reviewers:** `fmeum`, `voxeljorge`, `alessandropatti`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · up to <code>d4855</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `d4855`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"d4855a8d99c4dc77ee2d04b1db59b44b29005085\",\"coveredCommitId\":\"d4855a8d99c4dc77ee2d04b1db59b44b29005085\",\"kind\":\"reviewed\"} -->\n\nThis change scopes builder and runner environment settings to child commands instead of the launcher's own process. No concrete regression was identified, so merge risk is minimal.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Security architecture risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · up to <code>d4855</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- architecture_review_start -->\n<!-- architecture_review_label\n### Security Architecture Review\n\n**Security architecture risk:** **⚪ Minimal** · up to `d4855`\n-->\n\nThe current head preserves the existing info report when an explicit Go root contains a NUL byte, and verbose linker logs no longer print the Go root that the reproducible-linking override replaces. Neither previously reported regression remains.\n\n<details>\n<summary><strong>Security review details</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Trust Boundaries and Controls**\n- _observed_ — On the reproducible-linking path, the configured target root is superseded before the environment reaches either the linker subprocess or the verbose stderr diagnostic. This controls which value crosses those boundaries; it does not control who can read build logs.\n\n**Dependencies**\n- _observed_ — The formatter relies on Go's os/exec to resolve duplicate environment keys. Cmd.Environ and process startup use the same resolver, which keeps the last value for each key and compares keys case-insensitively on Windows.\n\n**Data and control flow**\n- _observed_ — The builder captures the action environment at flag setup. Command construction places builder overrides after that snapshot and per-command overrides last.\n\n**Resilience and Maintainability Implications**\n- _observed_ — Early Go root validation preserves the previous report for the flag error at issue. It does not make report generation atomic: after validation, the info builder still opens the destination before running the Go commands and closes the file without restoring it if a command fails.\n\n**Rollout and rollback**\n- _observed_ — The info builder itself rejects a NUL-containing Go root after parsing flags and before touching the report. The caller must correct the flag before retrying, but does not need to save or restore the existing report for this refusal. The merge base also rejected this input before opening the report.\n\n</dd>\n</dl>\n</details>\n<!-- architecture_review_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\n<dl>\n<dd>\n<br>\n\n|         Check name         |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :------------------------ | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n|         Title check        | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The title \"Scope builder environment settings to child commands\" matches the main change. The diff moves environment overrides (GOROOT, GO111MODULE, GOTOOLCHAIN, CC, cgo flags, and similar values) fro… |\n|     Linked Issues check    | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n| Out of Scope Changes check | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n|      Description check     | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The description states that the Go launcher and builders set variables on their own process, so later commands inherit them. It says the change passes overrides through each command environment, reads… |\n\n<details>\n<summary><strong>Full details: Title check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe title \"Scope builder environment settings to child commands\" matches the main change. The diff moves environment overrides (GOROOT, GO111MODULE, GOTOOLCHAIN, CC, cgo flags, and similar values) from the builder's own process into per-command child environments via goenv.childEnv and related helpers. The title is specific and concise, and it does not use vague terms.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Description check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe description states that the Go launcher and builders set variables on their own process, so later commands inherit them. It says the change passes overrides through each command environment, reads the configured target Go root directly for package archives and assembly headers, and logs the effective child environment. These points match the changeset, which replaces process-wide environment mutations (os.Setenv, GOROOT, GO111MODULE, GOTOOLCHAIN) with childEnv overrides and goenv accessors across the builder files.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests (beta)</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=bazel-contrib/rules_go&utm_content=4824)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->\n<!-- recent_review_start -->\n\n<h6>\n<details>\n<summary><strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"12\" height=\"12\" align=\"absmiddle\" alt=\"\"></picture> Recent review info</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- review_info_content -->\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: Unavailable\n- **Branch**: Unavailable\n- **File**: No configuration file from this repository applied\n- **Commit**: Unavailable\n- **Layers**: Central YAML; Path: `.coderabbit.yaml`\n- **Review profile**: QUIET\n- **Plan**: Advanced\n- **Run ID**: `3b790fa6-c773-4615-a9bd-1f5680b04ea7`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between 4da9dc51f3bf6050f0be9e38aa851ec19a79fbcf and d4855a8d99c4dc77ee2d04b1db59b44b29005085.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n* `go/tools/builders/env.go`\n\n</dd>\n</dl>\n</details>\n\n**Included review availability:** This review used your included allowance. Your plan provides up to 10 included reviews per hour; 7 remain after this review.\n\n</dd>\n</dl>\n</details>\n</h6>\n\n<!-- recent_review_end -->",
+            "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4824?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review paused by coderabbit.ai -->\n\n> [!NOTE]\n> ## Reviews paused\n> \n> It looks like this branch is under active development. To avoid overwhelming you with review comments due to an influx of new commits, CodeRabbit has automatically paused this review. You can configure this behavior by changing the `reviews.auto_review.auto_pause_after_reviewed_commits` setting.\n> \n> - Last reviewed commit: d4855a8d99c4dc77ee2d04b1db59b44b29005085\n> - Latest commit, not reviewed: 61ee19a939869fe0738240f0d3f583483b52b85b\n> \n> Use the following commands to manage reviews:\n> - `@coderabbitai resume` to resume automatic reviews.\n> - `@coderabbitai review` to trigger a single review.\n> \n> Use the checkboxes below for quick actions:\n> - [ ] <!-- {\"checkboxId\":\"7f6cc2e2-2e4e-497a-8c31-c9e4573e93d1\"} --> Resume reviews\n> - [ ] <!-- {\"checkboxId\":\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\"} --> Trigger review\n\n<!-- end of auto-generated comment: review paused by coderabbit.ai -->\n<!-- recent_review_status_start -->\n\nNo actionable comments were generated in the recent review.\n\n<!-- recent_review_status_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- coderabbit_walkthrough_overview_removed -->\n\n**Changes: Builder subprocess environments**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Environment snapshot and command setup** <br> `go/tools/builders/env.go`|The `env` object captures the action environment, builds subprocess environments from `parentEnv`, `childEnv`, and command overrides, and stores compiler and linker settings in `childEnv`.|\n|**Compile and cgo environment inputs** <br> `go/tools/builders/asm.go`, `go/tools/builders/cgo2.go`, `go/tools/builders/cgo2_test.go`, `go/tools/builders/compilepkg.go`, `go/tools/builders/importcfg.go`|Compile and cgo paths use configured GOROOT and GOOS values. Import configuration builders receive `env`, cgo receives command-specific environment overrides, and tests pass environment values explicitly.|\n|**Linking and builder tool environment use** <br> `go/tools/builders/baseline_coverage.go`, `go/tools/builders/generate_test_main.go`, `go/tools/builders/info.go`, `go/tools/builders/link.go`, `go/tools/builders/nogo.go`, `go/tools/builders/preprofile.go`|These builder tools use `checkFlags`, environment lookups, child environment settings, or env-based command construction.|\n|**Standard-library environment setup** <br> `go/tools/builders/fips.go`, `go/tools/builders/stdlib.go`, `go/tools/builders/stdliblist.go`|Standard-library builders configure Go, compiler, cache, and cgo settings through `env`. FIPS path selection receives the mode as an argument.|\n\n**Go binary runner commands**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Workspace command environment** <br> `go/tools/go_bin_runner/main.go`|Go environment collection and module-edit commands use the child environment. `workspaceCommand` sets the working directory and command environment.|\n\n<!-- change_assessment_start -->\n\n\n\n\n\n\n\n\n\n\n\n\n**Estimated code review effort:** 3 (Moderate) | ~25 minutes\n\n<!-- change_assessment_commit:\"d4855a8d99c4dc77ee2d04b1db59b44b29005085\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Refactor\n<!-- change_assessment_end -->\n\n**Suggested reviewers:** `fmeum`, `voxeljorge`, `alessandropatti`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · up to <code>d4855</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `d4855`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"d4855a8d99c4dc77ee2d04b1db59b44b29005085\",\"coveredCommitId\":\"d4855a8d99c4dc77ee2d04b1db59b44b29005085\",\"kind\":\"reviewed\"} -->\n\nThis change scopes builder and runner environment settings to child commands instead of the launcher's own process. No concrete regression was identified, so merge risk is minimal.\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Security architecture risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · up to <code>d4855</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- architecture_review_start -->\n<!-- architecture_review_label\n### Security Architecture Review\n\n**Security architecture risk:** **⚪ Minimal** · up to `d4855`\n-->\n\nThe current head preserves the existing info report when an explicit Go root contains a NUL byte, and verbose linker logs no longer print the Go root that the reproducible-linking override replaces. Neither previously reported regression remains.\n\n<details>\n<summary><strong>Security review details</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Trust Boundaries and Controls**\n- _observed_ — On the reproducible-linking path, the configured target root is superseded before the environment reaches either the linker subprocess or the verbose stderr diagnostic. This controls which value crosses those boundaries; it does not control who can read build logs.\n\n**Dependencies**\n- _observed_ — The formatter relies on Go's os/exec to resolve duplicate environment keys. Cmd.Environ and process startup use the same resolver, which keeps the last value for each key and compares keys case-insensitively on Windows.\n\n**Data and control flow**\n- _observed_ — The builder captures the action environment at flag setup. Command construction places builder overrides after that snapshot and per-command overrides last.\n\n**Resilience and Maintainability Implications**\n- _observed_ — Early Go root validation preserves the previous report for the flag error at issue. It does not make report generation atomic: after validation, the info builder still opens the destination before running the Go commands and closes the file without restoring it if a command fails.\n\n**Rollout and rollback**\n- _observed_ — The info builder itself rejects a NUL-containing Go root after parsing flags and before touching the report. The caller must correct the flag before retrying, but does not need to save or restore the existing report for this refusal. The merge base also rejected this input before opening the report.\n\n</dd>\n</dl>\n</details>\n<!-- architecture_review_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\n<dl>\n<dd>\n<br>\n\n| Check | Explanation |\n| :- | :- |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Title check | The title \"Scope builder environment settings to child commands\" matches the main change. The diff moves environment overrides (GOROOT, GO111MODULE, GOTOOLCHAIN, CC, cgo flags, and similar values) fro… |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Linked Issues check | Check skipped because no linked issues were found for this pull request. |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Out of Scope Changes check | Check skipped because no linked issues were found for this pull request. |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Description check | The description explains that the launcher and builders change process-wide environment settings to configure subprocesses, and that the change appends overrides to each command's inherited environmen… |\n\n<details>\n<summary><strong>Full details: Title check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe title \"Scope builder environment settings to child commands\" matches the main change. The diff moves environment overrides (GOROOT, GO111MODULE, GOTOOLCHAIN, CC, cgo flags, and similar values) from the builder's own process into per-command child environments via goenv.childEnv and related helpers. The title is specific and concise, and it does not use vague terms.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Description check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe description explains that the launcher and builders change process-wide environment settings to configure subprocesses, and that the change appends overrides to each command's inherited environment. It also covers keeping the target Go root separate from the SDK, sharing the archive directory calculation, and limiting the synthetic GOROOT to the linker command. These points match the summarized changes to env.go, link.go, importcfg.go, and info.go, so the description is related to the changeset and is not off-topic.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests (beta)</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=bazel-contrib/rules_go&utm_content=4824)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->\n\n<!-- verify_invitation_start -->\n### CodeRabbit Verify\n\n<!-- verify-organization-approval -->\n<!-- verify-funding-notice:start -->\nVerify is unavailable. [View billing](<https://app.coderabbit.ai/settings/billing/usage?orgId=48262b2a-9fca-46f1-8f14-55b4e12c12c2&orgProvider=github>)\n<!-- verify-funding-notice:end -->\n<!-- verify_invitation_end -->\n<!-- recent_review_start -->\n\n<h6>\n<details>\n<summary><strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"12\" height=\"12\" align=\"absmiddle\" alt=\"\"></picture> Recent review info</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- review_info_content -->\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: Unavailable\n- **Branch**: Unavailable\n- **File**: No configuration file from this repository applied\n- **Commit**: Unavailable\n- **Layers**: Central YAML; Path: `.coderabbit.yaml`\n- **Review profile**: QUIET\n- **Plan**: Advanced\n- **Run ID**: `3b790fa6-c773-4615-a9bd-1f5680b04ea7`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between 4da9dc51f3bf6050f0be9e38aa851ec19a79fbcf and d4855a8d99c4dc77ee2d04b1db59b44b29005085.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n* `go/tools/builders/env.go`\n\n</dd>\n</dl>\n</details>\n\n**Included review availability:** This review used your included allowance. Your plan provides up to 10 included reviews per hour; 7 remain after this review.\n\n</dd>\n</dl>\n</details>\n</h6>\n\n<!-- recent_review_end -->",
             "createdAt": "2026-12-06T17:41:27Z",
-            "updatedAt": "2026-12-14T11:23:12Z",
+            "updatedAt": "2026-12-17T16:54:25Z",
             "author": {
               "login": "coderabbitai",
               "__typename": "Bot"
@@ -578717,14 +578746,24 @@
         ]
       },
       "checks": {
-        "state": "SUCCESS",
+        "state": "PENDING",
         "total": 2,
         "reportedTotal": 2,
         "supersededContexts": [],
         "complete": true,
         "contexts": [
           {
-            "id": "CR_kwDOAzdJo88AAAAjTDLqew",
+            "id": "SC_kwDOAzdJo88AAAAOaXseqw",
+            "name": "buildkite/rules-go-golang",
+            "state": "PENDING",
+            "url": "https://buildkite.com/bazel/rules-go-golang/builds/9493",
+            "description": "Build #9493 started",
+            "app": null,
+            "kind": "status",
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOAzdJo88AAAAj-HxG0A",
             "name": "CodeRabbit",
             "state": "SKIPPED",
             "url": "https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4824",
@@ -578737,16 +578776,6 @@
             "runNumber": null,
             "runAttempt": null,
             "purpose": "validation"
-          },
-          {
-            "id": "SC_kwDOAzdJo88AAAAOUo0t4w",
-            "name": "buildkite/rules-go-golang",
-            "state": "SUCCESS",
-            "url": "https://buildkite.com/bazel/rules-go-golang/builds/9474",
-            "description": "Build #9474 passed (47 minutes, 4 seconds)",
-            "app": null,
-            "kind": "status",
-            "purpose": "validation"
           }
         ]
       },
@@ -578754,30 +578783,165 @@
         "complete": true,
         "items": []
       },
+      "files": [
+        "go/tools/builders/asm.go",
+        "go/tools/builders/baseline_coverage.go",
+        "go/tools/builders/cgo2.go",
+        "go/tools/builders/cgo2_test.go",
+        "go/tools/builders/compilepkg.go",
+        "go/tools/builders/env.go",
+        "go/tools/builders/env_test.go",
+        "go/tools/builders/fips.go",
+        "go/tools/builders/generate_test_main.go",
+        "go/tools/builders/importcfg.go",
+        "go/tools/builders/info.go",
+        "go/tools/builders/link.go",
+        "go/tools/builders/nogo.go",
+        "go/tools/builders/preprofile.go",
+        "go/tools/builders/replicate.go",
+        "go/tools/builders/stdlib.go",
+        "go/tools/builders/stdliblist.go",
+        "go/tools/go_bin_runner/main.go"
+      ],
+      "filesComplete": true,
+      "fileChanges": {
+        "head": "61ee19a939869fe0738240f0d3f583483b52b85b",
+        "complete": true,
+        "items": [
+          {
+            "path": "go/tools/builders/asm.go",
+            "additions": 1,
+            "deletions": 1,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/baseline_coverage.go",
+            "additions": 1,
+            "deletions": 1,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/cgo2.go",
+            "additions": 18,
+            "deletions": 15,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/cgo2_test.go",
+            "additions": 12,
+            "deletions": 10,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/compilepkg.go",
+            "additions": 3,
+            "deletions": 3,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/env.go",
+            "additions": 71,
+            "deletions": 49,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/env_test.go",
+            "additions": 29,
+            "deletions": 0,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/fips.go",
+            "additions": 1,
+            "deletions": 2,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/generate_test_main.go",
+            "additions": 1,
+            "deletions": 1,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/importcfg.go",
+            "additions": 16,
+            "deletions": 12,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/info.go",
+            "additions": 2,
+            "deletions": 2,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/link.go",
+            "additions": 10,
+            "deletions": 9,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/nogo.go",
+            "additions": 13,
+            "deletions": 4,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/preprofile.go",
+            "additions": 1,
+            "deletions": 1,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/replicate.go",
+            "additions": 1,
+            "deletions": 2,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/stdlib.go",
+            "additions": 36,
+            "deletions": 27,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/stdliblist.go",
+            "additions": 11,
+            "deletions": 16,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/go_bin_runner/main.go",
+            "additions": 16,
+            "deletions": 13,
+            "changeType": "MODIFIED"
+          }
+        ]
+      },
       "reviewOpinions": {
-        "head": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+        "head": "61ee19a939869fe0738240f0d3f583483b52b85b",
         "complete": true,
         "items": []
       },
-      "additions": 222,
-      "deletions": 179,
-      "changedFiles": 17,
+      "additions": 243,
+      "deletions": 168,
+      "changedFiles": 18,
       "reviewDecision": null,
       "approvedHead": null,
       "approvedAt": null,
-      "checkedAt": "2026-12-17T15:29:36.342952+00:00",
+      "checkedAt": "2026-12-17T16:54:54.896127+00:00",
+      "importsComplete": true,
+      "imports": [],
+      "importPolicy": "none",
       "mergeabilityObservation": {
         "state": "MERGEABLE",
-        "head": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+        "head": "61ee19a939869fe0738240f0d3f583483b52b85b",
         "base": "245cfa979cdc9201393bf7ce27d6f72edd9ee0d2",
-        "checkedAt": "2026-12-17T15:29:36.342952+00:00"
+        "checkedAt": "2026-12-17T16:54:54.896127+00:00"
       },
-      "importsComplete": true,
-      "importPolicy": "none",
-      "imports": [],
       "publicImportDisposition": {
         "binding": {
-          "sourceHead": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+          "sourceHead": "61ee19a939869fe0738240f0d3f583483b52b85b",
           "approvedHead": null,
           "currentApproval": false,
           "complete": true,
@@ -578807,20 +578971,20 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4825",
       "status": "open",
       "ref": "review/nogo-sdk-flag-after-4822",
-      "head": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
+      "head": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
       "base": "245cfa979cdc9201393bf7ce27d6f72edd9ee0d2",
-      "branchHead": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
+      "branchHead": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
       "mergeable": "MERGEABLE",
-      "mergeState": "UNKNOWN",
-      "mergeabilityCheckedAt": "2026-12-17T15:29:36.342952+00:00",
-      "headCommittedAt": "2026-12-16T02:04:34Z",
+      "mergeState": "BLOCKED",
+      "mergeabilityCheckedAt": "2026-12-17T16:54:54.896133+00:00",
+      "headCommittedAt": "2026-12-17T16:33:40Z",
       "headHistoryComplete": true,
-      "headRebasedFrom": "bafb89ac827cd6fb802a06c1e71d2dca4b39d57a",
-      "headIntroducedAt": "2026-12-16T02:08:19Z",
+      "headRebasedFrom": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
+      "headIntroducedAt": "2026-12-17T16:53:54Z",
       "headOwner": "tamird",
       "headRepo": "tamird/rules_go",
       "authorLogin": "tamird",
-      "updatedAt": "2026-12-16T02:12:27Z",
+      "updatedAt": "2026-12-17T16:54:12Z",
       "createdAt": "2026-12-06T22:10:55Z",
       "mergedAt": null,
       "closedAt": null,
@@ -578853,9 +579017,9 @@
             "kind": "comment",
             "id": "IC_kwDOAzdJo88AAAABvQDI2w",
             "url": "https://github.com/bazel-contrib/rules_go/pull/4825#issuecomment-7465912539",
-            "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4825?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- recent_review_status_start -->\n\nNo actionable comments were generated in the recent review.\n\n<!-- recent_review_status_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- coderabbit_walkthrough_overview_removed -->\n\n**Changes: Standard-library directory for analyzer flags**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Pass and resolve the standard-library directory** <br> `go/tools/builders/nogo.go`, `go/tools/builders/nogo_main.go`, `tests/core/nogo/custom/custom_test.go`, `go/nogo.rst`|The builder derives the target standard-library directory from the Go root and install suffix, then passes it to nogo. nogo substitutes matching analyzer-flag values and returns an error if the input is empty. The fixture opens and closes `internal/abi.a` beneath the supplied directory. The documentation describes the placeholder, install suffix, and analyzer configuration.|\n\n<!-- change_assessment_start -->\n**Estimated code review effort:** 2 (Simple) | ~10 minutes\n\n<!-- change_assessment_commit:\"a0fb6b1d52fa0bf60bf82370152ff62765829bad\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n\n### Sequence Diagram(s)\n\n```mermaid\nsequenceDiagram\n  participant Builder as nogo builder\n  participant Nogo as nogo command\n  participant Analyzer as foofuncname analyzer\n  Builder->>Nogo: Pass target directory with -stdlib_dir\n  Nogo->>Analyzer: Set analyzer flag after replacing ${stdlib_dir}\n  Analyzer->>Analyzer: Open internal/abi.a beneath the directory\n```\n\n**Suggested reviewers:** `fmeum`, `go-maintainers`, `grzegorzsn`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<details>\n<summary><strong>Merge Risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · up to <code>a0fb6</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `a0fb6`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"a0fb6b1d52fa0bf60bf82370152ff62765829bad\",\"coveredCommitId\":\"a0fb6b1d52fa0bf60bf82370152ff62765829bad\",\"kind\":\"reviewed\"} -->\n\n[View Merge Risk details in Change Stack](https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4825/overview?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n<!-- final_review_risk_end -->\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Security architecture risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · up to <code>76899</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- architecture_review_start -->\n<!-- architecture_review_label\n### Security Architecture Review\n\n**Security architecture risk:** **⚪ Minimal** · up to `76899`\n-->\n\nConfigured nogo analyzers can now locate the target standard-library archives without relying on the package’s import list. The Bazel action already receives the archive tree, and passing its location does not grant analyzers additional filesystem access.\n\n<details>\n<summary><strong>Security review details</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Security Blast Radius**\n- _inferred_ — The new behavior is scoped to nogo build actions whose analyzer configuration uses the exact sentinel. It gives compiled-in analyzers a location within the existing input tree, not a new mount or permission.\n\n**Trust Boundaries and Controls**\n- _observed_ — The nogo rule’s configuration selects whether to substitute the value, while the builder supplies the path from the toolchain’s target settings. The source package does not select the path through this mechanism. nogo still rejects unknown flag names and applies the analyzer’s registered setter.\n\n**Public contracts**\n- _observed_ — The documented integration is an opt-in analyzer flag value, not a new service endpoint. Its directory is selected for the target platform and build mode.\n\n**Dependencies**\n- _observed_ — RunNogo already declares the standard-library provider’s pkg tree as an input. The builder’s Go root is the parent of that tree, so the new path points into an existing action input rather than requiring access to the host SDK.\n\n**Data and control flow**\n- _observed_ — The builder sends the absolute directory in its existing parameter file. nogo applies it through the existing flag setters for configured analyzers and their direct requirements.\n\n**Resilience and Maintainability Implications**\n- _observed_ — If a configured flag requests the substitution but no directory value was supplied, nogo exits with a setup error before writing downstream facts. The builder propagates that failure rather than treating it as an ordinary analyzer finding. A nonempty value is not a guarantee that a particular archive can be opened; the consuming analyzer must handle that read.\n\n**Rollout and rollback**\n- _inferred_ — The normal Bazel rule compiles and supplies the matching nogo executable. Operators who manage the executable separately must keep it compatible with the builder: the new builder sends -stdlib_dir even without opt-in, and a pre-change parser rejects that flag. When opting in, operators must also ensure the analyzer can open its required archives; nogo checks for a supplied value during flag setup, not for archive readability. To roll back the tool pair, remove or replace the sentinel in any configuration that adopted it, since the old nogo treats it literally.\n\n</dd>\n</dl>\n</details>\n<!-- architecture_review_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\n<dl>\n<dd>\n<br>\n\n|         Check name         |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :------------------------ | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n|         Title check        | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The title names the main change: target Go SDK archive directory is exposed to nogo analyzers through analyzer flags (the ${stdlib_dir} mechanism). The raw summary confirms nogo.go, nogo_main.go, and … |\n|      Description check     | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The description states the purpose (checkconst needs internal/abi runtime definitions when a package does not import internal/abi), says the target SDK archive directory is passed in the NoGo paramete… |\n|     Linked Issues check    | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n| Out of Scope Changes check | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n\n<details>\n<summary><strong>Full details: Title check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe title names the main change: target Go SDK archive directory is exposed to nogo analyzers through analyzer flags (the ${stdlib_dir} mechanism). The raw summary confirms nogo.go, nogo_main.go, and the docs add this flag, and the custom analyzer test uses it. The title is specific and concise, and it matches the changeset.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Description check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe description states the purpose (checkconst needs internal/abi runtime definitions when a package does not import internal/abi), says the target SDK archive directory is passed in the NoGo parameter file, explains that analyzers opt in with the ${stdlib_dir} flag, and names the custom analyzer fixture that opens internal/abi.a. This matches the summaries of nogo.go, nogo_main.go, nogo.rst, and custom_test.go.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=bazel-contrib/rules_go&utm_content=4825)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->\n<!-- recent_review_start -->\n\n<h6>\n<details>\n<summary><strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"12\" height=\"12\" align=\"absmiddle\" alt=\"\"></picture> Recent review info</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- review_info_content -->\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: Unavailable\n- **Branch**: Unavailable\n- **File**: No configuration file from this repository applied\n- **Commit**: Unavailable\n- **Layers**: Central YAML; Path: `.coderabbit.yaml`\n- **Review profile**: QUIET\n- **Plan**: Advanced\n- **Run ID**: `78c21d82-4960-4285-87c1-f42e3a95b286`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between bafb89ac827cd6fb802a06c1e71d2dca4b39d57a and a0fb6b1d52fa0bf60bf82370152ff62765829bad.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 2</strong></summary>\n<dl>\n<dd>\n<br>\n\n* `go/nogo.rst`\n* `go/tools/builders/nogo_main.go`\n\n</dd>\n</dl>\n</details>\n\n**Included review availability:** This review used your included allowance. Your plan provides up to 4 included reviews per hour; 3 remain after this review.\n\n</dd>\n</dl>\n</details>\n</h6>\n\n<!-- recent_review_end -->",
+            "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4825?cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- This is an auto-generated comment: review in progress by coderabbit.ai -->\n\n> [!NOTE]\n> <picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-dark.gif\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"><img width=\"491\" alt=\"CodeRabbit ASCII loading animation\" src=\"https://storage.googleapis.com/coderabbit_public_assets/review-in-progress-v2/loading-light.gif\"></picture>\n> \n> Currently processing new changes in this PR. This may take a few minutes, please wait...\n\n<details>\n<summary><strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Review info</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: Unavailable\n- **Branch**: Unavailable\n- **File**: No configuration file from this repository applied\n- **Commit**: Unavailable\n- **Layers**: Central YAML; Path: `.coderabbit.yaml`\n- **Review profile**: QUIET\n- **Plan**: Advanced\n- **Run ID**: `869c5955-be63-48e6-a44f-e547bb30aa95`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between a0fb6b1d52fa0bf60bf82370152ff62765829bad and 6ba20261f24d2e0168efc1092cc0471f6bc33d38.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 2</strong></summary>\n<dl>\n<dd>\n<br>\n\n* `go/nogo.rst`\n* `tests/core/nogo/custom/custom_test.go`\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- end of auto-generated comment: review in progress by coderabbit.ai -->\n\n<!-- recent_review_status_start -->\n\nNo actionable comments were generated in the recent review.\n\n<!-- recent_review_status_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- coderabbit_walkthrough_overview_removed -->\n\n**Changes: Standard-library directory for analyzer flags**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Pass and resolve the standard-library directory** <br> `go/tools/builders/nogo.go`, `go/tools/builders/nogo_main.go`, `tests/core/nogo/custom/custom_test.go`, `go/nogo.rst`|The builder derives the target standard-library directory from the Go root and install suffix, then passes it to nogo. nogo substitutes matching analyzer-flag values and returns an error if the input is empty. The fixture opens and closes `internal/abi.a` beneath the supplied directory. The documentation describes the placeholder, install suffix, and analyzer configuration.|\n\n<!-- change_assessment_start -->\n\n\n**Estimated code review effort:** 2 (Simple) | ~10 minutes\n\n<!-- change_assessment_commit:\"a0fb6b1d52fa0bf60bf82370152ff62765829bad\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p2\",\"manual\":false} -->\n**Change:** Feature\n<!-- change_assessment_end -->\n\n### Sequence Diagram(s)\n\n```mermaid\nsequenceDiagram\n  participant Builder as nogo builder\n  participant Nogo as nogo command\n  participant Analyzer as foofuncname analyzer\n  Builder->>Nogo: Pass target directory with -stdlib_dir\n  Nogo->>Analyzer: Set analyzer flag after replacing ${stdlib_dir}\n  Analyzer->>Analyzer: Open internal/abi.a beneath the directory\n```\n\n**Suggested reviewers:** `fmeum`, `go-maintainers`, `grzegorzsn`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<details>\n<summary><strong>Security architecture risk:</strong> <strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/risk-unassessed-16.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Minimal</strong> · up to <code>76899</code></summary>\n<dl>\n<dd>\n<br>\n\n<!-- architecture_review_start -->\n<!-- architecture_review_label\n### Security Architecture Review\n\n**Security architecture risk:** **⚪ Minimal** · up to `76899`\n-->\n\nConfigured nogo analyzers can now locate the target standard-library archives without relying on the package’s import list. The Bazel action already receives the archive tree, and passing its location does not grant analyzers additional filesystem access.\n\n<details>\n<summary><strong>Security review details</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Security Blast Radius**\n- _inferred_ — The new behavior is scoped to nogo build actions whose analyzer configuration uses the exact sentinel. It gives compiled-in analyzers a location within the existing input tree, not a new mount or permission.\n\n**Trust Boundaries and Controls**\n- _observed_ — The nogo rule’s configuration selects whether to substitute the value, while the builder supplies the path from the toolchain’s target settings. The source package does not select the path through this mechanism. nogo still rejects unknown flag names and applies the analyzer’s registered setter.\n\n**Public contracts**\n- _observed_ — The documented integration is an opt-in analyzer flag value, not a new service endpoint. Its directory is selected for the target platform and build mode.\n\n**Dependencies**\n- _observed_ — RunNogo already declares the standard-library provider’s pkg tree as an input. The builder’s Go root is the parent of that tree, so the new path points into an existing action input rather than requiring access to the host SDK.\n\n**Data and control flow**\n- _observed_ — The builder sends the absolute directory in its existing parameter file. nogo applies it through the existing flag setters for configured analyzers and their direct requirements.\n\n**Resilience and Maintainability Implications**\n- _observed_ — If a configured flag requests the substitution but no directory value was supplied, nogo exits with a setup error before writing downstream facts. The builder propagates that failure rather than treating it as an ordinary analyzer finding. A nonempty value is not a guarantee that a particular archive can be opened; the consuming analyzer must handle that read.\n\n**Rollout and rollback**\n- _inferred_ — The normal Bazel rule compiles and supplies the matching nogo executable. Operators who manage the executable separately must keep it compatible with the builder: the new builder sends -stdlib_dir even without opt-in, and a pre-change parser rejects that flag. When opting in, operators must also ensure the analyzer can open its required archives; nogo checks for a supplied value during flag setup, not for archive readability. To roll back the tool pair, remove or replace the sentinel in any configuration that adopted it, since the old nogo treats it literally.\n\n</dd>\n</dl>\n</details>\n<!-- architecture_review_end -->\n\n</dd>\n</dl>\n</details>\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\n<dl>\n<dd>\n<br>\n\n|         Check name         |                                             Status                                             | Explanation                                                                                                                                                                                               |\n| :------------------------ | :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n|         Title check        | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The title names the main change: target Go SDK archive directory is exposed to nogo analyzers through analyzer flags (the ${stdlib_dir} mechanism). The raw summary confirms nogo.go, nogo_main.go, and … |\n|      Description check     | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | The description states the purpose (checkconst needs internal/abi runtime definitions when a package does not import internal/abi), says the target SDK archive directory is passed in the NoGo paramete… |\n|     Linked Issues check    | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n| Out of Scope Changes check | ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg) | Check skipped because no linked issues were found for this pull request.                                                                                                                                  |\n\n<details>\n<summary><strong>Full details: Title check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe title names the main change: target Go SDK archive directory is exposed to nogo analyzers through analyzer flags (the ${stdlib_dir} mechanism). The raw summary confirms nogo.go, nogo_main.go, and the docs add this flag, and the custom analyzer test uses it. The title is specific and concise, and it matches the changeset.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong>Full details: Description check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe description states the purpose (checkconst needs internal/abi runtime definitions when a package does not import internal/abi), says the target SDK archive directory is passed in the NoGo parameter file, explains that analyzers opt in with the ${stdlib_dir} flag, and names the custom analyzer fixture that opens internal/abi.a. This matches the summaries of nogo.go, nogo_main.go, nogo.rst, and custom_test.go.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=bazel-contrib/rules_go&utm_content=4825)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n<!-- tips_end -->\n\n<!-- verify_invitation_start -->\n### CodeRabbit Verify\n\n<!-- verify-organization-approval -->\n<!-- verify-funding-notice:start -->\nVerify is unavailable. [View billing](<https://app.coderabbit.ai/settings/billing/usage?orgId=48262b2a-9fca-46f1-8f14-55b4e12c12c2&orgProvider=github>)\n<!-- verify-funding-notice:end -->\n<!-- verify_invitation_end -->\n<!-- recent_review_start -->\n\n<h6>\n<details>\n<summary><strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"12\" height=\"12\" align=\"absmiddle\" alt=\"\"></picture> Recent review info</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- review_info_content -->\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: Unavailable\n- **Branch**: Unavailable\n- **File**: No configuration file from this repository applied\n- **Commit**: Unavailable\n- **Layers**: Central YAML; Path: `.coderabbit.yaml`\n- **Review profile**: QUIET\n- **Plan**: Advanced\n- **Run ID**: `78c21d82-4960-4285-87c1-f42e3a95b286`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between bafb89ac827cd6fb802a06c1e71d2dca4b39d57a and a0fb6b1d52fa0bf60bf82370152ff62765829bad.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 2</strong></summary>\n<dl>\n<dd>\n<br>\n\n* `go/nogo.rst`\n* `go/tools/builders/nogo_main.go`\n\n</dd>\n</dl>\n</details>\n\n**Included review availability:** This review used your included allowance. Your plan provides up to 4 included reviews per hour; 3 remain after this review.\n\n</dd>\n</dl>\n</details>\n</h6>\n\n<!-- recent_review_end -->",
             "createdAt": "2026-12-06T22:11:18Z",
-            "updatedAt": "2026-12-16T02:12:27Z",
+            "updatedAt": "2026-12-17T16:54:10Z",
             "author": {
               "login": "coderabbitai",
               "__typename": "Bot"
@@ -578893,27 +579057,17 @@
         ]
       },
       "checks": {
-        "state": "FAILURE",
+        "state": "PENDING",
         "total": 2,
         "reportedTotal": 2,
         "supersededContexts": [],
         "complete": true,
         "contexts": [
           {
-            "id": "SC_kwDOAzdJo88AAAAOXqcuBw",
-            "name": "buildkite/rules-go-golang",
-            "state": "FAILURE",
-            "url": "https://buildkite.com/bazel/rules-go-golang/builds/9485",
-            "description": "Build #9485 failed (43 minutes, 4 seconds)",
-            "app": null,
-            "kind": "status",
-            "purpose": "validation"
-          },
-          {
-            "id": "CR_kwDOAzdJo88AAAAjpO2jyg",
+            "id": "CR_kwDOAzdJo88AAAAj-H3M9A",
             "name": "CodeRabbit",
-            "state": "SUCCESS",
-            "url": "https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4825?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA",
+            "state": "IN_PROGRESS",
+            "url": "https://app.coderabbit.ai/change-stack/bazel-contrib/rules_go/pull/4825",
             "kind": "check-run",
             "app": "coderabbitai",
             "appSlug": "coderabbitai",
@@ -578923,6 +579077,16 @@
             "runNumber": null,
             "runAttempt": null,
             "purpose": "validation"
+          },
+          {
+            "id": "SC_kwDOAzdJo88AAAAOaXsc2g",
+            "name": "buildkite/rules-go-golang",
+            "state": "PENDING",
+            "url": "https://buildkite.com/bazel/rules-go-golang/builds/9491",
+            "description": "Build #9491 started",
+            "app": null,
+            "kind": "status",
+            "purpose": "validation"
           }
         ]
       },
@@ -578930,30 +579094,67 @@
         "complete": true,
         "items": []
       },
+      "files": [
+        "go/nogo.rst",
+        "go/tools/builders/nogo.go",
+        "go/tools/builders/nogo_main.go",
+        "tests/core/nogo/custom/custom_test.go"
+      ],
+      "filesComplete": true,
+      "fileChanges": {
+        "head": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
+        "complete": true,
+        "items": [
+          {
+            "path": "go/nogo.rst",
+            "additions": 18,
+            "deletions": 2,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/nogo.go",
+            "additions": 14,
+            "deletions": 2,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "go/tools/builders/nogo_main.go",
+            "additions": 23,
+            "deletions": 5,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "tests/core/nogo/custom/custom_test.go",
+            "additions": 27,
+            "deletions": 3,
+            "changeType": "MODIFIED"
+          }
+        ]
+      },
       "reviewOpinions": {
-        "head": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
+        "head": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
         "complete": true,
         "items": []
       },
-      "additions": 64,
-      "deletions": 10,
+      "additions": 82,
+      "deletions": 12,
       "changedFiles": 4,
       "reviewDecision": null,
       "approvedHead": null,
       "approvedAt": null,
-      "checkedAt": "2026-12-17T15:29:36.342952+00:00",
+      "checkedAt": "2026-12-17T16:54:54.896133+00:00",
+      "importsComplete": true,
+      "imports": [],
+      "importPolicy": "none",
       "mergeabilityObservation": {
         "state": "MERGEABLE",
-        "head": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
+        "head": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
         "base": "245cfa979cdc9201393bf7ce27d6f72edd9ee0d2",
-        "checkedAt": "2026-12-17T15:29:36.342952+00:00"
+        "checkedAt": "2026-12-17T16:54:54.896133+00:00"
       },
-      "importsComplete": true,
-      "importPolicy": "none",
-      "imports": [],
       "publicImportDisposition": {
         "binding": {
-          "sourceHead": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
+          "sourceHead": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
           "approvedHead": null,
           "currentApproval": false,
           "complete": true,
@@ -585328,9 +585529,9 @@
     {
       "repo": "bazel-contrib/rules_go",
       "number": 4772,
-      "head": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
+      "head": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
       "sourceNumber": 4772,
-      "owner": "Tamir",
+      "owner": "root",
       "kind": "comment",
       "id": "IC_kwDOAzdJo88AAAABiT1rsg",
       "needsTriage": false,
@@ -585946,9 +586147,9 @@
     {
       "repo": "bazel-contrib/rules_go",
       "number": 4821,
-      "head": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
+      "head": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
       "sourceNumber": 4821,
-      "owner": "Tamir",
+      "owner": "root",
       "kind": "review",
       "id": "PRR_kwDOAzdJo88AAAABchAk_w",
       "needsTriage": false,
@@ -585965,7 +586166,7 @@
     {
       "repo": "bazel-contrib/rules_go",
       "number": 4821,
-      "head": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
+      "head": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
       "sourceNumber": 4821,
       "owner": "Agent",
       "kind": "review",
@@ -585984,9 +586185,9 @@
     {
       "repo": "bazel-contrib/rules_go",
       "number": 4824,
-      "head": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+      "head": "61ee19a939869fe0738240f0d3f583483b52b85b",
       "sourceNumber": 4824,
-      "owner": "Tamir",
+      "owner": "root",
       "kind": "review",
       "id": "PRR_kwDOAzdJo88AAAABckaqeA",
       "needsTriage": false,
@@ -586003,9 +586204,9 @@
     {
       "repo": "bazel-contrib/rules_go",
       "number": 4824,
-      "head": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+      "head": "61ee19a939869fe0738240f0d3f583483b52b85b",
       "sourceNumber": 4824,
-      "owner": "Tamir",
+      "owner": "root",
       "kind": "review",
       "id": "PRR_kwDOAzdJo88AAAABckgwGQ",
       "needsTriage": false,
@@ -586022,7 +586223,7 @@
     {
       "repo": "bazel-contrib/rules_go",
       "number": 4824,
-      "head": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+      "head": "61ee19a939869fe0738240f0d3f583483b52b85b",
       "sourceNumber": 4824,
       "owner": "Agent",
       "kind": "review",
@@ -586968,9 +587169,9 @@
     {
       "repo": "bazel-contrib/rules_go",
       "number": 4825,
-      "head": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
+      "head": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
       "sourceNumber": 4825,
-      "owner": "Tamir",
+      "owner": "root",
       "kind": "review",
       "id": "PRR_kwDOAzdJo88AAAABe0MoHA",
       "needsTriage": false,
@@ -591230,6 +591431,19 @@
         "requestedAt": "2026-12-06T20:12:24.520Z",
         "outcome": "posted",
         "postedURL": "https://github.com/bazel-contrib/rules_go/pull/4824"
+      },
+      {
+        "status": "settled",
+        "kind": "amendment",
+        "head": "61ee19a939869fe0738240f0d3f583483b52b85b",
+        "baseHead": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
+        "url": "https://github.com/tamird/rules_go/commit/61ee19a939869fe0738240f0d3f583483b52b85b",
+        "title": "Scope builder environment settings to child commands",
+        "requestedAt": "2026-12-17T16:39:12Z",
+        "summary": "Preserve inherited GOROOT, scope the dummy root to linking, remove the parent environment snapshot and share target archive lookup. All 11 builder tests passed, including the two-command regression test.",
+        "body": "The launcher and builders use process-wide environment changes to\nconfigure subprocesses. The linker even needs a temporary GOROOT to\nkeep the path embedded in the binary reproducible.\n\nAppend overrides to each command's inherited environment. Keep the\ntarget Go root separate from the SDK that runs the tools and share\nthe archive directory calculation between compilation and linking.\nWhen -goroot is omitted, preserve the caller's GOROOT. Limit the\nsynthetic root to the linker command.\n\nCheck that a second command sees the target root and that neither\ncommand changes the parent's environment.\n\nPrepared by Codex on behalf of @tamird.",
+        "outcome": "posted",
+        "postedURL": "https://github.com/bazel-contrib/rules_go/pull/4824"
       }
     ],
     "pr:17871": [
@@ -591246,6 +591460,36 @@
         "reviewCommand": "git range-diff 15f93efdf^! e03a225be^!",
         "outcome": "posted",
         "postedURL": "https://github.com/google/gvisor/pull/17871"
+      }
+    ],
+    "pr:bazel-contrib/rules_go:4772": [
+      {
+        "status": "settled",
+        "kind": "amendment",
+        "head": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
+        "baseHead": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
+        "url": "https://github.com/tamird/rules_go/commit/9472e24766f32600b703e7a0bf8c42b2d2f086c4",
+        "title": "Let modules request Go SDK tools for build actions",
+        "requestedAt": "2026-12-17T16:39:12Z",
+        "summary": "Build all requested commands from SDK source. This removes ambiguous bin and pkg/tool matches, including for pack and covdata, and drops the bootstrap exception. SDK, module, baseline coverage and Buildifier tests passed on macOS.",
+        "body": "**What type of PR is this?**\n\nFeature\n\n**What does this PR do? Why is it needed?**\n\ngVisor’s Checkescape analyzer disassembles Go archives. Its GOROOT contains standard library archives, so `go tool objdump` can fail with `no such tool \"objdump\"`. [Go 1.25](https://go.dev/doc/go1.25#go-command) builds some commands on demand. Giving every analyzer sandbox a full SDK and private cache can repeat the same compilation for every package.\n\nThe analyzer’s own module can now request an executable:\n\n```starlark\ngo_sdk = use_extension(\"@rules_go//go:extensions.bzl\", \"go_sdk\")\ngo_sdk.tools(names = [\"objdump\"])\nuse_repo(go_sdk, \"go_sdk_tools\")\n```\n\nIts rule can use `@go_sdk_tools//:objdump` with `executable = True, cfg = \"exec\"`. The extension creates `go_sdk_tools` only when a module requests a command. With no requests, that name stays available for an existing SDK. The extension combines requests across modules, inspired by [hermetic-llvm’s backend registration](https://github.com/hermeticbuild/hermetic-llvm/blob/acf7745359b83f0eb8f31c1d1d81480ebb0d67e2/extensions/llvm.bzl#L255-L261). [Development-only requests](https://github.com/hermeticbuild/hermetic-llvm/pull/892) stay out of downstream builds.\n\n[As Fabian suggested](https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6597471154), each SDK builds the requested commands from source alongside the builder, sharing its Go build cache. This also handles SDKs with copies of a command in both `bin` and `pkg/tool`. Ordinary `go_binary` targets would also need rules for [cmd/internal and vendored packages outside std](https://github.com/bazel-contrib/rules_go/issues/4535#issuecomment-3719534519). The toolchain now looks up `pack`, `covdata` and requested commands in one map. SDK repository rules always include the first two for compilation and baseline coverage, even when callers specify extra tools. Custom `go_toolchain` targets can still supply them individually.\n\n`go_tool_binary` previously declared two fixed command outputs. It now takes a list so both Unix and Windows can build the requested commands in the same action as the builder. Each additional source build costs time on a cold bootstrap and can block compilation if it fails, even if no action uses the command. In an earlier comparison on darwin/arm64 with Bazel 9.3.1 and Go 1.26.7, median cold critical paths over three runs were 5.86 s by default, 6.94 s with objdump in bootstrap and 9.53 s with a separate objdump action.\n\n**Which issue does this PR address?**\n\nFixes #4535.\n\n**Other notes for review**\n\nThe integration test loads a rule from a dependency that requests objdump and checks its disassembly of a Linux ARM64 archive. The SDK version test uses `go_sdk_tools` as an SDK name without any command requests. The build_stdlib, from_go_mod_file, baseline coverage and Buildifier tests passed on macOS.\n\nPrepared by Codex on behalf of @tamird.",
+        "outcome": "posted",
+        "postedURL": "https://github.com/bazel-contrib/rules_go/pull/4772"
+      }
+    ],
+    "pr:bazel-contrib/rules_go:4825": [
+      {
+        "status": "settled",
+        "kind": "amendment",
+        "head": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
+        "baseHead": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
+        "url": "https://github.com/tamird/rules_go/commit/6ba20261f24d2e0168efc1092cc0471f6bc33d38",
+        "title": "Expose target SDK archives through nogo analyzer flags",
+        "requestedAt": "2026-12-17T16:39:12Z",
+        "summary": "Require linux_arm64 archives in the cross-target fixture and document the flag JSON. The standalone and combined custom tests passed on macOS. The published Windows x/sys failures remain unattributed.",
+        "body": "A layout analyzer such as gVisor's checkconst may need internal/abi.Type even when the package\nunder analysis does not import internal/abi. In that case the\npackage's import configuration can omit the archive.\n\nPass the declared standard library directory in the nogo parameter\nfile and resolve `${stdlib_dir}` in analyzer flags. Use the target Go\nroot and compiler install suffix to select the archives.\n\nFor a layout analyzer with a `stdlib-dir` flag, the configuration is\n\n```json\n{\"layout\": {\"analyzer_flags\": {\"stdlib-dir\": \"${stdlib_dir}\"}}}\n```\n\nBuild the fixture for Linux ARM64 and require the analyzer to receive\nthe target directory and open internal/abi.a there.\n\nPrepared by Codex on behalf of @tamird.",
+        "outcome": "posted",
+        "postedURL": "https://github.com/bazel-contrib/rules_go/pull/4825"
       }
     ]
   },
@@ -598501,7 +598745,7 @@
         "since": "2026-12-17T04:30:48.990816+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:55:16.448597+00:00"
       }
     },
     "pr:18334": {
@@ -599507,25 +599751,18 @@
     },
     "pr:bazel-contrib/rules_go:4772": {
       "checks-pending": {
-        "scope": "4772:fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
-        "since": "2026-12-17T16:40:57.690608+00:00",
+        "scope": "4772:9472e24766f32600b703e7a0bf8c42b2d2f086c4",
+        "since": "2026-12-17T16:54:54.895502+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:40:57.690608+00:00"
+        "observedAt": "2026-12-17T16:54:54.895502+00:00"
       },
       "maintainer-review": {
-        "scope": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
-        "since": "2026-12-17T16:40:57.690608+00:00",
-        "basis": "observed",
-        "qualifier": null,
-        "observedAt": "2026-12-17T16:40:57.690608+00:00"
-      },
-      "contributor-review": {
         "scope": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
-        "since": "2026-12-17T16:39:13.893522+00:00",
+        "since": "2026-12-17T16:54:54.895502+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:54:54.895502+00:00"
       }
     },
     "pr:bazel-contrib/rules_go:4774": {
@@ -599538,19 +599775,19 @@
       }
     },
     "pr:bazel-contrib/rules_go:4821": {
-      "maintainer-review": {
-        "scope": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
-        "since": "2026-12-06T20:18:58.624743+00:00",
+      "checks-pending": {
+        "scope": "4821:3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
+        "since": "2026-12-17T16:54:54.896058+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T15:29:36.342952+00:00"
+        "observedAt": "2026-12-17T16:54:54.896058+00:00"
       },
-      "contributor-review": {
-        "scope": "9475e2b91ec6d44bf6cf39d4c83e7a85e361140e",
-        "since": "2026-12-17T16:39:13.893522+00:00",
+      "maintainer-review": {
+        "scope": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
+        "since": "2026-12-17T16:54:54.896058+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:54:54.896058+00:00"
       }
     },
     "pr:bazel-contrib/rules_go:4822": {
@@ -599563,42 +599800,35 @@
       }
     },
     "pr:bazel-contrib/rules_go:4824": {
-      "maintainer-review": {
-        "scope": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
-        "since": "2026-12-14T14:32:10.778686+00:00",
+      "checks-pending": {
+        "scope": "4824:61ee19a939869fe0738240f0d3f583483b52b85b",
+        "since": "2026-12-17T16:54:54.896127+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T15:29:36.342952+00:00"
+        "observedAt": "2026-12-17T16:54:54.896127+00:00"
       },
-      "contributor-review": {
+      "maintainer-review": {
         "scope": "61ee19a939869fe0738240f0d3f583483b52b85b",
-        "since": "2026-12-17T16:39:13.893522+00:00",
+        "since": "2026-12-17T16:54:54.896127+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:54:54.896127+00:00"
       }
     },
     "pr:bazel-contrib/rules_go:4825": {
-      "failing": {
-        "scope": "4825:a0fb6b1d52fa0bf60bf82370152ff62765829bad",
-        "since": "2026-12-16T03:40:38.572348+00:00",
+      "checks-pending": {
+        "scope": "4825:6ba20261f24d2e0168efc1092cc0471f6bc33d38",
+        "since": "2026-12-17T16:54:54.896133+00:00",
         "basis": "observed",
-        "qualifier": "Source checks failing",
-        "observedAt": "2026-12-17T15:29:36.342952+00:00"
+        "qualifier": null,
+        "observedAt": "2026-12-17T16:54:54.896133+00:00"
       },
       "maintainer-review": {
-        "scope": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
-        "since": "2026-12-16T02:38:48.584915+00:00",
-        "basis": "observed",
-        "qualifier": null,
-        "observedAt": "2026-12-17T15:29:36.342952+00:00"
-      },
-      "contributor-review": {
         "scope": "6ba20261f24d2e0168efc1092cc0471f6bc33d38",
-        "since": "2026-12-17T16:39:13.893522+00:00",
+        "since": "2026-12-17T16:54:54.896133+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:54:54.896133+00:00"
       }
     },
     "pr:bazel-contrib/rules_go:4826": {
@@ -599686,7 +599916,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:55:16.448597+00:00"
       }
     },
     "branch:rbe-execution-config": {
@@ -599695,7 +599925,7 @@
         "since": "2026-12-16T20:27:40.987225+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:55:16.448597+00:00"
       }
     },
     "branch:apt-license-enumeration-upstream": {
@@ -599704,7 +599934,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:55:16.448597+00:00"
       }
     },
     "branch:rules-img-libacl": {
@@ -599713,7 +599943,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:55:16.448597+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -599722,7 +599952,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:55:16.448597+00:00"
       }
     },
     "branch:nogo-sandbox-actions": {
@@ -599731,7 +599961,7 @@
         "since": "2026-12-16T21:00:59.689943+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:55:16.448597+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -599740,7 +599970,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:55:16.448597+00:00"
       }
     },
     "branch:buildkite-native-packages": {
@@ -599749,7 +599979,7 @@
         "since": "2026-12-16T00:18:08.043456+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:55:16.448597+00:00"
       }
     },
     "branch:buildkite-native-unit-tests": {
@@ -599758,7 +599988,7 @@
         "since": "2026-12-09T10:53:22.960Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:55:16.448597+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -599767,7 +599997,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:55:16.448597+00:00"
       }
     },
     "branch:foreign-cc-external-toolchain-flags": {
@@ -599776,7 +600006,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:55:16.448597+00:00"
       }
     },
     "branch:native-governance-suite": {
@@ -599785,7 +600015,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T16:39:13.893522+00:00"
+        "observedAt": "2026-12-17T16:55:16.448597+00:00"
       }
     }
   },
