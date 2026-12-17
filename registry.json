@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T19:06:29.971990+00:00",
+    "updatedAt": "2026-12-17T19:14:31.651658+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -6678,7 +6678,7 @@
       "title": "Stage only the current Python release archives",
       "url": "https://github.com/google/gvisor/pull/16766",
       "status": "open",
-      "updatedAt": "2026-12-07T21:11:24.203+00:00",
+      "updatedAt": "2026-12-17T19:14:31.651658+00:00",
       "summary": "Native GitHub reports 0cba97076 OPEN/MERGEABLE/APPROVED; the tracker’s stricter effective review remains REVIEW_REQUIRED. Carzh owns re-import coordination and explicitly requests no author code action. Imports #17222 and #17590 are closed, neither merged. The earlier removal request is implemented/resolved. Historical First Pass 1863 compiler/build deadlines do not establish a Python-release source failure.",
       "evidence": [
         {
@@ -6863,7 +6863,8 @@
             "file": "pr16766-firstpass1863-all-attempts.json",
             "sha256": "ee3cd4838c6632acd9bca03550d724affa680505d61b25fd7ca75a9dee9b6b85"
           }
-        }
+        },
+        "frontierDiagnosis": "NoGo, cgroup v2 units and AMD64 build timed out. Check the existing import handoff before refreshing CI."
       },
       "reapproval": {
         "kind": "patch-preserving-rebase",
@@ -22453,7 +22454,7 @@
       "url": "https://github.com/google/gvisor/pull/15634",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-14T20:32:59.627344+00:00",
+      "updatedAt": "2026-12-17T19:14:31.651658+00:00",
       "summary": "Public head f11f74a174 conflicts. Fork probe 10df21ecd1 preserves upstream's lazy SACK tree and uses the current GSO predicate; all four focused AMD64 TCP/SACK/RACK targets passed. The probe changes the scoreboard API relative to the previously measured API-preserving 7a2259894, which remains held on lossy throughput (−2.99% by benchstat; paired interval −5.025% to +1.042%).",
       "number": 15634,
       "reviewDecision": null,
@@ -23013,7 +23014,8 @@
             "https://app.buildbuddy.io/invocation/626a1eb7-0a4b-4d3a-85c3-3cad177ceca3"
           ],
           "result": "AMD64 TCP unit, NoGo, RACK e2e and SACK scoreboard e2e passed. The first invocation exited 1 for a scoreboard label in the wrong package; the corrected label passed independently. ARM64 passed all four targets. This exploratory revision is superseded by the existing API-preserving patch."
-        }
+        },
+        "frontierDiagnosis": "First Pass units timed out. Main pipeline could not find the remote ref. Resolve the conflict and verify the branch before refreshing CI."
       },
       "outreachReviewClock": {
         "head": "679d14eed77a4ce6029065d88248c8ce0902c270",
@@ -39164,9 +39166,10 @@
           "reviewer": "EtiennePerot",
           "head": "ead8f24fe449ca05f4c63bdae5850c5c428d7690",
           "url": "https://github.com/gvisor/gvisor/pull/16254#pullrequestreview-6384608689"
-        }
+        },
+        "frontierDiagnosis": "Race NoGo failed for gvisor_sentry-race_nogo. Diagnose the analyzer failure on this protobuf head."
       },
-      "updatedAt": "2026-12-17T03:45:28.913314+00:00",
+      "updatedAt": "2026-12-17T19:14:31.651658+00:00",
       "refinement": {
         "before": {
           "head": "6c330bf066b45334570a16b293a135fc167951b2",
@@ -43620,7 +43623,7 @@
       "url": "https://github.com/google/gvisor/pull/16770",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-16T03:18:44.061848+00:00",
+      "updatedAt": "2026-12-17T19:14:31.651658+00:00",
       "summary": "Rebased patch-equivalently on current master; conflict cleared and DCO passed. Prior Linux 7.0 native cases passed, while Buildkite 56549 timed out on both new native cases with its kernel version unknown. Fresh checks are pending; Lucas’s approval was dismissed on rebase and his review was re-requested.",
       "evidence": [
         {
@@ -43837,7 +43840,8 @@
           "url": "https://github.com/tamird/gvisor/commit/866a97ed1",
           "before": "ccc24a2e15feff014e3cbd23028554cf375bc80e",
           "base": "4c684e6e9a4531305d4fa44c54b48c265ccc517b"
-        }
+        },
+        "frontierDiagnosis": "Packetimpact TestWindowWithUnreadFIN failed and the PR conflicts. Resolve the conflict and verify the native control."
       },
       "dcoAmendment": {
         "oldHead": "a4edcc73eed1eea4cfb7b88fdf2f1deb89952415",
@@ -86318,7 +86322,7 @@
       "url": "https://github.com/google/gvisor/pull/16830",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-11-26T15:52:16.104921+00:00",
+      "updatedAt": "2026-12-17T19:14:31.651658+00:00",
       "summary": "Public #16830 at 62adc7d9 has Shayonj formal current-head approval; native GitHub reports APPROVED, tracker effective decision remains REVIEW_REQUIRED. Main build 56026 reports success. First Pass 3023 failed pipeline upload before agent assignment/start solely on its own 30-day 360,000 compute-minute author quota record. No source/test failure or old-build cause transfer is claimed.",
       "evidence": [
         {
@@ -86476,7 +86480,8 @@
           },
           "observedAt": "2026-11-26T13:42:03.995449+00:00",
           "effectiveReviewExplanation": "Shayonj’s head-specific approval is real, but reviewer is absent from current MAINTAINERS.md. Already-requested manninglucas and milantracy are on the roster; preserve their requests, no repeat outreach."
-        }
+        },
+        "frontierDiagnosis": "First Pass upload exited 80 at the quota gate. Preserve the existing CI hold."
       },
       "dcoAmendment": {
         "oldHead": "6b8479b9f8ce19e15e5aa804b12bf5d7e6799704",
@@ -154092,17 +154097,17 @@
       "title": "Compare NVIDIA driver ABIs using declared source archives",
       "group": "rbe",
       "url": "https://github.com/google/gvisor/pull/18332",
-      "head": "419555fa8664c21291e04863202b568d8a246868",
+      "head": "dbeaa1bec2d5bf14287aa0f1db0b19abfc2f6d39",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-17T17:59:39.801796+00:00",
+      "updatedAt": "2026-12-17T19:14:31.651658+00:00",
       "status": "One-command NVIDIA metadata amendment ready for source review",
       "summary": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested.",
       "followup": {
         "owner": "root",
-        "sourceHead": "375355506d49a6bd014a95071015788fd5c6e0a7",
-        "nextAction": "Verify required CI on the published metadata revision.",
+        "sourceHead": "dbeaa1bec2d5bf14287aa0f1db0b19abfc2f6d39",
+        "nextAction": "Check the required source checks and maintainer feedback on the signed revision.",
         "recheckCondition": "A substantive reviewer response or change to the PR head.",
-        "stage": "Published approved amendment",
+        "stage": "DCO passed",
         "curatedAt": "2026-12-14T22:10:52.779179+00:00",
         "observedAt": "2026-12-15T04:36:48.592744+00:00",
         "disposition": "First Pass 6284 ran three failed NoGo attempts. The final race NoGo log shows the cached objdump returning text file busy. The container shard recovered on retry.",
@@ -157829,9 +157834,10 @@
           "head": "2ee1da0d44d13babdd706bd8b6108ff803b274e9",
           "status": "verified",
           "relatedReview": "https://github.com/gvisor/gvisor/pull/17854"
-        }
+        },
+        "frontierDiagnosis": "Java and AMD64 lockdep jobs failed before agent assignment with exit 100. Existing owner needs Buildkite retry access."
       },
-      "updatedAt": "2026-12-16T20:16:04.894829+00:00"
+      "updatedAt": "2026-12-17T19:14:31.651658+00:00"
     },
     {
       "id": "pr:18728",
@@ -158119,14 +158125,15 @@
       "number": 18760,
       "url": "https://github.com/google/gvisor/pull/18760",
       "group": "bazel",
-      "status": "open",
+      "status": "merged",
       "head": "e643747ed0c81b5ca89adc32061eb4f2eb0fd408",
       "title": "Restore the default First Pass timeouts",
       "followup": {
         "owner": "root",
-        "nextAction": "Check First Pass and maintainer feedback."
+        "nextAction": "First Pass timeout restoration landed.",
+        "stage": "Merged"
       },
-      "updatedAt": "2026-12-17T17:38:33.964923+00:00"
+      "updatedAt": "2026-12-17T19:14:31.651658+00:00"
     },
     {
       "id": "pr:18761",
@@ -162605,28 +162612,24 @@
       "findings": [],
       "evidence": [
         {
-          "label": "gVisor #18648",
-          "url": "https://github.com/gvisor/gvisor/pull/18648"
+          "label": "gVisor #18730",
+          "url": "https://github.com/gvisor/gvisor/pull/18730"
+        },
+        {
+          "label": "gVisor #18762",
+          "url": "https://github.com/gvisor/gvisor/pull/18762"
+        },
+        {
+          "label": "gVisor #18761",
+          "url": "https://github.com/gvisor/gvisor/pull/18761"
         },
         {
           "label": "gVisor #16507",
           "url": "https://github.com/gvisor/gvisor/pull/16507"
         },
         {
-          "label": "gVisor #18689",
-          "url": "https://github.com/gvisor/gvisor/pull/18689"
-        },
-        {
-          "label": "gVisor #18730",
-          "url": "https://github.com/gvisor/gvisor/pull/18730"
-        },
-        {
           "label": "gVisor #18729",
           "url": "https://github.com/gvisor/gvisor/pull/18729"
-        },
-        {
-          "label": "BuildBuddy #14431",
-          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431#issuecomment-7794417474"
         }
       ],
       "nextStep": "Use this list for targeted follow-up. Update it on review, landing, or an exact-head CI result that changes delivery. While a PR waits only on review, leave it idle between those events and reuse the existing scheduled tracker refresh. Use one watcher for a live qualification and record its terminal result once.",
@@ -162644,72 +162647,61 @@
           "rows": [
             [
               "1",
-              "gVisor #18648",
-              "Ryan (relkochta)",
-              "Re-review the dependency-check fix and updated description. First Pass passed on ca37dc8571.",
-              "Declared LLVM replaces ambient C/C++ compilers and unblocks the clang-tidy, exporter, and builderless follow-ups."
+              "gVisor #18730",
+              "Ryan, Etienne or Milan",
+              "Review the shared remote Bazel config. Checks passed.",
+              "Common remote configuration for developers and CI."
             ],
             [
               "2",
-              "gVisor #16507",
-              "Ayush (ayushr2) or Ryan (relkochta)",
-              "Second maintainer approval. Etienne approved the current head and both Buildkite pipelines passed.",
-              "Replaces the shell coverage build with declared rules_go actions for runsc and Sentry."
+              "gVisor #18762",
+              "Ryan",
+              "Review the Bazel clang-tidy actions. Checks passed.",
+              "Moves C++ lint into the remote graph."
             ],
             [
               "3",
-              "gVisor #18689",
-              "Etienne (EtiennePerot) or Ryan (relkochta)",
-              "Review the aligned Gazelle and BigQuery pins and Arrow license policy. First Pass passed on the current head.",
-              "Unblocks using the new Gazelle release for the Go module export and dependency checks."
+              "gVisor #18761",
+              "Etienne or Ryan",
+              "Review the native Go exporter. Checks passed.",
+              "Removes the builder image from the export jobs."
             ],
             [
               "4",
-              "gVisor #18730",
-              "Milan (milantracy) or Etienne (EtiennePerot)",
-              "Review the shared remote Bazel config. Both have native requests.",
-              "Lets developers use the same remote configuration as the qualification runs."
+              "gVisor #16507",
+              "Ayush, Ryan or Parth",
+              "Review the Bazel coverage producer. CI is pending.",
+              "Replaces the shell coverage build."
             ],
             [
               "5",
               "gVisor #18729",
-              "Ayush (ayushr2)",
-              "Review nftables remote execution. Ryan approved and Ayush has a native request.",
-              "Moves an explicitly local syscall-test lane into the remote graph."
-            ],
-            [
-              "6",
-              "BuildBuddy #14431",
-              "bduffany or tylerwilliams",
-              "Review the OCI AppArmor profile selection. The PR comment requests review from both.",
-              "Lets the private KVM/GPU workers select the intended enforcing profile. The pilot still needs separate runtime qualification."
+              "Ayush",
+              "Review nftables worker placement. CI is pending.",
+              "Moves the local syscall tests to remote execution."
             ]
           ],
           "note": "This is a curated queue. GitHub has the current review and merge state.",
           "evidence": [
             {
-              "label": "gVisor #18648",
-              "url": "https://github.com/gvisor/gvisor/pull/18648"
+              "label": "gVisor #18730",
+              "url": "https://github.com/gvisor/gvisor/pull/18730"
+            },
+            {
+              "label": "gVisor #18762",
+              "url": "https://github.com/gvisor/gvisor/pull/18762"
+            },
+            {
+              "label": "gVisor #18761",
+              "url": "https://github.com/gvisor/gvisor/pull/18761"
             },
             {
               "label": "gVisor #16507",
               "url": "https://github.com/gvisor/gvisor/pull/16507"
             },
             {
-              "label": "gVisor #18689",
-              "url": "https://github.com/gvisor/gvisor/pull/18689"
-            },
-            {
-              "label": "gVisor #18730",
-              "url": "https://github.com/gvisor/gvisor/pull/18730"
-            },
-            {
               "label": "gVisor #18729",
               "url": "https://github.com/gvisor/gvisor/pull/18729"
-            },
-            {
-              "label": "BuildBuddy #14431",
-              "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431#issuecomment-7794417474"
             }
           ]
         }

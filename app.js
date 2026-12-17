@@ -2629,12 +2629,37 @@ function searchInput() {
     });
   });
 }
+function drawReviewPriorities() {
+  const queue = investigationMap().get("investigation:build-migration-review-queue");
+  const section = $("review-priorities");
+  section.replaceChildren();
+  const rows = queue?.comparisons?.[0]?.rows || [];
+  section.hidden = !rows.length;
+  if (!rows.length) return;
+  const list = element("ol");
+  for (const [, label, reviewer, ask, reason] of rows) {
+    const item = element("li");
+    const evidence = queue.evidence.find(entry => entry.label === label);
+    if (evidence) {
+      const link = element("a", "", label);
+      link.href = evidence.url;
+      item.append(link);
+    } else {
+      item.append(label);
+    }
+    item.append(document.createTextNode(` · ${reviewer}. ${ask} ${reason}`));
+    list.append(item);
+  }
+  section.append(element("h2", "", "Review priorities"), list);
+}
+
 function render(reposition = false, navigation = "replace") {
   if (searchFrame !== null) {
     cancelAnimationFrame(searchFrame);
     searchFrame = null;
   }
   invalidateHandoffCopy();
+  drawReviewPriorities();
   const dag = view === "dag", investigations = view === "investigations";
   $("dag-pane").hidden = !dag; $("table-pane").hidden = view !== "table"; $("investigations-pane").hidden = !investigations; $("reviews-pane").hidden = view !== "reviews";
   for (const choice of VIEWS) $(`${choice}-view`).setAttribute("aria-pressed", view === choice);
