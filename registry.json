@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T13:27:05.740700+00:00",
+    "updatedAt": "2026-12-17T13:38:28.329579+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -75494,7 +75494,7 @@
       "url": "https://github.com/tamird/gvisor/commit/789920f08",
       "group": "bazel",
       "status": "One invocation verified on both architectures; LLVM prerequisite open",
-      "updatedAt": "2026-12-16T00:18:08.043456+00:00",
+      "updatedAt": "2026-12-17T13:38:28.329579+00:00",
       "summary": "Build pkg and runsc without the builder image in one Bazel invocation.",
       "evidence": [
         {
@@ -75584,7 +75584,15 @@
           "https://app.buildbuddy.io/invocation/00dc9224-bcc3-461b-9bbb-2af091cbb6a0",
           "https://github.com/gvisor/gvisor/pull/18648"
         ],
-        "singleInvocation": "Both architectures configured with --build_tag_filters=-network_plugins,-nogo."
+        "singleInvocation": "Both architectures configured with --build_tag_filters=-network_plugins,-nogo.",
+        "buildbuddyShadow": {
+          "commit": "https://github.com/tamird/gvisor/commit/61d161929fe273523ed14cc1ac9a7a3b585bf7d2",
+          "base": "https://github.com/gvisor/gvisor/pull/18648",
+          "workflow": "https://tamird.buildbuddy.io/invocation/ee73712c-e5f7-4155-a58d-6783623b8fb6",
+          "bazel": "https://tamird.buildbuddy.io/invocation/80f3f5f5-c1ea-45c9-85cf-8b5520177dfc",
+          "firstRetirement": "Build runsc and pkg (AMD64), a source-PR compile check with no release artifacts or device requirements.",
+          "nextAction": "Compare matching-source compile coverage and results, including preservation of the dedicated First Pass NoGo coverage. Install and validate the upstream PR trigger and exact-head status before retiring the AMD64 job. Fold these compile targets into the eventual single Bazel PR check."
+        }
       },
       "refinement": {
         "before": {
