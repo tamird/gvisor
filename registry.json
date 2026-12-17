@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T00:26:24.667460+00:00",
+    "updatedAt": "2026-12-17T00:28:24.680108+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156340,7 +156340,7 @@
         "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The current caller shares ordinary and coverage analysis in one AMD64 build. The public LLVM prerequisite still has a red First Pass and requests changes. The coverage prerequisite passed public checks and has three outstanding requests. Neither prerequisite has landed.",
-        "nextAction": "Reuse the full wildcard compile result. The source-only //:buildkite_pipelines command reproduces the CLI download error independently. Use explicit generated outputs to qualify artifact delivery.",
+        "nextAction": "Reuse the wildcard compilation and targeted AMD64 Debian download evidence. The source-only filegroup still reproduces the wildcard CLI error. The upstream LLVM/RSEQ review and the published release workflow remain separate delivery steps.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
@@ -156417,6 +156417,15 @@
             "cliExit": 1,
             "command": "bb remote --os=linux --arch=amd64 build --config=x86_64 --config=rbe --remote_download_outputs=minimal -- //:buildkite_pipelines",
             "result": "The source-only filegroup completes with one internal action in 15.10s. The client then returns CAS NotFound for the exact .buildkite/first-pass.yaml digest and size from the full wildcard run."
+          },
+          "debianDownload": {
+            "head": "3d93576b75387660dffc53d00e378cc1219aaed0",
+            "driver": "https://app.buildbuddy.io/invocation/6c28f639-bd79-447d-9e5a-62ead895dc9c",
+            "invocation": "https://app.buildbuddy.io/invocation/13026344-bb87-41e4-b1a1-5642e3b24084",
+            "bazelExit": 0,
+            "cliExit": 0,
+            "sha256": "b6543f2ed8c9ccf907197d4f1854b1cf51ca976107e3e1cb7e70626692478d9a",
+            "result": "The explicit //debian:debian target downloaded runsc.deb (43,631,740 bytes). Its control record identifies runsc for amd64 and its data archive contains runsc and the containerd shim. The BuildBuddy runner applied the source changes as a patch over fe58091448, so the package version is 58091448da-dirty. This verifies the generated artifact transfer, not production release version stamping."
           }
         },
         "buildBuddyTaskStatusCapacity": {
@@ -156435,7 +156444,7 @@
           "providerStatus": "BuildBuddy opened the intermittent remote execution incident at 21:30:07Z. Its 22:30:25Z update said mitigation rollout was planned. The three failing runs fall inside the public incident window; BuildBuddy has not published a root cause tying each task-status failure to the incident."
         }
       },
-      "updatedAt": "2026-12-17T00:26:24.667460+00:00"
+      "updatedAt": "2026-12-17T00:28:24.680108+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
