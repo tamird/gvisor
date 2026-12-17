@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T19:52:26.487928+00:00",
+    "updatedAt": "2026-12-17T19:56:42.656962+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -14759,7 +14759,7 @@
       "group": "bazel",
       "status": "Public CI passed; internal adapter compatibility under review",
       "head": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
-      "updatedAt": "2026-12-17T19:52:26.487928+00:00",
+      "updatedAt": "2026-12-17T19:56:42.656962+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "number": 15370,
       "reviewDecision": null,
@@ -14995,7 +14995,7 @@
         "sourceHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
         "observedAt": "2026-12-16T00:28:23.936Z",
         "disposition": "Resolved four addressed Ryan threads. The follow-up review confirms an internal adapter change is required and flags static non-pure architecture variants bypassing musl.",
-        "nextAction": "Review the simplified amendment. The internal adapters need to accept multi_platform as a no-op before import.",
+        "nextAction": "Review the optional platform-list amendment. Internal adapters need to accept platforms as a no-op and expose the shared constant before import.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938913736",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988674",
@@ -15300,19 +15300,19 @@
         "stage": "Amendment ready for review",
         "frontierDiagnosis": "Rebased and kept the landed LLVM wrappers. Analysis passed with both native execution platforms declared.",
         "frontierChecks": [
-          "https://app.buildbuddy.io/invocation/90522a92-5cba-4814-828b-8024695e2c2b"
+          "https://app.buildbuddy.io/invocation/782d0b7d-26ea-435e-b54e-3ff623494f35"
         ]
       },
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "4b2da73f78b2c7999a0474a5a93977605b2e421f",
+        "head": "613f359628f04c5c267ce6675127a729f5f71beb",
         "baseHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
         "title": "Allow selected Go and C++ tests to run on multiple platforms",
-        "summary": "Use one platform table for CPU settings and test worker constraints. Tests opt in with multi_platform = True, and each language uses one parameterized test rule.",
-        "body": "Instantiate selected tests for each supported Linux platform from one declaration. Build each binary for its target platform and constrain the C++ test execution group to a matching worker. Generate explicit suites and gate their analysis to preserve single-platform wildcard cquery callers.",
-        "url": "https://github.com/tamird/gvisor/commit/4b2da73f78b2c7999a0474a5a93977605b2e421f",
-        "requestedAt": "2026-12-17T19:52:26.144Z"
+        "summary": "Accept an optional list of target platforms. Tests that want AMD64 and ARM64 use LINUX_TEST_PLATFORMS from the shared platform table.",
+        "body": "Instantiate selected tests on the target platforms specified in their declarations. The shared Linux platform list supplies AMD64 and ARM64 for tests that need both. Each C++ variant constrains its test execution group to a matching worker. Explicit suites and the analysis gate preserve single-platform wildcard cquery workflows.",
+        "url": "https://github.com/tamird/gvisor/commit/613f359628f04c5c267ce6675127a729f5f71beb",
+        "requestedAt": "2026-12-17T19:56:42.303Z"
       }
     },
     {
