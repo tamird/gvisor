@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T02:42:11.032695+00:00",
+    "updatedAt": "2026-12-17T02:57:43.602316+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -9895,9 +9895,9 @@
           "owner": "root",
           "source": "a41130eaeaa6299e3be9dbb1d9347bc9752c948b",
           "qualificationSource": "40add31a8323083d90129762416646485a1556a4",
-          "disposition": "Exact f0eb0c4b63 passed all three mount assertions and workloads on AMD64 GitHub Actions (Gofer 0.45 s, GoferShared 0.86 s, Tmpfs 3.29 s). The previous hosted BuildBuddy runner failed authenticating before tests. The same source is submitted for remote execution with GitHub Actions as the coordinator.",
-          "nextAction": "Collect exact-source remote TestRunner evidence. Keep the BuildBuddy hosted coordinator authentication incident separate from the GitHub-coordinated run. Keep publication held until qualification is complete.",
-          "recheckCondition": "Terminal GitHub Actions run 49961405686 or a source change.",
+          "disposition": "Exact f0eb0c4b63 passed all three guest mount assertions and workloads on native AMD64 and on BuildBuddy AMD64 and ARM64. Both remote runs used uncached tests and disabled local fallback. The proposed amendment has identical test/fsstress files; the qualification overlay includes LLVM and worker placement changes. The earlier hosted coordinator authentication failure did not recur on the GitHub Actions coordinator path.",
+          "nextAction": "When #17861 and #18648 land, rebase the single fsstress amendment and confirm its test and runtime inputs match the dual-architecture qualification.",
+          "recheckCondition": "#17861 or #18648 lands, or the amendment changes.",
           "evidence": [
             "https://github.com/tamird/gvisor/commit/c71abcc92d",
             "https://app.buildbuddy.io/invocation/22b9f66b-ece7-4f39-8747-e0b427fd797e",
@@ -9914,13 +9914,17 @@
             "https://app.buildbuddy.io/invocation/aed8c707-4a6d-4fc9-b406-8d37730aeff1",
             "https://app.buildbuddy.io/invocation/ee453a92-2714-4124-9d4f-215b943403e5",
             "https://github.com/tamird/gvisor/actions/runs/49960394156",
-            "https://github.com/tamird/gvisor/actions/runs/49961405686"
+            "https://github.com/tamird/gvisor/actions/runs/49961405686",
+            "https://app.buildbuddy.io/invocation/9dca25c1-8d6d-48f6-aee1-58b55c5857c5",
+            "https://github.com/tamird/gvisor/actions/runs/49962007941",
+            "https://app.buildbuddy.io/invocation/700d4e09-0db5-42f7-808a-566a6f9a0349"
           ],
-          "mountCoverageSource": "https://github.com/tamird/gvisor/commit/f0eb0c4b63290d2fb7aa39fab6618ac989762400"
+          "mountCoverageSource": "https://github.com/tamird/gvisor/commit/f0eb0c4b63290d2fb7aa39fab6618ac989762400",
+          "reviewSource": "https://github.com/tamird/gvisor/commit/f4fc8c85fff0abd8a851316e85651f1258f7086d"
         },
         "rootTestRBE": null
       },
-      "updatedAt": "2026-12-17T02:42:11.032695+00:00"
+      "updatedAt": "2026-12-17T02:57:43.602316+00:00"
     },
     {
       "id": "branch:lockdep-syscall-matrix",
@@ -82568,12 +82572,12 @@
       "repo": "google/gvisor",
       "number": 16803,
       "ref": "proposals/make-race-target-mode",
-      "head": "d2a64a68fbec6cdfbc11bd9d29b166032738f4b2",
+      "head": "a5e6e7e10fa4442f400474960c13eddb4fc80f6b",
       "title": "Run the ordinary and race startup smokes as Bazel tests",
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
-      "status": "Glaze amendment ready for review",
-      "updatedAt": "2026-12-17T02:23:19.894475+00:00",
+      "status": "Approved amendment published; checks pending",
+      "updatedAt": "2026-12-17T02:57:43.602316+00:00",
       "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
       "evidence": [
         {
@@ -82682,6 +82686,19 @@
           "outcome": "posted",
           "at": "2026-12-15T21:25:40.031812+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/16803#issuecomment-7750338464"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "68a4a545bf08a009bb8378969914954e77ac1973",
+          "baseHead": "d2a64a68fbec6cdfbc11bd9d29b166032738f4b2",
+          "url": "https://github.com/tamird/gvisor/commit/68a4a545bf08a009bb8378969914954e77ac1973",
+          "title": "Run ordinary and race startup smokes as Bazel tests",
+          "body": "The old race smoke stages an ordinary release and replaces only the\nlauncher, leaving the Sentry uninstrumented. Give the smoke tests the\nmatching Bazel release and run the declared test app in the guest.\nThe unit selection now includes both variants, so the separate smoke\njobs and Make recipes can go away.\n\nThe race executables enable race detection on their own dependencies.\nRemove the global race alias so smoke builds leave the build tools\nuninstrumented. The syscall debugging examples retain the explicit Go\nflags for one-off instrumented runs.\n\nKeep the smoke source out of Glaze's ordinary cmd_test source list.\nThe two smoke targets declare release data and environment that the\nordinary test does not have.\n\nAssisted-by: Codex",
+          "summary": "Buildifier passed. Bazel query confirmed only the ordinary and race smokes and their NoGo wrappers directly list the smoke source. The declaration follows the test/runner convention. Glaze itself was unavailable.",
+          "outcome": "posted",
+          "at": "2026-12-17T02:57:43.602316+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/16803"
         }
       ],
       "refinement": {
@@ -82696,10 +82713,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "d2a64a68fbec6cdfbc11bd9d29b166032738f4b2",
+        "sourceHead": "a5e6e7e10fa4442f400474960c13eddb4fc80f6b",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
-        "disposition": "The published patch removed the RELEASE_TARGET override flagged in review. Explicit Bazel release inputs keep the launcher and Sentry matched. Both smoke variants passed remotely on AMD64 and ARM64, and First Pass 6055 passed.",
-        "nextAction": "Tamir to review 68a4a545b. After approval, publish the Glaze amendment and resolve the addressed thread.",
+        "disposition": "The approved amendment is on GitHub. The description matches the revision, DCO passed, and native review requests are active.",
+        "nextAction": "Follow the exact-head First Pass result and maintainer re-review.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16803#discussion_r4940068718",
           "https://buildkite.com/gvisor/first-pass/builds/6055",
@@ -82707,7 +82724,7 @@
           "https://app.buildbuddy.io/invocation/724ce202-3f17-47ef-a04a-742ad491238e"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Current-head review or source change.",
+        "recheckCondition": "Current-head check completion or new review.",
         "historicalRecoveryDispositions": [
           {
             "head": "d6deb3c8b96837af609b38a557590162bbbd979e",
@@ -82980,7 +82997,22 @@
         },
         "reviewerReplies": [
           "https://github.com/gvisor/gvisor/pull/16803#discussion_r4956318097"
-        ]
+        ],
+        "stage": "Amendment delivered",
+        "publication": {
+          "head": "a5e6e7e10fa4442f400474960c13eddb4fc80f6b",
+          "approvedHead": "68a4a545bf",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6296",
+          "reviewers": [
+            "fvoznika",
+            "relkochta",
+            "EtiennePerot",
+            "manninglucas"
+          ],
+          "replies": [
+            "https://github.com/gvisor/gvisor/pull/16803#discussion_r4956565390"
+          ]
+        }
       },
       "dcoAmendment": {
         "oldHead": "c58f36d4e068c2b0aa31a207fabbb37e25b60472",
@@ -83009,16 +83041,6 @@
         "result": "equivalent",
         "method": "reviewed-context-only",
         "verifiedAt": "2026-12-07T21:11:24.203+00:00"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "68a4a545bf08a009bb8378969914954e77ac1973",
-        "baseHead": "d2a64a68fbec6cdfbc11bd9d29b166032738f4b2",
-        "url": "https://github.com/tamird/gvisor/commit/68a4a545bf08a009bb8378969914954e77ac1973",
-        "title": "Run ordinary and race startup smokes as Bazel tests",
-        "body": "The old race smoke stages an ordinary release and replaces only the\nlauncher, leaving the Sentry uninstrumented. Give the smoke tests the\nmatching Bazel release and run the declared test app in the guest.\nThe unit selection now includes both variants, so the separate smoke\njobs and Make recipes can go away.\n\nThe race executables enable race detection on their own dependencies.\nRemove the global race alias so smoke builds leave the build tools\nuninstrumented. The syscall debugging examples retain the explicit Go\nflags for one-off instrumented runs.\n\nKeep the smoke source out of Glaze's ordinary cmd_test source list.\nThe two smoke targets declare release data and environment that the\nordinary test does not have.\n\nAssisted-by: Codex",
-        "summary": "Buildifier passed. Bazel query confirmed only the ordinary and race smokes and their NoGo wrappers directly list the smoke source. The declaration follows the test/runner convention. Glaze itself was unavailable."
       }
     },
     {
@@ -118278,12 +118300,12 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "research/tcp-keepalive-clock-wake",
-      "head": "a9c579685e406aefe866f702d738ff647aeb848e",
+      "head": "9d1171d1148b7d31d3b56e96361d46cd94b8ca9d",
       "title": "Consume TCP timer wakeups before handling expiry",
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-17T02:23:19.894475+00:00",
+      "status": "Approved amendment published; checks pending",
+      "updatedAt": "2026-12-17T02:57:43.602316+00:00",
       "summary": "Approved timer-wakeup amendment is live and GitHub reports mergeable. TCP, delayed ACK, ACK timing and RACK passed on the amendment.",
       "evidence": [
         {
@@ -118357,10 +118379,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "a9c579685e406aefe866f702d738ff647aeb848e",
+        "sourceHead": "9d1171d1148b7d31d3b56e96361d46cd94b8ca9d",
         "observedAt": "2026-12-06T14:43:00.762021+00:00",
-        "disposition": "Approved timer-wakeup amendment is live and GitHub reports mergeable. TCP, delayed ACK, ACK timing and RACK passed on the amendment.",
-        "nextAction": "Tamir to review 9d1171d11. Both keepalive cases passed on Ubuntu. After approval, publish the amendment and resolve the two addressed threads.",
+        "disposition": "The approved amendment is on GitHub. The description matches the revision, DCO passed, and native review requests are active.",
+        "nextAction": "Follow the exact-head First Pass result and maintainer re-review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -118387,7 +118409,7 @@
           "https://app.buildbuddy.io/invocation/94816993-2124-4a57-9b63-1693ba444c99"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Tamir reviews the exact amendment or the public source head changes.",
+        "recheckCondition": "Current-head check completion or new review.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -118452,7 +118474,23 @@
         "reviewerReplies": [
           "https://github.com/gvisor/gvisor/pull/17286#discussion_r4956318107",
           "https://github.com/gvisor/gvisor/pull/17286#discussion_r4956318105"
-        ]
+        ],
+        "stage": "Amendment delivered",
+        "publication": {
+          "head": "9d1171d1148b7d31d3b56e96361d46cd94b8ca9d",
+          "approvedHead": "9d1171d114",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6294",
+          "reviewers": [
+            "manninglucas",
+            "shailend-g",
+            "kerumeto",
+            "carzh"
+          ],
+          "replies": [
+            "https://github.com/gvisor/gvisor/pull/17286#discussion_r4956565405",
+            "https://github.com/gvisor/gvisor/pull/17286#discussion_r4956565385"
+          ]
+        }
       },
       "settledReviews": [
         {
@@ -118477,6 +118515,19 @@
           "outcome": "approved",
           "at": "2026-11-09T17:16:09+00:00",
           "note": "Published as the reviewed single commit. Benchstat and qualification are retained on this card.",
+          "postedURL": "https://github.com/google/gvisor/pull/17286"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "9d1171d1148b7d31d3b56e96361d46cd94b8ca9d",
+          "baseHead": "a9c579685e406aefe866f702d738ff647aeb848e",
+          "url": "https://github.com/tamird/gvisor/commit/9d1171d1148b7d31d3b56e96361d46cd94b8ca9d",
+          "title": "Review the TCP keepalive test amendment",
+          "body": "The first keepalive probe uses TCP_KEEPIDLE. TCP_KEEPINTVL selects the interval for retries, so the test drops that option. The amendment also marks the Restore parameter unused. Bazel ran TestKeepaliveReenable on Ubuntu 22.04 and both cases passed (native Linux 4.09s, Netstack 4.10s). The workflow failed afterward because its log match rejected the test wrapper's leading control byte. The tested LLVM overlay has the identical packetimpact test source. https://github.com/tamird/gvisor/actions/runs/49930771057",
+          "summary": "Drop the retry interval from the first-probe test and mark the Restore parameter unused.",
+          "outcome": "posted",
+          "at": "2026-12-17T02:57:43.602316+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/17286"
         }
       ],
@@ -118521,17 +118572,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Tamir reviews the exact amendment or the public source head changes.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "9d1171d1148b7d31d3b56e96361d46cd94b8ca9d",
-        "baseHead": "a9c579685e406aefe866f702d738ff647aeb848e",
-        "url": "https://github.com/tamird/gvisor/commit/9d1171d1148b7d31d3b56e96361d46cd94b8ca9d",
-        "title": "Review the TCP keepalive test amendment",
-        "body": "The first keepalive probe uses TCP_KEEPIDLE. TCP_KEEPINTVL selects the interval for retries, so the test drops that option. The amendment also marks the Restore parameter unused. Bazel ran TestKeepaliveReenable on Ubuntu 22.04 and both cases passed (native Linux 4.09s, Netstack 4.10s). The workflow failed afterward because its log match rejected the test wrapper's leading control byte. The tested LLVM overlay has the identical packetimpact test source. https://github.com/tamird/gvisor/actions/runs/49930771057",
-        "summary": "Drop the retry interval from the first-probe test and mark the Restore parameter unused."
-      }
+      "recheckCondition": "Tamir reviews the exact amendment or the public source head changes."
     },
     {
       "id": "pr:17287",
@@ -126755,12 +126796,12 @@
       "repo": "google/gvisor",
       "number": 17486,
       "ref": "review/prewarmer-helper-capacity-timing",
-      "head": "a6e905cadd2b04651a2e8dd91b223377b91a2ef9",
+      "head": "423702af845ba598a24956a8af55e7fa94351ebe",
       "title": "Time FD-table expansion inside the test helper",
       "url": "https://github.com/google/gvisor/pull/17486",
       "group": "tests",
-      "status": "Qualified prewarmer assertion amendment ready for review",
-      "updatedAt": "2026-12-17T02:23:19.894475+00:00",
+      "status": "Approved amendment published; checks pending",
+      "updatedAt": "2026-12-17T02:57:43.602316+00:00",
       "summary": "The test measures the three dup3 calls in the child after checking the inherited descriptor-table capacity. It compares direct and prewarmed medians when the direct child still needs to expand its table.",
       "evidence": [
         {
@@ -126777,12 +126818,12 @@
         }
       ],
       "followup": {
-        "sourceHead": "a6e905cadd2b04651a2e8dd91b223377b91a2ef9",
+        "sourceHead": "423702af845ba598a24956a8af55e7fa94351ebe",
         "owner": "root",
-        "nextAction": "Tamir to review b5079b0e7. After approval, publish the minimum-saving assertion and resolve the addressed thread.",
+        "nextAction": "Follow the exact-head First Pass result and maintainer re-review.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:05:00.391405+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.",
+        "recheckCondition": "Current-head check completion or new review.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17486",
           "https://github.com/tamird/gvisor/commit/997f8b37e43ec66fb94ae2d4394168d1685dac8c",
@@ -126797,7 +126838,21 @@
         },
         "reviewerReplies": [
           "https://github.com/gvisor/gvisor/pull/17486#discussion_r4956318111"
-        ]
+        ],
+        "stage": "Amendment delivered",
+        "disposition": "The approved amendment is on GitHub. The description matches the revision, DCO passed, and native review requests are active.",
+        "publication": {
+          "head": "423702af845ba598a24956a8af55e7fa94351ebe",
+          "approvedHead": "b5079b0e7e",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6297",
+          "reviewers": [
+            "fvoznika",
+            "kerumeto"
+          ],
+          "replies": [
+            "https://github.com/gvisor/gvisor/pull/17486#discussion_r4956565400"
+          ]
+        }
       },
       "dcoAmendment": {
         "oldHead": "997f8b37e43ec66fb94ae2d4394168d1685dac8c",
@@ -126821,16 +126876,21 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "b5079b0e7e9f870e45cd45491aef982e14249e31",
-        "baseHead": "a6e905cadd2b04651a2e8dd91b223377b91a2ef9",
-        "url": "https://github.com/tamird/gvisor/commit/b5079b0e7e9f870e45cd45491aef982e14249e31",
-        "title": "Time FD-table expansion inside the test helper",
-        "body": "The prewarmer speedup test timed the whole child process. In one CI\nrun the prewarmed child took 139 ms and the standalone child 136 ms.\nThe same test passed on retry [1]. Those times include startup and\nexit as well as the three dup3 calls that grow the FD table.\n\nHave the helper report its starting FDSize and the time spent in\ndup3. Skip comparisons where the standalone helper already has room\nfor FD 255, and require the prewarmed helper to start with that room.\n\nRequiring any positive saving would pass even without an RCU wait:\nthe standalone helper still allocates and copies the table. Require\na one-millisecond median saving across the interleaved samples to\ndistinguish the measured grace-period delay from allocation alone [2].\n\n[1]: https://buildkite.com/gvisor/pipeline/builds/54410#01a1cad8-74b0-47f8-9ff0-c7aefef44dbb\n[2]: https://github.com/gvisor/gvisor/pull/17486#discussion_r4705569875\n\nAssisted-by: Codex",
-        "summary": "The focused Bazel target passed in 1.3 seconds on the declared LLVM overlay. The public log does not report per-case medians. The 1 ms floor rejects the reviewer’s measured allocation-only saving; this is a test assertion, not a startup performance claim."
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "b5079b0e7e9f870e45cd45491aef982e14249e31",
+          "baseHead": "a6e905cadd2b04651a2e8dd91b223377b91a2ef9",
+          "url": "https://github.com/tamird/gvisor/commit/b5079b0e7e9f870e45cd45491aef982e14249e31",
+          "title": "Time FD-table expansion inside the test helper",
+          "body": "The prewarmer speedup test timed the whole child process. In one CI\nrun the prewarmed child took 139 ms and the standalone child 136 ms.\nThe same test passed on retry [1]. Those times include startup and\nexit as well as the three dup3 calls that grow the FD table.\n\nHave the helper report its starting FDSize and the time spent in\ndup3. Skip comparisons where the standalone helper already has room\nfor FD 255, and require the prewarmed helper to start with that room.\n\nRequiring any positive saving would pass even without an RCU wait:\nthe standalone helper still allocates and copies the table. Require\na one-millisecond median saving across the interleaved samples to\ndistinguish the measured grace-period delay from allocation alone [2].\n\n[1]: https://buildkite.com/gvisor/pipeline/builds/54410#01a1cad8-74b0-47f8-9ff0-c7aefef44dbb\n[2]: https://github.com/gvisor/gvisor/pull/17486#discussion_r4705569875\n\nAssisted-by: Codex",
+          "summary": "The focused Bazel target passed in 1.3 seconds on the declared LLVM overlay. The public log does not report per-case medians. The 1 ms floor rejects the reviewer’s measured allocation-only saving; this is a test assertion, not a startup performance claim.",
+          "outcome": "posted",
+          "at": "2026-12-17T02:57:43.602316+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/17486"
+        }
+      ]
     },
     {
       "id": "pr:17490",
@@ -153888,13 +153948,13 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "375355506d49a6bd014a95071015788fd5c6e0a7",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-17T02:23:19.894475+00:00",
-      "status": "Driver amendment ready; First Pass hits objdump cache failure",
+      "updatedAt": "2026-12-17T02:57:43.602316+00:00",
+      "status": "NVIDIA version-update simplification in progress",
       "summary": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "375355506d49a6bd014a95071015788fd5c6e0a7",
-        "nextAction": "Tamir to review 120dcc251. After approval, publish the driver module fragment. Track the First Pass Checkescape objdump failure separately.",
+        "nextAction": "Agent to replace the per-version MODULE imports with one stable repository and qualify the updater, ABI test, and per-archive license audit. The relocation-only amendment was rejected; no contributor decision is pending.",
         "recheckCondition": "A substantive reviewer response or change to the PR head.",
         "stage": "Amendment delivered",
         "curatedAt": "2026-12-14T22:10:52.779179+00:00",
@@ -154040,17 +154100,7 @@
           "at": "2026-12-14T22:10:52.779179+00:00",
           "postedURL": "https://github.com/gvisor/gvisor/pull/18332#issuecomment-7715575816"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "120dcc251ff0d3d1f130db66b92be6fdd5f5df34",
-        "baseHead": "375355506d49a6bd014a95071015788fd5c6e0a7",
-        "url": "https://github.com/tamird/gvisor/commit/120dcc251ff0d3d1f130db66b92be6fdd5f5df34",
-        "title": "Compare NVIDIA driver ABIs using declared sources",
-        "body": "The NVIDIA ABI test cloned a driver repository during each comparison.\nWithout Git or network access, it failed before Clang could compare\nioctl definitions with nvproxy types. Give the test and driver differ\npinned header archives as Bazel runfiles. Record versions without a\npublic source tag so missing inputs remain distinct.\n\nPin public source for every supported version and audit its licenses.\nKeep the imports next to the driver pins so bazel mod tidy can import\nnew driver archives without editing the root module. Developers can pin\na candidate version before nvproxy adopts it.\n\nThe old parity test fetched NVIDIA installers to compare registered\nhashes against live downloads. Drop that 20 GB network check from the\ntest suite. Production installation rejects a hash mismatch, and\noffline downloader tests cover that behavior. Keep the checksum command\navailable when adding a driver version and the parity target name for\nthe ABI test.\n\nAssisted-by: Codex",
-        "summary": "Bazel 9.3.3 restored a deliberately removed import in the driver module fragment after mod tidy without editing the root module. The license checker's graph query still returns all 33 repositories under the same extension key. Buildifier and Bash syntax checks passed."
-      }
+      ]
     },
     {
       "id": "branch:packet-ring-standard-atomics",
@@ -154369,20 +154419,20 @@
       "repo": "google/gvisor",
       "number": 18342,
       "ref": "qualification/starlark-buildifier",
-      "head": "f401102794e6d3f857c842442f6d97343908f13c",
+      "head": "deb425bc583e387260a1c57c08276d67c56463c8",
       "title": "Check Starlark sources with Buildifier in Bazel",
       "url": "https://github.com/google/gvisor/pull/18342",
       "group": "rbe",
-      "status": "Rebase qualified; amendment ready for review",
-      "updatedAt": "2026-12-17T01:49:45.996870+00:00",
+      "status": "Approved amendment published; checks pending",
+      "updatedAt": "2026-12-17T02:57:43.602316+00:00",
       "summary": "The previous Do check failed to compile passt against the new Sentry netip API. The equivalent patch now includes the merged fix, and new checks are pending.",
       "followup": {
         "owner": "root",
-        "sourceHead": "f401102794e6d3f857c842442f6d97343908f13c",
+        "sourceHead": "deb425bc583e387260a1c57c08276d67c56463c8",
         "observedAt": "2026-12-15T16:40:18.234459+00:00",
-        "disposition": "The old head conflicts with the landed Buildifier upgrade and UBI fixture. The amendment integrates both and keeps make-location enabled.",
-        "nextAction": "Tamir to review the qualified rebase. After approval, publish to #18342 with the matching PR description.",
-        "recheckCondition": "Reviewer feedback, required check or PR state change.",
+        "disposition": "The approved amendment is on GitHub. The description matches the revision, DCO passed, and native review requests are active.",
+        "nextAction": "Follow the exact-head First Pass result and maintainer re-review.",
+        "recheckCondition": "Current-head check completion or new review.",
         "evidence": [
           "https://github.com/keith/buildifier-prebuilt/releases/tag/10.3.0.1",
           "https://github.com/gvisor/gvisor/pull/18342"
@@ -154396,6 +154446,18 @@
           "source": "f35ee5934fa693e96c73b673114a20392d67542c",
           "url": "https://app.buildbuddy.io/invocation/b5d97c2d-ee88-415e-a59f-69037a2d39d5",
           "result": "Native Bazel checker verified all 230 dependency entries against the licensing policy."
+        },
+        "stage": "Amendment delivered",
+        "publication": {
+          "head": "deb425bc583e387260a1c57c08276d67c56463c8",
+          "approvedHead": "f35ee5934f",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6298",
+          "reviewers": [
+            "EtiennePerot",
+            "fvoznika",
+            "relkochta"
+          ],
+          "replies": []
         }
       },
       "settledReviews": [
@@ -154411,19 +154473,22 @@
           "outcome": "published",
           "at": "2026-12-15T10:56:39.086Z",
           "note": "Verified public head 7d802259e on #18342."
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "f35ee5934fa693e96c73b673114a20392d67542c",
+          "baseHead": "f401102794e6d3f857c842442f6d97343908f13c",
+          "url": "https://github.com/tamird/gvisor/commit/f35ee5934fa693e96c73b673114a20392d67542c",
+          "title": "Refresh Bazel Buildifier integration",
+          "summary": "Keep the landed Buildifier 10.3.0.2 pin and warning policy. Add the two new boot profile packages to the lint graph.",
+          "body": "The amended tree retains the landed Buildifier pin and make-location warning, preserves the UBI fixture, and declares both boot profile packages. The full Starlark formatter and the lint wrapper passed uncached. Independent review identified and verified the warning-policy and package-coverage details.",
+          "reviewCommand": "git range-diff f401102794e6d3f857c842442f6d97343908f13c^! f35ee5934fa693e96c73b673114a20392d67542c^!",
+          "outcome": "posted",
+          "at": "2026-12-17T02:57:43.602316+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18342"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "f35ee5934fa693e96c73b673114a20392d67542c",
-        "baseHead": "f401102794e6d3f857c842442f6d97343908f13c",
-        "url": "https://github.com/tamird/gvisor/commit/f35ee5934fa693e96c73b673114a20392d67542c",
-        "title": "Refresh Bazel Buildifier integration",
-        "summary": "Keep the landed Buildifier 10.3.0.2 pin and warning policy. Add the two new boot profile packages to the lint graph.",
-        "body": "The amended tree retains the landed Buildifier pin and make-location warning, preserves the UBI fixture, and declares both boot profile packages. The full Starlark formatter and the lint wrapper passed uncached. Independent review identified and verified the warning-policy and package-coverage details.",
-        "reviewCommand": "git range-diff f401102794e6d3f857c842442f6d97343908f13c^! f35ee5934fa693e96c73b673114a20392d67542c^!"
-      }
+      ]
     },
     {
       "id": "pr:18343",
@@ -154854,19 +154919,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18665,
-      "head": "a8d6b9103dc2e7a1307b666269f018975e99b54b",
+      "head": "ad7a5b8554485610b02fddc28ec37fc0939b9470",
       "title": "Declare the website renderer toolchain",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
-      "status": "Buildifier and First Pass failed; renderer amendment available",
-      "updatedAt": "2026-12-17T01:22:45.619032+00:00",
+      "status": "Approved amendment published; checks pending",
+      "updatedAt": "2026-12-17T02:57:43.602316+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "a8d6b9103dc2e7a1307b666269f018975e99b54b",
+        "sourceHead": "ad7a5b8554485610b02fddc28ec37fc0939b9470",
         "observedAt": "2026-12-15T16:15:03.765395+00:00",
-        "disposition": "AMD64 and ARM64 Do checks passed. Buildifier rejected location expansions in website/BUILD. First Pass independently failed when legacy Checkescape could not execute its cached objdump (text file busy).",
-        "nextAction": "Tamir to review the qualified execpath amendment. After approval, publish and confirm Buildifier. Track the shared Checkescape fix before assessing the First Pass result.",
-        "recheckCondition": "Execpath amendment approval, new native feedback, or a landed Checkescape fix.",
+        "disposition": "The approved amendment is on GitHub. The description matches the revision, DCO passed, and native review requests are active.",
+        "nextAction": "Follow the exact-head First Pass result and maintainer re-review.",
+        "recheckCondition": "Current-head check completion or new review.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18665#discussion_r4935949439",
           "https://github.com/tamird/gvisor/actions/runs/49586007669",
@@ -154907,6 +154972,17 @@
           "job": "https://buildkite.com/gvisor/first-pass/builds/6286#01a2817e-13cf-4ae5-8506-0848419618b5",
           "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions",
           "target": "//runsc/cmd/sentry:gvisor_sentry-race_nogo"
+        },
+        "stage": "Amendment delivered",
+        "publication": {
+          "head": "ad7a5b8554485610b02fddc28ec37fc0939b9470",
+          "approvedHead": "d583c55b42",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6293",
+          "reviewers": [
+            "relkochta",
+            "milantracy"
+          ],
+          "replies": []
         }
       },
       "settledReviews": [
@@ -154980,19 +155056,22 @@
           "outcome": "posted",
           "at": "2026-12-15T18:01:19.318562+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18665"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "d583c55b42cb6771f9ff9d4b8dd5d810833e0165",
+          "baseHead": "a8d6b9103dc2e7a1307b666269f018975e99b54b",
+          "url": "https://github.com/tamird/gvisor/commit/d583c55b42cb6771f9ff9d4b8dd5d810833e0165",
+          "title": "Declare the website renderer toolchain",
+          "body": "Rendering and checking the website requires a locally built Jekyll\nimage and a Docker daemon. Run Jekyll and HTMLProofer with Bazel-managed\nRuby and Node. Remove the Jekyll image and its Make prerequisite.\n\nPass the static inputs and generated documentation to the renderer as\ndirectories. Copy their contents into the staging tree so Bazel's\ninput symlinks do not become archive members. Extract the Chicago\ntimezone from the pinned Go SDK with Bazel's zipper. Write the serving\narchive with RubyGems and zlib.\nPass execution-root paths for these build actions with execpath.\n\nUse HTMLProofer and Nokogiri in place of the older Nokogumbo checker.\nJekyll 4.0.1 fixes file-option hashes rejected by Ruby 3.4, and Liquid\n4.0.4 removes obsolete taint calls. The Go server already handles SVG\nMIME types, so remove the unused WEBrick hook.\n\nThe publication time is an input to rendering and packaging. Use it\nfor archive member timestamps so the server can report Last-Modified\nand respond to conditional requests.",
+          "summary": "Buildifier passed. The configured Bazel action query succeeded for the website archive, timezone extraction, and syscall Markdown generation. Independent review verified that pinned Bazel expands all 11 changes to the same execution paths.",
+          "outcome": "posted",
+          "at": "2026-12-17T02:57:43.602316+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18665"
         }
       ],
-      "summary": "Published a patch-equivalent rebase after #18702 changed the legacy website genrules. The new renderer source is unchanged. DCO passed and GitHub reports mergeable.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "d583c55b42cb6771f9ff9d4b8dd5d810833e0165",
-        "baseHead": "a8d6b9103dc2e7a1307b666269f018975e99b54b",
-        "url": "https://github.com/tamird/gvisor/commit/d583c55b42cb6771f9ff9d4b8dd5d810833e0165",
-        "title": "Declare the website renderer toolchain",
-        "body": "Rendering and checking the website requires a locally built Jekyll\nimage and a Docker daemon. Run Jekyll and HTMLProofer with Bazel-managed\nRuby and Node. Remove the Jekyll image and its Make prerequisite.\n\nPass the static inputs and generated documentation to the renderer as\ndirectories. Copy their contents into the staging tree so Bazel's\ninput symlinks do not become archive members. Extract the Chicago\ntimezone from the pinned Go SDK with Bazel's zipper. Write the serving\narchive with RubyGems and zlib.\nPass execution-root paths for these build actions with execpath.\n\nUse HTMLProofer and Nokogiri in place of the older Nokogumbo checker.\nJekyll 4.0.1 fixes file-option hashes rejected by Ruby 3.4, and Liquid\n4.0.4 removes obsolete taint calls. The Go server already handles SVG\nMIME types, so remove the unused WEBrick hook.\n\nThe publication time is an input to rendering and packaging. Use it\nfor archive member timestamps so the server can report Last-Modified\nand respond to conditional requests.",
-        "summary": "Buildifier passed. The configured Bazel action query succeeded for the website archive, timezone extraction, and syscall Markdown generation. Independent review verified that pinned Bazel expands all 11 changes to the same execution paths."
-      }
+      "summary": "Published a patch-equivalent rebase after #18702 changed the legacy website genrules. The new renderer source is unchanged. DCO passed and GitHub reports mergeable."
     },
     {
       "id": "branch:rules-ruby-native-build-tools",
@@ -155160,19 +155239,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 18648,
-      "head": "c7a07539c2df5f8bb574364bdec5f691c3122843",
+      "head": "ca37dc85711d057a1a49e87a414a02d24c004e80",
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "First Pass failed; state-suite deadline amendment ready",
-      "updatedAt": "2026-12-17T01:37:06.367852+00:00",
+      "status": "Approved amendment published; checks pending",
+      "updatedAt": "2026-12-17T02:57:43.602316+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "c7a07539c2df5f8bb574364bdec5f691c3122843",
+        "sourceHead": "ca37dc85711d057a1a49e87a414a02d24c004e80",
         "observedAt": "2026-12-16T01:12:36.449Z",
-        "disposition": "All three cgroup-v2 unit attempts hit the state suite’s 60-second deadline. FD parking failed only on the second attempt. The container shard passed on retry.",
-        "nextAction": "Tamir to review the target-declared deadline amendment. After approval, publish with the matching PR description and verify the full First Pass shard.",
-        "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
+        "disposition": "The approved amendment is on GitHub. The description matches the revision, DCO passed, and native review requests are active.",
+        "nextAction": "Follow the exact-head First Pass result and maintainer re-review.",
+        "recheckCondition": "Current-head check completion or new review.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
           "https://app.buildbuddy.io/invocation/9978c08f-96d2-4e21-b62c-d78709d434c6",
@@ -155318,13 +155397,19 @@
           "unitRetry": "https://buildkite.com/gvisor/first-pass/builds/6215#01a28082-1056-42da-b481-ba78efdac2f9"
         },
         "publication": {
-          "head": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
-          "base": "f03fb5bb06f954859bc2457ab73b461de789431d",
-          "previousHead": "b0b0a14238f8a68f59b38be09827058dadd7d68a",
-          "dco": "SUCCESS",
-          "mergeable": "MERGEABLE",
-          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6246",
-          "descriptionMatches": true
+          "head": "ca37dc85711d057a1a49e87a414a02d24c004e80",
+          "approvedHead": "5d40ceaa3f",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6295",
+          "reviewers": [
+            "manninglucas",
+            "ayushr2",
+            "relkochta",
+            "milantracy",
+            "EtiennePerot"
+          ],
+          "replies": [
+            "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7793356230"
+          ]
         },
         "fdParkingWithLandedFix": {
           "head": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
@@ -155358,7 +155443,8 @@
         "terminalFirstPass": {
           "state": "failed",
           "job": "https://buildkite.com/gvisor/first-pass/builds/6285#01a28193-ed6e-43be-861c-a20b4d59265b"
-        }
+        },
+        "stage": "Amendment delivered"
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
       "settledReviews": [
@@ -155484,6 +155570,20 @@
           "outcome": "posted",
           "at": "2026-12-16T19:15:45.750325+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18648"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "5d40ceaa3fc9fba50476e7b60b1530c0ca56b3d3",
+          "baseHead": "c7a07539c2df5f8bb574364bdec5f691c3122843",
+          "url": "https://github.com/tamird/gvisor/commit/5d40ceaa3fc9fba50476e7b60b1530c0ca56b3d3",
+          "title": "Raise the state suite’s Bazel deadline",
+          "summary": "Give the state test binary a five-minute deadline and keep its small resource estimate and full seed coverage.",
+          "body": "First Pass hit the 60-second per-test deadline twice with TestRandomGraphs still running. Isolated uncached runs passed in 10.0s on the parent and 8.4s on the LLVM head. The amended target passed in 10.7s without a CLI override. Buildifier and independent review passed. The final existing Buildkite attempt remains the check under full shard load.",
+          "reviewCommand": "git range-diff c7a07539c2df5f8bb574364bdec5f691c3122843^! 5d40ceaa3fc9fba50476e7b60b1530c0ca56b3d3^!",
+          "outcome": "posted",
+          "at": "2026-12-17T02:57:43.602316+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18648"
         }
       ],
       "refinement": {
@@ -155495,17 +155595,6 @@
           "head": "9b71899003102d3800c49782de6fa10b3df4b5ff",
           "base": "f753ebdcdf055410fc866637c1b8e3d6b9637a63"
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "5d40ceaa3fc9fba50476e7b60b1530c0ca56b3d3",
-        "baseHead": "c7a07539c2df5f8bb574364bdec5f691c3122843",
-        "url": "https://github.com/tamird/gvisor/commit/5d40ceaa3fc9fba50476e7b60b1530c0ca56b3d3",
-        "title": "Raise the state suite’s Bazel deadline",
-        "summary": "Give the state test binary a five-minute deadline and keep its small resource estimate and full seed coverage.",
-        "body": "First Pass hit the 60-second per-test deadline twice with TestRandomGraphs still running. Isolated uncached runs passed in 10.0s on the parent and 8.4s on the LLVM head. The amended target passed in 10.7s without a CLI override. Buildifier and independent review passed. The final existing Buildkite attempt remains the check under full shard load.",
-        "reviewCommand": "git range-diff c7a07539c2df5f8bb574364bdec5f691c3122843^! 5d40ceaa3fc9fba50476e7b60b1530c0ca56b3d3^!"
       }
     },
     {
