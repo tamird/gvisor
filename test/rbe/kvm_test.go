@@ -19,6 +19,7 @@
 package rbe
 
 import (
+	"os"
 	"os/exec"
 	"testing"
 
@@ -26,6 +27,15 @@ import (
 )
 
 func TestKVMBoot(t *testing.T) {
+	device, err := os.Stat("/dev/kvm")
+	if err != nil {
+		t.Fatalf("stat /dev/kvm: %v", err)
+	}
+	if device.Mode()&os.ModeCharDevice == 0 {
+		t.Fatalf("/dev/kvm is not a character device (mode %v)", device.Mode())
+	}
+	t.Log("KVM character device is present")
+
 	runsc, err := testutil.FindRunsc()
 	if err != nil {
 		t.Fatal(err)
