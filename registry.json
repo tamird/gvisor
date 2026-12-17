@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T00:09:23.278029+00:00",
+    "updatedAt": "2026-12-17T00:20:04.852399+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156340,7 +156340,7 @@
         "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The current caller shares ordinary and coverage analysis in one AMD64 build. The public LLVM prerequisite still has a red First Pass and requests changes. The coverage prerequisite passed public checks and has three outstanding requests. Neither prerequisite has landed.",
-        "nextAction": "Collect the full AMD64 wildcard and explicit coverage retry on 3d93576b75. The ordinary and lockdep remote smoke passed after the provider incident.",
+        "nextAction": "Reuse the successful remote Bazel build for compile qualification. Check the missing CAS blob separately when a caller needs artifact delivery. Keep the upstream LLVM and RSEQ prerequisites in view before applying this evidence to the public CI cutover.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
@@ -156400,7 +156400,15 @@
             "invocation": "https://app.buildbuddy.io/invocation/f07e1d07-144d-4ed1-b9c9-757a3a5383b2",
             "result": "Ordinary and lockdep uname passed on remote workers in 3.3s and 2.1s. Bazel recorded 101 remote processes."
           },
-          "retrySource": "3d93576b75387660dffc53d00e378cc1219aaed0"
+          "retrySource": "3d93576b75387660dffc53d00e378cc1219aaed0",
+          "postRecovery": {
+            "head": "3d93576b75387660dffc53d00e378cc1219aaed0",
+            "driver": "https://app.buildbuddy.io/invocation/bf32725c-fb29-4505-b8b2-201d19fb7729",
+            "invocation": "https://app.buildbuddy.io/invocation/ed73e5a0-b125-4329-a9a4-18013fdb1e2a",
+            "bazelExit": 0,
+            "cliExit": 1,
+            "result": "Bazel built all 7,418 selected top-level targets in 515.55s, with 2,002 remote processes and 15,536 remote cache hits. After completion, the client failed to retrieve a 1,896-byte CAS blob (NotFound). The run qualifies compilation. Artifact retrieval through the client remains unverified."
+          }
         },
         "buildBuddyTaskStatusCapacity": {
           "observed": "2026-12-16T22:18:08Z–22:33:52Z",
@@ -156418,7 +156426,7 @@
           "providerStatus": "BuildBuddy opened the intermittent remote execution incident at 21:30:07Z. Its 22:30:25Z update said mitigation rollout was planned. The three failing runs fall inside the public incident window; BuildBuddy has not published a root cause tying each task-status failure to the incident."
         }
       },
-      "updatedAt": "2026-12-17T00:09:23.278029+00:00"
+      "updatedAt": "2026-12-17T00:20:04.852399+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
