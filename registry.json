@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T03:56:42.616841+00:00",
+    "updatedAt": "2026-12-17T04:00:10.773884+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -48912,13 +48912,13 @@
       "group": "bazel",
       "status": "First Pass and DCO passed; maintainer review pending",
       "summary": "Rebased onto master using its existing with_cfg.bzl version instead of adding the older pin. All four coverage binaries linked for both target architectures on RBE with the LLVM prerequisite.",
-      "updatedAt": "2026-12-16T21:43:32.466741+00:00",
+      "updatedAt": "2026-12-17T04:00:10.773884+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "a888727b61776febfb4803ba44d5a2a97a304cff",
         "observedAt": "2026-12-15T22:45:58.854201+00:00",
         "disposition": "First Pass 5820, both architecture smoke checks, lint and DCO passed at the current head. Prior LLVM qualification linked all four coverage binaries for both ISAs. This PR removes build_cover.sh and its toolchain script.",
-        "nextAction": "Both public Buildkite checks passed and all four coverage binaries linked on the declared LLVM overlay. Etienne approved the exact public head. Ryan and Parth are already requested for the remaining maintainer approval.",
+        "nextAction": "Both public Buildkite checks passed and all four coverage binaries linked on the declared LLVM overlay. Etienne approved the exact public head. Ayush, Ryan, and Parth have native requests for the remaining maintainer approval.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -50540,6 +50540,10 @@
           "linkQualification": "https://app.buildbuddy.io/invocation/3a6fb1df-de50-4eb2-b31c-1772803c7250",
           "overlay": "20727dec4200ceb176a8d99097933339ca745de2",
           "linkResult": "Exit 0. All four AMD64 ordinary and race coverage binaries built with declared LLVM and rules_go 0.66.0. Build-only evidence."
+        },
+        "firstPassCoverageGenrule": {
+          "url": "https://buildkite.com/gvisor/first-pass/builds/6297#01a281ed-088b-4783-a47e-45a841c7d67e",
+          "result": "The existing unit job logs show the runsc_race_coverage shell genrule running while tests wait. This PR replaces that genrule under the same target label with a rules_go coverage build. The log is evidence of the old dependency, without a measured speedup."
         }
       },
       "evidence": [
