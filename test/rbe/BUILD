@@ -1,3 +1,4 @@
+load("@gvisor_device_pools//:pools.bzl", "GPU_POOL")
 load("//test/runner:defs.bzl", "KVM_TEST_EXEC_PROPERTIES")
 load("//tools:defs.bzl", "go_test")
 
@@ -41,7 +42,7 @@ go_test(
         "//:release",
     ],
     exec_properties = {
-        "test.Pool": "gvisor-gpu",
+        "test.Pool": GPU_POOL,
         "test.dockerUser": "root",
         "test.network": "off",
         "test.use-self-hosted-executors": "true",

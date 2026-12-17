@@ -67,6 +67,29 @@ variable "workers" {
   }
 }
 
+locals {
+  machine_types = {
+    kvm = "n2-standard-4"
+    gpu = "g2-standard-4"
+  }
+  pools = {
+    for profile, worker in var.workers : profile => "gvisor-${profile}-${substr(sha256(jsonencode({
+      machine_type   = local.machine_types[profile]
+      boot_image     = worker.boot_image
+      kernel_release = worker.kernel_release
+      nvidia_driver  = worker.nvidia_driver
+      executor       = var.executor_payload
+      policy         = filesha256("${path.module}/oci.apparmor")
+      startup        = filesha256("${path.module}/start-worker.sh")
+    })), 0, 24)}"
+  }
+}
+
+output "device_pools" {
+  description = "Versioned BuildBuddy pools for Bazel test actions."
+  value       = local.pools
+}
+
 data "google_compute_subnetwork" "pilot" {
   count   = length(var.workers) == 0 ? 0 : 1
   project = var.project
@@ -102,7 +125,7 @@ resource "google_compute_instance_template" "worker" {
   for_each     = var.workers
   project      = var.project
   name_prefix  = "gvisor-rbe-pilot-${each.key}-"
-  machine_type = each.key == "kvm" ? "n2-standard-4" : "g2-standard-4"
+  machine_type = local.machine_types[each.key]
 
   disk {
     boot         = true
@@ -134,7 +157,8 @@ resource "google_compute_instance_template" "worker" {
     block-project-ssh-keys     = "TRUE"
     gvisor-rbe-kernel-release  = each.value.kernel_release
     gvisor-rbe-nvidia-driver   = each.value.nvidia_driver
-    gvisor-rbe-pool            = "gvisor-${each.key}"
+    gvisor-rbe-profile         = each.key
+    gvisor-rbe-pool            = local.pools[each.key]
     gvisor-rbe-key-version     = each.value.executor_key_version
     gvisor-rbe-aa-policy       = file("${path.module}/oci.apparmor")
     gvisor-rbe-executor-sha256 = var.executor_payload.sha256

@@ -63,6 +63,10 @@ single_version_override(
 llvm_source = use_extension("@llvm//extensions:llvm.bzl", "llvm")
 use_repo(llvm_source, "llvm-project")
 
+device_pools = use_repo_rule("//test/rbe:device_pools.bzl", "device_pools")
+
+device_pools(name = "gvisor_device_pools")
+
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 http_archive(

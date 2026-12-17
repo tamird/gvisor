@@ -26,8 +26,14 @@ before registering the executor. A managed
 Bazel action compiles vectorAdd from a pinned CUDA test image. Give each
 worker service account access to its own numbered executor-key secret version.
 
+Export `GVISOR_RBE_KVM_POOL` and `GVISOR_RBE_GPU_POOL` in the Bazel
+coordinator environment from the `device_pools` Terraform output. This
+output changes when the image, kernel, driver, executor, or host policy
+changes. Bazel includes the pool in each device test action, so results
+from another profile cannot satisfy it.
+
 Dispatch **Device pilot** first. Match the two TestRunner executions in
-BuildBuddy to the registered `gvisor-kvm` and `gvisor-gpu` workers. Check the
+BuildBuddy to those registered pools. Check the
 fresh pass for each test. Apply with an empty worker map even if the run fails
 or a VM reaches its deadline. Verify the Spot instances, boot disks, and NAT
 router are gone. Check the executor payload disks as well. A Spot admission

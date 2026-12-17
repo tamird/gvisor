@@ -1,12 +1,13 @@
 """Defines a rule for syscall test targets."""
 
+load("@gvisor_device_pools//:pools.bzl", "KVM_POOL")
 load("//tools:defs.bzl", "default_platform", "platform_capabilities", "platforms", "save_restore_platforms")
 
 # The pilot pool exposes /dev/kvm. The test execution group requests it
 # without routing the runner or syscall test compilation to that pool.
 # https://www.buildbuddy.io/docs/rbe-platforms/#target-level-execution-properties
 KVM_TEST_EXEC_PROPERTIES = {
-    "test.Pool": "gvisor-kvm",
+    "test.Pool": KVM_POOL,
     "test.dockerUser": "root",
     "test.network": "off",
     "test.use-self-hosted-executors": "true",

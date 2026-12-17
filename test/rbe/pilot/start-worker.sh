@@ -63,7 +63,10 @@ def install_binary(path, repository, tag, asset, sha256):
         binary.replace(path)
 
 
+profile = metadata("instance/attributes/gvisor-rbe-profile")
 pool = metadata("instance/attributes/gvisor-rbe-pool")
+if profile not in ("kvm", "gpu") or not re.fullmatch(f"gvisor-{profile}-[0-9a-f]{{24}}", pool):
+    raise SystemExit(f"Invalid executor pool {pool!r} for device profile {profile!r}")
 expected_kernel = metadata("instance/attributes/gvisor-rbe-kernel-release")
 kernel = os.uname().release
 if kernel != expected_kernel:
@@ -89,7 +92,7 @@ secret = metadata("instance/attributes/gvisor-rbe-key-version")
 if not re.fullmatch(r"projects/[^/]+/secrets/[^/]+/versions/[1-9][0-9]*", secret):
     raise SystemExit("Executor key must name a numbered Secret Manager version")
 
-if pool == "gvisor-kvm":
+if profile == "kvm":
     kvm = Path("/dev/kvm")
     device = kvm.stat()
     if not stat.S_ISCHR(device.st_mode):
@@ -108,7 +111,7 @@ if pool == "gvisor-kvm":
             "gid": 0,
         }],
     }
-elif pool == "gvisor-gpu":
+else:
     expected_driver = metadata("instance/attributes/gvisor-rbe-nvidia-driver")
     drivers = subprocess.check_output(
         ["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"],
@@ -125,8 +128,6 @@ elif pool == "gvisor-gpu":
         timeout=30,
     )
     oci = {"cdi_devices": ["nvidia.com/gpu=all"], "cdi_spec_dirs": [str(cdi)]}
-else:
-    raise SystemExit(f"Unknown executor pool {pool!r}")
 
 # BuildBuddy initializes host NAT even when actions use loopback only.
 subprocess.run(
