@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T01:25:43.440846+00:00",
+    "updatedAt": "2026-12-17T01:33:59.921468+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155078,13 +155078,13 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass retry pending after state timeout and FD parking failure",
-      "updatedAt": "2026-12-17T01:25:43.440846+00:00",
+      "updatedAt": "2026-12-17T01:33:59.921468+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c7a07539c2df5f8bb574364bdec5f691c3122843",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "The cgroup-v2 unit shard timed out at the state test binary’s 60-second deadline with TestRandomGraphs active for 58 seconds. TestStartFDParking/link_files also found zero sidecars. The eightfold Buildkite job timeout leaves the Bazel test deadline unchanged. Retry pending.",
-        "nextAction": "Collect the existing cgroup-v2 unit retry on First Pass 6285. Keep the timeout rollback staged. If the retry fails, diagnose each test separately before proposing a source amendment.",
+        "nextAction": "Review the target-declared timeout amendment. Check First Pass 6285’s final retry and assess the separate FD parking failure before updating the public PR.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -155261,6 +155261,12 @@
           "source": "https://github.com/gvisor/gvisor/pull/18748",
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6285",
           "result": "The cgroup-v2 unit shard timed out at the state test binary’s 60-second deadline with TestRandomGraphs active for 58 seconds. TestStartFDParking/link_files also found zero sidecars. The eightfold Buildkite job timeout leaves the Bazel test deadline unchanged. Retry pending."
+        },
+        "stateSuiteTimeoutAmendment": {
+          "head": "5d40ceaa3fc9fba50476e7b60b1530c0ca56b3d3",
+          "parentControl": "https://app.buildbuddy.io/invocation/793f9bb4-5994-4ad5-972c-0657347de030",
+          "headControl": "https://app.buildbuddy.io/invocation/b0f3d23f-aeec-4dc5-94eb-f92245a70777",
+          "qualification": "https://app.buildbuddy.io/invocation/95710849-7186-45e0-b3e4-321dfe664864"
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
@@ -155398,6 +155404,17 @@
           "head": "9b71899003102d3800c49782de6fa10b3df4b5ff",
           "base": "f753ebdcdf055410fc866637c1b8e3d6b9637a63"
         }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "5d40ceaa3fc9fba50476e7b60b1530c0ca56b3d3",
+        "baseHead": "c7a07539c2df5f8bb574364bdec5f691c3122843",
+        "url": "https://github.com/tamird/gvisor/commit/5d40ceaa3fc9fba50476e7b60b1530c0ca56b3d3",
+        "title": "Raise the state suite’s Bazel deadline",
+        "summary": "Give the state test binary a five-minute deadline and keep its small resource estimate and full seed coverage.",
+        "body": "First Pass hit the 60-second per-test deadline twice with TestRandomGraphs still running. Isolated uncached runs passed in 10.0s on the parent and 8.4s on the LLVM head. The amended target passed in 10.7s without a CLI override. Buildifier and independent review passed. The final existing Buildkite attempt remains the check under full shard load.",
+        "reviewCommand": "git range-diff c7a07539c2df5f8bb574364bdec5f691c3122843^! 5d40ceaa3fc9fba50476e7b60b1530c0ca56b3d3^!"
       }
     },
     {
