@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T13:14:18.980296+00:00",
+    "updatedAt": "2026-12-17T13:26:22.515504+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10656,10 +10656,17 @@
             "inventory": "https://app.buildbuddy.io/invocation/6522dbd8-451a-403d-bb0d-50e4b7f5f4f0",
             "selection": "Prototype fffb2997c2 configured 8665 labels including 3908 explicit ARM64 labels. Compared distinct Buildkite labels within each sampled lane. Revisions differ. Label matches do not establish equal configuration or successful execution.",
             "gaps": "NoGo 115/910 absent, cgroup v2 units 60/381, cgroup v1 and AMD64 lockdep units 59/380 each, AMD64 syscalls 69/1488, lockdep syscalls 56/1206, ARM64 syscalls 43/952. ARM64 units have 303 explicit variants, 18 ordinary-only matches and 59 absent. Five of seven container targets absent per cgroup profile. All sampled KVM, Docker integration, packetdrill and packetimpact labels absent. Direct startup checks, GPU and root workloads also need equivalence at their execution entry points."
+          },
+          "ownedDockerIntegration": {
+            "source": "https://github.com/tamird/gvisor/commit/89a49ba795",
+            "base": "a7e278b805",
+            "runtimeProof": "https://app.buildbuddy.io/invocation/ddd41bae-89b1-421e-bdff-6aeb563edad5",
+            "result": "TestExecCapabilities passed with a declared Alpine archive, the owned Docker fixture from the root-test qualification, and worker networking off. The successor exposes this proof target to the AMD64 remote wildcard and keeps suite exit status through cleanup.",
+            "nextAction": "Fold the fixture into the full PR graph. Expand by declaring remaining suite images and runtime configurations, then compare coverage against the complete Buildkite integration and image suites."
           }
         }
       },
-      "updatedAt": "2026-12-17T13:07:33.916013+00:00"
+      "updatedAt": "2026-12-17T13:26:22.515504+00:00"
     },
     {
       "id": "pr:15437",
@@ -154779,7 +154786,7 @@
       "title": "Qualify KVM and GPU tests on private BuildBuddy executors",
       "url": "https://github.com/tamird/gvisor/tree/review/pilot-boot-image",
       "status": "Device placement verified; workload admission pending",
-      "updatedAt": "2026-12-17T13:14:18.980296+00:00",
+      "updatedAt": "2026-12-17T13:26:22.515504+00:00",
       "summary": "Managed BuildBuddy executed ordinary tests remotely on AMD64 and ARM64. Private AMD64 workers executed the KVM and CUDA test targets without skipping. Neither workload completed: the device runs passed runsc self-reexec but stopped during gofer staging. The separate non-root enforcing-profile fixture failed earlier during self-reexec. The recorded workers and attached resources were removed.",
       "followup": {
         "owner": "root",
@@ -154867,7 +154874,13 @@
             "https://github.com/buildbuddy-io/buildbuddy/pull/14431"
           ],
           "result": "The existing pilot checks its configured kernel release and driver version before executor registration. Shell syntax, HCL parsing, and matching, mismatching and empty admission controls passed. No VM verification.",
-          "nextAction": "Bind a worker profile revision to the TestRunner action identity before sharing device test cache results. Keep the KVM and GPU runtime qualification on the existing sandbox and executor changes."
+          "nextAction": "Feed the real Terraform pool outputs into the coordinator and qualify fresh KVM and CUDA executions on the existing sandbox and executor stack. Hardware and real cache re-use have not been tested.",
+          "routingSource": "https://github.com/tamird/gvisor/commit/79edae8842",
+          "routingControls": [
+            "https://app.buildbuddy.io/invocation/3f07a32e-1308-4485-9898-5791c324db1f",
+            "https://app.buildbuddy.io/invocation/f4ea4388-8b15-408d-8bed-600112e778eb"
+          ],
+          "routingResult": "Terraform derives pool names from image, machine type, kernel, driver, executor, policy and bootstrap. Bazel action queries showed the intended profile-specific pools on KVM boot, CUDA and both KVM package TestRunner actions. The package routing is on the device pilot stack; the separate cross-architecture wildcard prototype still needs to consume it."
         }
       },
       "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
