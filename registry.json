@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T01:42:37.999019+00:00",
+    "updatedAt": "2026-12-17T01:44:59.028379+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -118925,9 +118925,9 @@
       "title": "Build one marshal test binary per Go library",
       "url": "https://github.com/google/gvisor/pull/17294",
       "group": "bazel",
-      "head": "6c75b05f858acb7f960afa695989e8bc45f27a4f",
-      "status": "open",
-      "updatedAt": "2026-11-17T19:04:58.120129+00:00",
+      "head": "94be34bb69528e30c4faea3dfbea5f50396f4783",
+      "status": "Rebased after Buildifier conflict; awaiting checks and review",
+      "updatedAt": "2026-12-17T01:44:59.028379+00:00",
       "summary": "Each marshal library now has one Go test. The generator no longer emits an identical untagged Example for each source group. The original and revised 20 libraries ran the same 2,340 named cases per architecture. AMD64 ran natively and ARM64 under QEMU. All 92 remaining generated implementation and test files matched byte for byte. A synthetic library with architecture-only inputs ran five cases on AMD64 and passed with zero selected cases on ARM64. Compared with the original 46 binaries per architecture, the 20 library binaries remove 26 Bazel test actions and reduce their total from 460 to 176 MiB on AMD64 and 395 to 156 MiB on ARM64.",
       "evidence": [
         {
@@ -118982,12 +118982,12 @@
         }
       ],
       "followup": {
-        "sourceHead": "e2a0f9e6bd1892d62ba2471b9d27926adc7af305",
+        "sourceHead": "94be34bb69528e30c4faea3dfbea5f50396f4783",
         "owner": "root",
-        "nextAction": "Root follows native review and import.",
+        "nextAction": "Follow replacement public checks and the existing native review requests to Fábio and Xin.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-08T10:15:23.661Z",
-        "recheckCondition": "Substantive feedback, changed source or checks, or import.",
+        "recheckCondition": "Replacement check or native review result.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17294",
           "https://github.com/tamird/gvisor/commit/580909068b883b6f191337e638028d5fffb297a5",
@@ -119025,7 +119025,7 @@
             }
           }
         ],
-        "disposition": "First Pass 4438 passed on e2a0f9e6bd after the patch-equivalent rebase. DCO is green and Fabian and Xin remain requested."
+        "disposition": "GitHub confirms mergeable after rebasing published e2a0f9e6bd onto 3b71e7e23e. The source patch is equivalent after normalizing trailing kwargs commas; DCO sign-off was retained."
       },
       "dcoAmendment": {
         "oldHead": "580909068b883b6f191337e638028d5fffb297a5",
