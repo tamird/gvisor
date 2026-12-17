@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T04:02:53.488810+00:00",
+    "updatedAt": "2026-12-17T04:12:21.529666+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153971,13 +153971,13 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "375355506d49a6bd014a95071015788fd5c6e0a7",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-17T03:38:12.973021+00:00",
-      "status": "Single-import NVIDIA amendment qualified; source review pending",
+      "updatedAt": "2026-12-17T04:12:21.529666+00:00",
+      "status": "NVIDIA archive-family amendment ready for source review",
       "summary": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "375355506d49a6bd014a95071015788fd5c6e0a7",
-        "nextAction": "Review the single-import amendment. After approval, publish and answer Etienne with the driver-update workflow, per-archive audit, and parity evidence.",
+        "nextAction": "Tamir to review the single archive-family policy exception before updating #18332. The existing Linux parity qualification covers the unchanged driver inputs; the revised license tests and full Bazel graph verifier passed on the amendment.",
         "recheckCondition": "A substantive reviewer response or change to the PR head.",
         "stage": "Amendment delivered",
         "curatedAt": "2026-12-14T22:10:52.779179+00:00",
@@ -154030,6 +154030,12 @@
           "qualification": "https://github.com/tamird/gvisor/actions/runs/49964072718",
           "invocation": "https://app.buildbuddy.io/invocation/b9b0a021-78e5-447a-99fa-18295ae42e5a",
           "result": "All three Linux Bazel tests passed. The final review commit changes only the two README files relative to the qualified code. A trial pin created both target aliases without a module edit; the standalone license audit verified 262 dependencies."
+        },
+        "archiveFamily": {
+          "head": "bc4837f3913acfbac7bba53f422c3a858c892f34",
+          "url": "https://github.com/tamird/gvisor/commit/bc4837f3913acfbac7bba53f422c3a858c892f34",
+          "previous": "26f2127c8d12e272296d9597f2bced490c26180f",
+          "result": "Bazel license checker tests passed, including foreign archive, missing pin, incorrect digest and changed license controls. Verify accepted all 262 entries against the actual Bazel graph."
         }
       },
       "evidence": [
@@ -154135,13 +154141,13 @@
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "26f2127c8d12e272296d9597f2bced490c26180f",
+        "head": "bc4837f3913acfbac7bba53f422c3a858c892f34",
         "baseHead": "375355506d49a6bd014a95071015788fd5c6e0a7",
-        "url": "https://github.com/tamird/gvisor/commit/26f2127c8d12e272296d9597f2bced490c26180f",
+        "url": "https://github.com/tamird/gvisor/commit/bc4837f3913acfbac7bba53f422c3a858c892f34",
         "title": "Compare NVIDIA driver ABIs using declared sources",
-        "summary": "The root module imports one stable repository. Adding a trial driver pin created both aliases without changing MODULE.bazel. Linux ABI parity, updater, and license tests passed. The full license verifier accepted all 262 dependencies. The two README edits do not change tested inputs.",
-        "body": "Compare NVIDIA driver ABIs using declared sources\n\nThe NVIDIA ABI test cloned driver repositories during each comparison.\nGive the test and driver differ pinned source archives as runfiles so\nthey can compare driver headers without network access at test time.\nKeep versions whose public tags are missing distinct from failed\ndownloads.\n\nImport one stable source repository in MODULE.bazel. The extension\nderives aliases and archives from the generated pin table, so adding\na version needs no module import edit or mod tidy. Audit each archive\nthrough the same extension's repository mapping. A new archive still\nneeds its ordinary license verification.\n\nThe old parity test fetched NVIDIA installers to compare registered\nhashes against live downloads. Keep the checksum command for adding\ndriver versions. Production rejects mismatched installers and offline\ndownloader tests cover that behavior.\n\nAssisted-by: Codex\n\nLinux qualification: https://github.com/tamird/gvisor/actions/runs/49964072718",
-        "requestedAt": "2026-12-17T03:38:12.178Z"
+        "summary": "One exception replaces per-version policy rows. Routine bumps update the generated pins and license catalog. The checker binds the exception to enumerated NVIDIA archive sources and checks the actual Bazel pin, catalog URL and exact licenses. The license tests and full 262-dependency verifier passed.",
+        "body": "Compare NVIDIA driver ABIs using declared sources\n\nThe NVIDIA ABI test cloned driver repositories during each comparison.\nGive the test and driver differ pinned source archives as runfiles so\nthey can compare driver headers without network access at test time.\nKeep versions whose public tags are missing distinct from failed\ndownloads.\n\nImport one stable source repository in MODULE.bazel. The extension\nderives aliases and archives from the generated pin table, so adding\na version needs no module import edit or mod tidy.\n\nUse one license exception for the archives discovered through that\nrepository. A driver bump updates the generated source pins and the\nper-archive license catalog. The checker verifies the catalog URL and\nchecksum against the Bazel graph and requires the exact license set\nlisted in the exception. This keeps routine version bumps out of the\npolicy file while preserving review when the license terms change.\n\nThe old parity test fetched NVIDIA installers to compare registered\nhashes against live downloads. Keep the checksum command for adding\ndriver versions. Production rejects mismatched installers and offline\ndownloader tests cover that behavior.\n\nAssisted-by: Codex",
+        "requestedAt": "2026-12-17T04:12:21.069Z"
       }
     },
     {
