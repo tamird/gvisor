@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-16T23:49:22.659623+00:00",
+    "updatedAt": "2026-12-17T00:09:23.278029+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156340,7 +156340,7 @@
         "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The current caller shares ordinary and coverage analysis in one AMD64 build. The public LLVM prerequisite still has a red First Pass and requests changes. The coverage prerequisite passed public checks and has three outstanding requests. Neither prerequisite has landed.",
-        "nextAction": "Follow BuildBuddy Cloud incident #83. After provider mitigation or comparable successful RBE traffic, rerun the retained source and full AMD64 wildcard target set.",
+        "nextAction": "Collect the full AMD64 wildcard and explicit coverage retry on 3d93576b75. The ordinary and lockdep remote smoke passed after the provider incident.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
@@ -156394,7 +156394,13 @@
             "run": "https://app.buildbuddy.io/invocation/a1285ee6-d855-4b90-b4e5-eaae6144d35c",
             "runner": "https://app.buildbuddy.io/invocation/7467495d-df08-4392-a629-883e0b4cc80c",
             "result": "Terminal exit 34 at 22:29:41Z after the same 7,418 targets completed analysis. BuildBuddy reports missing task status streams for compile actions and a Redis TCP timeout while creating a status stream."
-          }
+          },
+          "recoveryProbe": {
+            "head": "49e98f17f6efa651e1d87c76ce3605d0a4594bb1",
+            "invocation": "https://app.buildbuddy.io/invocation/f07e1d07-144d-4ed1-b9c9-757a3a5383b2",
+            "result": "Ordinary and lockdep uname passed on remote workers in 3.3s and 2.1s. Bazel recorded 101 remote processes."
+          },
+          "retrySource": "3d93576b75387660dffc53d00e378cc1219aaed0"
         },
         "buildBuddyTaskStatusCapacity": {
           "observed": "2026-12-16T22:18:08Z–22:33:52Z",
@@ -156412,7 +156418,7 @@
           "providerStatus": "BuildBuddy opened the intermittent remote execution incident at 21:30:07Z. Its 22:30:25Z update said mitigation rollout was planned. The three failing runs fall inside the public incident window; BuildBuddy has not published a root cause tying each task-status failure to the incident."
         }
       },
-      "updatedAt": "2026-12-16T22:54:32.259748+00:00"
+      "updatedAt": "2026-12-17T00:09:23.278029+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
