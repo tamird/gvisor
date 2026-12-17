@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T02:57:43.602316+00:00",
+    "updatedAt": "2026-12-17T03:12:46.988494+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -868,29 +868,21 @@
       "title": "grpc@1.86.1",
       "url": "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-15T01:24:54.782560+00:00",
+      "status": "Release landed via #12423; original PR remains open",
+      "updatedAt": "2026-12-17T03:12:46.988494+00:00",
       "summary": "Both review findings are resolved. BCR presubmit 47775 failed before tests because gRPC 1.86.1 supplies a tag archive and no uploaded release archive; the archive hash and presubmit matrix passed validation.",
       "followup": {
         "owner": "root",
         "sourceHead": "b7488565ef5b7658dfbc81bafe75c06bbeba178b",
         "observedAt": "2026-12-15T01:24:54.782560+00:00",
-        "nextAction": "Root awaits exact authorization for the documented unstable_url exception comment.",
+        "nextAction": "Use the landed BCR release in gVisor #16254. No archive exception or duplicate publication is needed.",
         "recheckCondition": "Authorization, a release archive from upstream, or a maintainer-provided exception.",
         "evidence": [
-          "https://github.com/bazelbuild/bazel-central-registry/pull/12380#pullrequestreview-6342677997",
-          "https://buildkite.com/bazel/bcr-presubmit/builds/47775#01a2774a-4821-49c7-8438-db07832fb6f3"
+          "https://github.com/bazelbuild/bazel-central-registry/pull/12423",
+          "https://github.com/bazelbuild/bazel-central-registry/pull/12290",
+          "https://github.com/gvisor/gvisor/pull/16254"
         ],
-        "disposition": "Both review findings are resolved. BCR presubmit 47775 failed before tests because gRPC 1.86.1 supplies a tag archive and no uploaded release archive; the archive hash and presubmit matrix passed validation."
-      },
-      "contributorReview": {
-        "kind": "reply",
-        "status": "pending",
-        "head": "b7488565ef5b7658dfbc81bafe75c06bbeba178b",
-        "url": "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
-        "title": "Allow the documented BCR archive URL exception for gRPC 1.86.1",
-        "summary": "BCR presubmit is blocked on the tag-archive URL. The release has no uploaded source archive, and the checksum passed. BCR used this exact exception on gRPC 1.86.0.",
-        "body": "@bazel-io skip_check unstable_url"
+        "disposition": "BCR #12423 added gRPC 1.86.1 with identical source and module metadata. Local rebase found only a Bazel 9 presubmit matrix difference. The archive URL exception is obsolete. The original public PR was left open."
       }
     },
     {
@@ -38964,18 +38956,18 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "protobuf-37-current",
-      "head": "e794622247027309e4f983d2e9426c5d944159ae",
+      "head": "ead8f24fe449ca05f4c63bdae5850c5c428d7690",
       "title": "Use released Protobuf Rust lockfiles",
       "url": "https://github.com/google/gvisor/pull/16254",
       "group": "bazel",
-      "status": "open",
+      "status": "Approved Protobuf and gRPC upgrade published",
       "summary": "Tamir approved the exact Protobuf 37.0 and gRPC 1.86.1 amendment. The sign-off-only successor is on the fork. Public BCR still returns 404 for gRPC 1.86.1.",
       "followup": {
         "owner": "root",
-        "sourceHead": "e794622247027309e4f983d2e9426c5d944159ae",
+        "sourceHead": "ead8f24fe449ca05f4c63bdae5850c5c428d7690",
         "observedAt": "2026-12-15T01:39:49.201242+00:00",
-        "disposition": "Tamir approved the exact Protobuf 37.0 and gRPC 1.86.1 amendment. The sign-off-only successor is on the fork. Public BCR still returns 404 for gRPC 1.86.1.",
-        "nextAction": "Root verifies the public BCR source and checksum after #12380 lands, then publishes the approved amendment.",
+        "disposition": "Published the approved upgrade after BCR merged gRPC #12423 and Protobuf #12290. Registered archive URLs and digests match the existing pins. Rebase preserved the landed cpplint license record; all 228 dependency licenses passed verification.",
+        "nextAction": "Follow current-head public checks and native re-review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/5435ecb4d2d8c8d739bac274221c0a636e276649",
           "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
@@ -39099,7 +39091,7 @@
           }
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Public BCR gRPC 1.86.1 source becomes available.",
+        "recheckCondition": "Current-head check completion or maintainer review.",
         "curatedAt": "2026-11-26T01:47:16.498762+00:00",
         "stableReleaseObservation": {
           "version": "v36.2",
@@ -39108,9 +39100,13 @@
           "curatedAt": "2026-11-26T01:47:16.498762+00:00",
           "requestedStable": "37"
         },
-        "candidateHead": "1d9b7d0d03fc58fc985965dae64e27d563314fca"
+        "candidateHead": "1d9b7d0d03fc58fc985965dae64e27d563314fca",
+        "publication": {
+          "head": "ead8f24fe449ca05f4c63bdae5850c5c428d7690",
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6299"
+        }
       },
-      "updatedAt": "2026-12-15T01:39:49.201242+00:00",
+      "updatedAt": "2026-12-17T03:12:46.988494+00:00",
       "refinement": {
         "before": {
           "head": "6c330bf066b45334570a16b293a135fc167951b2",
@@ -153948,13 +153944,13 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "375355506d49a6bd014a95071015788fd5c6e0a7",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-17T02:57:43.602316+00:00",
+      "updatedAt": "2026-12-17T03:12:46.988494+00:00",
       "status": "NVIDIA version-update simplification in progress",
       "summary": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "375355506d49a6bd014a95071015788fd5c6e0a7",
-        "nextAction": "Agent to replace the per-version MODULE imports with one stable repository and qualify the updater, ABI test, and per-archive license audit. The relocation-only amendment was rejected; no contributor decision is pending.",
+        "nextAction": "Collect Linux ABI parity and updater results for c848bd7af9 before asking for source review. The new design imports one stable repository and derives the archive aliases and license inventory from the pins.",
         "recheckCondition": "A substantive reviewer response or change to the PR head.",
         "stage": "Amendment delivered",
         "curatedAt": "2026-12-14T22:10:52.779179+00:00",
@@ -153999,7 +153995,13 @@
         },
         "reviewerReplies": [
           "https://github.com/gvisor/gvisor/pull/18332#issuecomment-7792751921"
-        ]
+        ],
+        "sourceAliases": {
+          "head": "c848bd7af932888855fdc1776b35c7a84047db36",
+          "url": "https://github.com/tamird/gvisor/commit/c848bd7af9",
+          "result": "A trial pin produced two aliases with MODULE.bazel unchanged. The configured ABI parity target analyzed, the license checker unit tests passed, and the real license audit verified all 262 dependencies. The first Linux run referenced execution platform labels absent from the overlay; the native Linux retry is running.",
+          "qualification": "https://github.com/tamird/gvisor/actions/runs/49964072718"
+        }
       },
       "evidence": [
         {
@@ -154678,14 +154680,14 @@
       "head": "ebf59c2a98fed2910a07f63f4ab4a99dddce8e87",
       "title": "Qualify KVM and GPU tests on private BuildBuddy executors",
       "url": "https://github.com/tamird/gvisor/tree/review/pilot-boot-image",
-      "status": "KVM action exposed procfs policy conflict",
-      "updatedAt": "2026-12-16T04:54:01.857403+00:00",
-      "summary": "A private Spot N2 worker registered with BuildBuddy and ran the real KVM boot test without skips. Exact AppArmor mount and pivot rules let runsc reach gofer root setup. The diagnostic test then showed `mkdir /proc/fs/proc: permission denied`: the Moby-derived `/proc` write deny also matches runsc’s tmpfs staging path. A path-only allow cannot override that deny. The pinned OCI executor separately marks `/proc/fs` read-only, but the security effect of carving the deny has not been verified. Three terminal smoke receipts are retained; no worker, disk, NAT or router remains. GPU smoke and #18313 privileged behavior remain unverified. Managed RBE built both CUDA smoke inputs, with their digests retained. The GPU host still needs a validated driver and CDI setup.",
+      "status": "Device placement verified; workload admission pending",
+      "updatedAt": "2026-12-17T03:12:46.988494+00:00",
+      "summary": "Managed BuildBuddy executed ordinary tests remotely on AMD64 and ARM64. Private AMD64 workers executed the KVM and CUDA test targets without skipping. Neither workload completed: the device runs passed runsc self-reexec but stopped during gofer staging. The separate non-root enforcing-profile fixture failed earlier during self-reexec. The recorded workers and attached resources were removed.",
       "followup": {
         "owner": "root",
         "sourceHead": "ebf59c2a98fed2910a07f63f4ab4a99dddce8e87",
-        "nextAction": "Design and review a staging location that works under the existing worker confinement. Keep the post-pivot proc-FD location, read-only staging remount and OCI hook ordering. Qualify the changed staging path before provisioning another Spot worker.",
-        "recheckCondition": "Security-reviewed staging design and matching native mount tests. Then repeat the KVM smoke and independently admit GPU driver and CDI support.",
+        "nextAction": "Agent to verify non-root startup and the required isolation under the intended enforcing profile before allocating hardware again. Then run one AMD64 KVM guest boot and one CUDA vectorAdd, with placement, non-skip and cleanup evidence. ARM64 KVM is outside this pilot.",
+        "recheckCondition": "A reviewed enforcing admission design and a passing non-device admission control.",
         "observedAt": "2026-12-13T22:11:16.382Z",
         "gpuPreflight": {
           "owner": "root",
@@ -154731,6 +154733,15 @@
           "source": "88a6c52694c79316bbe53c7679033faf3a160c5d",
           "invocation": "https://app.buildbuddy.io/invocation/c4c2eda2-1925-482a-af00-7af003a39a39",
           "disposition": "The managed worker did not expose /dev/kvm. Apply the verified AMD64 KVM pool placement only once its actual sandbox boot has passed. The existing funded pilot limit and teardown conditions continue to apply."
+        },
+        "meetingReadout": {
+          "ordinaryAMD64": "https://app.buildbuddy.io/invocation/9dca25c1-8d6d-48f6-aee1-58b55c5857c5",
+          "ordinaryARM64": "https://app.buildbuddy.io/invocation/700d4e09-0db5-42f7-808a-566a6f9a0349",
+          "kvm": "https://app.buildbuddy.io/invocation/3240ec5d-4ef9-46fa-b767-df61efa30495",
+          "cuda": "https://app.buildbuddy.io/invocation/5c8d9485-0d6c-4a80-ae9c-7c1fc054064d",
+          "nonroot": "https://github.com/tamird/gvisor/actions/runs/47600332300",
+          "executorOption": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
+          "decision": "No contributor decision is pending within the existing Spot-only pilot scope."
         }
       },
       "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",

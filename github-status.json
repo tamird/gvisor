@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-17T02:39:34.723600+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-17T02:57:43.602316+00:00",
+  "registryDate": "2026-12-17T03:12:46.988494+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -586479,12 +586479,12 @@
       "mergeabilityCheckedAt": "2026-12-17T02:39:34.721551+00:00",
       "sourceBranchMismatch": false,
       "owner": "root",
-      "action": "Root awaits exact authorization for the documented unstable_url exception comment.",
+      "action": "Use the landed BCR release in gVisor #16254. No archive exception or duplicate publication is needed.",
       "recordedFollowup": {
         "owner": "root",
         "sourceHead": "b7488565ef5b7658dfbc81bafe75c06bbeba178b",
-        "disposition": "Both review findings are resolved. BCR presubmit 47775 failed before tests because gRPC 1.86.1 supplies a tag archive and no uploaded release archive; the archive hash and presubmit matrix passed validation.",
-        "nextAction": "Root awaits exact authorization for the documented unstable_url exception comment."
+        "disposition": "BCR #12423 added gRPC 1.86.1 with identical source and module metadata. Local rebase found only a Bazel 9 presubmit matrix difference. The archive URL exception is obsolete. The original public PR was left open.",
+        "nextAction": "Use the landed BCR release in gVisor #16254. No archive exception or duplicate publication is needed."
       },
       "conflictObservedSince": "2026-12-17T02:39:34.721551+00:00"
     },
@@ -598038,13 +598038,6 @@
         "basis": "observed",
         "qualifier": null,
         "observedAt": "2026-12-17T02:39:34.721551+00:00"
-      },
-      "contributor-review": {
-        "scope": "b7488565ef5b7658dfbc81bafe75c06bbeba178b",
-        "since": "2026-12-09T10:53:22.960Z",
-        "basis": "observed",
-        "qualifier": null,
-        "observedAt": "2026-12-17T02:57:43.602316+00:00"
       }
     },
     "pr:hermeticbuild/hermetic-llvm:768": {
@@ -598484,7 +598477,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T02:57:43.602316+00:00"
+        "observedAt": "2026-12-17T03:12:46.988494+00:00"
       }
     },
     "branch:rbe-execution-config": {
@@ -598493,7 +598486,7 @@
         "since": "2026-12-16T20:27:40.987225+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T02:57:43.602316+00:00"
+        "observedAt": "2026-12-17T03:12:46.988494+00:00"
       }
     },
     "branch:apt-license-enumeration-upstream": {
@@ -598502,7 +598495,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T02:57:43.602316+00:00"
+        "observedAt": "2026-12-17T03:12:46.988494+00:00"
       }
     },
     "branch:rules-img-libacl": {
@@ -598511,7 +598504,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T02:57:43.602316+00:00"
+        "observedAt": "2026-12-17T03:12:46.988494+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -598520,7 +598513,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T02:57:43.602316+00:00"
+        "observedAt": "2026-12-17T03:12:46.988494+00:00"
       }
     },
     "branch:nogo-sandbox-actions": {
@@ -598529,7 +598522,7 @@
         "since": "2026-12-16T21:00:59.689943+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T02:57:43.602316+00:00"
+        "observedAt": "2026-12-17T03:12:46.988494+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -598538,7 +598531,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T02:57:43.602316+00:00"
+        "observedAt": "2026-12-17T03:12:46.988494+00:00"
       }
     },
     "branch:buildkite-native-packages": {
@@ -598547,7 +598540,7 @@
         "since": "2026-12-16T00:18:08.043456+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T02:57:43.602316+00:00"
+        "observedAt": "2026-12-17T03:12:46.988494+00:00"
       }
     },
     "branch:buildkite-native-unit-tests": {
@@ -598556,7 +598549,7 @@
         "since": "2026-12-09T10:53:22.960Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T02:57:43.602316+00:00"
+        "observedAt": "2026-12-17T03:12:46.988494+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -598565,7 +598558,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T02:57:43.602316+00:00"
+        "observedAt": "2026-12-17T03:12:46.988494+00:00"
       }
     },
     "branch:foreign-cc-external-toolchain-flags": {
@@ -598574,7 +598567,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T02:57:43.602316+00:00"
+        "observedAt": "2026-12-17T03:12:46.988494+00:00"
       }
     },
     "branch:native-governance-suite": {
@@ -598583,7 +598576,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T02:57:43.602316+00:00"
+        "observedAt": "2026-12-17T03:12:46.988494+00:00"
       }
     }
   },
