@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T02:01:39.028128+00:00",
+    "updatedAt": "2026-12-17T02:05:39.579447+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -118779,8 +118779,8 @@
       "url": "https://github.com/google/gvisor/pull/17292",
       "group": "rbe",
       "head": "3d0fb84740cf1d55706d7eeaa8984fa6207fc53a",
-      "status": "Rebased after Buildifier conflict; checks and review pending",
-      "updatedAt": "2026-12-17T01:54:30.223327+00:00",
+      "status": "First Pass failed on shared Checkescape report",
+      "updatedAt": "2026-12-17T02:05:39.579447+00:00",
       "summary": "Stock failed on the Ubuntu AMD64 worker when it tried to start iptables-nft. With the proposed runner, the native Linux and Netstack handshake targets passed uncached on both AMD64 and ARM64. On fork integration 43fdbb717, LLVM compiled and linked the AArch64 POSIX server on an AMD64 OCI worker. Both AArch64 test executables ran on ARM64 Firecracker workers with root and IPv6 requested. Each IPv4 capture showed the receive window open from 0 to 32,768 and all 11 bytes of Sample Data. Bazel retained both raw captures. The native manifest recorded 611 bytes without a MIME type. The Netstack wrapper reported three printf warnings and omitted the 505-byte capture from its manifest.\n\nSix hosted targets passed with host binaries masked. The development-only dependencies preserve the consuming module’s Netlink version, and all 225 license records passed. The first ARM64 attempt timed out during the build. It reached 7,685 of 10,907 actions, with 803 remote actions completing in the last five minutes. Neither TestRunner had started.",
       "evidence": [
         {
@@ -118825,7 +118825,7 @@
       "followup": {
         "sourceHead": "3d0fb84740cf1d55706d7eeaa8984fa6207fc53a",
         "owner": "root",
-        "nextAction": "First Pass 6288 hit the shared Checkescape objdump failure. Follow the existing retry, shared fix, and native reviews.",
+        "nextAction": "Follow the shared declared SDK objdump fix and the existing native reviews. The public NoGo retries are exhausted.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "recheckCondition": "GitHub mergeability, replacement checks, or review result.",
@@ -118862,8 +118862,9 @@
         "disposition": "GitHub reports mergeable, with DCO passed and native review requests for Ayush and Lucas. The formatting-only rerender matches the reviewed source patch.",
         "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6288",
         "checkescapeFailure": {
-          "job": "https://buildkite.com/gvisor/first-pass/builds/6288#01a281ac-2cec-4c88-8e3f-35cd11caa4a4",
-          "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions"
+          "job": "https://buildkite.com/gvisor/first-pass/builds/6288#01a281b7-b45c-47ec-9154-20e0620f7a2d",
+          "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions",
+          "result": "First Pass failed after three NoGo attempts. The final race NoGo report matches the shared Checkescape artifact byte for byte."
         }
       },
       "dcoAmendment": {
@@ -118941,8 +118942,8 @@
       "url": "https://github.com/google/gvisor/pull/17294",
       "group": "bazel",
       "head": "94be34bb69528e30c4faea3dfbea5f50396f4783",
-      "status": "Rebased after Buildifier conflict; awaiting checks and review",
-      "updatedAt": "2026-12-17T02:01:39.028128+00:00",
+      "status": "First Pass failed on shared Checkescape report",
+      "updatedAt": "2026-12-17T02:05:39.579447+00:00",
       "summary": "Each marshal library now has one Go test. The generator no longer emits an identical untagged Example for each source group. The original and revised 20 libraries ran the same 2,340 named cases per architecture. AMD64 ran natively and ARM64 under QEMU. All 92 remaining generated implementation and test files matched byte for byte. A synthetic library with architecture-only inputs ran five cases on AMD64 and passed with zero selected cases on ARM64. Compared with the original 46 binaries per architecture, the 20 library binaries remove 26 Bazel test actions and reduce their total from 460 to 176 MiB on AMD64 and 395 to 156 MiB on ARM64.",
       "evidence": [
         {
@@ -118999,7 +119000,7 @@
       "followup": {
         "sourceHead": "94be34bb69528e30c4faea3dfbea5f50396f4783",
         "owner": "root",
-        "nextAction": "Follow First Pass 6289 retry, the shared Checkescape fix, and the existing native review requests.",
+        "nextAction": "Follow the shared declared SDK objdump fix and the existing native reviews. The public NoGo retries are exhausted.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-08T10:15:23.661Z",
         "recheckCondition": "Replacement check or native review result.",
@@ -119045,7 +119046,8 @@
         "checkescapeFailure": {
           "run": "https://buildkite.com/gvisor/first-pass/builds/6289",
           "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions",
-          "result": "The race NoGo artifact is byte-identical to the shared Checkescape objdump report. Retry pending."
+          "result": "First Pass failed after three NoGo attempts. The final race NoGo report matches the shared Checkescape artifact byte for byte.",
+          "job": "https://buildkite.com/gvisor/first-pass/builds/6289#01a281b9-5e50-469a-825c-80e77975c557"
         }
       },
       "dcoAmendment": {
