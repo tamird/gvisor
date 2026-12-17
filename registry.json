@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T00:43:04.520889+00:00",
+    "updatedAt": "2026-12-17T00:48:24.207134+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156862,16 +156862,16 @@
       "url": "https://github.com/tamird/buildbuddy/commit/e90ce9821",
       "group": "bazel",
       "title": "Count long lines in event log chunks",
-      "status": "Published as BuildBuddy #14579",
+      "status": "Merged upstream as BuildBuddy #14579",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow maintainer review on BuildBuddy #14579.",
+        "nextAction": "Completed; see https://github.com/buildbuddy-io/buildbuddy/pull/14579",
         "evidence": [
           "https://app.buildbuddy.io/invocation/6963f875-b9ba-4981-8d5a-a3a67ad2c750",
           "https://app.buildbuddy.io/invocation/2897a7ce-7fa2-44f8-9c41-2ea37bd7a100"
         ]
       },
-      "updatedAt": "2026-12-16T04:24:49.596947+00:00",
+      "updatedAt": "2026-12-17T00:48:24.207134+00:00",
       "inactive": true,
       "settledReviews": [
         {
@@ -156932,19 +156932,25 @@
       "number": 14579,
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14579",
       "group": "bazel",
-      "status": "open",
+      "status": "merged",
       "head": "e90ce982166eb8910761bf0543cd1fca01ded38f",
       "title": "Count long lines in event log chunks",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow upstream CI and reviewer feedback.",
+        "nextAction": "Source delivery is complete. If long log lines interrupt a managed qualification again, check service rollout against the upstream merge.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/6963f875-b9ba-4981-8d5a-a3a67ad2c750",
           "https://app.buildbuddy.io/invocation/2897a7ce-7fa2-44f8-9c41-2ea37bd7a100"
         ],
-        "reviewRequestDisposition": "GitHub denied the native review request for iain-macdonald and bduffany because the contributing account lacks RequestReviewsByLogin permission. Await upstream review."
+        "reviewRequestDisposition": "GitHub denied the native review request for iain-macdonald and bduffany because the contributing account lacks RequestReviewsByLogin permission. Await upstream review.",
+        "disposition": "Merged upstream as acae2773865eeddade99e22898b481c99454ac47 on December 16. The latest GitHub release, v2.330.0, predates the merge. Managed service rollout is unverified.",
+        "mergeEvidence": [
+          "https://github.com/buildbuddy-io/buildbuddy/pull/14579",
+          "https://github.com/buildbuddy-io/buildbuddy/commit/acae2773865eeddade99e22898b481c99454ac47",
+          "https://github.com/buildbuddy-io/buildbuddy/releases/tag/v2.330.0"
+        ]
       },
-      "updatedAt": "2026-12-16T01:53:11.108025+00:00"
+      "updatedAt": "2026-12-17T00:48:24.207134+00:00"
     },
     {
       "id": "pr:18712",
