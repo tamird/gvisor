@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T01:35:38.479690+00:00",
+    "updatedAt": "2026-12-17T01:37:06.367852+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -153824,7 +153824,7 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "375355506d49a6bd014a95071015788fd5c6e0a7",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-17T01:12:16.414068+00:00",
+      "updatedAt": "2026-12-17T01:37:06.367852+00:00",
       "status": "Driver amendment ready; First Pass hits objdump cache failure",
       "summary": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested.",
       "followup": {
@@ -153835,7 +153835,7 @@
         "stage": "Amendment delivered",
         "curatedAt": "2026-12-14T22:10:52.779179+00:00",
         "observedAt": "2026-12-15T04:36:48.592744+00:00",
-        "disposition": "First Pass and GitHub checks passed on 323a56c31. Parth was added for his nvproxy expertise alongside Ayush, nybidari, and trantoji.",
+        "disposition": "First Pass 6284 ran three failed NoGo attempts. The final race NoGo log shows the cached objdump returning text file busy. The container shard recovered on retry.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18332"
         ],
@@ -153864,7 +153864,7 @@
           "base": "3b71e7e23efedc40cee82e7423ba898966da315b",
           "source": "https://github.com/gvisor/gvisor/pull/18748",
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6284",
-          "result": "Patch-equivalent rebase. Public title and description match the commit. DCO passed; First Pass pending.",
+          "result": "First Pass 6284 ran three failed NoGo attempts. The final race NoGo log shows the cached objdump returning text file busy. The container shard recovered on retry.",
           "amendmentPatchId": "891241dc8dae13db6c79c29f5c4aa21ed7e419d2"
         },
         "objdumpFirstPass": {
@@ -155077,14 +155077,14 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "First Pass retry pending after state timeout and FD parking failure",
-      "updatedAt": "2026-12-17T01:33:59.921468+00:00",
+      "status": "First Pass failed; state-suite deadline amendment ready",
+      "updatedAt": "2026-12-17T01:37:06.367852+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "c7a07539c2df5f8bb574364bdec5f691c3122843",
         "observedAt": "2026-12-16T01:12:36.449Z",
-        "disposition": "The cgroup-v2 unit shard timed out at the state test binary’s 60-second deadline with TestRandomGraphs active for 58 seconds. TestStartFDParking/link_files also found zero sidecars. The eightfold Buildkite job timeout leaves the Bazel test deadline unchanged. Retry pending.",
-        "nextAction": "Review the target-declared timeout amendment. Check First Pass 6285’s final retry and assess the separate FD parking failure before updating the public PR.",
+        "disposition": "All three cgroup-v2 unit attempts hit the state suite’s 60-second deadline. FD parking failed only on the second attempt. The container shard passed on retry.",
+        "nextAction": "Tamir to review the target-declared deadline amendment. After approval, publish with the matching PR description and verify the full First Pass shard.",
         "recheckCondition": "The LLVM or NVIDIA archive PR receives substantive feedback, changes head, or merges.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -155260,13 +155260,17 @@
           "base": "3b71e7e23efedc40cee82e7423ba898966da315b",
           "source": "https://github.com/gvisor/gvisor/pull/18748",
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6285",
-          "result": "The cgroup-v2 unit shard timed out at the state test binary’s 60-second deadline with TestRandomGraphs active for 58 seconds. TestStartFDParking/link_files also found zero sidecars. The eightfold Buildkite job timeout leaves the Bazel test deadline unchanged. Retry pending."
+          "result": "All three cgroup-v2 unit attempts hit the state suite’s 60-second deadline. FD parking failed only on the second attempt. The container shard passed on retry."
         },
         "stateSuiteTimeoutAmendment": {
           "head": "5d40ceaa3fc9fba50476e7b60b1530c0ca56b3d3",
           "parentControl": "https://app.buildbuddy.io/invocation/793f9bb4-5994-4ad5-972c-0657347de030",
           "headControl": "https://app.buildbuddy.io/invocation/b0f3d23f-aeec-4dc5-94eb-f92245a70777",
           "qualification": "https://app.buildbuddy.io/invocation/95710849-7186-45e0-b3e4-321dfe664864"
+        },
+        "terminalFirstPass": {
+          "state": "failed",
+          "job": "https://buildkite.com/gvisor/first-pass/builds/6285#01a28193-ed6e-43be-861c-a20b4d59265b"
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
