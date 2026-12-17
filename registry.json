@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T03:12:46.988494+00:00",
+    "updatedAt": "2026-12-17T03:15:39.603404+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -864,25 +864,25 @@
       "repo": "bazelbuild/bazel-central-registry",
       "number": 12380,
       "ref": "grpc-1.86.1",
-      "head": "b7488565ef5b7658dfbc81bafe75c06bbeba178b",
-      "title": "grpc@1.86.1",
+      "head": "259ee41f4817038dce2c2e4be1e6f1e927f7a042",
+      "title": "Test gRPC 1.86.1 with Bazel 9 in BCR presubmit",
       "url": "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
       "group": "bazel",
-      "status": "Release landed via #12423; original PR remains open",
-      "updatedAt": "2026-12-17T03:12:46.988494+00:00",
-      "summary": "Both review findings are resolved. BCR presubmit 47775 failed before tests because gRPC 1.86.1 supplies a tag archive and no uploaded release archive; the archive hash and presubmit matrix passed validation.",
+      "status": "Rebased; Bazel 9 presubmit only",
+      "updatedAt": "2026-12-17T03:15:39.603404+00:00",
+      "summary": "BCR #12423 landed the gRPC 1.86.1 release. Rebased this PR to add only Bazel 9 to that release’s presubmit matrix. GitHub reports mergeable.",
       "followup": {
         "owner": "root",
-        "sourceHead": "b7488565ef5b7658dfbc81bafe75c06bbeba178b",
+        "sourceHead": "259ee41f4817038dce2c2e4be1e6f1e927f7a042",
         "observedAt": "2026-12-15T01:24:54.782560+00:00",
-        "nextAction": "Use the landed BCR release in gVisor #16254. No archive exception or duplicate publication is needed.",
-        "recheckCondition": "Authorization, a release archive from upstream, or a maintainer-provided exception.",
+        "nextAction": "Follow native BCR presubmit and maintainer review on the one-line amendment.",
+        "recheckCondition": "Current-head presubmit completion or review.",
         "evidence": [
-          "https://github.com/bazelbuild/bazel-central-registry/pull/12423",
-          "https://github.com/bazelbuild/bazel-central-registry/pull/12290",
-          "https://github.com/gvisor/gvisor/pull/16254"
+          "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
+          "https://github.com/bazelbuild/bazel-central-registry/pull/12423#discussion_r4953971746",
+          "https://app.buildbuddy.io/invocation/bad80cb4-63a0-4036-9f31-5c81ba22b6e2"
         ],
-        "disposition": "BCR #12423 added gRPC 1.86.1 with identical source and module metadata. Local rebase found only a Bazel 9 presubmit matrix difference. The archive URL exception is obsolete. The original public PR was left open."
+        "disposition": "The sole change is one presubmit matrix entry. gVisor built gRPC 1.86.1 on Bazel 9.3.3 with its Protobuf 37 compatibility patch. BCR checks its own graph and matrix. GitHub returned 404 for the native reviewer request to the gRPC release author."
       }
     },
     {
@@ -38957,11 +38957,11 @@
       "repo": "google/gvisor",
       "ref": "protobuf-37-current",
       "head": "ead8f24fe449ca05f4c63bdae5850c5c428d7690",
-      "title": "Use released Protobuf Rust lockfiles",
+      "title": "Update Protobuf and gRPC together",
       "url": "https://github.com/google/gvisor/pull/16254",
       "group": "bazel",
       "status": "Approved Protobuf and gRPC upgrade published",
-      "summary": "Tamir approved the exact Protobuf 37.0 and gRPC 1.86.1 amendment. The sign-off-only successor is on the fork. Public BCR still returns 404 for gRPC 1.86.1.",
+      "summary": "Published the approved gRPC 1.86.1 and Protobuf 37.0 upgrade against the registered BCR releases. The current head is mergeable and DCO passed. The license verifier accepted 228 dependencies.",
       "followup": {
         "owner": "root",
         "sourceHead": "ead8f24fe449ca05f4c63bdae5850c5c428d7690",
@@ -39106,7 +39106,7 @@
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6299"
         }
       },
-      "updatedAt": "2026-12-17T03:12:46.988494+00:00",
+      "updatedAt": "2026-12-17T03:15:39.603404+00:00",
       "refinement": {
         "before": {
           "head": "6c330bf066b45334570a16b293a135fc167951b2",
