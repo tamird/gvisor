@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T19:29:21.261968+00:00",
+    "updatedAt": "2026-12-17T19:29:55.250965+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -56205,7 +56205,7 @@
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
       "status": "First Pass red; declared clang-tidy prerequisite pending",
-      "updatedAt": "2026-12-17T19:29:21.261968+00:00",
+      "updatedAt": "2026-12-17T19:29:55.250965+00:00",
       "summary": "The published RSEQ helper disables implicit C++ runtime linkage. GNU linked the static helpers for AMD64 and ARM64, and the amended source passed all 14 AMD64 native cases. The earlier LLVM build linked both helpers with the hermetic-llvm #909 backport. With unmodified BCR LLVM 0.8.24, both fresh links failed to find dl and pthread before either syscall test started.\n\nApplying only the #909 backport to that release, with the published gVisor BUILD file unchanged, produced both static helpers on AMD64 LLVM workers. The ARM64 helper was cross-linked. Each linked ELF matched the digest of the helper used by its native syscall test. All 14 AMD64 and 13 ARM64 RSEQ cases passed with zero skips. Bazel exited zero. The reporting step missed the compact TestRunner rows, so this run did not verify the per-test worker image.\n\nOn export #17474, clang-tidy parsed both AMD64 assembly files as C. Skipping assembly exposed nine missing-header diagnostics in rseq.cc. With the lint filter, a direct integer header and Linux UAPI error constants, clang-tidy passed the C++ source. Removing the integer header brought back four diagnostics. The stock and revised static AMD64 binaries had byte-identical .text and .rodata sections and each passed registration, duplicate registration and unregistration.",
       "evidence": [
         {
@@ -56293,7 +56293,7 @@
         "owner": "root",
         "sourceHead": "f3dff273743712230de8c005ab76df9d647ac44e",
         "observedAt": "2026-12-16T00:26:42.902Z",
-        "disposition": "Carried the LLVM freestanding runtime fix. The standalone fixture linked on Linux.",
+        "disposition": "Native AMD64 RSEQ test passed with the LLVM freestanding runtime backport.",
         "nextAction": "Check public CI on the published head.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/388ec1f2-bc88-4f28-8d42-bd3fae383e55",
@@ -56354,7 +56354,7 @@
         "qualificationCandidate": "3995a2eba961704f3960a8efa199239914584734",
         "frontierDiagnosis": "Carried the LLVM freestanding runtime fix. The standalone fixture linked on Linux.",
         "frontierChecks": [
-          "https://app.buildbuddy.io/invocation/2d4bdd04-8db1-4225-a0a5-54616c47c6ec"
+          "https://app.buildbuddy.io/invocation/391d8f65-ff17-444d-a2e2-fc022c3c46dc"
         ]
       },
       "settledReviews": [
