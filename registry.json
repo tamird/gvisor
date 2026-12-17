@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T18:50:55.734677+00:00",
+    "updatedAt": "2026-12-17T18:52:07.309198+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154688,12 +154688,12 @@
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
       "status": "Approved amendment published; mergeable",
-      "updatedAt": "2026-12-17T18:50:55.734677+00:00",
+      "updatedAt": "2026-12-17T18:52:07.309198+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
-        "nextAction": "Verify the focused Do test and review the amendment before refreshing public checks.",
+        "nextAction": "Review the one-file fixture amendment. The AMD64 runsc/cmd test passed. Recheck public CI after publication.",
         "recheckCondition": "Native CI or review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
@@ -154703,9 +154703,13 @@
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
         "disposition": "GitHub verified the approved route amendment is mergeable. Route tests passed. Ayush and Ryan remain requested.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35",
-        "stage": "Compile fix prepared"
+        "stage": "Qualified compile fix ready for review"
       },
       "evidence": [
+        {
+          "label": "AMD64 runsc/cmd test passed",
+          "url": "https://app.buildbuddy.io/invocation/da6994a2-f7c6-4d70-b4ce-8472278d0d45"
+        },
         {
           "label": "Ayush identifies seven stale addrtype test cases",
           "url": "https://github.com/gvisor/gvisor/pull/18343#discussion_r4851650245"
