@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T18:26:43.068232+00:00",
+    "updatedAt": "2026-12-17T18:50:55.734677+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -84586,124 +84586,12 @@
       "url": "https://github.com/tamird/gvisor/commit/d9f20819d",
       "group": "analysis",
       "status": "Ordinary unit selection passed on both ISAs; review and LLVM prerequisite pending",
-      "updatedAt": "2026-12-16T22:04:44.779898+00:00",
+      "updatedAt": "2026-12-17T18:50:55.734677+00:00",
       "summary": "Remove the builder image from these CI jobs using the existing native Bazel launcher. This removes image bootstrap and tests the host execution path without changing unrelated Make callers.",
       "evidence": [
         {
-          "label": "Native Make proposal: the existing four jobs and their cache/cgroup options",
-          "url": "https://github.com/tamird/gvisor/commit/5555ba1f24f319f77ad240a0e0f5aa8ef08a1d57"
-        },
-        {
-          "label": "Superseded for Buildkite: direct Bazel proposal without agent remote-cache forwarding",
-          "url": "https://github.com/tamird/gvisor/commit/22b87677f7ae1fa27ebee5b4eb95ab9cfe966761"
-        },
-        {
-          "label": "Source comparison; use the range-diff above to separate the two proposal patches",
-          "url": "https://github.com/tamird/gvisor/compare/22b87677f...5555ba1f2"
-        },
-        {
-          "label": "Exact original fastbuild configurations: two fresh remote cgroup archives and four analysis outputs; no tests repeated",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41720481581/artifacts/13271776895"
-        },
-        {
-          "label": "Pinned upstream QEMU and LTP text reproduced the license-policy mismatch; three executed Go records",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41720701453/artifacts/13271891801"
-        },
-        {
-          "label": "Three matching AMD64 selections and 471 named buffer/cgroup cases",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41495497730/artifacts/13166333421"
-        },
-        {
-          "label": "Full native ARM64 run",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41497682946"
-        },
-        {
-          "label": "Public Buildkite unit queues on master",
-          "url": "https://buildkite.com/gvisor/pipeline/builds/53249"
-        },
-        {
-          "label": "Full ARM64 run: original XML and partial execution",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41497682946/artifacts/13172754926"
-        },
-        {
-          "label": "ARM64 owner and XML reconciliation",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41513096230/artifacts/13175395076"
-        },
-        {
-          "label": "Stock and proposed invocations on the same ARM64 host",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41516374236/artifacts/13175549051"
-        },
-        {
-          "label": "Selected source at 96fadde72",
-          "url": "https://github.com/tamird/gvisor/commit/96fadde72"
-        },
-        {
-          "label": "Fresh ARM64 license owner: 35 passed, including TestLicensePolicy",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41577341947/artifacts/13204601108"
-        },
-        {
-          "label": "285 fresh ARM64 targets and original test reports",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41589548481/artifacts/13212422877"
-        },
-        {
-          "label": "Final ARM64 cgroup test and disjoint 355-target verdict",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41597716559/artifacts/13212788996"
-        },
-        {
-          "label": "Production ARM64 queue and cached sandbox test",
-          "url": "https://buildkite.com/gvisor/pipeline/builds/53249#01a19c21-d0a1-4e8b-8dca-646db0259dc6"
-        },
-        {
-          "label": "Catalog comparison with the complete-text classifier",
-          "url": "https://github.com/tamird/gvisor/commit/72470ec60"
-        },
-        {
-          "label": "Two private ARM64 guests, original binary hashes and six executed cases",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41605938071/artifacts/13216413222"
-        },
-        {
-          "label": "Six fresh ARM64 unit targets on Ubuntu 22.04; five passed and one checkpoint subtest failed",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41608714830/artifacts/13218491847"
-        },
-        {
-          "label": "Isolated checkpoint test passed with diagnostic logging on native ARM64",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41612310644/artifacts/13219393523"
-        },
-        {
-          "label": "AMD64 KVM with 12 cgroup-v1 controllers; all 156 original cases passed before host-side selection failed",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41613495777/artifacts/13220747324"
-        },
-        {
-          "label": "Native ARM64 cmd suite: 164 passes, seven skips, original checkpoint failure did not recur",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41615129815/artifacts/13220514134"
-        },
-        {
-          "label": "Same-source cache control: fresh with v2, cached on repeat, fresh when changed to v1",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41493261450/artifacts/13166725105"
-        },
-        {
-          "label": "Host selector exited before its build events were inspected",
-          "url": "https://github.com/tamird/gvisor/blob/14544cdb9/.github/qualification/unit-cgroup-v1/check.py#L191-L210"
-        },
-        {
-          "label": "Complete cgroup-v1 selection and original failed attempt",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41629769539/artifacts/13234271430"
-        },
-        {
-          "label": "Original AMD64 and ARM64 compile failures: NO_USABLE_STRATEGY_FOUND",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41659915699/artifacts/13240828737"
-        },
-        {
-          "label": "Merged upstream change removing the local test tag",
-          "url": "https://github.com/google/gvisor/pull/16835"
-        },
-        {
-          "label": "Combined six-job pipeline candidate",
-          "url": "https://github.com/tamird/gvisor/commit/bd30becb9"
-        },
-        {
-          "label": "Exact native ARM64 licensecheck owner, cache and cgroup controls on combined source",
-          "url": "https://github.com/tamird/gvisor/actions/runs/41726017655/artifacts/13273977360"
+          "label": "Bazel workflow design",
+          "url": "https://github.com/tamird/gvisor/blob/gh-pages/bazel-workflows.md"
         }
       ],
       "followup": {
@@ -84711,7 +84599,7 @@
         "observedAt": "2026-12-15T10:56:39.086Z",
         "owner": "root",
         "disposition": "The current LLVM integration at b5b1881f8 ran and passed all 380 ordinary unit targets on AMD64 and ARM64. The previous 373-of-379 run and six isolated recoveries are earlier integration evidence. The complete lockdep matrix and cgroup-v1 Buildkite worker remain open.",
-        "nextAction": "The LLVM qualification stack now incorporates landed #18697. Replay the updated unit caller after LLVM lands and verify the worker gates before delivery.",
+        "nextAction": "Define the Bazel unit suite and map tests to the local, First Pass and full qualification workflows. Verify coverage and worker requirements before proposing a CI caller change.",
         "recheckCondition": "Contributor decision, #18648 merge, or availability of the remaining worker gates.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/584c1acf-c06a-4791-a052-a6eb5d366c3b",
@@ -84736,7 +84624,8 @@
           "url": "https://github.com/tamird/gvisor/commit/afee82ad82897b057443e665b139992d2b9666e6",
           "merge": "https://github.com/gvisor/gvisor/commit/8ea2e5f2d15e4e3c7de4f9c8bae5e357d7ae37b2",
           "result": "All four GPU files match the merged source. The active continuous wildcard run still uses its original source."
-        }
+        },
+        "stage": "Rework around the unit workflow"
       },
       "settledReviews": [
         {
@@ -84752,18 +84641,6 @@
           "note": "Revised title and rationale. The source tree is identical."
         }
       ],
-      "contributorReview": {
-        "kind": "proposal",
-        "status": "pending",
-        "head": "d9f20819de952080ed4eba7cd505ddcc74953475",
-        "baseHead": "6049be7371cb1a19e560d6fa82ad448498562422",
-        "url": "https://github.com/tamird/gvisor/commit/d9f20819d",
-        "title": "Run Buildkite unit and NoGo jobs without the builder image",
-        "reviewCommand": "git range-diff c936166a5^! d9f20819d^!",
-        "summary": "Remove the builder image from these CI jobs using the existing native Bazel launcher. This removes image bootstrap and tests the host execution path without changing unrelated Make callers.",
-        "body": "BuildBuddy ran all 380 ordinary unit targets on each architecture on the LLVM integration. The recorded NoGo qualification passed 907 targets. Cgroup-v1 Buildkite admission and the complete lockdep unit matrix remain open.\n\nAMD64 https://app.buildbuddy.io/invocation/c923d32b-4d84-4408-ac0c-3fea1e21023e\nARM64 https://app.buildbuddy.io/invocation/c745ea7b-2419-4c28-a383-180e97e0320c",
-        "requestedAt": "2026-12-15T10:56:39.086Z"
-      },
       "refinement": {
         "before": {
           "head": "c936166a5ee903937fcb2729054bd20cf211de79"
@@ -154806,17 +154683,17 @@
       "repo": "google/gvisor",
       "number": 18343,
       "ref": "review/netfilter-action-landed-base",
-      "head": "6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
+      "head": "a9c31d3f1a98a11372d8d4cdf30551e5754dbb35",
       "title": "Replace the remaining uses of net.IP with netip",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
       "status": "Approved amendment published; mergeable",
-      "updatedAt": "2026-12-16T02:23:50.612693+00:00",
+      "updatedAt": "2026-12-17T18:50:55.734677+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
-        "nextAction": "Follow current-head required checks and review.",
+        "nextAction": "Verify the focused Do test and review the amendment before refreshing public checks.",
         "recheckCondition": "Native CI or review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
@@ -154825,7 +154702,8 @@
         ],
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
         "disposition": "GitHub verified the approved route amendment is mergeable. Route tests passed. Ayush and Ryan remain requested.",
-        "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35"
+        "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35",
+        "stage": "Compile fix prepared"
       },
       "evidence": [
         {
@@ -154869,7 +154747,18 @@
           "at": "2026-12-16T02:23:50.612693+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18343#issuecomment-7756882679"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "0c867d46dedd6132d4614018548a7dab5dac5a8a",
+        "baseHead": "a9c31d3f1a98a11372d8d4cdf30551e5754dbb35",
+        "title": "Replace the remaining uses of net.IP with netip",
+        "summary": "Convert the Do test’s egress filter input to []netip.Addr so it compiles with the typed API.",
+        "body": "Keep addresses typed between parsing and serialization. Use text parsing\nfor string inputs and test literals, fixed-size constructors for binary\nfields of a known width, and checked AddrFromSlice for byte slices.\nPreserve the family of explicitly typed wire addresses, including\nIPv4-mapped IPv6. Normalize only where the caller treats mapped IPv4\nas the same address as native IPv4.\n\nKeep inet.InterfaceAddr and inet.Route as rtnetlink records. Their\nheaders carry family and prefix lengths, and address attributes may be\nabsent or contain non-IP bytes. Decode RTA_DST at the width selected\nby the request header, use the typed destination during longest-prefix\nlookup, and encode it when constructing the reply.",
+        "url": "https://github.com/tamird/gvisor/commit/0c867d46dedd6132d4614018548a7dab5dac5a8a",
+        "requestedAt": "2026-12-17T18:50:55.434Z"
+      }
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
@@ -156450,13 +156339,13 @@
       "group": "bazel",
       "status": "Blocked on renderer toolchain dependencies",
       "summary": "Assemble the website image in Bazel. Load the archive into the host daemon only for serving or publishing.",
-      "updatedAt": "2026-12-17T18:26:43.068232+00:00",
+      "updatedAt": "2026-12-17T18:50:55.734677+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b3d4d6c7a2860923e0a970a79c4d588f86653ede",
         "observedAt": "2026-12-15T16:29:31.255875+00:00",
         "disposition": "Both archives and the webhook manifest built on Linux. Archive tags and entrypoints verified. The manifest fixture accepted OCI and schema 2 and rejected stale configs. Host daemon load remains untested for this revision.",
-        "nextAction": "After #18665 and #16963 land, publish the website image conversion with the docker_image deletion. The combined range is on review/remove-docker-image. macOS website analysis fails because the pinned Node 12.15.0 has no darwin_arm64 release.",
+        "nextAction": "Review the website image conversion and docker_image deletion as one commit. The renderer remains in #18665, and #16963 converts the other caller.",
         "recheckCondition": "Renderer or compiler prerequisite lands, or the supplier qualification enables the next delivery.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/e2fd4792-7920-493d-ba5a-3081326f20b6",
@@ -156469,12 +156358,8 @@
       },
       "evidence": [
         {
-          "label": "Linux build of both Docker archives and webhook manifest",
-          "url": "https://app.buildbuddy.io/invocation/3ab74211-e07b-4bb9-a946-0c58f99a3580"
-        },
-        {
-          "label": "Combined migration",
-          "url": "https://github.com/tamird/gvisor/commit/c0d5a60e24d3f1e1fa480e9f3e227e231c8e392b"
+          "label": "Website image and rule deletion in one commit",
+          "url": "https://github.com/tamird/gvisor/commit/863ffa3957e98e92cc616eca3823ed3ddc0afa5e"
         }
       ]
     },
