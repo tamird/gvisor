@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T01:49:45.996870+00:00",
+    "updatedAt": "2026-12-17T01:53:15.692252+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -140271,13 +140271,13 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 17971,
-      "head": "e17f88ffdd7a4e532f187741a4c58b7b09c109fc",
+      "head": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
       "ref": "review/node-image-bazel-20261123",
       "title": "Expose the Node runtime image through Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-11-25T16:21:48.259782+00:00",
+      "status": "Rebased after UBI image conflict; checks pending",
+      "updatedAt": "2026-12-17T01:53:15.692252+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140286,11 +140286,11 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Published image-only source e17f88ffd remains OPEN/MERGEABLE with REVIEW_REQUIRED. DCO and native GitHub validation are green. FirstPass 2824 failed solely at pipeline upload before agent allocation: author 1535036 reached the rolling 30-day 360000 compute-minute quota. No source/test execution occurred in that build.",
-        "nextAction": "Root follows quota reset or a new current-head CI/review event. Publication is complete; this is an admission wait, not source repair. Preserve image-only qualification limits, with no retry, duplicate opening question, outreach or merge.",
+        "disposition": "GitHub reports mergeable. The rebase preserves both independent images/BUILD additions and the source edit lines match the previous head exactly.",
+        "nextAction": "Follow First Pass 6290 and Etienne’s existing native review request. Keep qualification scoped to the Node image.",
         "recheckCondition": "Actual quota reset or new CI/review/source event.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
-        "sourceHead": "e17f88ffdd7a4e532f187741a4c58b7b09c109fc",
+        "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "providerHead": "e17f88ffdd7a4e532f187741a4c58b7b09c109fc",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-25T16:16:29.141419+00:00",
@@ -140322,7 +140322,8 @@
               ]
             }
           }
-        ]
+        ],
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6290"
       },
       "summary": "Published image-only source e17f88ffd remains OPEN/MERGEABLE with REVIEW_REQUIRED. DCO and native GitHub validation are green. FirstPass 2824 failed solely at pipeline upload before agent allocation: author 1535036 reached the rolling 30-day 360000 compute-minute quota. No source/test execution occurred in that build.",
       "recheckCondition": "Actual quota reset or new CI/review/source event."
