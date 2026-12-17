@@ -25,7 +25,7 @@ import (
 )
 
 func TestDiscoveryDoesNotWriteResults(t *testing.T) {
-	binary, err := testutil.FindFile("test/util/posix_error_test")
+	binary, err := testutil.FindFile("test/runner/gtest/discovery_fixture")
 	if err != nil {
 		t.Fatal(err)
 	}
