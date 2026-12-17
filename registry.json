@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T00:20:04.852399+00:00",
+    "updatedAt": "2026-12-17T00:22:30.207735+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156340,7 +156340,7 @@
         "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The current caller shares ordinary and coverage analysis in one AMD64 build. The public LLVM prerequisite still has a red First Pass and requests changes. The coverage prerequisite passed public checks and has three outstanding requests. Neither prerequisite has landed.",
-        "nextAction": "Reuse the successful remote Bazel build for compile qualification. Check the missing CAS blob separately when a caller needs artifact delivery. Keep the upstream LLVM and RSEQ prerequisites in view before applying this evidence to the public CI cutover.",
+        "nextAction": "Reuse the 7,418-target Bazel result for compile qualification. For artifact delivery, request the intended release labels or output groups explicitly. The wildcard CLI download failed on the tracked .buildkite/first-pass.yaml source file.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
@@ -156407,7 +156407,7 @@
             "invocation": "https://app.buildbuddy.io/invocation/ed73e5a0-b125-4329-a9a4-18013fdb1e2a",
             "bazelExit": 0,
             "cliExit": 1,
-            "result": "Bazel built all 7,418 selected top-level targets in 515.55s, with 2,002 remote processes and 15,536 remote cache hits. After completion, the client failed to retrieve a 1,896-byte CAS blob (NotFound). The run qualifies compilation. Artifact retrieval through the client remains unverified."
+            "result": "Bazel built all 7,418 selected targets in 515.55s, with 2,002 remote processes and 15,536 remote cache hits. The missing 1,896-byte CAS blob matched the SHA-256 and size of the tracked .buildkite/first-pass.yaml at the exact source. The CLI opens each output before reading CAS and left an empty local copy. Compile qualification passed. Generated-artifact retrieval was not verified by this run."
           }
         },
         "buildBuddyTaskStatusCapacity": {
@@ -156426,7 +156426,7 @@
           "providerStatus": "BuildBuddy opened the intermittent remote execution incident at 21:30:07Z. Its 22:30:25Z update said mitigation rollout was planned. The three failing runs fall inside the public incident window; BuildBuddy has not published a root cause tying each task-status failure to the incident."
         }
       },
-      "updatedAt": "2026-12-17T00:20:04.852399+00:00"
+      "updatedAt": "2026-12-17T00:22:30.207735+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
