@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T15:54:16.064361+00:00",
+    "updatedAt": "2026-12-17T16:10:06.642164+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -83795,7 +83795,7 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4772",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-17T15:54:16.064361+00:00",
+      "updatedAt": "2026-12-17T16:10:06.642164+00:00",
       "summary": "Modules can request SDK commands such as objdump without changing the root SDK. The bootstrap builds missing commands with the builder and reuses shipped binaries. Fixes #4535.",
       "evidence": [
         {
@@ -83865,9 +83865,9 @@
         "owner": "root",
         "sourceHead": "4841d45c6c2c320eec308192b1da381a508a2768",
         "observedAt": "2026-12-17T15:25:39Z",
-        "disposition": "Prepared the default tool and repository naming fixes. Reproduced the shared bootstrap failure with cmd/api and verified isolation in a disposable prototype.",
-        "nextAction": "Tamir to review ab11fa2a5d and decide whether to isolate optional commands in separate actions.",
-        "recheckCondition": "Tamir reviews the fixes or decides on failure isolation.",
+        "disposition": "Inline defaults and conditional repository generation passed five tests. The cmd/api reproducer confirms the cost of invalid requests, but does not demonstrate a failure for supported commands.",
+        "nextAction": "Tamir to review fa58095f4 with the shared bootstrap retained.",
+        "recheckCondition": "Tamir reviews the amendment or new upstream feedback arrives.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-7810867708",
           "https://buildkite.com/bazel/rules-go-golang/builds/9488",
@@ -83889,12 +83889,12 @@
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "ab11fa2a5dbdd4db692496e2e1ea4166bed6c51d",
+        "head": "fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
         "baseHead": "4841d45c6c2c320eec308192b1da381a508a2768",
         "title": "Let modules request Go SDK tools for build actions",
-        "url": "https://github.com/tamird/rules_go/commit/ab11fa2a5dbdd4db692496e2e1ea4166bed6c51d",
-        "requestedAt": "2026-12-17T15:54:15Z",
-        "summary": "The SDK always includes pack and covdata, even with explicit tools. Existing SDKs can keep the name go_sdk_tools when there are no command requests. Five macOS Bazel tests passed. [Changes since 4841d45c6](https://github.com/tamird/rules_go/compare/4841d45c6..ab11fa2a5d). Separate decision on failure isolation: recommend one action per optional source command. A prototype built runfiles and objdump despite a broken cmd/api. Exporting the bootstrap cache would carry 856 files (~83 MiB on macOS) with timestamps embedded in cache records. The prototype is excluded from this amendment.",
+        "url": "https://github.com/tamird/rules_go/commit/fa58095f412f8c7cde7d588dc1f1e6d4802ecc4c",
+        "requestedAt": "2026-12-17T16:10:06Z",
+        "summary": "Inline pack and covdata at SDK generation so direct requests retain both. Reserve go_sdk_tools only when requested. Five macOS Bazel tests passed. [Changes since ab11fa2a5](https://github.com/tamird/rules_go/compare/ab11fa2a5..fa58095f4). Recommend retaining shared bootstrap. The failure reproducer requested cmd/api, a test-only directory. No supported command failure identified. Like hermetic-llvm backend selection, modules share the configuration and its build failures.",
         "body": "**What type of PR is this?**\n\nFeature\n\n**What does this PR do? Why is it needed?**\n\ngVisor’s Checkescape analyzer disassembles Go archives. Its GOROOT contains standard library archives, so `go tool objdump` can fail with `no such tool \"objdump\"`. [Go 1.25](https://go.dev/doc/go1.25#go-command) builds some commands on demand. Giving every analyzer sandbox a full SDK and private cache can repeat the same compilation for every package.\n\nThe analyzer’s own module can now request an executable:\n\n```starlark\ngo_sdk = use_extension(\"@rules_go//go:extensions.bzl\", \"go_sdk\")\ngo_sdk.tools(names = [\"objdump\"])\nuse_repo(go_sdk, \"go_sdk_tools\")\n```\n\nIts rule can use `@go_sdk_tools//:objdump` with `executable = True, cfg = \"exec\"`. The extension creates `go_sdk_tools` only when a module requests a command. With no requests, that name stays available for an existing SDK. The extension combines requests across modules, inspired by [hermetic-llvm’s backend registration](https://github.com/hermeticbuild/hermetic-llvm/blob/acf7745359b83f0eb8f31c1d1d81480ebb0d67e2/extensions/llvm.bzl#L255-L261). [Development-only requests](https://github.com/hermeticbuild/hermetic-llvm/pull/892) stay out of downstream builds.\n\n[As Fabian suggested](https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6597471154), the SDK reuses shipped binaries and builds missing commands alongside the builder, sharing its Go build cache. Ordinary `go_binary` targets would also need rules for [cmd/internal and vendored packages outside std](https://github.com/bazel-contrib/rules_go/issues/4535#issuecomment-3719534519). The toolchain now looks up `pack`, `covdata` and requested commands in one map. SDK repository rules always include the first two for compilation and baseline coverage, even when callers specify extra tools. Custom `go_toolchain` targets can still supply them individually.\n\n`go_tool_binary` previously declared two fixed command outputs. It now takes a list so both Unix and Windows can build just the commands missing from the SDK in the same action as the builder. Each additional source build costs time on a cold bootstrap and can block compilation if it fails, even if no action uses the command. In an earlier comparison on darwin/arm64 with Bazel 9.3.1 and Go 1.26.7, median cold critical paths over three runs were 5.86 s by default, 6.94 s with objdump in bootstrap and 9.53 s with a separate objdump action.\n\n**Which issue does this PR address?**\n\nFixes #4535.\n\n**Other notes for review**\n\nThe integration test loads a rule from a dependency that requests objdump and checks its disassembly of a Linux ARM64 archive. The SDK version test uses `go_sdk_tools` as an SDK name without any command requests. The from_go_mod_file, build_stdlib, buildid, baseline coverage and Buildifier tests passed on macOS. I also verified that duplicate requests produce one label and that ignoring development dependencies drops only the development tool.\n\nPrepared by Codex on behalf of @tamird."
       }
     },
