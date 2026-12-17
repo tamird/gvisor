@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T16:55:16.448597+00:00",
+    "updatedAt": "2026-12-17T17:21:42.864310+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -83789,15 +83789,27 @@
       "type": "pr",
       "repo": "bazel-contrib/rules_go",
       "ref": "feat/go-sdk-tool",
-      "head": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
+      "head": "e5c031d996c853f04e391a0ad21fb982875e38bc",
       "number": 4772,
       "title": "Let modules request Go SDK tools for build actions",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4772",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-17T16:55:16.448597+00:00",
-      "summary": "Build requested commands from SDK sources, removing the ambiguous prebuilt lookup.",
+      "updatedAt": "2026-12-17T17:21:42.864310+00:00",
+      "summary": "Clarified separate development-only tool requests. Replied to the bootstrap, repository naming, required tool and duplicate binary findings. The SDK documentation thread is resolved.",
       "evidence": [
+        {
+          "label": "Buildkite for e5c031d99",
+          "url": "https://buildkite.com/bazel/rules-go-golang/builds/9495"
+        },
+        {
+          "label": "Published review response",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-7814363488"
+        },
+        {
+          "label": "Resolved SDK documentation thread",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4772#discussion_r4966160613"
+        },
         {
           "label": "Buildkite for 9472e2476",
           "url": "https://buildkite.com/bazel/rules-go-golang/builds/9492"
@@ -83907,11 +83919,11 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
-        "observedAt": "2026-12-17T16:55:16Z",
-        "disposition": "Published 9472e2476 and verified the PR description. Buildkite 9492 pending. GitHub still grants read access only and no native reviewer is assigned.",
-        "nextAction": "Check Buildkite 9492 on completion and address review feedback.",
-        "recheckCondition": "CI completes, a maintainer responds or review-request permissions change.",
+        "sourceHead": "e5c031d996c853f04e391a0ad21fb982875e38bc",
+        "observedAt": "2026-12-17T17:21:33.617Z",
+        "disposition": "Clarified separate development-only tool requests. Replied to the bootstrap, repository naming, required tool and duplicate binary findings. The SDK documentation thread is resolved. Verified GitHub head and description. No native reviewer assigned. Repository access remains read-only.",
+        "nextAction": "Check Buildkite 9495 on completion and respond to maintainer review.",
+        "recheckCondition": "CI completes, a maintainer responds, review-request permissions change.",
         "evidence": [
           "https://buildkite.com/bazel/rules-go-golang/builds/9489",
           "https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-7810867708",
@@ -83921,7 +83933,7 @@
         ],
         "mergeable": "MERGEABLE",
         "stage": "Awaiting CI and maintainer review",
-        "curatedAt": "2026-12-17T16:55:16Z",
+        "curatedAt": "2026-12-17T17:21:33.617Z",
         "nativeReviewRequest": {
           "reviewer": "fmeum",
           "operation": "POST requested_reviewers",
@@ -83931,8 +83943,8 @@
           "recheckCondition": "Maintainer response or a change in native repository permissions."
         },
         "publicQualification": {
-          "head": "9472e24766f32600b703e7a0bf8c42b2d2f086c4",
-          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9492",
+          "head": "e5c031d996c853f04e391a0ad21fb982875e38bc",
+          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9495",
           "result": "PENDING",
           "mergeable": "MERGEABLE"
         }
@@ -152847,14 +152859,26 @@
       "repo": "bazel-contrib/rules_go",
       "number": 4821,
       "ref": "proposal/nogo-analyzer-suites",
-      "head": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
+      "head": "d96e3b122f4330afcff715bf3d6d0dd91d32e2c1",
       "title": "Register analyzer suites in nogo",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4821",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-17T16:55:16.448597+00:00",
-      "summary": "Document modernize.Suite and collect the analyzers in Go. The rebase of 9475e2b91 over #4844 only changed deleted prose.",
+      "updatedAt": "2026-12-17T17:21:42.864310+00:00",
+      "summary": "Stacked suite registration on Sami Jawhar’s #4823 with Fabian’s slices.Contains and FileStart simplification. ReadFile, nolint, custom and Buildifier passed. Go 1.27.0 with x/tools v0.53.0 reported the expected embedlit diagnostic without a panic.",
       "evidence": [
+        {
+          "label": "Buildkite for d96e3b122",
+          "url": "https://buildkite.com/bazel/rules-go-golang/builds/9497"
+        },
+        {
+          "label": "Published review response",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4821#issuecomment-7814428911"
+        },
+        {
+          "label": "ReadFile prerequisite and Fabian’s request",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4823#discussion_r4817560785"
+        },
         {
           "label": "Buildkite for 3b35a0ce1",
           "url": "https://buildkite.com/bazel/rules-go-golang/builds/9494"
@@ -152898,22 +152922,22 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
+        "sourceHead": "d96e3b122f4330afcff715bf3d6d0dd91d32e2c1",
         "stage": "Awaiting CI and maintainer review",
-        "nextAction": "Check Buildkite 9494 on completion and address review feedback.",
-        "recheckCondition": "CI completes, a maintainer responds or review-request permissions change.",
-        "curatedAt": "2026-12-17T16:55:16Z",
-        "observedAt": "2026-12-17T16:55:16Z",
+        "nextAction": "Check Buildkite 9497 on completion and respond to maintainer review. If #4823 lands first, drop 9789f72f0 after verifying the landed callback and tests.",
+        "recheckCondition": "CI completes, a maintainer responds, review-request permissions change or #4823 lands.",
+        "curatedAt": "2026-12-17T17:21:33.622Z",
+        "observedAt": "2026-12-17T17:21:33.622Z",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4821#pullrequestreview-6208627967",
           "https://github.com/bazel-contrib/rules_go/pull/4821#discussion_r4815229550",
           "https://app.buildbuddy.io/invocation/9438e4a2-0e20-4010-82cf-501d41717b5e"
         ],
-        "disposition": "Published 3b35a0ce1 and verified the PR description. Buildkite 9494 pending. GitHub still grants read access only and no native reviewer is assigned.",
+        "disposition": "Stacked suite registration on Sami Jawhar’s #4823 with Fabian’s slices.Contains and FileStart simplification. ReadFile, nolint, custom and Buildifier passed. Go 1.27.0 with x/tools v0.53.0 reported the expected embedlit diagnostic without a panic. Verified GitHub head and description. No native reviewer assigned. Repository access remains read-only.",
         "mergeable": "MERGEABLE",
         "publicQualification": {
-          "head": "3b35a0ce1019bb8207e811d6e64125228f9fb6ee",
-          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9494",
+          "head": "d96e3b122f4330afcff715bf3d6d0dd91d32e2c1",
+          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9497",
           "result": "PENDING",
           "mergeable": "MERGEABLE"
         }

@@ -3,8 +3,8 @@
 17 December 2026 · [Open PRs](https://github.com/bazel-contrib/rules_go/pulls/tamird)
 
 The reviews below describe the original revisions. The published amendments
-are [SDK tools](https://github.com/tamird/rules_go/commit/9472e24766f32600b703e7a0bf8c42b2d2f086c4),
-[suites](https://github.com/tamird/rules_go/commit/3b35a0ce1019bb8207e811d6e64125228f9fb6ee),
+are [SDK tools](https://github.com/tamird/rules_go/commit/e5c031d996c853f04e391a0ad21fb982875e38bc),
+[suites](https://github.com/tamird/rules_go/commit/d96e3b122f4330afcff715bf3d6d0dd91d32e2c1),
 [child environments](https://github.com/tamird/rules_go/commit/61ee19a939869fe0738240f0d3f583483b52b85b)
 and [target archives](https://github.com/tamird/rules_go/commit/6ba20261f24d2e0168efc1092cc0471f6bc33d38).
 The [combined change](https://github.com/tamird/rules_go/commit/a2dbe5b677c10ee8f605099d03deca89b356a2f1)
@@ -47,7 +47,8 @@ BUILD uses of a tool and feed them back into SDK repository creation.
 [hermetic-llvm's backend registration](https://github.com/hermeticbuild/hermetic-llvm/blob/acf7745359b83f0eb8f31c1d1d81480ebb0d67e2/extensions/llvm.bzl#L255-L261)
 suggested collecting requests from participating modules. Sort and deduplicate
 them. Mark [development-only uses](https://github.com/hermeticbuild/hermetic-llvm/pull/892)
-so they do not burden consumers. Generate the shared repository only on demand.
+on a separate `use_extension` call. Bazel ignores the whole development
+usage downstream, including any SDK registrations on that proxy. Generate the shared repository only on demand.
 An existing SDK named `go_sdk_tools` can keep that name in the no-request
 case. A request still needs that name available.
 
@@ -176,6 +177,12 @@ used cached results. A fresh matched run is needed to attribute the failures.
 [Analyzer suites](https://github.com/bazel-contrib/rules_go/pull/4821)
 · [4edec08fc](https://github.com/bazel-contrib/rules_go/commit/4edec08fc96aad80b3a8316805bbc68aa1f2eeb3)
 · [Buildkite passed](https://buildkite.com/bazel/rules-go-golang/builds/9428)
+
+The [published stack](https://github.com/bazel-contrib/rules_go/pull/4821#issuecomment-7814428911)
+also carries [Sami Jawhar’s ReadFile fix](https://github.com/bazel-contrib/rules_go/pull/4823).
+The overlap fixture tests registration. Running the documented suite on a
+promoted field assignment under Go 1.27.0 also exercised the file callback.
+With x/tools v0.53.0, the analyzer reported the expected embedlit diagnostic.
 
 **Fix the user guide.** The new paragraph describes suites, but
 [Setup](https://github.com/bazel-contrib/rules_go/blob/4edec08fc96aad80b3a8316805bbc68aa1f2eeb3/go/nogo.rst#L42-L44)
