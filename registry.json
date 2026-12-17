@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T02:05:39.579447+00:00",
+    "updatedAt": "2026-12-17T02:11:37.417917+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -70487,8 +70487,8 @@
       "title": "Give the legacy NoGo aspect a declared SDK objdump",
       "url": "https://github.com/tamird/gvisor/commit/d034e7ed996d7ca98b121cce97e82f3dd8f87c8f",
       "group": "rbe",
-      "status": "BCR backport and consumer ready for review",
-      "updatedAt": "2026-12-17T02:01:39.028128+00:00",
+      "status": "Race NoGo passed with declared objdump; ready for review",
+      "updatedAt": "2026-12-17T02:11:37.417917+00:00",
       "summary": "Declare the SDK disassembler once and sandbox legacy analysis while retaining the Tricorder output. Carry the upstream SDK-tool patch on the BCR release.",
       "evidence": [
         {
@@ -70561,7 +70561,7 @@
         "sourceHead": "d034e7ed996d7ca98b121cce97e82f3dd8f87c8f",
         "observedAt": "2026-12-16T00:51:25.737Z",
         "disposition": "The BCR release replaces the fork archive. The patch matches rules_go #4772, and both consumer fixtures passed.",
-        "nextAction": "Review the rules_go 0.66.0 patch and gVisor consumer together. Five First Pass builds now reproduce the same Checkescape report.",
+        "nextAction": "Review the rules_go 0.66.0 patch and gVisor consumer together. The exact failing race NoGo target now passes with the declared SDK tool on the LLVM overlay.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4772",
           "https://github.com/tamird/gvisor/commit/16bc04058",
@@ -70602,6 +70602,13 @@
             "https://buildkite.com/gvisor/first-pass/builds/6289",
             "https://buildkite.com/gvisor/first-pass/builds/6290"
           ]
+        },
+        "raceNoGoQualification": {
+          "source": "fed9e0759e3be4ac9d52ebdda7e4b8722dbb8579",
+          "llvmBase": "c7a07539c2df5f8bb574364bdec5f691c3122843",
+          "target": "//runsc/cmd/sentry:gvisor_sentry-race_nogo",
+          "url": "https://app.buildbuddy.io/invocation/62dc1bc2-8380-4830-a656-60bb52bed945",
+          "result": "One uncached test passed on the BuildBuddy Linux runner. The master-only attempt stopped before analysis at Coral’s undeclared host headers."
         }
       },
       "refinement": {
@@ -140298,8 +140305,8 @@
       "title": "Expose the Node runtime image through Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "Rebased after UBI image conflict; checks pending",
-      "updatedAt": "2026-12-17T02:01:39.028128+00:00",
+      "status": "First Pass failed on shared Checkescape report",
+      "updatedAt": "2026-12-17T02:11:37.417917+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140309,7 +140316,7 @@
       "followup": {
         "owner": "root",
         "disposition": "GitHub reports mergeable. The rebase preserves both independent images/BUILD additions and the source edit lines match the previous head exactly.",
-        "nextAction": "Follow First Pass 6290 retry, the shared Checkescape fix, and the existing native review requests.",
+        "nextAction": "Follow the shared declared SDK objdump fix and Etienne’s existing review request. The public NoGo retries are exhausted.",
         "recheckCondition": "Actual quota reset or new CI/review/source event.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
@@ -140349,7 +140356,8 @@
         "checkescapeFailure": {
           "run": "https://buildkite.com/gvisor/first-pass/builds/6290",
           "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions",
-          "result": "The race NoGo artifact is byte-identical to the shared Checkescape objdump report. Retry pending."
+          "result": "First Pass failed after three NoGo attempts. The final race NoGo report matches the shared Checkescape artifact byte for byte.",
+          "job": "https://buildkite.com/gvisor/first-pass/builds/6290#01a281be-f603-49ea-9be7-e7c584a9eb9f"
         }
       },
       "summary": "Published image-only source e17f88ffd remains OPEN/MERGEABLE with REVIEW_REQUIRED. DCO and native GitHub validation are green. FirstPass 2824 failed solely at pipeline upload before agent allocation: author 1535036 reached the rolling 30-day 360000 compute-minute quota. No source/test execution occurred in that build.",
