@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T00:48:24.207134+00:00",
+    "updatedAt": "2026-12-17T01:04:59.941554+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154759,14 +154759,14 @@
       "title": "Declare the website renderer toolchain",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
-      "status": "Rebased onto licensecheck fix; First Pass pending",
-      "updatedAt": "2026-12-17T00:43:04.520889+00:00",
+      "status": "Buildifier failed; renderer amendment available",
+      "updatedAt": "2026-12-17T01:04:59.941554+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "a8d6b9103dc2e7a1307b666269f018975e99b54b",
         "observedAt": "2026-12-15T16:15:03.765395+00:00",
         "disposition": "Current-head First Pass, lint and AMD64/ARM64 Do checks are green. Replied to the archive timestamp finding after verifying the renderer sets entry mtimes from the declared publication time.",
-        "nextAction": "Collect First Pass 6286 and existing native reviews.",
+        "nextAction": "Review the execpath amendment. The configured action query is pending; publish once it passes and Tamir approves.",
         "recheckCondition": "New native feedback or merge.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18665#discussion_r4935949439",
@@ -154790,6 +154790,15 @@
           "source": "https://github.com/gvisor/gvisor/pull/18748",
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6286",
           "result": "Patch-equivalent rebase. Public title and description match the commit. DCO passed; First Pass pending."
+        },
+        "buildifierExecpath": {
+          "lint": "https://github.com/gvisor/gvisor/actions/runs/49943833492",
+          "candidate": "d583c55b42cb6771f9ff9d4b8dd5d810833e0165",
+          "base": "a8d6b9103dc2e7a1307b666269f018975e99b54b",
+          "sourceEvidence": [
+            "https://github.com/bazel-contrib/bazel-lib/blob/v3.4.0/lib/private/run_binary.bzl#L69-L77",
+            "https://github.com/bazelbuild/bazel/blob/9.3.3/src/main/java/com/google/devtools/build/lib/analysis/LocationExpander.java#L341-L356"
+          ]
         }
       },
       "settledReviews": [
@@ -154865,7 +154874,17 @@
           "postedURL": "https://github.com/google/gvisor/pull/18665"
         }
       ],
-      "summary": "Published a patch-equivalent rebase after #18702 changed the legacy website genrules. The new renderer source is unchanged. DCO passed and GitHub reports mergeable."
+      "summary": "Published a patch-equivalent rebase after #18702 changed the legacy website genrules. The new renderer source is unchanged. DCO passed and GitHub reports mergeable.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "d583c55b42cb6771f9ff9d4b8dd5d810833e0165",
+        "baseHead": "a8d6b9103dc2e7a1307b666269f018975e99b54b",
+        "url": "https://github.com/tamird/gvisor/commit/d583c55b42cb6771f9ff9d4b8dd5d810833e0165",
+        "title": "Declare the website renderer toolchain",
+        "body": "Rendering and checking the website requires a locally built Jekyll\nimage and a Docker daemon. Run Jekyll and HTMLProofer with Bazel-managed\nRuby and Node. Remove the Jekyll image and its Make prerequisite.\n\nPass the static inputs and generated documentation to the renderer as\ndirectories. Copy their contents into the staging tree so Bazel's\ninput symlinks do not become archive members. Extract the Chicago\ntimezone from the pinned Go SDK with Bazel's zipper. Write the serving\narchive with RubyGems and zlib.\nPass execution-root paths for these build actions with execpath.\n\nUse HTMLProofer and Nokogiri in place of the older Nokogumbo checker.\nJekyll 4.0.1 fixes file-option hashes rejected by Ruby 3.4, and Liquid\n4.0.4 removes obsolete taint calls. The Go server already handles SVG\nMIME types, so remove the unused WEBrick hook.\n\nThe publication time is an input to rendering and packaging. Use it\nfor archive member timestamps so the server can report Last-Modified\nand respond to conditional requests.",
+        "summary": "Use execpath for the 11 website build-action arguments flagged by Buildifier. Buildifier and two independent source reviews passed. Configured action query pending."
+      }
     },
     {
       "id": "branch:rules-ruby-native-build-tools",
