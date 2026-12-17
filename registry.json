@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T03:22:16.425202+00:00",
+    "updatedAt": "2026-12-17T03:26:24.906915+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154687,7 +154687,7 @@
       "title": "Qualify KVM and GPU tests on private BuildBuddy executors",
       "url": "https://github.com/tamird/gvisor/tree/review/pilot-boot-image",
       "status": "Device placement verified; workload admission pending",
-      "updatedAt": "2026-12-17T03:12:46.988494+00:00",
+      "updatedAt": "2026-12-17T03:26:24.906915+00:00",
       "summary": "Managed BuildBuddy executed ordinary tests remotely on AMD64 and ARM64. Private AMD64 workers executed the KVM and CUDA test targets without skipping. Neither workload completed: the device runs passed runsc self-reexec but stopped during gofer staging. The separate non-root enforcing-profile fixture failed earlier during self-reexec. The recorded workers and attached resources were removed.",
       "followup": {
         "owner": "root",
@@ -154748,6 +154748,11 @@
           "nonroot": "https://github.com/tamird/gvisor/actions/runs/47600332300",
           "executorOption": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
           "decision": "No contributor decision is pending within the existing Spot-only pilot scope."
+        },
+        "placementPreflight": {
+          "head": "e3bf542de86d461effef9983f371950a4bb9d0a1",
+          "url": "https://github.com/tamird/gvisor/commit/e3bf542de8",
+          "result": "AMD64 Bazel action queries selected self-hosted OCI pools gvisor-kvm and gvisor-gpu, each with network off. Both actions select UID root inside the OCI worker, so these assignments do not establish non-root caller admission. The KVM draft now checks the device before starting runsc. No device action ran in this preflight."
         }
       },
       "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
