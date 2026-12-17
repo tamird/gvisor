@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T01:08:00.695171+00:00",
+    "updatedAt": "2026-12-17T01:12:16.414068+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -70488,7 +70488,7 @@
       "url": "https://github.com/tamird/gvisor/commit/d034e7ed996d7ca98b121cce97e82f3dd8f87c8f",
       "group": "rbe",
       "status": "BCR backport and consumer ready for review",
-      "updatedAt": "2026-12-16T21:00:59.689943+00:00",
+      "updatedAt": "2026-12-17T01:12:16.414068+00:00",
       "summary": "Declare the SDK disassembler once and sandbox legacy analysis while retaining the Tricorder output. Carry the upstream SDK-tool patch on the BCR release.",
       "evidence": [
         {
@@ -70561,7 +70561,7 @@
         "sourceHead": "d034e7ed996d7ca98b121cce97e82f3dd8f87c8f",
         "observedAt": "2026-12-16T00:51:25.737Z",
         "disposition": "The BCR release replaces the fork archive. The patch matches rules_go #4772, and both consumer fixtures passed.",
-        "nextAction": "Review the 0.66.0 patch and consumer together. The objdump and Checkescape test binary built on the identical source tree. Retain the existing runtime evidence from the earlier stack.",
+        "nextAction": "Review the rules_go 0.66.0 patch and gVisor consumer together. gVisor #18332 First Pass 6284 now has a public text-file-busy failure from go tool objdump in the legacy Checkescape cache.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4772",
           "https://github.com/tamird/gvisor/commit/16bc04058",
@@ -70585,6 +70585,12 @@
           "url": "https://github.com/tamird/gvisor/commit/d034e7ed996d7ca98b121cce97e82f3dd8f87c8f",
           "run": "https://github.com/tamird/gvisor/actions/runs/49903121887",
           "disposition": "The declared objdump and Checkescape test binary built successfully on c90dd27169. The current review commit has the same tree and cites the canonical upstream commit. The build did not execute the Checkescape test."
+        },
+        "publicCheckescapeFailure": {
+          "head": "375355506d49a6bd014a95071015788fd5c6e0a7",
+          "job": "https://buildkite.com/gvisor/first-pass/builds/6284#01a28180-46b5-423d-b1ae-ec686eba6b29",
+          "log": "https://storage.googleapis.com/gvisor-buildkite/01a28173-3769-484a-be6b-706ca7ce049e/01a28180-46b5-423d-b1ae-ec686eba6b29/home/agent-121726-005608/.cache/bazel/_bazel_agent-121726-005608/3a66c6e0ed784178d5f3ccbbc0e8f57f/execroot/_main/bazel-out/k8-fastbuild/testlogs/runsc/cmd/sentry/gvisor_sentry-race_nogo/test.log",
+          "result": "First Pass 6284 reached NoGo and the NVIDIA parity and source-updater NoGo targets passed. The race Sentry NoGo test failed three times. Its final log shows Checkescape invoking go tool objdump, which failed with text file busy from the shared .checkescape-gocache. The container test passed on retry."
         }
       },
       "refinement": {
@@ -153818,13 +153824,13 @@
       "url": "https://github.com/google/gvisor/pull/18332",
       "head": "375355506d49a6bd014a95071015788fd5c6e0a7",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-17T00:43:04.520889+00:00",
-      "status": "Amendment ready for review; public First Pass pending",
+      "updatedAt": "2026-12-17T01:12:16.414068+00:00",
+      "status": "Driver amendment ready; First Pass hits objdump cache failure",
       "summary": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "375355506d49a6bd014a95071015788fd5c6e0a7",
-        "nextAction": "Review the patch-equivalent module-fragment amendment against the rebased public head. Collect First Pass 6284 on the public head; after amendment approval, publish and reply to Etienne.",
+        "nextAction": "Review the module-fragment amendment. First Pass 6284 failed in legacy Checkescape’s objdump lookup. Keep the existing declared SDK objdump fix separate and rerun First Pass after it is available.",
         "recheckCondition": "A substantive reviewer response or change to the PR head.",
         "stage": "Amendment delivered",
         "curatedAt": "2026-12-14T22:10:52.779179+00:00",
@@ -153860,6 +153866,12 @@
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6284",
           "result": "Patch-equivalent rebase. Public title and description match the commit. DCO passed; First Pass pending.",
           "amendmentPatchId": "891241dc8dae13db6c79c29f5c4aa21ed7e419d2"
+        },
+        "objdumpFirstPass": {
+          "job": "https://buildkite.com/gvisor/first-pass/builds/6284#01a28180-46b5-423d-b1ae-ec686eba6b29",
+          "log": "https://storage.googleapis.com/gvisor-buildkite/01a28173-3769-484a-be6b-706ca7ce049e/01a28180-46b5-423d-b1ae-ec686eba6b29/home/agent-121726-005608/.cache/bazel/_bazel_agent-121726-005608/3a66c6e0ed784178d5f3ccbbc0e8f57f/execroot/_main/bazel-out/k8-fastbuild/testlogs/runsc/cmd/sentry/gvisor_sentry-race_nogo/test.log",
+          "result": "First Pass 6284 reached NoGo and the NVIDIA parity and source-updater NoGo targets passed. The race Sentry NoGo test failed three times. Its final log shows Checkescape invoking go tool objdump, which failed with text file busy from the shared .checkescape-gocache. The container test passed on retry.",
+          "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions"
         }
       },
       "evidence": [
