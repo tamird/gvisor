@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T11:10:42.748247+00:00",
+    "updatedAt": "2026-12-17T13:07:33.916013+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10616,7 +10616,7 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Inspect configured TestRunner worker requirements, then run the broad worker-compatible selection on one overlay. Measure cache reuse before proposing any scheduled-only integration exclusions.",
+        "nextAction": "Close the target and environment gaps in the coverage audit. Keep one bazel test per PR and route specialized TestRunner actions by target. Measure cache reuse before moving any integration coverage to a scheduled run.",
         "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
         "observedAt": "2026-11-17T19:58:24.544935+00:00",
         "fullPrBazelTest": {
@@ -10648,10 +10648,18 @@
             "url": "https://app.buildbuddy.io/invocation/a1970fd1-ae6f-41ea-88f9-b1a773c15d6b",
             "targets": 8665,
             "result": "All 8,665 tests configured successfully on the fixture commit. Bazel executed zero actions and returned exit 1 for the deliberate --nobuild test invocation. No analysis errors were reported."
+          },
+          "goal": "One full bazel test invocation per PR. Put supported build variants and recurring checks in the graph, remove the builder image and Buildkite orchestration, and use shared BuildBuddy RBE caching. Place capability-dependent tests on self-hosted workers. Preserve runtime coverage and only consider scheduled integration exceptions with measured cost and cache evidence.",
+          "coverageAudit": {
+            "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6295",
+            "main": "https://buildkite.com/gvisor/pipeline/builds/57471",
+            "inventory": "https://app.buildbuddy.io/invocation/6522dbd8-451a-403d-bb0d-50e4b7f5f4f0",
+            "selection": "Prototype fffb2997c2 configured 8665 labels including 3908 explicit ARM64 labels. Compared distinct Buildkite labels within each sampled lane. Revisions differ. Label matches do not establish equal configuration or successful execution.",
+            "gaps": "NoGo 115/910 absent, cgroup v2 units 60/381, cgroup v1 and AMD64 lockdep units 59/380 each, AMD64 syscalls 69/1488, lockdep syscalls 56/1206, ARM64 syscalls 43/952. ARM64 units have 303 explicit variants, 18 ordinary-only matches and 59 absent. Five of seven container targets absent per cgroup profile. All sampled KVM, Docker integration, packetdrill and packetimpact labels absent. Direct startup checks, GPU and root workloads also need equivalence at their execution entry points."
           }
         }
       },
-      "updatedAt": "2026-12-17T11:10:42.748247+00:00"
+      "updatedAt": "2026-12-17T13:07:33.916013+00:00"
     },
     {
       "id": "pr:15437",
@@ -154771,7 +154779,7 @@
       "title": "Qualify KVM and GPU tests on private BuildBuddy executors",
       "url": "https://github.com/tamird/gvisor/tree/review/pilot-boot-image",
       "status": "Device placement verified; workload admission pending",
-      "updatedAt": "2026-12-17T03:26:24.906915+00:00",
+      "updatedAt": "2026-12-17T13:07:33.916013+00:00",
       "summary": "Managed BuildBuddy executed ordinary tests remotely on AMD64 and ARM64. Private AMD64 workers executed the KVM and CUDA test targets without skipping. Neither workload completed: the device runs passed runsc self-reexec but stopped during gofer staging. The separate non-root enforcing-profile fixture failed earlier during self-reexec. The recorded workers and attached resources were removed.",
       "followup": {
         "owner": "root",
@@ -154837,6 +154845,13 @@
           "head": "e3bf542de86d461effef9983f371950a4bb9d0a1",
           "url": "https://github.com/tamird/gvisor/commit/e3bf542de8",
           "result": "AMD64 Bazel action queries selected self-hosted OCI pools gvisor-kvm and gvisor-gpu, each with network off. Both actions select UID root inside the OCI worker, so these assignments do not establish non-root caller admission. The KVM draft now checks the device before starting runsc. No device action ran in this preflight."
+        },
+        "workerContract": {
+          "credentials": "GCP already holds executor keys. The outstanding work is the worker and test environment contract.",
+          "kvm": "Provision a fixed kernel and device permission policy at worker creation. Pass through /dev/kvm to the test. Keep runtime installation and runtime flags inside a test-owned daemon or a direct runsc fixture. Buildkite currently loads the kernel module, changes /dev/kvm mode and registers runtime names in shared Docker state.",
+          "gpu": "Provision a pinned kernel driver and generate CDI at worker creation. Declare compatible userspace and workloads by digest. Express driver matrix coverage as distinct worker profiles, each with a distinct TestRunner action identity. Driver installers and checksum checks require disposable workers because they exercise host mutation itself.",
+          "source": "https://github.com/gvisor/gvisor/blob/3b71e7e23efedc40cee82e7423ba898966da315b/.buildkite/pipeline.yaml",
+          "cache": "A kernel or driver profile change must change the TestRunner action key. During initial hardware admission use uncached execution and verify placement and workload completion."
         }
       },
       "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
