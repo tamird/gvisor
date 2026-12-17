@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T04:55:48.510856+00:00",
+    "updatedAt": "2026-12-17T11:10:42.748247+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -10616,11 +10616,42 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Resolve the existing Combine unit and release qualification scope and declared dependencies in the owning RBE/source integration; retain its current evidence limits and request contributor review before any new publication.",
+        "nextAction": "Inspect configured TestRunner worker requirements, then run the broad worker-compatible selection on one overlay. Measure cache reuse before proposing any scheduled-only integration exclusions.",
         "recheckCondition": "Recheck on exact ref/head changes, prerequisite landing, current PR feedback/check/import changes or contributor decision; preserve existing holds and approval bindings.",
-        "observedAt": "2026-11-17T19:58:24.544935+00:00"
+        "observedAt": "2026-11-17T19:58:24.544935+00:00",
+        "fullPrBazelTest": {
+          "base": "2ff2716c4a8218caac350557f5635b8addb118fc",
+          "prototype": "8b7ff282feba883e9226efa9a05a89798c928061",
+          "fixture": "fffb2997c2f4bc551cf02e4eb2dbe63ad4143911",
+          "ref": "qualification/full-pr-bazel-test",
+          "baseline": {
+            "url": "https://app.buildbuddy.io/invocation/ea339687-fe2b-4677-bb50-4f6290196aae",
+            "targets": 4757,
+            "arm64Variants": 0,
+            "result": "Bazel test //... --nobuild analyzed all 4,757 test targets with a larger coordinator disk. The initial disk-constrained run failed extracting repositories. No tests executed in either analysis."
+          },
+          "prototypeAnalysis": {
+            "url": "https://app.buildbuddy.io/invocation/9f7e338f-e417-4da2-8f83-96eeeeb7b497",
+            "targets": 8665,
+            "arm64Variants": 3908,
+            "result": "8,664 targets analyzed. The one analysis failure was a conflicting C++ output for posix_error_test, also a runfile of the GoogleTest discovery test."
+          },
+          "wildcardSmoke": {
+            "url": "https://app.buildbuddy.io/invocation/8c9a32bc-7726-4fe2-bade-c3e52ec0c723",
+            "result": "19 tests passed uncached, including eight ARM64 variants, using only //pkg/atomicbitops/... and //test/util/... patterns."
+          },
+          "discoveryFixture": {
+            "url": "https://app.buildbuddy.io/invocation/4b58d6a6-74f8-4349-aafd-09a836f33d51",
+            "result": "All 16 tests passed uncached under //test/runner/gtest/... and //test/util/..., including ARM64 variants of both discovery and the ordinary posix_error_test."
+          },
+          "fixedAnalysis": {
+            "url": "https://app.buildbuddy.io/invocation/a1970fd1-ae6f-41ea-88f9-b1a773c15d6b",
+            "targets": 8665,
+            "result": "All 8,665 tests configured successfully on the fixture commit. Bazel executed zero actions and returned exit 1 for the deliberate --nobuild test invocation. No analysis errors were reported."
+          }
+        }
       },
-      "updatedAt": "2026-11-17T20:32:28.027492+00:00"
+      "updatedAt": "2026-12-17T11:10:42.748247+00:00"
     },
     {
       "id": "pr:15437",
