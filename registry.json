@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T03:28:14.088502+00:00",
+    "updatedAt": "2026-12-17T03:33:31.018874+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -118308,8 +118308,8 @@
       "title": "Consume TCP timer wakeups before handling expiry",
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
-      "status": "Approved amendment published; checks pending",
-      "updatedAt": "2026-12-17T02:57:43.602316+00:00",
+      "status": "Approved amendment published; First Pass passed",
+      "updatedAt": "2026-12-17T03:33:31.018874+00:00",
       "summary": "Approved timer-wakeup amendment is live and GitHub reports mergeable. TCP, delayed ACK, ACK timing and RACK passed on the amendment.",
       "evidence": [
         {
@@ -118385,8 +118385,8 @@
         "owner": "root",
         "sourceHead": "9d1171d1148b7d31d3b56e96361d46cd94b8ca9d",
         "observedAt": "2026-12-06T14:43:00.762021+00:00",
-        "disposition": "The approved amendment is on GitHub. The description matches the revision, DCO passed, and native review requests are active.",
-        "nextAction": "Follow the exact-head First Pass result and maintainer re-review.",
+        "disposition": "First Pass 6294 passed on the approved keepalive test amendment. The AMD64 syscall shard passed on retry.",
+        "nextAction": "Follow current-head maintainer re-review.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17286",
           "https://github.com/tamird/gvisor/commit/97e5ddeb6",
@@ -118494,7 +118494,8 @@
             "https://github.com/gvisor/gvisor/pull/17286#discussion_r4956565405",
             "https://github.com/gvisor/gvisor/pull/17286#discussion_r4956565385"
           ]
-        }
+        },
+        "currentFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6294"
       },
       "settledReviews": [
         {
@@ -126805,7 +126806,7 @@
       "url": "https://github.com/google/gvisor/pull/17486",
       "group": "tests",
       "status": "Approved amendment published; checks pending",
-      "updatedAt": "2026-12-17T02:57:43.602316+00:00",
+      "updatedAt": "2026-12-17T03:33:31.018874+00:00",
       "summary": "The test measures the three dup3 calls in the child after checking the inherited descriptor-table capacity. It compares direct and prewarmed medians when the direct child still needs to expand its table.",
       "evidence": [
         {
@@ -126844,7 +126845,7 @@
           "https://github.com/gvisor/gvisor/pull/17486#discussion_r4956318111"
         ],
         "stage": "Amendment delivered",
-        "disposition": "The approved amendment is on GitHub. The description matches the revision, DCO passed, and native review requests are active.",
+        "disposition": "First Pass 6297 remains active. The container shard initially failed TestMultiContainerGoferKilled and passed on retry.",
         "publication": {
           "head": "423702af845ba598a24956a8af55e7fa94351ebe",
           "approvedHead": "b5079b0e7e",
@@ -126856,7 +126857,8 @@
           "replies": [
             "https://github.com/gvisor/gvisor/pull/17486#discussion_r4956565400"
           ]
-        }
+        },
+        "currentFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6297"
       },
       "dcoAmendment": {
         "oldHead": "997f8b37e43ec66fb94ae2d4394168d1685dac8c",
