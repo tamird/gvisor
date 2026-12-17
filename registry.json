@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T04:00:10.773884+00:00",
+    "updatedAt": "2026-12-17T04:02:53.488810+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -157702,9 +157702,17 @@
           "disposition": "All three C++ lint attempts failed on the libc header's missing IN_MASK_CREATE constant. The exact rebase includes the landed fallback definition. Range-diff reports the remote profile commit unchanged."
         },
         "disposition": "First Pass and DCO passed on this head. GitHub lists Ryan and Etienne as requested reviewers.",
-        "recheckCondition": "Native review, source update, or landing."
+        "recheckCondition": "Native review, source update, or landing.",
+        "reviewRequests": {
+          "reviewers": [
+            "relkochta",
+            "EtiennePerot",
+            "milantracy"
+          ],
+          "head": "0d4e26d508e0a7211a1d62d90df11a8f226a4c19"
+        }
       },
-      "updatedAt": "2026-12-17T01:35:38.479690+00:00"
+      "updatedAt": "2026-12-17T04:02:53.488810+00:00"
     },
     {
       "id": "branch:bigquery-1.74-license-policy",
@@ -162268,6 +162276,127 @@
     }
   ],
   "investigations": [
+    {
+      "id": "investigation:build-migration-review-queue",
+      "title": "High-value build migration reviews",
+      "owner": "Tamir",
+      "group": "bazel",
+      "status": "active",
+      "summary": "Prioritized maintainer follow-ups for changes repeatedly carried in qualification or blocking removal of the builder image.",
+      "findings": [],
+      "evidence": [
+        {
+          "label": "gVisor #18648",
+          "url": "https://github.com/gvisor/gvisor/pull/18648"
+        },
+        {
+          "label": "gVisor #16507",
+          "url": "https://github.com/gvisor/gvisor/pull/16507"
+        },
+        {
+          "label": "gVisor #18689",
+          "url": "https://github.com/gvisor/gvisor/pull/18689"
+        },
+        {
+          "label": "gVisor #18730",
+          "url": "https://github.com/gvisor/gvisor/pull/18730"
+        },
+        {
+          "label": "gVisor #18729",
+          "url": "https://github.com/gvisor/gvisor/pull/18729"
+        },
+        {
+          "label": "BuildBuddy #14431",
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431#issuecomment-7794417474"
+        }
+      ],
+      "nextStep": "Use this list for targeted follow-up. Update it on review, landing, or an exact-head CI result that changes delivery. While a PR waits only on review, leave it idle between those events and reuse the existing scheduled tracker refresh. Use one watcher for a live qualification and record its terminal result once.",
+      "comparisons": [
+        {
+          "title": "Who can unblock the build migration",
+          "description": "Start at the top. Reviewers listed here already have a native request or a linked request comment.",
+          "columns": [
+            "Priority",
+            "Pull request",
+            "Who to ask",
+            "Ask",
+            "What it unlocks"
+          ],
+          "rows": [
+            [
+              "1",
+              "gVisor #18648",
+              "Ryan (relkochta)",
+              "Re-review the dependency-check fix and updated description. First Pass passed on ca37dc8571.",
+              "Declared LLVM replaces ambient C/C++ compilers and unblocks the clang-tidy, exporter, and builderless follow-ups."
+            ],
+            [
+              "2",
+              "gVisor #16507",
+              "Ayush (ayushr2) or Ryan (relkochta)",
+              "Second maintainer approval. Etienne approved the current head and both Buildkite pipelines passed.",
+              "Replaces the shell coverage build with declared rules_go actions for runsc and Sentry."
+            ],
+            [
+              "3",
+              "gVisor #18689",
+              "Etienne (EtiennePerot) or Ryan (relkochta)",
+              "Review the aligned Gazelle and BigQuery pins and Arrow license policy. First Pass passed on the current head.",
+              "Unblocks using the new Gazelle release for the Go module export and dependency checks."
+            ],
+            [
+              "4",
+              "gVisor #18730",
+              "Milan (milantracy) or Etienne (EtiennePerot)",
+              "Review the shared remote Bazel config. Both have native requests.",
+              "Lets developers use the same remote configuration as the qualification runs."
+            ],
+            [
+              "5",
+              "gVisor #18729",
+              "Ayush (ayushr2)",
+              "Review nftables remote execution. Ryan approved and Ayush has a native request.",
+              "Moves an explicitly local syscall-test lane into the remote graph."
+            ],
+            [
+              "6",
+              "BuildBuddy #14431",
+              "bduffany or tylerwilliams",
+              "Review the OCI AppArmor profile selection. The PR comment requests review from both.",
+              "Lets the private KVM/GPU workers select the intended enforcing profile. The pilot still needs separate runtime qualification."
+            ]
+          ],
+          "note": "This is a curated queue. GitHub has the current review and merge state.",
+          "evidence": [
+            {
+              "label": "gVisor #18648",
+              "url": "https://github.com/gvisor/gvisor/pull/18648"
+            },
+            {
+              "label": "gVisor #16507",
+              "url": "https://github.com/gvisor/gvisor/pull/16507"
+            },
+            {
+              "label": "gVisor #18689",
+              "url": "https://github.com/gvisor/gvisor/pull/18689"
+            },
+            {
+              "label": "gVisor #18730",
+              "url": "https://github.com/gvisor/gvisor/pull/18730"
+            },
+            {
+              "label": "gVisor #18729",
+              "url": "https://github.com/gvisor/gvisor/pull/18729"
+            },
+            {
+              "label": "BuildBuddy #14431",
+              "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431#issuecomment-7794417474"
+            }
+          ]
+        }
+      ],
+      "updatedAt": "2026-12-17T04:02:54.713916+00:00"
+    },
     {
       "id": "investigation:buildbuddy-firecracker-readv",
       "title": "Firecracker execution stream closes during gVisor readv tests",
