@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T19:19:35.887835+00:00",
+    "updatedAt": "2026-12-17T19:29:21.261968+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -14758,8 +14758,8 @@
       "url": "https://github.com/google/gvisor/pull/15370",
       "group": "bazel",
       "status": "Public CI passed; internal adapter compatibility under review",
-      "head": "c573f31c99ea8b94c590bc9ec1f282696df42e38",
-      "updatedAt": "2026-12-16T22:51:53.995280+00:00",
+      "head": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
+      "updatedAt": "2026-12-17T19:29:21.261968+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "number": 15370,
       "reviewDecision": null,
@@ -14992,10 +14992,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "c573f31c99ea8b94c590bc9ec1f282696df42e38",
+        "sourceHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
         "observedAt": "2026-12-16T00:28:23.936Z",
-        "disposition": "Verified and replied to all five Dec 8 inline findings on the current approved head: single-architecture wildcard analysis, unused NoGo changes, rule extension, C++ test execution placement, and shared CPU/platform settings.",
-        "nextAction": "Await the reviewer’s internal adapter contract and qualification route. Keep the native Go/C++ variants and the existing public qualification in scope.",
+        "disposition": "Rebased and kept the landed LLVM wrappers. Analysis passed with both native execution platforms declared.",
+        "nextAction": "Check public CI on the published head.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938913736",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988674",
@@ -15296,7 +15296,12 @@
           "finding": "https://github.com/gvisor/gvisor/pull/15370#discussion_r4954118688",
           "reply": "https://github.com/gvisor/gvisor/pull/15370#discussion_r4954456359",
           "result": "The public BUILD files pass the architectures keyword and consume generated architecture labels. First Pass 5961 and main pipeline 57311 passed. The reported adapter rejection requires internal source or qualification, which is unavailable in the public checkout."
-        }
+        },
+        "stage": "Published and verified on GitHub",
+        "frontierDiagnosis": "Rebased and kept the landed LLVM wrappers. Analysis passed with both native execution platforms declared.",
+        "frontierChecks": [
+          "https://app.buildbuddy.io/invocation/34711acc-4ca3-4ac5-92d4-62851eee52b6"
+        ]
       }
     },
     {
@@ -56195,12 +56200,12 @@
       "repo": "google/gvisor",
       "number": 16597,
       "ref": "review/rseq-native-cc",
-      "head": "3995a2eba961704f3960a8efa199239914584734",
+      "head": "f3dff273743712230de8c005ab76df9d647ac44e",
       "title": "Build the RSEQ fixture with the C++ toolchain",
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
       "status": "First Pass red; declared clang-tidy prerequisite pending",
-      "updatedAt": "2026-12-17T19:19:35.887835+00:00",
+      "updatedAt": "2026-12-17T19:29:21.261968+00:00",
       "summary": "The published RSEQ helper disables implicit C++ runtime linkage. GNU linked the static helpers for AMD64 and ARM64, and the amended source passed all 14 AMD64 native cases. The earlier LLVM build linked both helpers with the hermetic-llvm #909 backport. With unmodified BCR LLVM 0.8.24, both fresh links failed to find dl and pthread before either syscall test started.\n\nApplying only the #909 backport to that release, with the published gVisor BUILD file unchanged, produced both static helpers on AMD64 LLVM workers. The ARM64 helper was cross-linked. Each linked ELF matched the digest of the helper used by its native syscall test. All 14 AMD64 and 13 ARM64 RSEQ cases passed with zero skips. Bazel exited zero. The reporting step missed the compact TestRunner rows, so this run did not verify the per-test worker image.\n\nOn export #17474, clang-tidy parsed both AMD64 assembly files as C. Skipping assembly exposed nine missing-header diagnostics in rseq.cc. With the lint filter, a direct integer header and Linux UAPI error constants, clang-tidy passed the C++ source. Removing the integer header brought back four diagnostics. The stock and revised static AMD64 binaries had byte-identical .text and .rodata sections and each passed registration, duplicate registration and unregistration.",
       "evidence": [
         {
@@ -56286,10 +56291,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "80d98b6e85e5dc84bf7d1103ab48a33ca3e076b0",
+        "sourceHead": "f3dff273743712230de8c005ab76df9d647ac44e",
         "observedAt": "2026-12-16T00:26:42.902Z",
-        "disposition": "Rebase onto #18648 to pick up the declared clang-tidy configuration. Disable sanitizer instrumentation and the LLVM linker library and pthread features for the standalone fixture. The test driver keeps its own sanitizer configuration.",
-        "nextAction": "Verify native LLVM and AMD64 ASan fixture qualification. Reviewer reply published.",
+        "disposition": "Carried the LLVM freestanding runtime fix. The standalone fixture linked on Linux.",
+        "nextAction": "Check public CI on the published head.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/388ec1f2-bc88-4f28-8d42-bd3fae383e55",
           "https://app.buildbuddy.io/invocation/b4636904-9e9f-4e74-8bc0-4f26a8827478",
@@ -56345,11 +56350,11 @@
           "verifiedRebase": "e5e3412a9329b08a5c5634730535cb098de52f68",
           "result": "Range-diff is identical. Keep the published head until the remaining clang-tidy failure can be addressed."
         },
-        "stage": "Published approved amendment",
+        "stage": "Published and verified on GitHub",
         "qualificationCandidate": "3995a2eba961704f3960a8efa199239914584734",
-        "frontierDiagnosis": "First Pass 6346 RSEQ link cannot find -lpthread or -ldl with the landed LLVM pin.",
+        "frontierDiagnosis": "Carried the LLVM freestanding runtime fix. The standalone fixture linked on Linux.",
         "frontierChecks": [
-          "https://buildkite.com/gvisor/first-pass/builds/6346"
+          "https://app.buildbuddy.io/invocation/2d4bdd04-8db1-4225-a0a5-54616c47c6ec"
         ]
       },
       "settledReviews": [
@@ -56790,12 +56795,12 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/secfuzz-bounded-coverage-generator",
-      "head": "157f3b7f0262bad55840cb9e67a79f27f5831c42",
+      "head": "7db5841e52d3f7de6b43692568ca2c98418ec81c",
       "title": "Generate bounded secfuzz coverage without a shell",
       "url": "https://github.com/google/gvisor/pull/16604",
       "group": "bazel",
       "status": "Approved amendment published",
-      "updatedAt": "2026-12-17T19:19:35.887835+00:00",
+      "updatedAt": "2026-12-17T19:29:21.261968+00:00",
       "summary": "Published approved 057a6cf79e as 157f3b7f02 with DCO. The source trees match.",
       "evidence": [
         {
@@ -56841,8 +56846,8 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "157f3b7f0262bad55840cb9e67a79f27f5831c42",
-        "nextAction": "Follow exact-head CI and native re-review.",
+        "sourceHead": "7db5841e52d3f7de6b43692568ca2c98418ec81c",
+        "nextAction": "Check public CI on the published head.",
         "recheckCondition": "Focused source and qualification results are available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16604#discussion_r4922863861",
@@ -56853,7 +56858,7 @@
         ],
         "observedAt": "2026-12-15T02:21:20.128002+00:00",
         "mergeable": "MERGEABLE",
-        "disposition": "Ryan tested a smaller expand_template-based coverage generator and requested simplifying the implementation.",
+        "disposition": "Updated the stale repoRefs fixture. The licensecheck test passed on Linux.",
         "templateSimplification": {
           "head": "057a6cf79e56729d615f19a78569125fbc97829e",
           "url": "https://github.com/tamird/gvisor/commit/057a6cf79e56729d615f19a78569125fbc97829e",
@@ -56862,10 +56867,11 @@
           "result": "Both tagged Bazel tests executed and passed on exact source. Independent review found no blocking issues."
         },
         "reviewReply": "https://github.com/gvisor/gvisor/pull/16604#discussion_r4953633459",
-        "frontierDiagnosis": "tools/licensecheck/licensecheck_test.go:144:15: not enough arguments in call to graph.repoRefs",
+        "frontierDiagnosis": "Updated the stale repoRefs fixture. The licensecheck test passed on Linux.",
         "frontierChecks": [
-          "https://buildkite.com/gvisor/first-pass/builds/6261"
-        ]
+          "https://app.buildbuddy.io/invocation/db60ea28-84d3-4296-a5ab-6face9a542e0"
+        ],
+        "stage": "Published and verified on GitHub"
       },
       "number": 16604,
       "outreachReviewClock": {
@@ -100161,7 +100167,7 @@
       "repo": "google/gvisor",
       "number": 16875,
       "ref": "research/ipv6-multicast-socket-options",
-      "head": "2bd08337e90fff79074e655ea957065a5892946b",
+      "head": "5ecd022f3e5b61739afec601d98690a99cd2b1cf",
       "title": "Implement IPv6 multicast hop and loopback options",
       "url": "https://github.com/google/gvisor/pull/16875",
       "group": "runtime",
@@ -100242,10 +100248,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "2bd08337e90fff79074e655ea957065a5892946b",
+        "sourceHead": "5ecd022f3e5b61739afec601d98690a99cd2b1cf",
         "observedAt": "2026-12-15T02:55:16.777937+00:00",
-        "disposition": "Published a patch-equivalent rebase preserving upstream membership slice initialization. GitHub reports mergeable and the rebase notice is public.",
-        "nextAction": "Follow exact-head First Pass and the existing Lucas and carzh review requests.",
+        "disposition": "Replaced the undefined testutil call with netip.MustParseAddr. The network test passed on Linux.",
+        "nextAction": "Check public CI on the published head.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16875#issuecomment-7721682533",
           "https://github.com/google/gvisor/pull/16875",
@@ -100270,12 +100276,13 @@
           "note": "Test-only amendment delivered and DCO passed. Follow fresh First Pass and existing reviewers.",
           "publishedHead": "8c328048584a0fc04e1e317de5fbb10c91650b09"
         },
-        "frontierDiagnosis": "ERROR: Build did NOT complete successfully",
+        "frontierDiagnosis": "Replaced the undefined testutil call with netip.MustParseAddr. The network test passed on Linux.",
         "frontierChecks": [
-          "https://buildkite.com/gvisor/first-pass/builds/5854"
-        ]
+          "https://app.buildbuddy.io/invocation/6a2c7d93-47b1-459c-ac3b-7316f6c8e2ae"
+        ],
+        "stage": "Published and verified on GitHub"
       },
-      "updatedAt": "2026-12-17T19:19:35.887835+00:00",
+      "updatedAt": "2026-12-17T19:29:21.261968+00:00",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
