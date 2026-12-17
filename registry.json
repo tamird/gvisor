@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T19:43:14.574137+00:00",
+    "updatedAt": "2026-12-17T19:47:59.540517+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -14759,7 +14759,7 @@
       "group": "bazel",
       "status": "Public CI passed; internal adapter compatibility under review",
       "head": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
-      "updatedAt": "2026-12-17T19:43:14.574137+00:00",
+      "updatedAt": "2026-12-17T19:47:59.540517+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "number": 15370,
       "reviewDecision": null,
@@ -14994,8 +14994,8 @@
         "owner": "root",
         "sourceHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
         "observedAt": "2026-12-16T00:28:23.936Z",
-        "disposition": "Rebased and kept the landed LLVM wrappers. Analysis passed with both native execution platforms declared.",
-        "nextAction": "Decide whether a supported single-platform cquery must analyze these packages by wildcard. Ordinary wildcard build analysis works without the gate, but cquery analyzes manual variants and fails without ARM64. This PR adds two test suites and retires no Make or Buildkite caller.",
+        "disposition": "Resolved four addressed Ryan threads. The follow-up review confirms an internal adapter change is required and flags static non-pure architecture variants bypassing musl.",
+        "nextAction": "Preserve wildcard cquery compatibility for Buildkite make build and local make copy. Fix the static Go variant’s musl selection and coordinate the internal adapter and suite contract with a maintainer before import.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938913736",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988674",
