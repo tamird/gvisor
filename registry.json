@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T03:17:40.758812+00:00",
+    "updatedAt": "2026-12-17T03:22:16.425202+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -868,21 +868,22 @@
       "title": "Test gRPC 1.86.1 with Bazel 9 in BCR presubmit",
       "url": "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
       "group": "bazel",
-      "status": "Rebased; Bazel 9 presubmit only",
-      "updatedAt": "2026-12-17T03:15:39.603404+00:00",
-      "summary": "BCR #12423 landed the gRPC 1.86.1 release. Rebased this PR to add only Bazel 9 to that release’s presubmit matrix. GitHub reports mergeable.",
+      "status": "Presubmit blocked by the existing source URL",
+      "updatedAt": "2026-12-17T03:22:16.425202+00:00",
+      "summary": "The Bazel 9 matrix YAML passed validation. BCR presubmit stopped before build jobs because the registered gRPC 1.86.1 tag archive triggered its unstable URL check.",
       "followup": {
         "owner": "root",
         "sourceHead": "259ee41f4817038dce2c2e4be1e6f1e927f7a042",
         "observedAt": "2026-12-15T01:24:54.782560+00:00",
-        "nextAction": "Follow native BCR presubmit and maintainer review on the one-line amendment.",
-        "recheckCondition": "Current-head presubmit completion or review.",
+        "nextAction": "BCR maintainers need to decide how to admit the matrix for the unchanged release URL. Follow the existing maintainer request and its next presubmit result.",
+        "recheckCondition": "BCR maintainer response or a new presubmit result.",
         "evidence": [
           "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
           "https://github.com/bazelbuild/bazel-central-registry/pull/12423#discussion_r4953971746",
           "https://app.buildbuddy.io/invocation/bad80cb4-63a0-4036-9f31-5c81ba22b6e2"
         ],
-        "disposition": "The sole change is one presubmit matrix entry. gVisor built gRPC 1.86.1 on Bazel 9.3.3 with its Protobuf 37 compatibility patch. BCR checks its own graph and matrix. GitHub returned 404 for the native reviewer request to the gRPC release author."
+        "disposition": "The only PR change is the Bazel 9 matrix entry. Registry checks passed. BCR presubmit 47986 failed during validation of the already-registered source URL, before running the build matrix.",
+        "presubmit": "https://buildkite.com/bazel/bcr-presubmit/builds/47986"
       }
     },
     {
