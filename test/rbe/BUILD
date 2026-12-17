@@ -1,6 +1,5 @@
-load("@gvisor_device_pools//:pools.bzl", "GPU_POOL")
-load("//test/runner:defs.bzl", "KVM_TEST_EXEC_PROPERTIES")
 load("//tools:defs.bzl", "go_test")
+load(":device_exec_properties.bzl", "GPU_TEST_EXEC_PROPERTIES", "KVM_TEST_EXEC_PROPERTIES")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -41,13 +40,7 @@ go_test(
         ":vector_add_binary",
         "//:release",
     ],
-    exec_properties = {
-        "test.Pool": GPU_POOL,
-        "test.dockerUser": "root",
-        "test.network": "off",
-        "test.use-self-hosted-executors": "true",
-        "test.workload-isolation-type": "oci",
-    },
+    exec_properties = GPU_TEST_EXEC_PROPERTIES,
     tags = ["manual"],
     target_compatible_with = [
         "@platforms//cpu:x86_64",

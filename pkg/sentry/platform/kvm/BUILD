@@ -1,4 +1,5 @@
 load("//pkg/seccomp/precompiledseccomp:defs.bzl", "precompiled_seccomp_rules")
+load("//test/rbe:device_exec_properties.bzl", "KVM_TEST_EXEC_PROPERTIES")
 load("//tools:defs.bzl", "cc_objcopy", "cc_objdump", "go_library", "go_test")
 load("//tools/go_generics:defs.bzl", "go_template_instance")
 
@@ -135,6 +136,10 @@ go_test(
         "virtual_map_test.go",
     ],
     embed = [":kvm"],
+    exec_properties = select({
+        "//tools/bazeldefs:rbe_native_c_enabled": KVM_TEST_EXEC_PROPERTIES,
+        "//conditions:default": {},
+    }),
     # FIXME(gvisor.dev/issue/3374): Not working with all build systems.
     nogo = False,
     pure = True,
@@ -143,6 +148,10 @@ go_test(
         "nogotsan",
         "requires-kvm",
     ],
+    target_compatible_with = select({
+        "//tools/bazeldefs:rbe_native_c_enabled": ["@platforms//cpu:x86_64"],
+        "//conditions:default": [],
+    }),
     deps = [
         "//pkg/abi/linux",
         "//pkg/cpuid",
@@ -201,12 +210,20 @@ go_test(
         "virtual_map_test.go",
     ],
     embed = [":kvm"],
+    exec_properties = select({
+        "//tools/bazeldefs:rbe_native_c_enabled": KVM_TEST_EXEC_PROPERTIES,
+        "//conditions:default": {},
+    }),
     # FIXME(gvisor.dev/issue/3374): Not working with all build systems.
     nogo = False,
     tags = [
         "nogotsan",
         "requires-kvm",
     ],
+    target_compatible_with = select({
+        "//tools/bazeldefs:rbe_native_c_enabled": ["@platforms//cpu:x86_64"],
+        "//conditions:default": [],
+    }),
     deps = [
         "//pkg/abi/linux",
         "//pkg/cpuid",

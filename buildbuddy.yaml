@@ -6,6 +6,8 @@ actions:
     steps:
       - run: |
           set -euo pipefail
+          : "${GVISOR_RBE_KVM_POOL:?Set from the device_pools Terraform output}"
+          : "${GVISOR_RBE_GPU_POOL:?Set from the device_pools Terraform output}"
           events=$(mktemp)
           trap 'rm -f "$events"' EXIT
           bazel test --config=buildbuddy --config=x86_64 --keep_going \
@@ -50,6 +52,8 @@ actions:
     timeout: 2h
     steps:
       - run: |
+          : "${GVISOR_RBE_KVM_POOL:?Set from the device_pools Terraform output}"
+          : "${GVISOR_RBE_GPU_POOL:?Set from the device_pools Terraform output}"
           status=0
           bazel test --config=buildbuddy --config=x86_64 --keep_going \
             --strategy=TestRunner=remote --test_output=errors \
