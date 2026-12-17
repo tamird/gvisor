@@ -267,5 +267,8 @@ sh_test(
         "//test/e2e:integration_test",
     ],
     exec_properties = _OWNED_DAEMON_EXEC_PROPERTIES,
-    tags = ["manual"],
+    target_compatible_with = select({
+        "//tools/bazeldefs:rbe": ["@platforms//cpu:x86_64"],
+        "//conditions:default": ["@platforms//:incompatible"],
+    }),
 )

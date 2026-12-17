@@ -17,6 +17,7 @@ cleanup() {
         umount -- "$daemon_dir/null-netns"
     fi
     rm -rf -- "$daemon_dir"
+    return "$status"
 }
 trap cleanup EXIT
 
@@ -51,9 +52,4 @@ done
 if (($#)); then
     shift
 fi
-suite_status=0
-"$suite" --config_path="$daemon_dir/daemon.json" --runtime=runsc -test.v "$@" || suite_status=$?
-kill "$daemon_pid"
-wait "$daemon_pid"
-daemon_pid=
-exit "$suite_status"
+"$suite" --config_path="$daemon_dir/daemon.json" --runtime=runsc -test.v "$@"
