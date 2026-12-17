@@ -894,7 +894,7 @@ WEBSITE_REGION  := us-central1
 
 website-build: WEBSITE_PUBLICATION_TIME := $(or $(WEBSITE_PUBLICATION_TIME),$(shell date -u +%Y-%m-%dT%H:%M:%SZ))
 website-build: ## Build the site image locally.
-	@$(call build_paths,--repo_env=WEBSITE_PUBLICATION_TIME=$(WEBSITE_PUBLICATION_TIME) --//website:image_name=$(WEBSITE_IMAGE) //website:website_archive,docker load --input "$$0")
+	@set -o pipefail; $(call bazel_output,--repo_env=WEBSITE_PUBLICATION_TIME=$(WEBSITE_PUBLICATION_TIME) --//website:image_name=$(WEBSITE_IMAGE) //website:website_archive) | docker load
 .PHONY: website-build
 
 website-server: website-build ## Run a local server for development.
