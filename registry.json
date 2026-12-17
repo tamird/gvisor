@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T01:48:12.689011+00:00",
+    "updatedAt": "2026-12-17T01:49:45.996870+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -118927,7 +118927,7 @@
       "group": "bazel",
       "head": "94be34bb69528e30c4faea3dfbea5f50396f4783",
       "status": "Rebased after Buildifier conflict; awaiting checks and review",
-      "updatedAt": "2026-12-17T01:44:59.028379+00:00",
+      "updatedAt": "2026-12-17T01:49:45.996870+00:00",
       "summary": "Each marshal library now has one Go test. The generator no longer emits an identical untagged Example for each source group. The original and revised 20 libraries ran the same 2,340 named cases per architecture. AMD64 ran natively and ARM64 under QEMU. All 92 remaining generated implementation and test files matched byte for byte. A synthetic library with architecture-only inputs ran five cases on AMD64 and passed with zero selected cases on ARM64. Compared with the original 46 binaries per architecture, the 20 library binaries remove 26 Bazel test actions and reduce their total from 460 to 176 MiB on AMD64 and 395 to 156 MiB on ARM64.",
       "evidence": [
         {
@@ -118984,7 +118984,7 @@
       "followup": {
         "sourceHead": "94be34bb69528e30c4faea3dfbea5f50396f4783",
         "owner": "root",
-        "nextAction": "Follow replacement public checks and the existing native review requests to Fábio and Xin.",
+        "nextAction": "Follow First Pass 6289 and the existing native review requests to Fábio and Xin.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-08T10:15:23.661Z",
         "recheckCondition": "Replacement check or native review result.",
@@ -119025,7 +119025,8 @@
             }
           }
         ],
-        "disposition": "GitHub confirms mergeable after rebasing published e2a0f9e6bd onto 3b71e7e23e. The source patch is equivalent after normalizing trailing kwargs commas; DCO sign-off was retained."
+        "disposition": "GitHub confirms mergeable after rebasing published e2a0f9e6bd onto 3b71e7e23e. The source patch is equivalent after normalizing trailing kwargs commas; DCO sign-off was retained.",
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6289"
       },
       "dcoAmendment": {
         "oldHead": "580909068b883b6f191337e638028d5fffb297a5",
@@ -154309,7 +154310,7 @@
       "url": "https://github.com/google/gvisor/pull/18342",
       "group": "rbe",
       "status": "Rebase qualified; amendment ready for review",
-      "updatedAt": "2026-12-17T01:48:12.689011+00:00",
+      "updatedAt": "2026-12-17T01:49:45.996870+00:00",
       "summary": "The previous Do check failed to compile passt against the new Sentry netip API. The equivalent patch now includes the merged fix, and new checks are pending.",
       "followup": {
         "owner": "root",
@@ -154326,6 +154327,11 @@
         "rebaseQualification": {
           "formatter": "https://app.buildbuddy.io/invocation/efd92090-378d-4af7-9243-4b8297a16400",
           "wrapper": "https://app.buildbuddy.io/invocation/b2c3c6c6-f677-40d8-8d60-25945fc7dafc"
+        },
+        "licenseVerification": {
+          "source": "f35ee5934fa693e96c73b673114a20392d67542c",
+          "url": "https://app.buildbuddy.io/invocation/b5d97c2d-ee88-415e-a59f-69037a2d39d5",
+          "result": "Native Bazel checker verified all 230 dependency entries against the licensing policy."
         }
       },
       "settledReviews": [
