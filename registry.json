@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T03:15:39.603404+00:00",
+    "updatedAt": "2026-12-17T03:17:40.758812+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154425,15 +154425,15 @@
       "title": "Check Starlark sources with Buildifier in Bazel",
       "url": "https://github.com/google/gvisor/pull/18342",
       "group": "rbe",
-      "status": "Approved amendment published; checks pending",
-      "updatedAt": "2026-12-17T02:57:43.602316+00:00",
+      "status": "Amendment published; race NoGo blocked by cached objdump failure",
+      "updatedAt": "2026-12-17T03:17:40.758812+00:00",
       "summary": "The previous Do check failed to compile passt against the new Sentry netip API. The equivalent patch now includes the merged fix, and new checks are pending.",
       "followup": {
         "owner": "root",
         "sourceHead": "deb425bc583e387260a1c57c08276d67c56463c8",
         "observedAt": "2026-12-15T16:40:18.234459+00:00",
-        "disposition": "The approved amendment is on GitHub. The description matches the revision, DCO passed, and native review requests are active.",
-        "nextAction": "Follow the exact-head First Pass result and maintainer re-review.",
+        "disposition": "First Pass 6298 failed all three attempts at the same legacy Checkescape objdump cache error. The declared SDK objdump fix is tracked separately.",
+        "nextAction": "Follow the shared Checkescape fix and maintainer re-review. Recheck First Pass after the fix can run on this PR.",
         "recheckCondition": "Current-head check completion or new review.",
         "evidence": [
           "https://github.com/keith/buildifier-prebuilt/releases/tag/10.3.0.1",
@@ -154460,6 +154460,11 @@
             "relkochta"
           ],
           "replies": []
+        },
+        "checkescapeFirstPass": {
+          "head": "deb425bc583e387260a1c57c08276d67c56463c8",
+          "build": "https://buildkite.com/gvisor/first-pass/builds/6298",
+          "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions"
         }
       },
       "settledReviews": [
@@ -154934,14 +154939,14 @@
       "title": "Declare the website renderer toolchain",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
-      "status": "Approved amendment published; checks pending",
-      "updatedAt": "2026-12-17T02:57:43.602316+00:00",
+      "status": "Amendment published; race NoGo blocked by cached objdump failure",
+      "updatedAt": "2026-12-17T03:17:40.758812+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "ad7a5b8554485610b02fddc28ec37fc0939b9470",
         "observedAt": "2026-12-15T16:15:03.765395+00:00",
-        "disposition": "The approved amendment is on GitHub. The description matches the revision, DCO passed, and native review requests are active.",
-        "nextAction": "Follow the exact-head First Pass result and maintainer re-review.",
+        "disposition": "First Pass 6293 failed all three attempts at the same legacy Checkescape objdump cache error. The declared SDK objdump fix is tracked separately.",
+        "nextAction": "Follow the shared Checkescape fix and maintainer re-review. Recheck First Pass after the fix can run on this PR.",
         "recheckCondition": "Current-head check completion or new review.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18665#discussion_r4935949439",
@@ -154980,9 +154985,9 @@
           "priorQueryResult": "Managed log streaming failed with bufio.Scanner: token too long. The bounded query streamed only short lines."
         },
         "checkescapeFirstPass": {
-          "job": "https://buildkite.com/gvisor/first-pass/builds/6286#01a2817e-13cf-4ae5-8506-0848419618b5",
-          "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions",
-          "target": "//runsc/cmd/sentry:gvisor_sentry-race_nogo"
+          "head": "ad7a5b8554485610b02fddc28ec37fc0939b9470",
+          "build": "https://buildkite.com/gvisor/first-pass/builds/6293",
+          "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions"
         },
         "stage": "Amendment delivered",
         "publication": {
