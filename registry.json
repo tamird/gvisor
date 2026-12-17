@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T18:20:37.649521+00:00",
+    "updatedAt": "2026-12-17T18:26:43.068232+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -145804,11 +145804,15 @@
       "ref": "review/webhook-published-manifest",
       "head": "aeae4fdd3197751a156a931c5575acb1a609b112",
       "status": "CI green; maintainer approval pending",
-      "updatedAt": "2026-12-17T18:20:37.649521+00:00",
+      "updatedAt": "2026-12-17T18:26:43.068232+00:00",
       "summary": "Build the webhook archive with rules_img and stream it to host Docker. The deployment script checks the published image config against the manifest from the Bazel build before pinning its registry digest.",
       "evidence": [
         {
-          "label": "Combined website and webhook migration removes docker_image",
+          "label": "Linux build of both Docker archives and webhook manifest",
+          "url": "https://app.buildbuddy.io/invocation/3ab74211-e07b-4bb9-a946-0c58f99a3580"
+        },
+        {
+          "label": "Combined migration",
           "url": "https://github.com/tamird/gvisor/commit/c0d5a60e24d3f1e1fa480e9f3e227e231c8e392b"
         }
       ],
@@ -145854,7 +145858,7 @@
           "provenance": "Root native terminal handoff; no duplicate provider read.",
           "recordedAt": "2026-12-04T19:36:00.882524+00:00"
         },
-        "disposition": "Pass the Docker socket mounted by the Bazel wrapper to the image loader. Read the selected image manifest inside the Bazel environment and pipe it to host jq for digest validation.",
+        "disposition": "Both archives and the webhook manifest built on Linux. Archive tags and entrypoints verified. The manifest fixture accepted OCI and schema 2 and rejected stale configs. Host daemon load remains untested for this revision.",
         "observedAt": "2026-12-15T17:35:40.596Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083113",
@@ -156446,12 +156450,12 @@
       "group": "bazel",
       "status": "Blocked on renderer toolchain dependencies",
       "summary": "Assemble the website image in Bazel. Load the archive into the host daemon only for serving or publishing.",
-      "updatedAt": "2026-12-17T18:20:37.649521+00:00",
+      "updatedAt": "2026-12-17T18:26:43.068232+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "b3d4d6c7a2860923e0a970a79c4d588f86653ede",
         "observedAt": "2026-12-15T16:29:31.255875+00:00",
-        "disposition": "The declared compiler and Ruby overlay passes archive generation and host serving. The approved renderer amendment is published as #18665 at 855fcacd5. The revised Ruby supplier a34e31d19 now passes the real Linux native-gem build; Windows qualification remains active.",
+        "disposition": "Both archives and the webhook manifest built on Linux. Archive tags and entrypoints verified. The manifest fixture accepted OCI and schema 2 and rejected stale configs. Host daemon load remains untested for this revision.",
         "nextAction": "After #18665 and #16963 land, publish the website image conversion with the docker_image deletion. The combined range is on review/remove-docker-image. macOS website analysis fails because the pinned Node 12.15.0 has no darwin_arm64 release.",
         "recheckCondition": "Renderer or compiler prerequisite lands, or the supplier qualification enables the next delivery.",
         "evidence": [
@@ -156465,7 +156469,11 @@
       },
       "evidence": [
         {
-          "label": "Combined website and webhook migration removes docker_image",
+          "label": "Linux build of both Docker archives and webhook manifest",
+          "url": "https://app.buildbuddy.io/invocation/3ab74211-e07b-4bb9-a946-0c58f99a3580"
+        },
+        {
+          "label": "Combined migration",
           "url": "https://github.com/tamird/gvisor/commit/c0d5a60e24d3f1e1fa480e9f3e227e231c8e392b"
         }
       ]
