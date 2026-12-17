@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T01:33:59.921468+00:00",
+    "updatedAt": "2026-12-17T01:35:38.479690+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -157428,22 +157428,24 @@
       "number": 18730,
       "url": "https://github.com/google/gvisor/pull/18730",
       "group": "bazel",
-      "status": "Patch-equivalent rebase; First Pass pending",
+      "status": "Required checks passed; awaiting maintainer review",
       "head": "0d4e26d508e0a7211a1d62d90df11a8f226a4c19",
       "title": "Add a shared Bazel remote profile",
       "summary": "Group the remote cache, logging and profiling flags under one profile.",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow Ryan’s existing review request and First Pass 6183.",
+        "nextAction": "Await the verified native review requests to Ryan and Etienne.",
         "sourceHead": "0d4e26d508e0a7211a1d62d90df11a8f226a4c19",
         "inotifyLintRecovery": {
           "failed": "https://buildkite.com/gvisor/first-pass/builds/6174#01a27ec6-e7a3-45f7-ad89-d2aa9e216976",
           "fix": "https://github.com/gvisor/gvisor/commit/e54ea043509bffdcb48cd5317c411e098495fcab",
           "replacement": "https://buildkite.com/gvisor/first-pass/builds/6183",
           "disposition": "All three C++ lint attempts failed on the libc header's missing IN_MASK_CREATE constant. The exact rebase includes the landed fallback definition. Range-diff reports the remote profile commit unchanged."
-        }
+        },
+        "disposition": "First Pass and DCO passed on this head. GitHub lists Ryan and Etienne as requested reviewers.",
+        "recheckCondition": "Native review, source update, or landing."
       },
-      "updatedAt": "2026-12-16T13:38:16.550003+00:00"
+      "updatedAt": "2026-12-17T01:35:38.479690+00:00"
     },
     {
       "id": "branch:bigquery-1.74-license-policy",
