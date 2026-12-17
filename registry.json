@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T16:13:19.950224+00:00",
+    "updatedAt": "2026-12-17T16:22:45.863946+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -83795,9 +83795,13 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4772",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-17T16:13:19.950224+00:00",
+      "updatedAt": "2026-12-17T16:22:45.863946+00:00",
       "summary": "Modules can request SDK commands such as objdump without changing the root SDK. The bootstrap builds missing commands with the builder and reuses shipped binaries. Fixes #4535.",
       "evidence": [
+        {
+          "label": "SDK tool design lessons",
+          "url": "https://github.com/tamird/gvisor/blob/gh-pages/rules-go-review.md#4772"
+        },
         {
           "label": "Buildkite for fa58095f4",
           "url": "https://buildkite.com/bazel/rules-go-golang/builds/9489"
@@ -152820,9 +152824,13 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4821",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-06T19:57:29.793Z",
-      "summary": "The approved CodeRabbit fix is published and the finding has a reply. No inline threads remain open. Native CI is pending on the amended head.",
+      "updatedAt": "2026-12-17T16:22:45.863946+00:00",
+      "summary": "Buildkite 9428 passed. Setup and the rule reference still direct suite users to deps, which requires a single Analyzer.",
       "evidence": [
+        {
+          "label": "Source review and recommendations",
+          "url": "https://github.com/tamird/gvisor/blob/gh-pages/rules-go-review.md#4821"
+        },
         {
           "label": "Focused regression",
           "url": "https://app.buildbuddy.io/invocation/31366551-5001-418a-bb80-0db00385d119"
@@ -152859,17 +152867,17 @@
       "followup": {
         "owner": "root",
         "sourceHead": "4edec08fc96aad80b3a8316805bbc68aa1f2eeb3",
-        "stage": "Amendment and reply published",
-        "nextAction": "Follow native review on the existing PR; Fabian is the relevant maintainer. Recheck the assignment only if repository permissions change.",
+        "stage": "Document suite registration",
+        "nextAction": "Update Setup, the rule table and config guidance together. Show modernize.Suite and explain its unexported members.",
         "recheckCondition": "Maintainer review, changed source or changed GitHub review-request permissions.",
-        "curatedAt": "2026-12-06T19:57:29.793Z",
-        "observedAt": "2026-12-15T14:49:41.220297+00:00",
+        "curatedAt": "2026-12-17T16:22:33Z",
+        "observedAt": "2026-12-17T16:22:33Z",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4821#pullrequestreview-6208627967",
           "https://github.com/bazel-contrib/rules_go/pull/4821#discussion_r4815229550",
           "https://app.buildbuddy.io/invocation/9438e4a2-0e20-4010-82cf-501d41717b5e"
         ],
-        "disposition": "Exact head has no failed checks or unresolved threads. GitHub returned HTTP 404 for a native review request to fmeum, who approved the related #4822. The request was not created."
+        "disposition": "Buildkite 9428 passed. Setup and the rule reference still direct suite users to deps, which requires a single Analyzer. GitHub did not grant the native review request."
       }
     },
     {
@@ -153216,6 +153224,10 @@
       "status": "open",
       "evidence": [
         {
+          "label": "Source review and recommendations",
+          "url": "https://github.com/tamird/gvisor/blob/gh-pages/rules-go-review.md#4824"
+        },
+        {
           "label": "Review finding",
           "url": "https://github.com/bazel-contrib/rules_go/pull/4824#pullrequestreview-6212300825"
         },
@@ -153251,12 +153263,12 @@
       "followup": {
         "owner": "root",
         "sourceHead": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
-        "observedAt": "2026-12-14T11:29:51.034295Z",
-        "curatedAt": "2026-12-06T21:16:06.527Z",
-        "nextAction": "Await upstream maintainer review. The exact head is mergeable, Buildkite passed, and GitHub has no unresolved review threads. The existing native request permission denial still applies.",
+        "observedAt": "2026-12-17T16:22:33Z",
+        "curatedAt": "2026-12-17T16:22:33Z",
+        "nextAction": "Preserve inherited target GOROOT, scope the linker override to one command and test two successive commands. Coordinate runNogo with #4825.",
         "recheckCondition": "A maintainer review or PR state change.",
-        "stage": "Awaiting CI and review",
-        "disposition": "Approved rules_go amendment published with DCO on landed #4774. Buildkite #9474 is running. GitHub denied the fmeum review request because the author lacks RequestReviewsByLogin permission.",
+        "stage": "Simplify child environment handling",
+        "disposition": "Buildkite 9474 passed. Omitting -goroot now substitutes the execution SDK. No maintained caller regression identified. GitHub did not grant the native review request.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4824",
           "https://buildkite.com/bazel/rules-go-golang/builds/9474"
@@ -153270,8 +153282,8 @@
         }
       },
       "head": "32634d3a21cef94da4a56a173788b3ed7bbc29d6",
-      "updatedAt": "2026-12-16T21:02:42.439119+00:00",
-      "summary": "Approved rules_go amendment published with DCO on landed #4774. Buildkite #9474 passed. GitHub denied the fmeum review request because the author lacks RequestReviewsByLogin permission."
+      "updatedAt": "2026-12-17T16:22:45.863946+00:00",
+      "summary": "Buildkite 9474 passed. Omitting -goroot now substitutes the execution SDK. No maintained caller regression identified."
     },
     {
       "id": "branch:rules-go-unused-nolint",
@@ -153536,8 +153548,8 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4826",
       "head": "6c1860fda98e53e63e77e85f49837dc03a061595",
       "status": "open",
-      "updatedAt": "2026-12-15T21:45:08.083833+00:00",
-      "summary": "The approved trailing-directive amendment is published. No native reviewer request is present; the attempted request returned 404 and the account lacks permission to inspect collaborator access (403).",
+      "updatedAt": "2026-12-17T16:22:45.863946+00:00",
+      "summary": "Buildkite 9434 passed. The assembly fixture matches asmdecl positions and shares directive handling with Go. No revision recommended.",
       "links": [
         {
           "label": "Published test-coverage reply",
@@ -153555,16 +153567,24 @@
       "followup": {
         "owner": "root",
         "sourceHead": "6c1860fda98e53e63e77e85f49837dc03a061595",
-        "stage": "Awaiting maintainer review; native assignment blocked",
+        "stage": "Awaiting maintainer review",
         "nextAction": "Await a rules_go maintainer review. Fabian reviewed the companion #4822. GitHub returned HTTP 404 for the native assignment request on #4826 and readback showed no request.",
         "recheckCondition": "A native review, request, or head change on #4826, or a released assembly suppression implementation.",
-        "curatedAt": "2026-12-09T03:31:41.438334+00:00",
+        "curatedAt": "2026-12-17T16:22:33Z",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4826",
           "https://github.com/bazel-contrib/rules_go/pull/4822"
-        ]
+        ],
+        "disposition": "Buildkite 9434 passed. The assembly fixture matches asmdecl positions and shares directive handling with Go. No revision recommended. GitHub did not grant the native review request.",
+        "observedAt": "2026-12-17T16:22:33Z"
       },
-      "recheckCondition": "A maintainer assigns review, submits feedback, or repository permissions change."
+      "recheckCondition": "A maintainer assigns review, submits feedback, or repository permissions change.",
+      "evidence": [
+        {
+          "label": "Source review and recommendations",
+          "url": "https://github.com/tamird/gvisor/blob/gh-pages/rules-go-review.md#4826"
+        }
+      ]
     },
     {
       "id": "pr:18259",
@@ -157166,13 +157186,13 @@
       "status": "open",
       "head": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
       "title": "Expose target SDK archives through nogo analyzer flags",
-      "summary": "Allow nogo analyzers to resolve the declared SDK archive directory.",
+      "summary": "The custom fixture passed on both Windows jobs but skips the check if the flag disappears. Buildkite 9485 failed in x/sys Windows permissions tests. The parent result was cached.",
       "followup": {
         "owner": "root",
         "sourceHead": "a0fb6b1d52fa0bf60bf82370152ff62765829bad",
-        "observedAt": "2026-12-16T00:45:17.134Z",
-        "disposition": "Published the approved documentation clarification with common analyzer flag input resolution. The existing custom NoGo fixture passed. CodeRabbit reviewed bafb89ac8 and flagged the scope of _base. The published head a0fb6b1d5 already states that file filters go under _base and flags go under the receiving analyzer. There are no unresolved inline threads.",
-        "nextAction": "Await rules_go maintainer review and an upstream same-head retry of the Windows permission failures if needed. The custom NoGo fixture passed on both Windows versions. GitHub denied the native request to Fabian for lack of RequestReviewsByLogin permission. The package-archive follow-up remains behind this PR.",
+        "observedAt": "2026-12-17T16:22:33Z",
+        "disposition": "The custom fixture passed on both Windows jobs but skips the check if the flag disappears. Buildkite 9485 failed in x/sys Windows permissions tests. The parent result was cached. GitHub did not grant the native review request.",
+        "nextAction": "Require the flag and check target identity in the configured case. Share the archive path with importcfg when combining with #4824. Seek a matched Windows control. Keep the package archive change behind #4825.",
         "recheckCondition": "A maintainer review, native assignment, or new PR head.",
         "evidence": [
           "https://github.com/tamird/rules_go/commit/a0fb6b1d5",
@@ -157193,9 +157213,11 @@
           "bazel8": "https://buildkite.com/bazel/rules-go-golang/builds/9485#01a27c9b-ba01-423b-a998-891b7d9b28e8",
           "bazel9": "https://buildkite.com/bazel/rules-go-golang/builds/9485#01a27c9b-ba01-4b4f-8122-b2b098627584",
           "master": "https://buildkite.com/bazel/rules-go-golang/builds/9483"
-        }
+        },
+        "stage": "Strengthen target archive test",
+        "curatedAt": "2026-12-17T16:22:33Z"
       },
-      "updatedAt": "2026-12-16T20:17:36.781838+00:00",
+      "updatedAt": "2026-12-17T16:22:45.863946+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -157210,6 +157232,12 @@
           "outcome": "posted",
           "at": "2026-12-16T02:08:45.214240+00:00",
           "postedURL": "https://github.com/bazel-contrib/rules_go/pull/4825#issuecomment-7756597618"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Source review and recommendations",
+          "url": "https://github.com/tamird/gvisor/blob/gh-pages/rules-go-review.md#4825"
         }
       ]
     },
