@@ -1,0 +1,11 @@
+actions:
+  - name: Build runsc and pkg (AMD64)
+    triggers:
+      push:
+        branches: ["qualification/buildbuddy-package-shadow"]
+    timeout: 55m
+    steps:
+      - run: >-
+          bazel build --config=buildbuddy_remote_executor --config=x86_64
+          --remote_download_outputs=minimal --keep_going
+          --build_tag_filters=-network_plugins,-nogo -- //pkg/... //runsc/...
