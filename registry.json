@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T03:26:24.906915+00:00",
+    "updatedAt": "2026-12-17T03:28:14.088502+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -38961,14 +38961,14 @@
       "title": "Update Protobuf and gRPC together",
       "url": "https://github.com/google/gvisor/pull/16254",
       "group": "bazel",
-      "status": "Approved Protobuf and gRPC upgrade published",
+      "status": "Published Protobuf and gRPC upgrade; race NoGo blocked",
       "summary": "Published the approved gRPC 1.86.1 and Protobuf 37.0 upgrade against the registered BCR releases. The current head is mergeable and DCO passed. The license verifier accepted 228 dependencies.",
       "followup": {
         "owner": "root",
         "sourceHead": "ead8f24fe449ca05f4c63bdae5850c5c428d7690",
         "observedAt": "2026-12-15T01:39:49.201242+00:00",
         "disposition": "Published the approved upgrade after BCR merged gRPC #12423 and Protobuf #12290. Registered archive URLs and digests match the existing pins. Rebase preserved the landed cpplint license record; all 228 dependency licenses passed verification.",
-        "nextAction": "Follow current-head public checks and native re-review.",
+        "nextAction": "Follow the shared declared SDK objdump fix and maintainer re-review. Recheck First Pass after the fix is available.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/5435ecb4d2d8c8d739bac274221c0a636e276649",
           "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
@@ -39105,9 +39105,15 @@
         "publication": {
           "head": "ead8f24fe449ca05f4c63bdae5850c5c428d7690",
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6299"
+        },
+        "checkescapeFirstPass": {
+          "head": "ead8f24fe449ca05f4c63bdae5850c5c428d7690",
+          "build": "https://buildkite.com/gvisor/first-pass/builds/6299",
+          "result": "All three NoGo attempts failed. The last test log reproduced the cached objdump text-file-busy error.",
+          "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions"
         }
       },
-      "updatedAt": "2026-12-17T03:15:39.603404+00:00",
+      "updatedAt": "2026-12-17T03:28:14.088502+00:00",
       "refinement": {
         "before": {
           "head": "6c330bf066b45334570a16b293a135fc167951b2",
@@ -82573,8 +82579,8 @@
       "title": "Run the ordinary and race startup smokes as Bazel tests",
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
-      "status": "Approved amendment published; checks pending",
-      "updatedAt": "2026-12-17T02:57:43.602316+00:00",
+      "status": "Approved amendment published; First Pass passed",
+      "updatedAt": "2026-12-17T03:28:14.088502+00:00",
       "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
       "evidence": [
         {
@@ -82712,8 +82718,8 @@
         "owner": "root",
         "sourceHead": "a5e6e7e10fa4442f400474960c13eddb4fc80f6b",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
-        "disposition": "The approved amendment is on GitHub. The description matches the revision, DCO passed, and native review requests are active.",
-        "nextAction": "Follow the exact-head First Pass result and maintainer re-review.",
+        "disposition": "First Pass 6296 passed on the Glaze amendment.",
+        "nextAction": "Follow current-head maintainer re-review.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16803#discussion_r4940068718",
           "https://buildkite.com/gvisor/first-pass/builds/6055",
@@ -83009,7 +83015,8 @@
           "replies": [
             "https://github.com/gvisor/gvisor/pull/16803#discussion_r4956565390"
           ]
-        }
+        },
+        "currentFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6296"
       },
       "dcoAmendment": {
         "oldHead": "c58f36d4e068c2b0aa31a207fabbb37e25b60472",
