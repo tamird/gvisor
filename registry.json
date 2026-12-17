@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T19:29:55.250965+00:00",
+    "updatedAt": "2026-12-17T19:43:14.574137+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -14754,12 +14754,12 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "native-test-platforms",
-      "title": "Run Go and C++ tests on native architectures",
+      "title": "Allow selected Go and C++ tests to run on multiple platforms",
       "url": "https://github.com/google/gvisor/pull/15370",
       "group": "bazel",
       "status": "Public CI passed; internal adapter compatibility under review",
       "head": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
-      "updatedAt": "2026-12-17T19:29:21.261968+00:00",
+      "updatedAt": "2026-12-17T19:43:14.574137+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "number": 15370,
       "reviewDecision": null,
@@ -14995,7 +14995,7 @@
         "sourceHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
         "observedAt": "2026-12-16T00:28:23.936Z",
         "disposition": "Rebased and kept the landed LLVM wrappers. Analysis passed with both native execution platforms declared.",
-        "nextAction": "Check public CI on the published head.",
+        "nextAction": "Decide whether a supported single-platform cquery must analyze these packages by wildcard. Ordinary wildcard build analysis works without the gate, but cquery analyzes manual variants and fails without ARM64. This PR adds two test suites and retires no Make or Buildkite caller.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938913736",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988674",
@@ -15300,6 +15300,8 @@
         "stage": "Published and verified on GitHub",
         "frontierDiagnosis": "Rebased and kept the landed LLVM wrappers. Analysis passed with both native execution platforms declared.",
         "frontierChecks": [
+          "https://app.buildbuddy.io/invocation/f69082f2-5e16-4b3e-81a9-940297993fc8",
+          "https://app.buildbuddy.io/invocation/a9d37357-7f08-4ddf-8a0a-9fbb0c858dde",
           "https://app.buildbuddy.io/invocation/34711acc-4ca3-4ac5-92d4-62851eee52b6"
         ]
       }
