@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-16T20:46:28.257256+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-17T00:30:17.283095+00:00",
+  "registryDate": "2026-12-17T00:43:04.520889+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -583252,7 +583252,7 @@
         "owner": "root",
         "sourceHead": "80d98b6e85e5dc84bf7d1103ab48a33ca3e076b0",
         "disposition": "The LLVM integration overlay 34066f004 ran all 13 native ARM64 RSEQ cases on pinned Ubuntu without skips or cached test results. The full ARM64 build also passed at d22e9c6cd with the LLVM runtime fix. These runs qualify the integration overlays; the public PR still has its GNU-era head.",
-        "nextAction": "First Pass 6255 hits the master repoRefs test compile error fixed by #18748 and rejects GCC’s -Werror=maybe-uninitialized in clang-tidy. The declared LLVM overlay 4c71498ee3 ran clang-tidy on rseq.cc remotely and passed: https://app.buildbuddy.io/invocation/056d1b5c-062c-4a50-b936-02ab2448c39b. Pick up #18748 and the declared clang-tidy path for public qualification."
+        "nextAction": "Use the declared LLVM clang-tidy path after #18648 lands, then publish the patch-equivalent refresh and collect First Pass. A rebase onto #18748 alone leaves the ambient-clang rejection of GCC's -Werror=maybe-uninitialized."
       },
       "conflictObservedSince": "2026-12-16T20:45:42.503619+00:00"
     },
@@ -583657,9 +583657,9 @@
       "action": "Check the source conflict against current master and prepare the rebase. Preserve any recorded maintainer hold before publication.",
       "recordedFollowup": {
         "owner": "root",
-        "sourceHead": "d735bd5ca54a2a9a171e3539c120fcfc3ec45d7c",
+        "sourceHead": "c7a07539c2df5f8bb574364bdec5f691c3122843",
         "disposition": "The ordinary cgroup-v2 unit lane passed all 380 targets on each architecture on LLVM overlay 5684e3cc26 with declared NVIDIA archives. AMD64 executed 11 and ARM64 executed 88. The boot test ran on both and NVIDIA ABI parity ran fresh on ARM64 and in the focused AMD64 run. The public Buildkite First Pass timeout is separate.",
-        "nextAction": "First Pass 6246 failed on the master licensecheck test compile error fixed by #18748 (First Pass passed). The first two unit attempts hit the 60-second timeout in the state test binary. The last attempt hit the same timeout in //pkg/segment/test:segment_test. Keep the timeout rollback staged and compare the focused tests under matched conditions after the shared fix lands."
+        "nextAction": "Collect First Pass 6285. The old state and segment timeouts remain separate from the licensecheck fix. Keep the timeout rollback staged until the affected tests complete and the timing is understood."
       },
       "conflictObservedSince": "2026-12-16T20:45:42.503619+00:00"
     },
@@ -583681,9 +583681,9 @@
       "action": "Check the source conflict against current master and prepare the rebase. Preserve any recorded maintainer hold before publication.",
       "recordedFollowup": {
         "owner": "root",
-        "sourceHead": "de5ec15643ad0b17c5d3fd35117a3030f2a6c633",
+        "sourceHead": "a8d6b9103dc2e7a1307b666269f018975e99b54b",
         "disposition": "Current-head First Pass, lint and AMD64/ARM64 Do checks are green. Replied to the archive timestamp finding after verifying the renderer sets entry mtimes from the declared publication time.",
-        "nextAction": "First Pass 6247 reproduced the master licensecheck compile failure fixed by #18748. Pick up the fix when it lands. Ryan and Jing remain requested."
+        "nextAction": "Collect First Pass 6286 and existing native reviews."
       },
       "conflictObservedSince": "2026-12-16T20:46:26.871475+00:00"
     },
@@ -591242,7 +591242,7 @@
         "since": "2026-12-16T22:49:35.235549+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "pr:16804": {
@@ -592952,7 +592952,7 @@
         "since": "2026-12-16T23:49:22.659623+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "pr:17287": {
@@ -593378,7 +593378,7 @@
         "since": "2026-12-16T23:05:46.824721+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "pr:17490": {
@@ -595093,7 +595093,7 @@
         "since": "2026-12-09T10:53:22.960Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "pr:hermeticbuild/hermetic-llvm:768": {
@@ -595533,7 +595533,7 @@
         "since": "2026-11-09T19:26:47+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "branch:rbe-execution-config": {
@@ -595542,7 +595542,7 @@
         "since": "2026-12-16T20:27:40.987225+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "branch:apt-license-enumeration-upstream": {
@@ -595551,7 +595551,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "branch:rules-img-libacl": {
@@ -595560,7 +595560,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "branch:rules-img-rust": {
@@ -595569,7 +595569,7 @@
         "since": "2026-11-12T19:57:09+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "branch:nogo-sandbox-actions": {
@@ -595578,7 +595578,7 @@
         "since": "2026-12-16T21:00:59.689943+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "branch:staged-release-tag": {
@@ -595587,7 +595587,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "branch:buildkite-native-packages": {
@@ -595596,7 +595596,7 @@
         "since": "2026-12-16T00:18:08.043456+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "branch:buildkite-native-unit-tests": {
@@ -595605,7 +595605,7 @@
         "since": "2026-12-09T10:53:22.960Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "branch:staged-release-publication": {
@@ -595614,7 +595614,7 @@
         "since": "2026-11-12T08:42:54+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "branch:foreign-cc-external-toolchain-flags": {
@@ -595623,7 +595623,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     },
     "branch:native-governance-suite": {
@@ -595632,7 +595632,7 @@
         "since": "2026-12-15T11:33:31.867Z",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-17T00:30:17.283095+00:00"
+        "observedAt": "2026-12-17T00:43:04.520889+00:00"
       }
     }
   },
