@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T01:41:38.281913+00:00",
+    "updatedAt": "2026-12-17T01:42:37.999019+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -118769,7 +118769,7 @@
       "group": "rbe",
       "head": "3d0fb84740cf1d55706d7eeaa8984fa6207fc53a",
       "status": "Rebased after Buildifier conflict; checks and review pending",
-      "updatedAt": "2026-12-17T01:41:38.281913+00:00",
+      "updatedAt": "2026-12-17T01:42:37.999019+00:00",
       "summary": "Stock failed on the Ubuntu AMD64 worker when it tried to start iptables-nft. With the proposed runner, the native Linux and Netstack handshake targets passed uncached on both AMD64 and ARM64. On fork integration 43fdbb717, LLVM compiled and linked the AArch64 POSIX server on an AMD64 OCI worker. Both AArch64 test executables ran on ARM64 Firecracker workers with root and IPv6 requested. Each IPv4 capture showed the receive window open from 0 to 32,768 and all 11 bytes of Sample Data. Bazel retained both raw captures. The native manifest recorded 611 bytes without a MIME type. The Netstack wrapper reported three printf warnings and omitted the 505-byte capture from its manifest.\n\nSix hosted targets passed with host binaries masked. The development-only dependencies preserve the consuming module’s Netlink version, and all 225 license records passed. The first ARM64 attempt timed out during the build. It reached 7,685 of 10,907 actions, with 803 remote actions completing in the last five minutes. Neither TestRunner had started.",
       "evidence": [
         {
@@ -118814,7 +118814,7 @@
       "followup": {
         "sourceHead": "3d0fb84740cf1d55706d7eeaa8984fa6207fc53a",
         "owner": "root",
-        "nextAction": "Follow replacement First Pass and DCO checks and Lucas’s native review request.",
+        "nextAction": "Follow First Pass 6288 and native review.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "recheckCondition": "GitHub mergeability, replacement checks, or review result.",
@@ -118848,7 +118848,8 @@
             }
           }
         ],
-        "disposition": "Rebased onto 3b71e7e23e after #18702 changed trailing kwargs commas. Range-diff shows only those commas and the source patch matches after normalization. GitHub lists review required with Lucas requested on the new head."
+        "disposition": "GitHub reports mergeable, with DCO passed and native review requests for Ayush and Lucas. The formatting-only rerender matches the reviewed source patch.",
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6288"
       },
       "dcoAmendment": {
         "oldHead": "67f8866474c0fb1644927618a9cf20ee71ba441d",
@@ -156352,7 +156353,7 @@
       "url": "https://github.com/tamird/gvisor/commit/826bab076",
       "group": "bazel",
       "title": "Build only test dependencies in First Pass unit tests",
-      "status": "Published as #18697",
+      "status": "Merged as #18697",
       "summary": "Append --build_tests_only to the existing cgroup-v2 unit command. Keep direct compiler coverage in the existing continuous wildcard build.",
       "links": [
         {
@@ -156368,14 +156369,15 @@
         "owner": "root",
         "sourceHead": "826bab076d3d5794c96b8a2e802da55cc931afe8",
         "stage": "Publication review",
-        "nextAction": "Follow public checks and maintainer review on #18697.",
+        "nextAction": "Delivery complete. Preserve the existing qualification links.",
         "recheckCondition": "Source approval.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/a35ea294-06e7-46d6-9399-5f35d1a1398c",
           "https://buildkite.com/gvisor/first-pass/builds/6064"
-        ]
+        ],
+        "disposition": "GitHub confirms #18697 merged as a47b80eee1."
       },
-      "updatedAt": "2026-12-16T04:31:02.097790+00:00",
+      "updatedAt": "2026-12-17T01:42:37.999019+00:00",
       "settledReviews": [
         {
           "title": "Review the First Pass unit build scope",
@@ -156853,17 +156855,17 @@
       "url": "https://github.com/tamird/gvisor/commit/579c01098",
       "group": "bazel",
       "title": "Load the ioctl sniffer from GPU test runfiles",
-      "status": "Published as #18703",
+      "status": "Merged as #18703",
       "summary": "Remove the compile edge from dockerutil to the GPU sniffer. Declare it as data on tests that actually use it.",
       "followup": {
         "sourceHead": "579c01098a0b75a7a556badb1053acc01c8fea2d",
         "owner": "root",
         "observedAt": "2026-12-16T01:12:36.449Z",
-        "disposition": "Bazel dependency queries show the CPU NoGo target no longer reaches the sniffer hook while the GPU smoke target does.",
-        "nextAction": "Follow public checks and maintainer review on #18703. Keep existing qualification linked to its tested source.",
+        "disposition": "GitHub confirms #18703 merged as 8ea2e5f2d1.",
+        "nextAction": "Delivery complete. Preserve the existing qualification links.",
         "recheckCondition": "Queued BuildBuddy terminal result."
       },
-      "updatedAt": "2026-12-16T04:31:02.097790+00:00",
+      "updatedAt": "2026-12-17T01:42:37.999019+00:00",
       "inactive": true
     },
     {
