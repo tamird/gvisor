@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T18:52:07.309198+00:00",
+    "updatedAt": "2026-12-17T19:06:29.971990+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154683,17 +154683,17 @@
       "repo": "google/gvisor",
       "number": 18343,
       "ref": "review/netfilter-action-landed-base",
-      "head": "a9c31d3f1a98a11372d8d4cdf30551e5754dbb35",
+      "head": "0c867d46dedd6132d4614018548a7dab5dac5a8a",
       "title": "Replace the remaining uses of net.IP with netip",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
       "status": "Approved amendment published; mergeable",
-      "updatedAt": "2026-12-17T18:52:07.309198+00:00",
+      "updatedAt": "2026-12-17T19:06:29.971990+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
-        "sourceHead": "6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
-        "nextAction": "Review the one-file fixture amendment. The AMD64 runsc/cmd test passed. Recheck public CI after publication.",
+        "sourceHead": "0c867d46dedd6132d4614018548a7dab5dac5a8a",
+        "nextAction": "Verify public CI. Ayush and Ryan remain requested.",
         "recheckCondition": "Native CI or review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
@@ -154703,7 +154703,7 @@
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
         "disposition": "GitHub verified the approved route amendment is mergeable. Route tests passed. Ayush and Ryan remain requested.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35",
-        "stage": "Qualified compile fix ready for review"
+        "stage": "Published approved amendment"
       },
       "evidence": [
         {
@@ -154750,19 +154750,22 @@
           "outcome": "posted",
           "at": "2026-12-16T02:23:50.612693+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18343#issuecomment-7756882679"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "0c867d46dedd6132d4614018548a7dab5dac5a8a",
+          "baseHead": "a9c31d3f1a98a11372d8d4cdf30551e5754dbb35",
+          "title": "Replace the remaining uses of net.IP with netip",
+          "summary": "Convert the Do test’s egress filter input to []netip.Addr so it compiles with the typed API.",
+          "body": "Keep addresses typed between parsing and serialization. Use text parsing\nfor string inputs and test literals, fixed-size constructors for binary\nfields of a known width, and checked AddrFromSlice for byte slices.\nPreserve the family of explicitly typed wire addresses, including\nIPv4-mapped IPv6. Normalize only where the caller treats mapped IPv4\nas the same address as native IPv4.\n\nKeep inet.InterfaceAddr and inet.Route as rtnetlink records. Their\nheaders carry family and prefix lengths, and address attributes may be\nabsent or contain non-IP bytes. Decode RTA_DST at the width selected\nby the request header, use the typed destination during longest-prefix\nlookup, and encode it when constructing the reply.",
+          "url": "https://github.com/tamird/gvisor/commit/0c867d46dedd6132d4614018548a7dab5dac5a8a",
+          "requestedAt": "2026-12-17T18:50:55.434Z",
+          "outcome": "posted",
+          "at": "2026-12-17T19:06:29.971990+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18343"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "0c867d46dedd6132d4614018548a7dab5dac5a8a",
-        "baseHead": "a9c31d3f1a98a11372d8d4cdf30551e5754dbb35",
-        "title": "Replace the remaining uses of net.IP with netip",
-        "summary": "Convert the Do test’s egress filter input to []netip.Addr so it compiles with the typed API.",
-        "body": "Keep addresses typed between parsing and serialization. Use text parsing\nfor string inputs and test literals, fixed-size constructors for binary\nfields of a known width, and checked AddrFromSlice for byte slices.\nPreserve the family of explicitly typed wire addresses, including\nIPv4-mapped IPv6. Normalize only where the caller treats mapped IPv4\nas the same address as native IPv4.\n\nKeep inet.InterfaceAddr and inet.Route as rtnetlink records. Their\nheaders carry family and prefix lengths, and address attributes may be\nabsent or contain non-IP bytes. Decode RTA_DST at the width selected\nby the request header, use the typed destination during longest-prefix\nlookup, and encode it when constructing the reply.",
-        "url": "https://github.com/tamird/gvisor/commit/0c867d46dedd6132d4614018548a7dab5dac5a8a",
-        "requestedAt": "2026-12-17T18:50:55.434Z"
-      }
+      ]
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
