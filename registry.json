@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T02:29:39.440456+00:00",
+    "updatedAt": "2026-12-17T02:31:08.867984+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -9895,9 +9895,9 @@
           "owner": "root",
           "source": "a41130eaeaa6299e3be9dbb1d9347bc9752c948b",
           "qualificationSource": "40add31a8323083d90129762416646485a1556a4",
-          "disposition": "Archive runfile and runsc selection are explicit, the empty package is removed, and all 230 dependency-license entries passed verification. The updated runtime test stopped before analysis at a musl 1.2.6 download timeout. Prior two-architecture runtime evidence predates these input fixes, and the guest filesystem coverage correction remains open. The existing mirror backport cleared the package resolution preflight on dc9a501438.",
-          "nextAction": "Resolve the guest filesystem coverage finding before another full run. Reuse the existing toolchain mirror route if musl admission remains unreliable. Keep publication held pending correction and qualification.",
-          "recheckCondition": "Guest filesystem semantics are corrected, or either upstream prerequisite changes.",
+          "disposition": "The mount-check draft asserts overlay, gofer-backed 9p, and tmpfs in the guest before each workload. The mirror overlay analyzed the target. BuildBuddy rejected Go compilation and linking with HS256 authentication errors, so no test ran. The Linux retry failed with the same error during input upload.",
+          "nextAction": "Run the existing target with the draft mount checks on the declared capability worker after a BuildBuddy authentication recovery event. Keep publication held until the mount types and all three workloads pass.",
+          "recheckCondition": "BuildBuddy authentication recovery or a change to a prerequisite.",
           "evidence": [
             "https://github.com/tamird/gvisor/commit/c71abcc92d",
             "https://app.buildbuddy.io/invocation/22b9f66b-ece7-4f39-8747-e0b427fd797e",
@@ -9911,12 +9911,13 @@
             "https://app.buildbuddy.io/invocation/3b656fc2-c7ca-4159-bbb3-422195bc822d",
             "https://github.com/tamird/gvisor/commit/a41130eaea",
             "https://app.buildbuddy.io/invocation/63d42d5a-20fe-453a-9487-252554b4a854",
-            "https://app.buildbuddy.io/invocation/aed8c707-4a6d-4fc9-b406-8d37730aeff1"
+            "https://app.buildbuddy.io/invocation/aed8c707-4a6d-4fc9-b406-8d37730aeff1",
+            "https://app.buildbuddy.io/invocation/ee453a92-2714-4124-9d4f-215b943403e5"
           ]
         },
         "rootTestRBE": null
       },
-      "updatedAt": "2026-12-16T10:07:59.847401+00:00"
+      "updatedAt": "2026-12-17T02:31:08.867984+00:00"
     },
     {
       "id": "branch:lockdep-syscall-matrix",
@@ -98966,7 +98967,7 @@
       "url": "https://github.com/google/gvisor/pull/17128",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-17T02:29:39.440456+00:00",
+      "updatedAt": "2026-12-17T02:31:08.867984+00:00",
       "summary": "The sender can time out new data at the old flight’s deadline and give its next retransmission the shortened timer. The sender now tracks the last byte of the old flight and keeps the backed-off retransmission interval for the next send. Linux and gVisor agreed on all four socket outcomes, with backed-off RTOs of 1.64 s and 1.60 s. Their exact retransmitted byte ranges differed in the partial-ACK case.",
       "evidence": [
         {
@@ -99048,7 +99049,7 @@
         "owner": "root",
         "sourceHead": "015e1d9e783219bb253df4184d89b981d9208bba",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "GitHub reports changes requested on the published head. Both TCP_USER_TIMEOUT findings remain unanswered.",
+        "disposition": "Changes requested on the published head. The reviewer received a source readback. Both inline findings still need Linux evidence and a source revision.",
         "nextAction": "Agent to validate the advancing-ACK timeout origin and zero-window/SACK timer rearm against Linux, revise the patch, and answer the two inline findings with results. No contributor decision is pending.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17128",
@@ -99146,7 +99147,8 @@
             "https://github.com/gvisor/gvisor/pull/17128#discussion_r4688782642",
             "https://github.com/gvisor/gvisor/pull/17128#discussion_r4688782648"
           ],
-          "sourceReadback": "The exact head advances the recorded flight at its ACK boundary, can extend it on retransmission, and has plain RTO rearms in zero-window probing and SACK fast recovery. Linux behavior remains to be verified."
+          "sourceReadback": "The exact head advances the recorded flight at its ACK boundary, can extend it on retransmission, and has plain RTO rearms in zero-window probing and SACK fast recovery. Linux behavior remains to be verified.",
+          "existingTestScope": "The existing Linux comparison covers an ACK that finishes the old flight and a persist deadline with a fixed closed window. It does not establish behavior for continuing advancing ACKs before the old flight completes, a zero-window duplicate ACK that rearms the timer, or SACK-triggered rearming."
         },
         "reviewerReplies": [
           "https://github.com/gvisor/gvisor/pull/17128#discussion_r4956365783"
