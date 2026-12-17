@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T17:40:51.346980+00:00",
+    "updatedAt": "2026-12-17T17:59:39.801796+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -56133,12 +56133,12 @@
       "repo": "google/gvisor",
       "number": 16597,
       "ref": "review/rseq-native-cc",
-      "head": "80d98b6e85e5dc84bf7d1103ab48a33ca3e076b0",
+      "head": "3995a2eba961704f3960a8efa199239914584734",
       "title": "Build the RSEQ fixture with the C++ toolchain",
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
       "status": "First Pass red; declared clang-tidy prerequisite pending",
-      "updatedAt": "2026-12-17T17:40:51.346980+00:00",
+      "updatedAt": "2026-12-17T17:59:39.801796+00:00",
       "summary": "The published RSEQ helper disables implicit C++ runtime linkage. GNU linked the static helpers for AMD64 and ARM64, and the amended source passed all 14 AMD64 native cases. The earlier LLVM build linked both helpers with the hermetic-llvm #909 backport. With unmodified BCR LLVM 0.8.24, both fresh links failed to find dl and pthread before either syscall test started.\n\nApplying only the #909 backport to that release, with the published gVisor BUILD file unchanged, produced both static helpers on AMD64 LLVM workers. The ARM64 helper was cross-linked. Each linked ELF matched the digest of the helper used by its native syscall test. All 14 AMD64 and 13 ARM64 RSEQ cases passed with zero skips. Bazel exited zero. The reporting step missed the compact TestRunner rows, so this run did not verify the per-test worker image.\n\nOn export #17474, clang-tidy parsed both AMD64 assembly files as C. Skipping assembly exposed nine missing-header diagnostics in rseq.cc. With the lint filter, a direct integer header and Linux UAPI error constants, clang-tidy passed the C++ source. Removing the integer header brought back four diagnostics. The stock and revised static AMD64 binaries had byte-identical .text and .rodata sections and each passed registration, duplicate registration and unregistration.",
       "evidence": [
         {
@@ -56227,7 +56227,7 @@
         "sourceHead": "80d98b6e85e5dc84bf7d1103ab48a33ca3e076b0",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "Rebase onto #18648 to pick up the declared clang-tidy configuration. Disable sanitizer instrumentation and the LLVM linker library and pthread features for the standalone fixture. The test driver keeps its own sanitizer configuration.",
-        "nextAction": "Run native RSEQ using the landed LLVM toolchain and repeat AMD64 with an ASan-instrumented test driver.",
+        "nextAction": "Verify native LLVM and AMD64 ASan fixture qualification. Reviewer reply published.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/388ec1f2-bc88-4f28-8d42-bd3fae383e55",
           "https://app.buildbuddy.io/invocation/b4636904-9e9f-4e74-8bc0-4f26a8827478",
@@ -56283,7 +56283,7 @@
           "verifiedRebase": "e5e3412a9329b08a5c5634730535cb098de52f68",
           "result": "Range-diff is identical. Keep the published head until the remaining clang-tidy failure can be addressed."
         },
-        "stage": "Feedback revision prepared",
+        "stage": "Published approved amendment",
         "qualificationCandidate": "3995a2eba961704f3960a8efa199239914584734"
       },
       "settledReviews": [
@@ -56307,6 +56307,20 @@
           "at": "2026-11-11T14:43:26+00:00",
           "note": "Published the approved lint and header corrections in one commit with the existing BUILD change. The complete delta from the current export is byte-identical to the qualified fix.",
           "body": "git -C ~/code/gvisor range-diff 9751bfaf9^! e46a1e757^!",
+          "postedURL": "https://github.com/google/gvisor/pull/16597"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "3995a2eba961704f3960a8efa199239914584734",
+          "baseHead": "80d98b6e85e5dc84bf7d1103ab48a33ca3e076b0",
+          "title": "Build the RSEQ fixture with the C++ toolchain",
+          "summary": "Rebase onto #18648 to pick up the declared clang-tidy configuration. Disable sanitizer instrumentation and the LLVM linker library and pthread features for the standalone fixture. The test driver keeps its own sanitizer configuration.",
+          "body": "Rebase onto #18648 to pick up the declared clang-tidy configuration. Disable sanitizer instrumentation and the LLVM linker library and pthread features for the standalone fixture. The test driver keeps its own sanitizer configuration.\n\nRun native RSEQ using the landed LLVM toolchain and repeat AMD64 with an ASan-instrumented test driver.",
+          "requestedAt": "2026-12-17T17:40:51.017Z",
+          "url": "https://github.com/tamird/gvisor/commit/3995a2eba961704f3960a8efa199239914584734",
+          "outcome": "posted",
+          "at": "2026-12-17T17:59:39.801796+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/16597"
         }
       ],
@@ -56332,18 +56346,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Maintainer review, import, remaining required check, or source change.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "3995a2eba961704f3960a8efa199239914584734",
-        "baseHead": "80d98b6e85e5dc84bf7d1103ab48a33ca3e076b0",
-        "title": "Build the RSEQ fixture with the C++ toolchain",
-        "summary": "Rebase onto #18648 to pick up the declared clang-tidy configuration. Disable sanitizer instrumentation and the LLVM linker library and pthread features for the standalone fixture. The test driver keeps its own sanitizer configuration.",
-        "body": "Rebase onto #18648 to pick up the declared clang-tidy configuration. Disable sanitizer instrumentation and the LLVM linker library and pthread features for the standalone fixture. The test driver keeps its own sanitizer configuration.\n\nRun native RSEQ using the landed LLVM toolchain and repeat AMD64 with an ASan-instrumented test driver.",
-        "requestedAt": "2026-12-17T17:40:51.017Z",
-        "url": "https://github.com/tamird/gvisor/commit/3995a2eba961704f3960a8efa199239914584734"
-      }
+      "recheckCondition": "Maintainer review, import, remaining required check, or source change."
     },
     {
       "id": "pr:16598",
@@ -154216,17 +154219,17 @@
       "title": "Compare NVIDIA driver ABIs using declared source archives",
       "group": "rbe",
       "url": "https://github.com/google/gvisor/pull/18332",
-      "head": "375355506d49a6bd014a95071015788fd5c6e0a7",
+      "head": "419555fa8664c21291e04863202b568d8a246868",
       "ref": "review/nvproxy-upstream-build",
-      "updatedAt": "2026-12-17T04:30:48.990816+00:00",
+      "updatedAt": "2026-12-17T17:59:39.801796+00:00",
       "status": "One-command NVIDIA metadata amendment ready for source review",
       "summary": "Published the signed 570.211.01 pin amendment. License verification and driver ABI parity passed in fork qualification. Ayush, nybidari and trantoji remain requested.",
       "followup": {
         "owner": "root",
         "sourceHead": "375355506d49a6bd014a95071015788fd5c6e0a7",
-        "nextAction": "Review the one-command metadata updater before publishing the amended PR head and description.",
+        "nextAction": "Verify required CI on the published metadata revision.",
         "recheckCondition": "A substantive reviewer response or change to the PR head.",
-        "stage": "Amendment delivered",
+        "stage": "Published approved amendment",
         "curatedAt": "2026-12-14T22:10:52.779179+00:00",
         "observedAt": "2026-12-15T04:36:48.592744+00:00",
         "disposition": "First Pass 6284 ran three failed NoGo attempts. The final race NoGo log shows the cached objdump returning text file busy. The container shard recovered on retry.",
@@ -154391,19 +154394,22 @@
           "outcome": "delivered",
           "at": "2026-12-14T22:10:52.779179+00:00",
           "postedURL": "https://github.com/gvisor/gvisor/pull/18332#issuecomment-7715575816"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "419555fa8664c21291e04863202b568d8a246868",
+          "baseHead": "375355506d49a6bd014a95071015788fd5c6e0a7",
+          "url": "https://github.com/tamird/gvisor/commit/419555fa8664c21291e04863202b568d8a246868",
+          "title": "Compare NVIDIA driver ABIs using declared sources",
+          "summary": "The driver updater generates source pins, the per-archive license catalog, and per-dependency policy exceptions in one command. Existing verification semantics remain. The updater rejects changed licenses before writing any files.",
+          "body": "Compare NVIDIA driver ABIs using declared sources\n\nThe NVIDIA ABI test cloned driver repositories during each comparison.\nGive the test and driver differ pinned source archives as runfiles so\nthey can compare driver headers without network access at test time.\nKeep versions whose public tags are missing distinct from failed\ndownloads.\n\nImport one stable source repository in MODULE.bazel. The extension\nderives aliases and archives from the generated pin table, so adding\na version needs no module import edit or mod tidy.\n\nGenerate each driver archive's catalog and policy entries when updating\nsource pins. Reuse the archive license audit and keep the existing\nper-dependency policy checks. The updater refuses to write metadata if\na new archive uses different license terms. A routine version update\ngenerates all three files in one command.\n\nThe old parity test fetched NVIDIA installers to compare registered\nhashes against live downloads. Keep the checksum command for adding\ndriver versions. Production rejects mismatched installers and offline\ndownloader tests cover that behavior.\n\nAssisted-by: Codex",
+          "requestedAt": "2026-12-17T04:30:10.227Z",
+          "outcome": "posted",
+          "at": "2026-12-17T17:59:39.801796+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18332"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "419555fa8664c21291e04863202b568d8a246868",
-        "baseHead": "375355506d49a6bd014a95071015788fd5c6e0a7",
-        "url": "https://github.com/tamird/gvisor/commit/419555fa8664c21291e04863202b568d8a246868",
-        "title": "Compare NVIDIA driver ABIs using declared sources",
-        "summary": "The driver updater generates source pins, the per-archive license catalog, and per-dependency policy exceptions in one command. Existing verification semantics remain. The updater rejects changed licenses before writing any files.",
-        "body": "Compare NVIDIA driver ABIs using declared sources\n\nThe NVIDIA ABI test cloned driver repositories during each comparison.\nGive the test and driver differ pinned source archives as runfiles so\nthey can compare driver headers without network access at test time.\nKeep versions whose public tags are missing distinct from failed\ndownloads.\n\nImport one stable source repository in MODULE.bazel. The extension\nderives aliases and archives from the generated pin table, so adding\na version needs no module import edit or mod tidy.\n\nGenerate each driver archive's catalog and policy entries when updating\nsource pins. Reuse the archive license audit and keep the existing\nper-dependency policy checks. The updater refuses to write metadata if\na new archive uses different license terms. A routine version update\ngenerates all three files in one command.\n\nThe old parity test fetched NVIDIA installers to compare registered\nhashes against live downloads. Keep the checksum command for adding\ndriver versions. Production rejects mismatched installers and offline\ndownloader tests cover that behavior.\n\nAssisted-by: Codex",
-        "requestedAt": "2026-12-17T04:30:10.227Z"
-      }
+      ]
     },
     {
       "id": "branch:packet-ring-standard-atomics",
@@ -158251,9 +158257,21 @@
       "title": "Run clang-tidy as Bazel actions",
       "followup": {
         "owner": "root",
-        "nextAction": "Check First Pass and maintainer feedback."
+        "nextAction": "Validate //tools:lint_test on Linux and publish the stale label cleanup after source approval.",
+        "stage": "Source failure diagnosed"
       },
-      "updatedAt": "2026-12-17T17:38:33.964923+00:00"
+      "updatedAt": "2026-12-17T17:59:39.801796+00:00",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "fb7e94a9a67258fc1b1ed2ea364fd5f9b39e9550",
+        "baseHead": "b9e2d3ee975b63472837e050a70fa940f2060029",
+        "title": "Run clang-tidy as Bazel actions",
+        "summary": "Remove the obsolete Python clang-tidy runner from lint_test runfiles and remove its dedicated fixture. First Pass 6343 and GitHub Actions failed during Bazel package loading on that stale label.",
+        "body": "Remove the obsolete Python clang-tidy runner from lint_test runfiles and remove its dedicated fixture. First Pass 6343 and GitHub Actions failed during Bazel package loading on that stale label.",
+        "url": "https://github.com/tamird/gvisor/commit/fb7e94a9a67258fc1b1ed2ea364fd5f9b39e9550",
+        "requestedAt": "2026-12-17T17:59:39.430Z"
+      }
     }
   ],
   "edges": [
