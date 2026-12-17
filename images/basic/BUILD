@@ -223,6 +223,16 @@ image_outputs(
     image_name = "basic/tomcat",
 )
 
+_OWNED_DAEMON_EXEC_PROPERTIES = requires_cap_sys_admin() | {
+    "test.EstimatedCPU": "4",
+    "test.EstimatedFreeDiskBytes": "12GB",
+    "test.EstimatedMemory": "4GB",
+    "test.container-image": "docker://gcr.io/flame-public/rbe-ubuntu22-04@sha256:0d84a80bb0fc36ba5381942adcf6493249594dcc9044845c617b78c9b621cae3",
+    "test.init-dockerd": "false",
+    "test.network": "off",
+    "test.recycle-runner": "false",
+}
+
 sh_test(
     name = "owned_daemon_preflight",
     size = "large",
@@ -238,12 +248,24 @@ sh_test(
         "//:release",
         "//test/root:root_test",
     ],
-    exec_properties = requires_cap_sys_admin() | {
-        "test.EstimatedCPU": "4",
-        "test.EstimatedFreeDiskBytes": "12GB",
-        "test.EstimatedMemory": "4GB",
-        "test.container-image": "docker://gcr.io/flame-public/rbe-ubuntu22-04@sha256:0d84a80bb0fc36ba5381942adcf6493249594dcc9044845c617b78c9b621cae3",
-        "test.network": "off",
-    },
+    exec_properties = _OWNED_DAEMON_EXEC_PROPERTIES,
+    tags = ["manual"],
+)
+
+sh_test(
+    name = "owned_daemon_exec_test",
+    srcs = ["owned_daemon_preflight.sh"],
+    args = [
+        "$(rootpath //test/e2e:integration_test)",
+        "$(rootpath :alpine_archive)",
+        "--",
+        "-test.run=^TestExecCapabilities$$",
+    ],
+    data = [
+        ":alpine_archive",
+        "//:release",
+        "//test/e2e:integration_test",
+    ],
+    exec_properties = _OWNED_DAEMON_EXEC_PROPERTIES,
     tags = ["manual"],
 )

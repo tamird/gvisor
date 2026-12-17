@@ -44,11 +44,15 @@ done
 [[ $(docker info --format '{{.CgroupDriver}}') == "$cgroup_driver" ]]
 suite=$1
 shift
-for archive in "$@"; do
-    docker load --input "$archive"
+while (($#)) && [[ "$1" != -- ]]; do
+    docker load --input "$1"
+    shift
 done
+if (($#)); then
+    shift
+fi
 suite_status=0
-"$suite" --config_path="$daemon_dir/daemon.json" --runtime=runsc -test.v || suite_status=$?
+"$suite" --config_path="$daemon_dir/daemon.json" --runtime=runsc -test.v "$@" || suite_status=$?
 kill "$daemon_pid"
 wait "$daemon_pid"
 daemon_pid=
