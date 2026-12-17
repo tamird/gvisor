@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T04:30:48.990816+00:00",
+    "updatedAt": "2026-12-17T04:55:48.510856+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -156705,7 +156705,7 @@
         "sourceHead": "5e373e918520d151125448352513c51db02bfac6",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "The current caller shares ordinary and coverage analysis in one AMD64 build. The public LLVM prerequisite still has a red First Pass and requests changes. The coverage prerequisite passed public checks and has three outstanding requests. Neither prerequisite has landed.",
-        "nextAction": "Reuse the wildcard compilation and targeted AMD64 Debian download evidence. The source-only filegroup still reproduces the wildcard CLI error. The upstream LLVM/RSEQ review and the published release workflow remain separate delivery steps.",
+        "nextAction": "Reuse the passing AMD64 and ARM64 wildcard compilation on this overlay. Use full BEP upload when bb remote needs source-filegroup artifacts. The remaining graph scope includes mixed runtime tests and specialized worker placement; production CI migration has independent delivery gates.",
         "recheckCondition": "A prerequisite lands or exact Buildkite qualification becomes available.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18648",
@@ -156791,6 +156791,15 @@
             "cliExit": 0,
             "sha256": "b6543f2ed8c9ccf907197d4f1854b1cf51ca976107e3e1cb7e70626692478d9a",
             "result": "The explicit //debian:debian target downloaded runsc.deb (43,631,740 bytes). Its control record identifies runsc for amd64 and its data archive contains runsc and the containerd shim. The BuildBuddy runner applied the source changes as a patch over fe58091448, so the package version is 58091448da-dirty. This verifies the generated artifact transfer, not production release version stamping."
+          },
+          "sourceDownloadFullBEP": {
+            "head": "3d93576b75387660dffc53d00e378cc1219aaed0",
+            "driver": "https://app.buildbuddy.io/invocation/43437270-9201-425d-b3e9-1ca1b8dfed82",
+            "invocation": "https://app.buildbuddy.io/invocation/f3541815-107c-48df-855f-13ae51468c4d",
+            "bazelExit": 0,
+            "cliExit": 0,
+            "command": "bb remote --os=linux --arch=amd64 --run_from_commit=3d93576b75387660dffc53d00e378cc1219aaed0 build --config=x86_64 --config=rbe --remote_download_outputs=minimal --remote_build_event_upload=all -- //:buildkite_pipelines",
+            "result": "All five files downloaded and matched the exact Git blobs. The formerly missing .buildkite/first-pass.yaml matched eb9ec06eaa2e07515c25dc32809d3c8dae0f62fbfbfef5595b4b1f5db19aaf87 (1,896 bytes). Bazel's minimal BEP upload publishes a URI without uploading ordinary local files; the all setting uploads them when missing. Use it for retrieval, not as a repo-wide default."
           }
         },
         "buildBuddyTaskStatusCapacity": {
@@ -156807,9 +156816,21 @@
           "nextAction": "Use the provider’s mitigation or recovery update as the next qualification signal. Avoid another unchanged retry while the incident remains unmitigated.",
           "incident": "https://github.com/buildbuddy-io/buildbuddy-status/issues/83",
           "providerStatus": "BuildBuddy opened the intermittent remote execution incident at 21:30:07Z. Its 22:30:25Z update said mitigation rollout was planned. The three failing runs fall inside the public incident window; BuildBuddy has not published a root cause tying each task-status failure to the incident."
+        },
+        "arm64ContinuousWildcard": {
+          "head": "3d93576b75387660dffc53d00e378cc1219aaed0",
+          "driver": "https://app.buildbuddy.io/invocation/6ab5c8db-45d0-4edc-951b-21abb0b7af8e",
+          "invocation": "https://app.buildbuddy.io/invocation/e1f4f919-aff7-465f-b2ac-34d75d300ce1",
+          "scope": "An AMD64 coordinator with 12 GB reserved and an 8 GB JVM heap targets ARM64 with --config=aarch64 --config=rbe. One build includes //... with the existing network_plugins exclusion and all four explicit runsc and Sentry coverage binaries. Bazel downloads outputs minimally and the CLI script path doesn't download top-level artifacts.",
+          "bazelExit": 0,
+          "cliExit": 0,
+          "targets": 7417,
+          "remoteProcesses": 33688,
+          "remoteCacheHits": 21337,
+          "result": "Bazel completed in 445.532 seconds with no local action fallback. The build produced the ARM64 Debian archive and selected the RSEQ fixture. This run compiled targets and did not execute test cases or download artifacts. The coordinator reported 94.15% disk use at teardown."
         }
       },
-      "updatedAt": "2026-12-17T00:28:24.680108+00:00"
+      "updatedAt": "2026-12-17T04:55:48.510856+00:00"
     },
     {
       "id": "branch:buildifier-10-3",
