@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T02:23:19.894475+00:00",
+    "updatedAt": "2026-12-17T02:29:39.440456+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -44468,7 +44468,7 @@
       "url": "https://github.com/google/gvisor/pull/16419",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-16T20:06:48.147368+00:00",
+      "updatedAt": "2026-12-17T02:29:39.440456+00:00",
       "summary": "Ayush reports a second ssthresh cut during RACK repair without cumulative ACK progress and lost threshold on TCP_CONGESTION reselection. Reproduce both cases; repair the congestion-control state contract and targeted wire tests, then qualify affected performance before amending.",
       "followup": {
         "owner": "root",
@@ -44750,7 +44750,10 @@
           "run": "https://github.com/tamird/gvisor/actions/runs/49892326303",
           "review": "https://github.com/gvisor/gvisor/pull/16419#discussion_r4851230859",
           "result": "AMD64 passed TestRepeatedRetransmissionTimeoutThreshold, including both Reno and CUBIC reselection subtests."
-        }
+        },
+        "reviewerReplies": [
+          "https://github.com/gvisor/gvisor/pull/16419#discussion_r4956361011"
+        ]
       },
       "evidence": [
         {
@@ -59615,13 +59618,13 @@
         }
       ],
       "status": "open",
-      "updatedAt": "2026-12-08T00:06:26.663Z",
+      "updatedAt": "2026-12-17T02:29:39.440456+00:00",
       "followup": {
         "owner": "root",
         "observedAt": "2026-12-07T03:24:17.795Z",
         "sourceHead": "ac974d377142a21bab6b25a401f3900dbdfcaecf",
         "disposition": "The fda2aa8ad recovery and HyStart fixes cleared focused independent re-review. TCP unit and end-to-end evidence remains green, and the focused SACK fixture detects the bug on current public source. Ten-transfer same-source samples reduced spread to 8.74–24.71%, but three of four variants still had odd/even median drift of 1.27–3.63%. No matched performance result yet.",
-        "nextAction": "Hold candidate comparisons until a controlled network benchmark runner can reduce timing variance. Keep the exact functional evidence and avoid repeating the current control.",
+        "nextAction": "The reviewer has replies on both fixes. Agent owns the remaining hold. Resume the matched comparison when a controlled runner can reduce network timing variance.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16661",
           "https://github.com/tamird/gvisor/commit/5a22e6beaa402db7b9e182f9e72b321f46205504",
@@ -59665,7 +59668,11 @@
           "notice": "https://github.com/gvisor/gvisor/pull/16661#issuecomment-7470465388",
           "pipelineAdmission": "Upload finished and NoGo plus other jobs reached agents."
         },
-        "curatedAt": "2026-12-08T00:06:26.663Z"
+        "curatedAt": "2026-12-08T00:06:26.663Z",
+        "reviewerReplies": [
+          "https://github.com/gvisor/gvisor/pull/16661#discussion_r4849233881",
+          "https://github.com/gvisor/gvisor/pull/16661#discussion_r4849233885"
+        ]
       },
       "dcoAmendment": {
         "oldHead": "677a32859e8f4a54439eaee795b2fa016fbaa913",
@@ -86738,7 +86745,7 @@
       "url": "https://github.com/google/gvisor/pull/16868",
       "group": "analysis",
       "status": "Open; public checks passed, review pending",
-      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
+      "updatedAt": "2026-12-17T02:29:39.440456+00:00",
       "summary": "Approved amendment published with DCO at the verified public head; existing native reviewer requests remain active.",
       "evidence": [
         {
@@ -87094,7 +87101,7 @@
       "followup": {
         "owner": "root",
         "disposition": "Public checks including First Pass passed on the published commit. Native reviewer requests are active.",
-        "nextAction": "Act on new maintainer feedback.",
+        "nextAction": "Agent to finish the callback revision and validate its treatment of synchronized effects. The public threads already have replies. Request source review when the revision is ready.",
         "sourceHead": "f777a7651aa5555da92d0261c5e05756e73d5c3f",
         "observedAt": "2026-12-14T19:00:48.597843+00:00",
         "evidence": [
@@ -98959,7 +98966,7 @@
       "url": "https://github.com/google/gvisor/pull/17128",
       "group": "runtime",
       "status": "open",
-      "updatedAt": "2026-12-16T23:32:15.134640+00:00",
+      "updatedAt": "2026-12-17T02:29:39.440456+00:00",
       "summary": "The sender can time out new data at the old flight’s deadline and give its next retransmission the shortened timer. The sender now tracks the last byte of the old flight and keeps the backed-off retransmission interval for the next send. Linux and gVisor agreed on all four socket outcomes, with backed-off RTOs of 1.64 s and 1.60 s. Their exact retransmitted byte ranges differed in the partial-ACK case.",
       "evidence": [
         {
@@ -99042,7 +99049,7 @@
         "sourceHead": "015e1d9e783219bb253df4184d89b981d9208bba",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
         "disposition": "GitHub reports changes requested on the published head. Both TCP_USER_TIMEOUT findings remain unanswered.",
-        "nextAction": "Verify Linux timer behavior during loss recovery, revise the implementation as warranted, and reply to both review threads.",
+        "nextAction": "Agent to validate the advancing-ACK timeout origin and zero-window/SACK timer rearm against Linux, revise the patch, and answer the two inline findings with results. No contributor decision is pending.",
         "evidence": [
           "https://github.com/google/gvisor/pull/17128",
           "https://github.com/tamird/gvisor/commit/6c97901f7",
@@ -99140,7 +99147,10 @@
             "https://github.com/gvisor/gvisor/pull/17128#discussion_r4688782648"
           ],
           "sourceReadback": "The exact head advances the recorded flight at its ACK boundary, can extend it on retransmission, and has plain RTO rearms in zero-window probing and SACK fast recovery. Linux behavior remains to be verified."
-        }
+        },
+        "reviewerReplies": [
+          "https://github.com/gvisor/gvisor/pull/17128#discussion_r4956365783"
+        ]
       },
       "dcoAmendment": {
         "oldHead": "6c97901f75134c9f00493736db035f840f513331",
