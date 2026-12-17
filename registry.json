@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T13:09:38.142555+00:00",
+    "updatedAt": "2026-12-17T13:14:18.980296+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154779,7 +154779,7 @@
       "title": "Qualify KVM and GPU tests on private BuildBuddy executors",
       "url": "https://github.com/tamird/gvisor/tree/review/pilot-boot-image",
       "status": "Device placement verified; workload admission pending",
-      "updatedAt": "2026-12-17T13:09:38.142555+00:00",
+      "updatedAt": "2026-12-17T13:14:18.980296+00:00",
       "summary": "Managed BuildBuddy executed ordinary tests remotely on AMD64 and ARM64. Private AMD64 workers executed the KVM and CUDA test targets without skipping. Neither workload completed: the device runs passed runsc self-reexec but stopped during gofer staging. The separate non-root enforcing-profile fixture failed earlier during self-reexec. The recorded workers and attached resources were removed.",
       "followup": {
         "owner": "root",
@@ -154858,6 +154858,16 @@
           "analysis": "https://app.buildbuddy.io/invocation/ca8d8bbb-f138-4e07-bd2d-b0513f7172f3",
           "result": "AMD64 TestRunner action configured for the new pure-Go KVM wildcard target. Hardware execution and the separate cgo and integration entries remain unqualified.",
           "nextAction": "Use the package test as an uncached device admission check when the AMD64 pool is available. Bind KVM integration to a private Docker fixture or direct runsc workload to remove writes to the shared Docker daemon."
+        },
+        "workerProfileAdmission": {
+          "source": "https://github.com/tamird/gvisor/commit/72497ce454",
+          "base": "ebf59c2a98fed2910a07f63f4ab4a99dddce8e87",
+          "runtimePrerequisites": [
+            "https://github.com/gvisor/gvisor/pull/18313",
+            "https://github.com/buildbuddy-io/buildbuddy/pull/14431"
+          ],
+          "result": "The existing pilot checks its configured kernel release and driver version before executor registration. Shell syntax, HCL parsing, and matching, mismatching and empty admission controls passed. No VM verification.",
+          "nextAction": "Bind a worker profile revision to the TestRunner action identity before sharing device test cache results. Keep the KVM and GPU runtime qualification on the existing sandbox and executor changes."
         }
       },
       "recheckCondition": "Security-reviewed staging design or verified OCI mask and narrow exception; then one new KVM smoke.",
