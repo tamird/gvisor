@@ -2,6 +2,15 @@
 
 17 December 2026 · [Open PRs](https://github.com/bazel-contrib/rules_go/pulls/tamird)
 
+The reviews below describe the published revisions. The proposed amendments
+are [SDK tools](https://github.com/tamird/rules_go/commit/9472e24766f32600b703e7a0bf8c42b2d2f086c4),
+[suites](https://github.com/tamird/rules_go/commit/9475e2b91ec6d44bf6cf39d4c83e7a85e361140e),
+[child environments](https://github.com/tamird/rules_go/commit/61ee19a939869fe0738240f0d3f583483b52b85b)
+and [target archives](https://github.com/tamird/rules_go/commit/6ba20261f24d2e0168efc1092cc0471f6bc33d38).
+The [combined change](https://github.com/tamird/rules_go/commit/a2dbe5b677c10ee8f605099d03deca89b356a2f1)
+uses the same archive directory for compile, link and NoGo. The custom
+fixture and all 11 builder tests passed together on macOS.
+
 ## 4772
 
 [SDK tools](https://github.com/bazel-contrib/rules_go/pull/4772) at
@@ -53,9 +62,16 @@ A constant used once would separate the list from its explanation.
 
 ### Measure the alternatives and state the residual risk
 
-[Fabian's suggestion](https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6597471154)
-reuses shipped commands, including `bin/gofmt`, and builds missing commands
-alongside the builder. Ordinary `go_binary` targets would need extra rules for
+[Fabian suggested](https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6597471154)
+building additional commands alongside the builder. The published revision
+also reuses shipped commands. A [later review](https://github.com/bazel-contrib/rules_go/pull/4772#pullrequestreview-6395294756)
+identified a package-loading failure if both `bin` and `pkg/tool` contain
+the same command. The amendment builds all requested commands from source.
+This removes the lookup and the bootstrap exception. The cache measurements
+below justify sharing compilation work. They did not establish any need for
+prebuilt discovery.
+
+Ordinary `go_binary` targets would need extra rules for
 [cmd/internal and vendored dependencies](https://github.com/bazel-contrib/rules_go/issues/4535#issuecomment-3719534519).
 The change to `binary.bzl` lets the existing Unix and Windows bootstrap actions
 declare a variable set of outputs instead of duplicating bootstrap logic.
