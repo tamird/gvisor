@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T00:28:24.680108+00:00",
+    "updatedAt": "2026-12-17T00:30:17.283095+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -157456,14 +157456,20 @@
       "number": 18748,
       "url": "https://github.com/google/gvisor/pull/18748",
       "group": "bazel",
-      "status": "First Pass passed; review requested",
+      "status": "Two maintainer approvals; main CI pending",
       "head": "962659cebc4f02fb133f62cda6353a433839cefd",
       "title": "Fix the license checker pip-extension test call",
       "summary": "Repair the master test compile error from the interaction between 6556f187ad and 61609d51f5.",
       "followup": {
-        "nextAction": "First Pass 6259 passed at https://buildkite.com/gvisor/first-pass/builds/6259. Etienne and Kerumeto remain requested. After landing, pick up the fix on affected PRs."
+        "nextAction": "Wait for the main pipeline and upstream landing. Then pick up the licensecheck fix on #18648, #18665, #18332, #18689, and #16597 where it restores required CI.",
+        "disposition": "Carzh and Etienne approved the published head. First Pass and the maintainer approval check passed. The main Buildkite pipeline is pending.",
+        "approvalEvidence": [
+          "https://github.com/gvisor/gvisor/pull/18748",
+          "https://buildkite.com/gvisor/first-pass/builds/6259",
+          "https://buildkite.com/gvisor/pipeline/builds/57491"
+        ]
       },
-      "updatedAt": "2026-12-16T22:35:58.704289+00:00"
+      "updatedAt": "2026-12-17T00:30:17.283095+00:00"
     },
     {
       "id": "pr:18749",
