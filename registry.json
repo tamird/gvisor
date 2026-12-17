@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T01:44:59.028379+00:00",
+    "updatedAt": "2026-12-17T01:48:12.689011+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154308,21 +154308,25 @@
       "title": "Check Starlark sources with Buildifier in Bazel",
       "url": "https://github.com/google/gvisor/pull/18342",
       "group": "rbe",
-      "status": "Supplier fix released; maintainer review pending",
-      "updatedAt": "2026-12-15T18:24:24.196065+00:00",
+      "status": "Rebase qualified; amendment ready for review",
+      "updatedAt": "2026-12-17T01:48:12.689011+00:00",
       "summary": "The previous Do check failed to compile passt against the new Sentry netip API. The equivalent patch now includes the merged fix, and new checks are pending.",
       "followup": {
         "owner": "root",
         "sourceHead": "f401102794e6d3f857c842442f6d97343908f13c",
         "observedAt": "2026-12-15T16:40:18.234459+00:00",
-        "disposition": "Exact head consumes buildifier_prebuilt 10.3.0.1, which contains the upstream runfiles fix. No failing native checks were reported, and Etienne, Fabian and Ryan are already requested.",
-        "nextAction": "Follow current maintainer review and handle actual feedback.",
+        "disposition": "The old head conflicts with the landed Buildifier upgrade and UBI fixture. The amendment integrates both and keeps make-location enabled.",
+        "nextAction": "Tamir to review the qualified rebase. After approval, publish to #18342 with the matching PR description.",
         "recheckCondition": "Reviewer feedback, required check or PR state change.",
         "evidence": [
           "https://github.com/keith/buildifier-prebuilt/releases/tag/10.3.0.1",
           "https://github.com/gvisor/gvisor/pull/18342"
         ],
-        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7744066187"
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18342#issuecomment-7744066187",
+        "rebaseQualification": {
+          "formatter": "https://app.buildbuddy.io/invocation/efd92090-378d-4af7-9243-4b8297a16400",
+          "wrapper": "https://app.buildbuddy.io/invocation/b2c3c6c6-f677-40d8-8d60-25945fc7dafc"
+        }
       },
       "settledReviews": [
         {
@@ -154338,7 +154342,18 @@
           "at": "2026-12-15T10:56:39.086Z",
           "note": "Verified public head 7d802259e on #18342."
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "f35ee5934fa693e96c73b673114a20392d67542c",
+        "baseHead": "f401102794e6d3f857c842442f6d97343908f13c",
+        "url": "https://github.com/tamird/gvisor/commit/f35ee5934fa693e96c73b673114a20392d67542c",
+        "title": "Refresh Bazel Buildifier integration",
+        "summary": "Keep the landed Buildifier 10.3.0.2 pin and warning policy. Add the two new boot profile packages to the lint graph.",
+        "body": "The amended tree retains the landed Buildifier pin and make-location warning, preserves the UBI fixture, and declares both boot profile packages. The full Starlark formatter and the lint wrapper passed uncached. Independent review identified and verified the warning-policy and package-coverage details.",
+        "reviewCommand": "git range-diff f401102794e6d3f857c842442f6d97343908f13c^! f35ee5934fa693e96c73b673114a20392d67542c^!"
+      }
     },
     {
       "id": "pr:18343",
