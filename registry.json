@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T03:45:28.913314+00:00",
+    "updatedAt": "2026-12-17T03:52:37.174320+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155292,14 +155292,14 @@
       "title": "Build C and C++ with the declared LLVM toolchains",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
-      "status": "First Pass unit shard passed; NoGo running",
-      "updatedAt": "2026-12-17T03:41:56.044222+00:00",
+      "status": "First Pass unit and NoGo jobs passed; awaiting maintainer re-review",
+      "updatedAt": "2026-12-17T03:52:37.174320+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "ca37dc85711d057a1a49e87a414a02d24c004e80",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "On First Pass 6295, the published state deadline amendment passed the full cgroup-v2 unit shard. The state suite passed in 133.3 seconds, above the former 60-second deadline. All 381 tests passed. Smoke, lint, container, syscall and root jobs also finished successfully; NoGo remains in progress.",
-        "nextAction": "Follow the remaining NoGo job and maintainer re-review. Keep the separate First Pass timeout restoration tied to measured full-job duration.",
+        "nextAction": "Await maintainer re-review of the current head. Restore temporary First Pass job timeouts in the prepared follow-up after landing, using measured job durations.",
         "recheckCondition": "Current-head check completion or new review.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -155500,6 +155500,11 @@
           "previousTimeoutSeconds": 60,
           "passingTests": 381,
           "job": "https://buildkite.com/gvisor/first-pass/builds/6295#01a281ed-07b5-499c-96dd-c9ed30f35909"
+        },
+        "firstPassNoGo": {
+          "head": "ca37dc85711d057a1a49e87a414a02d24c004e80",
+          "result": "Passed (exit 0)",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/6295#01a281ed-07b5-4a6e-9912-71cf8872812f"
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
