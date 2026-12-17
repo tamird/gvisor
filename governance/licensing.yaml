@@ -75,6 +75,9 @@ exceptions:
       test containers and is not linked into released gVisor binaries.
       Its source archive and GPLv2 license are retained with the build inputs,
       and the test image includes the license text.
+  # NVIDIA ABI source exceptions. The driver updater regenerates the names
+  # and keeps the license and rationale from the first entry.
+  # BEGIN NVIDIA driver sources
   - dependency: nvidia_driver_535_129_03
     license: &nvidia_driver_licenses
       - GPL-2.0-only
@@ -181,6 +184,7 @@ exceptions:
   - dependency: nvidia_driver_620_70_10
     license: *nvidia_driver_licenses
     exception_rationale: *nvidia_driver_rationale
+  # END NVIDIA driver sources
   - dependency: plugin_dpdk
     license:
       - BSD-3-Clause

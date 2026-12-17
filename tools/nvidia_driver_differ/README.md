@@ -68,5 +68,10 @@ repositories from those pins. Running the updater without a candidate drops
 trial versions outside the supported set. The ABI test reports versions with
 no matching public tag as skipped.
 
+The updater also refreshes the per-archive license catalog and generates the
+matching [policy entries](../../governance/licensing.yaml). Review these records
+when adding a driver. If the updater finds different license terms, it stops
+before writing any files so the policy can be reviewed.
+
 Run `//pkg/sentry/devices/nvproxy:nvproxy_driver_parity_test` to compare the
 native driver definitions with the Go types.

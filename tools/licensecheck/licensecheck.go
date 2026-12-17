@@ -340,6 +340,63 @@ func fetch(p Paths, deps []dep) error {
 	return nil
 }
 
+// PrepareArchiveCatalog refreshes one updater-owned group of pinned archives.
+// It keeps other dependencies and reuses audits for unchanged archive pins.
+// The caller writes the returned catalog after validating its other outputs.
+func PrepareArchiveCatalog(previous []byte, prefix string, pins []Entry) ([]byte, []Entry, error) {
+	var old []Entry
+	if err := yaml.Unmarshal(previous, &old); err != nil {
+		return nil, nil, err
+	}
+	var entries, archives []Entry
+	prior := make(map[string]Entry)
+	for _, entry := range old {
+		if strings.HasPrefix(entry.Dependency, prefix) {
+			if _, exists := prior[entry.Dependency]; exists {
+				return nil, nil, fmt.Errorf("duplicate archive entry for %s", entry.Dependency)
+			}
+			prior[entry.Dependency] = entry
+		} else {
+			entries = append(entries, entry)
+		}
+	}
+	seen := make(map[string]bool)
+	for _, pin := range pins {
+		if seen[pin.Dependency] {
+			return nil, nil, fmt.Errorf("duplicate archive pin for %s", pin.Dependency)
+		}
+		seen[pin.Dependency] = true
+		if !strings.HasPrefix(pin.Dependency, prefix) || !artifactSHA256RE.MatchString(pin.SHA256) {
+			return nil, nil, fmt.Errorf("invalid archive pin for %s", pin.Dependency)
+		}
+		d := dep{name: pin.Dependency, kind: kindArchive, url: pin.Version, sha256: pin.SHA256}
+		e := prior[pin.Dependency]
+		if e.Version != pin.Version || e.SHA256 != pin.SHA256 {
+			fetched, err := fetchLicense(d, Entry{})
+			if err != nil {
+				return nil, nil, fmt.Errorf("audit %s: %w", pin.Dependency, err)
+			}
+			e = pin
+			e.Commit = fetched.commit
+			e.License = fetched.license
+			e.Retrieved = time.Now().UTC().Format(dateFormat)
+		}
+		if problems := verifyProblems([]dep{d}, []Entry{e}); len(problems) != 0 {
+			return nil, nil, errors.New(strings.Join(problems, "; "))
+		}
+		archives = append(archives, e)
+	}
+	sortEntries := func(a, b Entry) int { return strings.Compare(a.Dependency, b.Dependency) }
+	slices.SortFunc(archives, sortEntries)
+	entries = append(entries, archives...)
+	slices.SortFunc(entries, sortEntries)
+	data, err := yaml.Marshal(entries)
+	if err != nil {
+		return nil, nil, err
+	}
+	return append([]byte(yamlHeader), data...), archives, nil
+}
+
 // Verify checks that the YAML file has a well-formed, up-to-date entry for
 // every dependency and no entries for dependencies that no longer exist.
 func Verify(p Paths) error {
@@ -1136,9 +1193,18 @@ func ReadPolicy(path string) (*Policy, error) {
 	if err != nil {
 		return nil, err
 	}
+	policy, err := ParsePolicy(data)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	return policy, nil
+}
+
+// ParsePolicy decodes the licensing policy from YAML.
+func ParsePolicy(data []byte) (*Policy, error) {
 	var policy Policy
 	if err := yaml.Unmarshal(data, &policy); err != nil {
-		return nil, fmt.Errorf("%s: %w", path, err)
+		return nil, err
 	}
 	return &policy, nil
 }
