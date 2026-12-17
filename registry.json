@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T17:38:33.964923+00:00",
+    "updatedAt": "2026-12-17T17:40:51.346980+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -56138,7 +56138,7 @@
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
       "status": "First Pass red; declared clang-tidy prerequisite pending",
-      "updatedAt": "2026-12-17T17:38:33.964923+00:00",
+      "updatedAt": "2026-12-17T17:40:51.346980+00:00",
       "summary": "The published RSEQ helper disables implicit C++ runtime linkage. GNU linked the static helpers for AMD64 and ARM64, and the amended source passed all 14 AMD64 native cases. The earlier LLVM build linked both helpers with the hermetic-llvm #909 backport. With unmodified BCR LLVM 0.8.24, both fresh links failed to find dl and pthread before either syscall test started.\n\nApplying only the #909 backport to that release, with the published gVisor BUILD file unchanged, produced both static helpers on AMD64 LLVM workers. The ARM64 helper was cross-linked. Each linked ELF matched the digest of the helper used by its native syscall test. All 14 AMD64 and 13 ARM64 RSEQ cases passed with zero skips. Bazel exited zero. The reporting step missed the compact TestRunner rows, so this run did not verify the per-test worker image.\n\nOn export #17474, clang-tidy parsed both AMD64 assembly files as C. Skipping assembly exposed nine missing-header diagnostics in rseq.cc. With the lint filter, a direct integer header and Linux UAPI error constants, clang-tidy passed the C++ source. Removing the integer header brought back four diagnostics. The stock and revised static AMD64 binaries had byte-identical .text and .rodata sections and each passed registration, duplicate registration and unregistration.",
       "evidence": [
         {
@@ -56226,8 +56226,8 @@
         "owner": "root",
         "sourceHead": "80d98b6e85e5dc84bf7d1103ab48a33ca3e076b0",
         "observedAt": "2026-12-16T00:26:42.902Z",
-        "disposition": "The LLVM integration overlay 34066f004 ran all 13 native ARM64 RSEQ cases on pinned Ubuntu without skips or cached test results. The full ARM64 build also passed at d22e9c6cd with the LLVM runtime fix. These runs qualify the integration overlays; the public PR still has its GNU-era head.",
-        "nextAction": "Check the GCC warning and missing runtime libraries against landed LLVM, then keep ASan off the freestanding fixture and validate the instrumented test driver.",
+        "disposition": "Rebase onto #18648 to pick up the declared clang-tidy configuration. Disable sanitizer instrumentation and the LLVM linker library and pthread features for the standalone fixture. The test driver keeps its own sanitizer configuration.",
+        "nextAction": "Run native RSEQ using the landed LLVM toolchain and repeat AMD64 with an ASan-instrumented test driver.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/388ec1f2-bc88-4f28-8d42-bd3fae383e55",
           "https://app.buildbuddy.io/invocation/b4636904-9e9f-4e74-8bc0-4f26a8827478",
@@ -56283,7 +56283,8 @@
           "verifiedRebase": "e5e3412a9329b08a5c5634730535cb098de52f68",
           "result": "Range-diff is identical. Keep the published head until the remaining clang-tidy failure can be addressed."
         },
-        "stage": "Review feedback to address"
+        "stage": "Feedback revision prepared",
+        "qualificationCandidate": "3995a2eba961704f3960a8efa199239914584734"
       },
       "settledReviews": [
         {
@@ -56331,7 +56332,18 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Maintainer review, import, remaining required check, or source change."
+      "recheckCondition": "Maintainer review, import, remaining required check, or source change.",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "3995a2eba961704f3960a8efa199239914584734",
+        "baseHead": "80d98b6e85e5dc84bf7d1103ab48a33ca3e076b0",
+        "title": "Build the RSEQ fixture with the C++ toolchain",
+        "summary": "Rebase onto #18648 to pick up the declared clang-tidy configuration. Disable sanitizer instrumentation and the LLVM linker library and pthread features for the standalone fixture. The test driver keeps its own sanitizer configuration.",
+        "body": "Rebase onto #18648 to pick up the declared clang-tidy configuration. Disable sanitizer instrumentation and the LLVM linker library and pthread features for the standalone fixture. The test driver keeps its own sanitizer configuration.\n\nRun native RSEQ using the landed LLVM toolchain and repeat AMD64 with an ASan-instrumented test driver.",
+        "requestedAt": "2026-12-17T17:40:51.017Z",
+        "url": "https://github.com/tamird/gvisor/commit/3995a2eba961704f3960a8efa199239914584734"
+      }
     },
     {
       "id": "pr:16598",
@@ -145789,7 +145801,7 @@
       "ref": "review/webhook-published-manifest",
       "head": "aeae4fdd3197751a156a931c5575acb1a609b112",
       "status": "CI green; maintainer approval pending",
-      "updatedAt": "2026-12-17T17:38:33.964923+00:00",
+      "updatedAt": "2026-12-17T17:40:51.346980+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "evidence": [
         {
@@ -145809,8 +145821,8 @@
         "owner": "root",
         "sourceHead": "aeae4fdd3197751a156a931c5575acb1a609b112",
         "curatedAt": "2026-12-08T22:11:42.720750+00:00",
-        "stage": "Review feedback to address",
-        "nextAction": "Pass the mounted Docker socket to the loader and stream the current manifest from the Bazel cache to host jq. Validate with separate host and container cache views.",
+        "stage": "Feedback revision prepared",
+        "nextAction": "Verify loading through a non-default socket and verify manifest selection with distinct host and build caches. Native Make dry run confirmed command expansion.",
         "recheckCondition": "Maintainer review, source change or PR state change.",
         "publication": {
           "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
@@ -145847,7 +145859,7 @@
           "provenance": "Root native terminal handoff; no duplicate provider read.",
           "recordedAt": "2026-12-04T19:36:00.882524+00:00"
         },
-        "disposition": "Exact native head aeae4fdd3 has passing DCO, First Pass and main Buildkite checks. The maintainer-approval status is pending and GitHub auto-merge remains enabled. Etienne and Ayush are currently requested.",
+        "disposition": "Pass the Docker socket mounted by the Bazel wrapper to the image loader. Read the selected image manifest inside the Bazel environment and pipe it to host jq for digest validation.",
         "observedAt": "2026-12-15T17:35:40.596Z",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083113",
@@ -145861,7 +145873,8 @@
           "ayushr2"
         ],
         "mergeable": "MERGEABLE",
-        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/16963#issuecomment-7743986948"
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/16963#issuecomment-7743986948",
+        "qualificationCandidate": "53567658d9d5352fa7d7d308f5cde4ea898aa64f"
       },
       "reviewDecision": "CHANGES_REQUESTED",
       "settledReviews": [
@@ -145879,7 +145892,18 @@
           "at": "2026-12-08T22:11:42.720750+00:00",
           "note": "Published as 143873e2b; native DCO passed. https://github.com/gvisor/gvisor/pull/16963#issuecomment-7532840984"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "53567658d9d5352fa7d7d308f5cde4ea898aa64f",
+        "baseHead": "aeae4fdd3197751a156a931c5575acb1a609b112",
+        "title": "Pin the webhook deployment to the published image for this build",
+        "summary": "Pass the Docker socket mounted by the Bazel wrapper to the image loader. Read the selected image manifest inside the Bazel environment and pipe it to host jq for digest validation.",
+        "body": "Pass the Docker socket mounted by the Bazel wrapper to the image loader. Read the selected image manifest inside the Bazel environment and pipe it to host jq for digest validation.\n\nVerify loading through a non-default socket and verify manifest selection with distinct host and build caches. Native Make dry run confirmed command expansion.",
+        "requestedAt": "2026-12-17T17:40:51.022Z",
+        "url": "https://github.com/tamird/gvisor/commit/53567658d9d5352fa7d7d308f5cde4ea898aa64f"
+      }
     },
     {
       "id": "pr:18218",
