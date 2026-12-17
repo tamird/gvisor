@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T01:37:06.367852+00:00",
+    "updatedAt": "2026-12-17T01:41:38.281913+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -118767,9 +118767,9 @@
       "title": "Remove the PacketImpact runner's host tool calls",
       "url": "https://github.com/google/gvisor/pull/17292",
       "group": "rbe",
-      "head": "0773771fc2737fd561bf1f1e7f3bdf0ac6ca56ad",
-      "status": "open",
-      "updatedAt": "2026-11-17T19:04:58.120129+00:00",
+      "head": "3d0fb84740cf1d55706d7eeaa8984fa6207fc53a",
+      "status": "Rebased after Buildifier conflict; checks and review pending",
+      "updatedAt": "2026-12-17T01:41:38.281913+00:00",
       "summary": "Stock failed on the Ubuntu AMD64 worker when it tried to start iptables-nft. With the proposed runner, the native Linux and Netstack handshake targets passed uncached on both AMD64 and ARM64. On fork integration 43fdbb717, LLVM compiled and linked the AArch64 POSIX server on an AMD64 OCI worker. Both AArch64 test executables ran on ARM64 Firecracker workers with root and IPv6 requested. Each IPv4 capture showed the receive window open from 0 to 32,768 and all 11 bytes of Sample Data. Bazel retained both raw captures. The native manifest recorded 611 bytes without a MIME type. The Netstack wrapper reported three printf warnings and omitted the 505-byte capture from its manifest.\n\nSix hosted targets passed with host binaries masked. The development-only dependencies preserve the consuming module’s Netlink version, and all 225 license records passed. The first ARM64 attempt timed out during the build. It reached 7,685 of 10,907 actions, with 803 remote actions completing in the last five minutes. Neither TestRunner had started.",
       "evidence": [
         {
@@ -118812,12 +118812,12 @@
         }
       ],
       "followup": {
-        "sourceHead": "0773771fc2737fd561bf1f1e7f3bdf0ac6ca56ad",
+        "sourceHead": "3d0fb84740cf1d55706d7eeaa8984fa6207fc53a",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 0773771fc2737fd561bf1f1e7f3bdf0ac6ca56ad; observed 2026-11-17T19:29:29.454062+00:00): build 1578 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "nextAction": "Follow replacement First Pass and DCO checks and Lucas’s native review request.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "recheckCondition": "GitHub mergeability, replacement checks, or review result.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17292",
           "https://github.com/tamird/gvisor/commit/67f8866474c0fb1644927618a9cf20ee71ba441d",
@@ -118847,7 +118847,8 @@
               ]
             }
           }
-        ]
+        ],
+        "disposition": "Rebased onto 3b71e7e23e after #18702 changed trailing kwargs commas. Range-diff shows only those commas and the source patch matches after normalization. GitHub lists review required with Lucas requested on the new head."
       },
       "dcoAmendment": {
         "oldHead": "67f8866474c0fb1644927618a9cf20ee71ba441d",
