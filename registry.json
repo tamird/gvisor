@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T03:52:37.174320+00:00",
+    "updatedAt": "2026-12-17T03:54:12.940661+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155293,7 +155293,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "First Pass unit and NoGo jobs passed; awaiting maintainer re-review",
-      "updatedAt": "2026-12-17T03:52:37.174320+00:00",
+      "updatedAt": "2026-12-17T03:54:12.940661+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "ca37dc85711d057a1a49e87a414a02d24c004e80",
@@ -155505,6 +155505,11 @@
           "head": "ca37dc85711d057a1a49e87a414a02d24c004e80",
           "result": "Passed (exit 0)",
           "url": "https://buildkite.com/gvisor/first-pass/builds/6295#01a281ed-07b5-4a6e-9912-71cf8872812f"
+        },
+        "firstPassTiming": {
+          "head": "ca37dc85711d057a1a49e87a414a02d24c004e80",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/6295#01a281ed-07b5-4a6e-9912-71cf8872812f",
+          "result": "All 910 NoGo tests passed in a 54m12s job, 48s under the old 55m deadline. All other test jobs finished within 16m14s. Use this margin when evaluating the prepared timeout rollback."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
