@@ -40,6 +40,8 @@ variable "workers" {
     zone                 = string
     boot_image           = string
     service_account      = string
+    kernel_release       = string
+    nvidia_driver        = optional(string, "")
     executor_key_version = string
   }))
   default = {}
@@ -49,9 +51,11 @@ variable "workers" {
       for profile, worker in var.workers :
       contains(["kvm", "gpu"], profile) &&
       can(regex("^projects/[^/]+/global/images/[^/]+$", worker.boot_image)) &&
+      can(regex("^[0-9][0-9A-Za-z.+_-]*$", worker.kernel_release)) &&
+      (profile == "gpu" ? can(regex("^[0-9]+[.][0-9]+[.][0-9]+$", worker.nvidia_driver)) : worker.nvidia_driver == "") &&
       can(regex("^projects/[^/]+/secrets/[^/]+/versions/[1-9][0-9]*$", worker.executor_key_version))
     ])
-    error_message = "Use kvm or gpu profiles with explicit image names and numbered secret versions."
+    error_message = "Pin the image and kernel release for each profile, the driver version for GPU, and the numbered secret version."
   }
 
   validation {
@@ -128,6 +132,8 @@ resource "google_compute_instance_template" "worker" {
 
   metadata = {
     block-project-ssh-keys     = "TRUE"
+    gvisor-rbe-kernel-release  = each.value.kernel_release
+    gvisor-rbe-nvidia-driver   = each.value.nvidia_driver
     gvisor-rbe-pool            = "gvisor-${each.key}"
     gvisor-rbe-key-version     = each.value.executor_key_version
     gvisor-rbe-aa-policy       = file("${path.module}/oci.apparmor")

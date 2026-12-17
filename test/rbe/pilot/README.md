@@ -19,7 +19,10 @@ policy from `oci.apparmor` and verifies enforcement before registering. Use
 `projects/ubuntu-os-cloud/global/images/ubuntu-2404-noble-amd64-v20261205`
 as the pinned Ubuntu 24.04 KVM boot image candidate. The first worker
 admission must verify its Python, AppArmor, and iptables support. The GPU VM
-provides an L4-compatible driver and the NVIDIA CDI tools. A managed
+provides an L4-compatible driver and the NVIDIA CDI tools. Set each worker's
+`kernel_release` to the image's expected `uname -r` and the GPU worker's
+`nvidia_driver` to the exact loaded driver version. Startup checks both
+before registering the executor. A managed
 Bazel action compiles vectorAdd from a pinned CUDA test image. Give each
 worker service account access to its own numbered executor-key secret version.
 

@@ -64,6 +64,11 @@ def install_binary(path, repository, tag, asset, sha256):
 
 
 pool = metadata("instance/attributes/gvisor-rbe-pool")
+expected_kernel = metadata("instance/attributes/gvisor-rbe-kernel-release")
+kernel = os.uname().release
+if kernel != expected_kernel:
+    raise SystemExit(f"Expected kernel {expected_kernel!r}, found {kernel!r}")
+
 apparmor_profile = "gvisor-rbe-oci"
 profile_path = Path("/run/gvisor-rbe-oci.apparmor")
 profile_path.write_text(metadata("instance/attributes/gvisor-rbe-aa-policy"))
@@ -104,7 +109,14 @@ if pool == "gvisor-kvm":
         }],
     }
 elif pool == "gvisor-gpu":
-    subprocess.run(["nvidia-smi", "-L"], check=True, timeout=30)
+    expected_driver = metadata("instance/attributes/gvisor-rbe-nvidia-driver")
+    drivers = subprocess.check_output(
+        ["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"],
+        text=True,
+        timeout=30,
+    ).split()
+    if not drivers or any(driver != expected_driver for driver in drivers):
+        raise SystemExit(f"Expected NVIDIA driver {expected_driver!r}, found {drivers!r}")
     cdi = Path("/run/gvisor-rbe-cdi")
     cdi.mkdir(mode=0o700, exist_ok=True)
     subprocess.run(
