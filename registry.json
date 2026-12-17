@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T03:54:12.940661+00:00",
+    "updatedAt": "2026-12-17T03:56:42.616841+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -152537,7 +152537,7 @@
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-08T13:30:27.752Z",
+      "updatedAt": "2026-12-17T03:56:42.616841+00:00",
       "summary": "Rebased on BuildBuddy master after the OCI file access tracker changed the constructor. GitHub confirms mergeability. The local BuildBuddy CLI required login, so validation awaits native CI. The private hardware smoke remains separate.",
       "evidence": [
         {
@@ -152689,7 +152689,7 @@
           ],
           "classification": "Three Darwin ERROR statuses mean Check requires approving review, not executed source failures. Other contexts pending."
         },
-        "nextAction": "Follow maintainer review on #14431. Recheck the native request only if repository permissions change.",
+        "nextAction": "Await OCI runtime maintainer review. The macOS checks require an approving review.",
         "recheckCondition": "Approving review, provider check change or changed GitHub request permissions.",
         "qualificationScope": "Reuse exact same qualified source; no hardware, device-profile or deployment clearance.",
         "disposition": "Darwin checks on d4a0559dd require an approving review and the Linux checks are queued. The native request to OCI runtime maintainer tylerwilliams returned HTTP 404.",
@@ -152697,7 +152697,15 @@
         "evidence": [
           "https://github.com/buildbuddy-io/buildbuddy/pull/14431#issuecomment-7702874667"
         ],
-        "mergeable": "MERGEABLE"
+        "mergeable": "MERGEABLE",
+        "reviewRequest": {
+          "reviewers": [
+            "bduffany",
+            "tylerwilliams"
+          ],
+          "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14431#issuecomment-7794417474",
+          "result": "Verified review-request comment after GitHub denied native assignment."
+        }
       }
     },
     {
@@ -157834,9 +157842,9 @@
       "head": "846ab0cd46a9ddbd06f83575a591764a6536b1af",
       "title": "Remove the obsolete Buildifier repository warning suppression",
       "followup": {
-        "nextAction": "First Pass 6267 passed on the published head. Follow native review requests to Fábio and Ayush."
+        "nextAction": "First Pass, lint, and DCO passed. Follow native review requests to fvoznika, ayushr2, and relkochta. Ryan flagged this obsolete suppression in #18702."
       },
-      "updatedAt": "2026-12-16T22:52:44.264222+00:00"
+      "updatedAt": "2026-12-17T03:56:42.616841+00:00"
     }
   ],
   "edges": [
