@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T02:31:08.867984+00:00",
+    "updatedAt": "2026-12-17T02:42:11.032695+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -9895,9 +9895,9 @@
           "owner": "root",
           "source": "a41130eaeaa6299e3be9dbb1d9347bc9752c948b",
           "qualificationSource": "40add31a8323083d90129762416646485a1556a4",
-          "disposition": "The mount-check draft asserts overlay, gofer-backed 9p, and tmpfs in the guest before each workload. The mirror overlay analyzed the target. BuildBuddy rejected Go compilation and linking with HS256 authentication errors, so no test ran. The Linux retry failed with the same error during input upload.",
-          "nextAction": "Run the existing target with the draft mount checks on the declared capability worker after a BuildBuddy authentication recovery event. Keep publication held until the mount types and all three workloads pass.",
-          "recheckCondition": "BuildBuddy authentication recovery or a change to a prerequisite.",
+          "disposition": "Exact f0eb0c4b63 passed all three mount assertions and workloads on AMD64 GitHub Actions (Gofer 0.45 s, GoferShared 0.86 s, Tmpfs 3.29 s). The previous hosted BuildBuddy runner failed authenticating before tests. The same source is submitted for remote execution with GitHub Actions as the coordinator.",
+          "nextAction": "Collect exact-source remote TestRunner evidence. Keep the BuildBuddy hosted coordinator authentication incident separate from the GitHub-coordinated run. Keep publication held until qualification is complete.",
+          "recheckCondition": "Terminal GitHub Actions run 49961405686 or a source change.",
           "evidence": [
             "https://github.com/tamird/gvisor/commit/c71abcc92d",
             "https://app.buildbuddy.io/invocation/22b9f66b-ece7-4f39-8747-e0b427fd797e",
@@ -9912,12 +9912,15 @@
             "https://github.com/tamird/gvisor/commit/a41130eaea",
             "https://app.buildbuddy.io/invocation/63d42d5a-20fe-453a-9487-252554b4a854",
             "https://app.buildbuddy.io/invocation/aed8c707-4a6d-4fc9-b406-8d37730aeff1",
-            "https://app.buildbuddy.io/invocation/ee453a92-2714-4124-9d4f-215b943403e5"
-          ]
+            "https://app.buildbuddy.io/invocation/ee453a92-2714-4124-9d4f-215b943403e5",
+            "https://github.com/tamird/gvisor/actions/runs/49960394156",
+            "https://github.com/tamird/gvisor/actions/runs/49961405686"
+          ],
+          "mountCoverageSource": "https://github.com/tamird/gvisor/commit/f0eb0c4b63290d2fb7aa39fab6618ac989762400"
         },
         "rootTestRBE": null
       },
-      "updatedAt": "2026-12-17T02:31:08.867984+00:00"
+      "updatedAt": "2026-12-17T02:42:11.032695+00:00"
     },
     {
       "id": "branch:lockdep-syscall-matrix",
