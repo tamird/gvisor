@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T01:12:16.414068+00:00",
+    "updatedAt": "2026-12-17T01:22:45.619032+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -154771,15 +154771,15 @@
       "title": "Declare the website renderer toolchain",
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18665",
-      "status": "Buildifier failed; renderer amendment available",
-      "updatedAt": "2026-12-17T01:08:00.695171+00:00",
+      "status": "Buildifier and First Pass failed; renderer amendment available",
+      "updatedAt": "2026-12-17T01:22:45.619032+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "a8d6b9103dc2e7a1307b666269f018975e99b54b",
         "observedAt": "2026-12-15T16:15:03.765395+00:00",
-        "disposition": "Current-head First Pass, lint and AMD64/ARM64 Do checks are green. Replied to the archive timestamp finding after verifying the renderer sets entry mtimes from the declared publication time.",
-        "nextAction": "Tamir to review the qualified execpath amendment. Publish after approval and confirm the public Buildifier check.",
-        "recheckCondition": "New native feedback or merge.",
+        "disposition": "AMD64 and ARM64 Do checks passed. Buildifier rejected location expansions in website/BUILD. First Pass independently failed when legacy Checkescape could not execute its cached objdump (text file busy).",
+        "nextAction": "Tamir to review the qualified execpath amendment. After approval, publish and confirm Buildifier. Track the shared Checkescape fix before assessing the First Pass result.",
+        "recheckCondition": "Execpath amendment approval, new native feedback, or a landed Checkescape fix.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18665#discussion_r4935949439",
           "https://github.com/tamird/gvisor/actions/runs/49586007669",
@@ -154801,7 +154801,7 @@
           "base": "3b71e7e23efedc40cee82e7423ba898966da315b",
           "source": "https://github.com/gvisor/gvisor/pull/18748",
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6286",
-          "result": "Patch-equivalent rebase. Public title and description match the commit. DCO passed; First Pass pending."
+          "result": "Patch-equivalent rebase. Public title and description match the commit. DCO passed. First Pass failed in legacy Checkescape."
         },
         "buildifierExecpath": {
           "lint": "https://github.com/gvisor/gvisor/actions/runs/49943833492",
@@ -154815,6 +154815,11 @@
           "result": "Bazel analyzed all three RunBinary actions successfully. The bounded output shows the rendered archive inputs, timezone ZIP and directory, and generated syscall JSON and Markdown paths. Bazel did not execute these actions in the query.",
           "priorQuery": "https://app.buildbuddy.io/invocation/83e24631-7774-4f30-814c-7ed6e462edb2",
           "priorQueryResult": "Managed log streaming failed with bufio.Scanner: token too long. The bounded query streamed only short lines."
+        },
+        "checkescapeFirstPass": {
+          "job": "https://buildkite.com/gvisor/first-pass/builds/6286#01a2817e-13cf-4ae5-8506-0848419618b5",
+          "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions",
+          "target": "//runsc/cmd/sentry:gvisor_sentry-race_nogo"
         }
       },
       "settledReviews": [
