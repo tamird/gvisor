@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T14:41:39.193394+00:00",
+    "updatedAt": "2026-12-17T15:02:54.271773+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -83795,7 +83795,7 @@
       "url": "https://github.com/bazel-contrib/rules_go/pull/4772",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-17T14:41:39.193394+00:00",
+      "updatedAt": "2026-12-17T15:02:54.271773+00:00",
       "summary": "An action that calls go tool objdump can compile objdump inside its private cache. A declared SDK executable lets all analyzers reuse one build, or the prebuilt command when the selected Go SDK ships it. The Linux presubmit ran all 508 applicable targets across the original run and one isolated timeout recovery.",
       "evidence": [
         {
@@ -83843,8 +83843,8 @@
         "owner": "root",
         "sourceHead": "aec31ccc81c407a63d5f6f5a3bdd7840f2d35bde",
         "observedAt": "2026-12-16T00:45:17.133Z",
-        "disposition": "Fabian proposed sharing the bootstrap cache. The proposed amendment implements this and tests execution-platform objdump on a Linux ARM64 archive.",
-        "nextAction": "Tamir to review 855035a3c and the revised description. On approval, update #4772 and reply to Fabian.",
+        "disposition": "The revised amendment collects tool requests from all modules. A dependency-only objdump request and ARM64 archive disassembly passed, along with baseline coverage, build ID and Buildifier.",
+        "nextAction": "Tamir to review 9468a795e and the proposed description. On approval, update #4772 and reply to Fabian.",
         "recheckCondition": "Tamir reviews the revised SDK API or the published head changes.",
         "evidence": [
           "https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6597471154",
@@ -83866,13 +83866,13 @@
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "855035a3c2f952e5938e53503f1e51de4ca3b454",
+        "head": "9468a795eeb9dd3d2cbbd2c25c88448b885b60e7",
         "baseHead": "aec31ccc81c407a63d5f6f5a3bdd7840f2d35bde",
-        "title": "Build requested Go SDK commands alongside pack and covdata",
-        "url": "https://github.com/tamird/rules_go/commit/855035a3c2f952e5938e53503f1e51de4ca3b454",
-        "body": "**What type of PR is this?**\n\nFeature\n\n**What does this PR do? Why is it needed?**\n\ngVisor's Checkescape analyzer disassembles Go archives. Its GOROOT contains compiled standard library packages, so `go tool objdump` can fail with `no such tool \"objdump\"`. [Go 1.25](https://go.dev/doc/go1.25#go-command) builds some commands on demand. Supplying the SDK sources and a private cache to each analyzer action would repeat the same compilation in each sandbox.\n\nThe root module requests the command on its existing SDK declaration:\n\n```starlark\ngo_sdk.from_file(go_mod = \"//:go.mod\", tools = [\"objdump\"])\n```\n\nThe consumer declares an executable in its BUILD file:\n\n```starlark\ngo_sdk_tool(name = \"objdump\", tool = \"objdump\")\n```\n\nA rule can now use `:objdump` with `executable = True, cfg = \"exec\"`. Its action needs only the executable and the archive. The test runs the tool on a Linux ARM64 archive and checks the disassembly for the library function.\n\n[As Fabian suggested](https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6597471154), the SDK reuses shipped binaries and builds missing commands alongside `pack`, `covdata` and the rules_go builder. They share a Go build cache. Using `go_binary` would require rules for [internal and vendored packages outside std](https://github.com/bazel-contrib/rules_go/issues/4535#issuecomment-3719534519).\n\nOpting in adds work to a cold bootstrap even when the requested tool goes unused. The default tool set stays unchanged.\n\n**Which issue does this PR address?**\n\nUpdates #4535.\n\n**Other notes for review**\n\nCold critical path in seconds on darwin/arm64 with Bazel 9.3.1 and Go 1.26.7. Each trial executed bootstrap with disk and remote cache reads disabled. The separate action uses the original PR patch on the same rules_go base.\n\n| SDK tools | Trial 1 | Trial 2 | Trial 3 | Median |\n| --- | ---: | ---: | ---: | ---: |\n| Default | 6.43 | 5.86 | 5.66 | 5.86 |\n| Default plus objdump in bootstrap | 6.94 | 6.15 | 7.46 | 6.94 |\n| Default plus a separate objdump action | 9.45 | 9.53 | 11.26 | 9.53 |\n\nPassed `bazel test //tests/core/build_stdlib:build_stdlib_test //tests/core/stdlib:buildid_test //tests:buildifier_test`. I also checked the prebuilt compiler path and the diagnostic when the SDK omits a requested command.\n\nPrepared by Codex on behalf of @tamird.",
-        "summary": "Share the SDK bootstrap cache as Fabian suggested. The root module must opt in. The median cold critical path dropped from 9.53 s to 6.94 s for objdump. The ARM64 archive fixture, buildid and Buildifier passed on macOS. Windows and the full suite remain unverified.",
-        "requestedAt": "2026-12-17T14:41:38.549809+00:00"
+        "title": "Let modules request Go SDK tools for build actions",
+        "url": "https://github.com/tamird/rules_go/commit/9468a795eeb9dd3d2cbbd2c25c88448b885b60e7",
+        "body": "**What type of PR is this?**\n\nFeature\n\n**What does this PR do? Why is it needed?**\n\ngVisor’s Checkescape analyzer disassembles Go archives. Its GOROOT contains standard library archives, so `go tool objdump` can fail with `no such tool \"objdump\"`. [Go 1.25](https://go.dev/doc/go1.25#go-command) builds some commands on demand. Giving every analyzer sandbox a full SDK and private cache can repeat the same compilation for every package.\n\nThe analyzer’s own module can now request an executable:\n\n```starlark\ngo_sdk = use_extension(\"@rules_go//go:extensions.bzl\", \"go_sdk\")\ngo_sdk.tools(names = [\"objdump\"])\nuse_repo(go_sdk, \"go_sdk_tools\")\n```\n\nIts rule can use `@go_sdk_tools//:objdump` with `executable = True, cfg = \"exec\"`. The root module needs no SDK changes. The extension combines requests across modules, inspired by [hermetic-llvm’s backend registration](https://github.com/hermeticbuild/hermetic-llvm/blob/acf7745359b83f0eb8f31c1d1d81480ebb0d67e2/extensions/llvm.bzl#L255-L261). [Development-only requests](https://github.com/hermeticbuild/hermetic-llvm/pull/892) stay out of downstream builds.\n\n[As Fabian suggested](https://github.com/bazel-contrib/rules_go/pull/4772#issuecomment-6597471154), the SDK reuses shipped binaries and builds missing commands alongside the builder, sharing its Go build cache. Ordinary `go_binary` targets would also need rules for [cmd/internal and vendored packages outside std](https://github.com/bazel-contrib/rules_go/issues/4535#issuecomment-3719534519). One map supplies pack, covdata and requested tools. The public `go_toolchain` rule still accepts its existing pack and covdata arguments.\n\nRequesting a tool adds work to cold bootstrap even when no action uses it. In an earlier comparison on darwin/arm64 with Bazel 9.3.1 and Go 1.26.7, median cold critical paths over three runs were 5.86 s by default, 6.94 s with objdump in bootstrap and 9.53 s with a separate objdump action.\n\n**Which issue does this PR address?**\n\nUpdates #4535.\n\n**Other notes for review**\n\nThe integration test loads a rule from a dependency that requests objdump and checks its disassembly of a Linux ARM64 archive. The build_stdlib, buildid, baseline coverage and Buildifier tests passed on macOS. I also verified that duplicate requests produce one label and that ignoring development dependencies drops only the development tool.\n\nPrepared by Codex on behalf of @tamird.",
+        "summary": "A dependency can request objdump without changing the root SDK. One tool map handles pack, covdata and extras. Existing go_toolchain arguments still work. Four Bazel tests passed on macOS. Windows and the full presubmit remain unverified. [Changes since 855035a3c](https://github.com/tamird/rules_go/compare/855035a3c..9468a795e).",
+        "requestedAt": "2026-12-17T15:02:53.901676+00:00"
       }
     },
     {
