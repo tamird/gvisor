@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T18:41:23.690606+00:00",
+    "updatedAt": "2026-12-18T18:46:56.294243+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158836,8 +158836,8 @@
       "group": "rbe",
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
-      "head": "a17d7050061f80a7618d3aaab33b7ff3246b4c82",
-      "summary": "Removed --build_tests_only and documented exclusions by existing tags or exact labels. Both lanes on 1cd2d22891 hit the legacy coverage toolchain's undeclared patch command. This head excludes its eight automatically selected Debian archive and manifest roots, with a TODO for #16507. Both BuildBuddy lanes are running.",
+      "head": "6fd2cd9aae296a970b7e87434916cc9c76c74ad6",
+      "summary": "The expanded graph got past the coverage archive blocker and both lanes then failed to compile the TLDK plugin because cgo had no CC. The current workflow uses the existing network_plugins tag, links #15153, and excludes the native network-namespace test whose IPv6 bind returned EADDRNOTAVAIL. CI is running on the new head.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158846,22 +158846,23 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "a17d7050061f80a7618d3aaab33b7ff3246b4c82",
-        "providerHead": "a17d7050061f80a7618d3aaab33b7ff3246b4c82",
-        "observedAt": "2026-12-18T18:41:23.690606+00:00",
-        "disposition": "Removed --build_tests_only and documented exclusions by existing tags or exact labels. Both lanes on 1cd2d22891 hit the legacy coverage toolchain's undeclared patch command. This head excludes its eight automatically selected Debian archive and manifest roots, with a TODO for #16507. Both BuildBuddy lanes are running.",
+        "sourceHead": "6fd2cd9aae296a970b7e87434916cc9c76c74ad6",
+        "providerHead": "6fd2cd9aae296a970b7e87434916cc9c76c74ad6",
+        "observedAt": "2026-12-18T18:46:56.294243+00:00",
+        "disposition": "The expanded graph got past the coverage archive blocker and both lanes then failed to compile the TLDK plugin because cgo had no CC. The current workflow uses the existing network_plugins tag, links #15153, and excludes the native network-namespace test whose IPv6 bind returned EADDRNOTAVAIL. CI is running on the new head.",
         "evidence": [
-          "https://gvisor.buildbuddy.io/invocation/4ce90105-5129-4447-bcb1-ec87256160b5",
-          "https://gvisor.buildbuddy.io/invocation/8be17a70-8486-4086-864a-6cadde291d45",
-          "https://app.buildbuddy.io/invocation/a8a4b7d3-c36a-4f46-a779-ed602744b7ce",
-          "https://app.buildbuddy.io/invocation/1987982d-efa4-454a-9191-812ef94efe83",
+          "https://gvisor.buildbuddy.io/invocation/6371c13c-0c5b-4445-b2ce-56c581f79f3e",
+          "https://gvisor.buildbuddy.io/invocation/6746d12e-94f5-4299-8dae-3b5561dc9f19",
+          "https://app.buildbuddy.io/invocation/3ae089a0-a0de-4252-ad7d-7a17d41bc0da",
+          "https://app.buildbuddy.io/invocation/364f1e94-9c84-475a-ac79-dc95b15d9c17",
+          "https://github.com/gvisor/gvisor/pull/15153",
           "https://github.com/gvisor/gvisor/pull/16507",
           "https://github.com/gvisor/gvisor/pull/16597"
         ],
         "nextAction": "Check the expanded build graph on both architectures. Add narrow, documented exclusions for confirmed blockers to the initial workflow. Remove the RSEQ exclusions after #16597 lands.",
         "recheckCondition": "Exact-head CI completes, a reviewer replies, or #16597 lands."
       },
-      "updatedAt": "2026-12-18T18:41:23.690606+00:00"
+      "updatedAt": "2026-12-18T18:46:56.294243+00:00"
     }
   ],
   "edges": [
