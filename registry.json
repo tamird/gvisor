@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T19:22:36.130659+00:00",
+    "updatedAt": "2026-12-18T19:31:39.201600+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158836,8 +158836,8 @@
       "group": "rbe",
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
-      "head": "559679ce3305f34c2579d0ff222965e43c0668f7",
-      "summary": "Both BuildBuddy lanes and First Pass 6523 passed on fa0dc6d60a. KCFI #18218 landed during qualification. The current head preserves the KCFI wrapper and the Firecracker TestRunner settings, and adds the new RSEQ KCFI wrapper to the existing RSEQ exclusions because the wrapper builds the same broken fixture. GitHub reports the PR mergeable. Exact-head checks are running.",
+      "head": "f6bbd8baaa47ac351afbd730f3d31b2752a852b9",
+      "summary": "Both BuildBuddy lanes passed before KCFI landed; GitHub reports the rebased PR mergeable. AMD64 passed after the rebase on 559679ce33 with 2,487 non-test targets. ARM64 built the same selection and failed two systrap timer targets. The latest head documents and excludes those two labels from test execution. CI has restarted.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158846,23 +158846,21 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "559679ce3305f34c2579d0ff222965e43c0668f7",
-        "providerHead": "559679ce3305f34c2579d0ff222965e43c0668f7",
-        "observedAt": "2026-12-18T19:22:36.130659+00:00",
-        "disposition": "Both BuildBuddy lanes and First Pass 6523 passed on fa0dc6d60a. KCFI #18218 landed during qualification. The current head preserves the KCFI wrapper and the Firecracker TestRunner settings, and adds the new RSEQ KCFI wrapper to the existing RSEQ exclusions because the wrapper builds the same broken fixture. GitHub reports the PR mergeable. Exact-head checks are running.",
+        "sourceHead": "f6bbd8baaa47ac351afbd730f3d31b2752a852b9",
+        "providerHead": "f6bbd8baaa47ac351afbd730f3d31b2752a852b9",
+        "observedAt": "2026-12-18T19:31:39.201600+00:00",
+        "disposition": "Both BuildBuddy lanes passed before KCFI landed; GitHub reports the rebased PR mergeable. AMD64 passed after the rebase on 559679ce33 with 2,487 non-test targets. ARM64 built the same selection and failed two systrap timer targets. The latest head documents and excludes those two labels from test execution. CI has restarted.",
         "evidence": [
-          "https://gvisor.buildbuddy.io/invocation/99d322e5-6994-4505-9853-a6dcddbd3504",
-          "https://gvisor.buildbuddy.io/invocation/ee0c9ff5-c4d5-4d50-be0b-163702600e3b",
-          "https://buildkite.com/gvisor/first-pass/builds/6526",
-          "https://app.buildbuddy.io/invocation/5ff8a0e0-aa3e-4079-a999-5fb484626d68",
-          "https://app.buildbuddy.io/invocation/5b4cb585-25d3-46bf-909f-b5104676563c",
-          "https://buildkite.com/gvisor/first-pass/builds/6523",
-          "https://github.com/gvisor/gvisor/pull/18218"
+          "https://gvisor.buildbuddy.io/invocation/043c192d-6d62-4720-8914-1d467e657a92",
+          "https://gvisor.buildbuddy.io/invocation/6d8097e9-d067-49fd-979d-29c3e6e17f21",
+          "https://app.buildbuddy.io/invocation/9c98a0f0-5d83-4089-913c-2885ea3a4ae3",
+          "https://app.buildbuddy.io/invocation/99fb32bf-7624-47d9-83f0-96d151ebf19b",
+          "https://buildkite.com/gvisor/first-pass/builds/6528"
         ],
         "nextAction": "Check the expanded build graph on both architectures. Add narrow, documented exclusions for confirmed blockers to the initial workflow. Remove the RSEQ exclusions after #16597 lands.",
         "recheckCondition": "Exact-head CI completes, a reviewer replies, or #16597 lands."
       },
-      "updatedAt": "2026-12-18T19:22:36.130659+00:00"
+      "updatedAt": "2026-12-18T19:31:39.201600+00:00"
     }
   ],
   "edges": [
