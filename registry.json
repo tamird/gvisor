@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T14:10:08.280805+00:00",
+    "updatedAt": "2026-12-18T14:34:46.101349+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -84002,15 +84002,19 @@
       "type": "pr",
       "repo": "bazel-contrib/rules_go",
       "ref": "feat/go-sdk-tool",
-      "head": "0c9a1bb7bec48265b30bd9d6fdb360bfcd9ad13a",
+      "head": "2c31172f0cfcf581bc89397002c8a32804e15115",
       "number": 4772,
       "title": "Let actions use commands from their selected Go SDK",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4772",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-18T14:10:08.280805+00:00",
-      "summary": "Published the mctx rename as a precursor and the action's selected SDK lookup as a second commit. macOS build_stdlib and from_go_mod_file passed. Posted replies to all 13 review threads. Native re-request for dzbarsky returned HTTP 404.",
+      "updatedAt": "2026-12-18T14:34:46.101349+00:00",
+      "summary": "Third commit builds pack, covdata, and requested SDK commands in one invocation and preserves the existing outputs as compatibility links. Local build_stdlib and baseline coverage passed. PR description updated.",
       "evidence": [
+        {
+          "label": "Buildkite for 2c31172f",
+          "url": "https://buildkite.com/bazel/rules-go-golang/builds/9505"
+        },
         {
           "label": "Buildkite for 0c9a1bb7",
           "url": "https://buildkite.com/bazel/rules-go-golang/builds/9504"
@@ -84140,10 +84144,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "0c9a1bb7bec48265b30bd9d6fdb360bfcd9ad13a",
-        "observedAt": "2026-12-18T14:10:08.280805+00:00",
-        "disposition": "Published the mctx rename as a precursor and the action's selected SDK lookup as a second commit. macOS build_stdlib and from_go_mod_file passed. Posted replies to all 13 review threads. Native re-request for dzbarsky returned HTTP 404.",
-        "nextAction": "Check Buildkite 9504 at completion and respond to maintainers.",
+        "sourceHead": "2c31172f0cfcf581bc89397002c8a32804e15115",
+        "observedAt": "2026-12-18T14:34:46.101349+00:00",
+        "disposition": "Third commit builds pack, covdata, and requested SDK commands in one invocation and preserves the existing outputs as compatibility links. Local build_stdlib and baseline coverage passed. PR description updated.",
+        "nextAction": "Check Buildkite 9505 at completion and respond to maintainer feedback.",
         "recheckCondition": "CI completes, a maintainer responds, review-request permissions change.",
         "evidence": [
           "https://buildkite.com/bazel/rules-go-golang/builds/9489",
@@ -84154,7 +84158,7 @@
         ],
         "mergeable": "MERGEABLE",
         "stage": "Awaiting CI and maintainer review",
-        "curatedAt": "2026-12-18T14:10:08.280805+00:00",
+        "curatedAt": "2026-12-18T14:34:46.101349+00:00",
         "nativeReviewRequest": {
           "reviewer": "dzbarsky",
           "operation": "POST requested_reviewers",
@@ -84163,8 +84167,8 @@
           "recheckCondition": "Repository review-request permissions change."
         },
         "publicQualification": {
-          "head": "0c9a1bb7bec48265b30bd9d6fdb360bfcd9ad13a",
-          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9504",
+          "head": "2c31172f0cfcf581bc89397002c8a32804e15115",
+          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9505",
           "result": "PENDING",
           "mergeable": "MERGEABLE"
         }
