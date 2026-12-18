@@ -1,0 +1,38 @@
+actions:
+  - name: Check production targets (BuildBuddy)
+    triggers: &changes
+      pull_request:
+        branches:
+          - master
+      push:
+        branches:
+          - master
+    steps:
+      - run: >-
+          bazel query --ignore_dev_dependency --lockfile_mode=off
+          'deps(//:release)' --output=label_kind >/dev/null
+
+  - name: Linux AMD64 tests (BuildBuddy)
+    triggers: *changes
+    # The coordinator analyzes the unit and syscall targets together and
+    # needs room for Bazel's output base and external toolchains.
+    resource_requests: &bazel_resources
+      disk: 48GB
+      memory: 12GB
+    steps:
+      - run: bazel test --config=rbe --config=x86_64 --config=buildbuddy-tests
+
+  - name: Release nondeterminism check (BuildBuddy)
+    triggers:
+      schedule:
+        crons:
+          - "0 4 * * *"
+    platform_properties:
+      recycle-runner: false
+    resource_requests: *bazel_resources
+    steps:
+      # The detector expands Bazel configs before invoking the runner's wrapper.
+      - run: >-
+          bb detect nondeterminism
+          --bazel_command="--bazelrc=${BUILDBUDDY_CI_RUNNER_ROOT_DIR:?}/buildbuddy.bazelrc
+          build --config=rbe --config=x86_64 //:release"

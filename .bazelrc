@@ -18,6 +18,9 @@ build --jobs=HOST_CPUS*4
 # Ensure a strong hash function.
 startup --host_jvm_args=-Dbazel.DigestFunction=SHA256
 
+# Share reproducible external repositories when a remote cache is configured.
+startup --experimental_remote_repo_contents_cache
+
 # With a private registry, pass --module_mirrors= to skip this public mirror.
 common --module_mirrors=https://bcr.cloudflaremirrors.com
 
@@ -62,6 +65,15 @@ build --build_tag_filters=-nogo
 test:unit-tests --test_tag_filters=-nogo,-requires-kvm --build_tag_filters=-nogo,-network_plugins
 test:unit-tests //:all //pkg/... //tools/... //runsc/...
 test:unit-tests //vdso/... //sandboxexec/... //examples/... //test/runner/... //test/trace/...
+
+# Run unit tests and the basic syscall smoke on BuildBuddy. Keep exclusions
+# after the unit target patterns: Bazel applies target patterns in order.
+test:buildbuddy-tests --config=unit-tests --build_tests_only --test_output=errors
+test:buildbuddy-tests //test/syscalls:uname_test_native //test/syscalls:uname_test_runsc_ptrace //test/syscalls:uname_test_runsc_systrap_shared
+# Buildkite covers these while the worker requirements and driver archives land.
+# https://github.com/gvisor/gvisor/pull/17861
+# https://github.com/gvisor/gvisor/pull/18332
+test:buildbuddy-tests -- -//examples/sandboxexec/go/docprocessor:docprocessor_test -//pkg/sentry/devices/nvproxy:nvproxy_driver_parity_test -//runsc/sandbox:sandbox_test -//runsc/specutils:specutils_test -//sandboxexec/sandbox:sandbox_test -//sandboxexec/sandbox/python:sandbox_py_test
 
 # Select the ordinary syscall tests used by public CI.
 test:syscalls-amd64 --test_tag_filters=-allsave,-runsc_slimvm
