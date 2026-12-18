@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T18:46:56.294243+00:00",
+    "updatedAt": "2026-12-18T18:55:23.607493+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158836,8 +158836,8 @@
       "group": "rbe",
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
-      "head": "6fd2cd9aae296a970b7e87434916cc9c76c74ad6",
-      "summary": "The expanded graph got past the coverage archive blocker and both lanes then failed to compile the TLDK plugin because cgo had no CC. The current workflow uses the existing network_plugins tag, links #15153, and excludes the native network-namespace test whose IPv6 bind returned EADDRNOTAVAIL. CI is running on the new head.",
+      "head": "63de83780013ba8890a7fbc1fc7900aa227cbe9b",
+      "summary": "Both expanded graphs on 6fd2cd9aae built successfully. AMD64 failed one vDSO directfs test because its clock read preceded the prior syscall read. ARM64 failed one native PTY shard because poll reported POLLOUT before the input flush. The current head documents and excludes both exact targets from test execution. Both new workflows are queued.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158846,23 +158846,20 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "6fd2cd9aae296a970b7e87434916cc9c76c74ad6",
-        "providerHead": "6fd2cd9aae296a970b7e87434916cc9c76c74ad6",
-        "observedAt": "2026-12-18T18:46:56.294243+00:00",
-        "disposition": "The expanded graph got past the coverage archive blocker and both lanes then failed to compile the TLDK plugin because cgo had no CC. The current workflow uses the existing network_plugins tag, links #15153, and excludes the native network-namespace test whose IPv6 bind returned EADDRNOTAVAIL. CI is running on the new head.",
+        "sourceHead": "63de83780013ba8890a7fbc1fc7900aa227cbe9b",
+        "providerHead": "63de83780013ba8890a7fbc1fc7900aa227cbe9b",
+        "observedAt": "2026-12-18T18:55:23.607493+00:00",
+        "disposition": "Both expanded graphs on 6fd2cd9aae built successfully. AMD64 failed one vDSO directfs test because its clock read preceded the prior syscall read. ARM64 failed one native PTY shard because poll reported POLLOUT before the input flush. The current head documents and excludes both exact targets from test execution. Both new workflows are queued.",
         "evidence": [
-          "https://gvisor.buildbuddy.io/invocation/6371c13c-0c5b-4445-b2ce-56c581f79f3e",
-          "https://gvisor.buildbuddy.io/invocation/6746d12e-94f5-4299-8dae-3b5561dc9f19",
-          "https://app.buildbuddy.io/invocation/3ae089a0-a0de-4252-ad7d-7a17d41bc0da",
-          "https://app.buildbuddy.io/invocation/364f1e94-9c84-475a-ac79-dc95b15d9c17",
-          "https://github.com/gvisor/gvisor/pull/15153",
-          "https://github.com/gvisor/gvisor/pull/16507",
-          "https://github.com/gvisor/gvisor/pull/16597"
+          "https://gvisor.buildbuddy.io/invocation/4848dea1-91db-4748-908c-ebfb140ac2a4",
+          "https://gvisor.buildbuddy.io/invocation/e2d04a6f-c2e7-4e12-8289-0bd896f81ac4",
+          "https://app.buildbuddy.io/invocation/a9ba5c7e-1502-456d-819d-954f3765c43d",
+          "https://app.buildbuddy.io/invocation/301abc77-6768-4241-9be3-68a2a568780f"
         ],
         "nextAction": "Check the expanded build graph on both architectures. Add narrow, documented exclusions for confirmed blockers to the initial workflow. Remove the RSEQ exclusions after #16597 lands.",
         "recheckCondition": "Exact-head CI completes, a reviewer replies, or #16597 lands."
       },
-      "updatedAt": "2026-12-18T18:46:56.294243+00:00"
+      "updatedAt": "2026-12-18T18:55:23.607493+00:00"
     }
   ],
   "edges": [
