@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T02:49:40.509772+00:00",
+    "updatedAt": "2026-12-18T03:15:50.030243+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7991,9 +7991,17 @@
           "scope": "Exercise the documented AMD64 native syscall target and verify explicit log output paths in the coordinator artifact directory. Delete the captured logs after checking them; the qualification will not upload their contents.",
           "invocation": "https://app.buildbuddy.io/invocation/74cb1105-ff67-4962-86b4-549bfd25ca40",
           "disposition": "AMD64 uname_test_native ran uncached and passed. Both files were nonempty at the documented coordinator paths. The script removed them and the runner uploaded zero artifacts."
+        },
+        "forkWorkflowExperiment": {
+          "status": "passed",
+          "commit": "c1834c84c25fbfda17e156f542448e980f51935b",
+          "branch": "https://github.com/tamird/gvisor/tree/experiment/buildbuddy-workflows",
+          "workflow": "https://tamird.buildbuddy.io/invocation/f0e95bbb-5b20-4741-8ed7-d8921f3319f6",
+          "bazel": "https://tamird.buildbuddy.io/invocation/84ca032c-a558-4d9f-835c-57ead04eba57",
+          "result": "Fork push triggered BuildBuddy in Tamir's organization before any PR or merge. AMD64 atomicbitops, native uname, and systrap uname all passed. Bazel reported 2,997 remote actions. The workflow adds one YAML file to the RBE candidate."
         }
       },
-      "updatedAt": "2026-12-16T20:39:43.346763+00:00",
+      "updatedAt": "2026-12-18T03:15:50.030243+00:00",
       "head": "040b898143b2be9f7bf5aef86783029b3f0d2358",
       "contributorReview": {
         "kind": "proposal",
