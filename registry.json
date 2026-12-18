@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T20:22:10.379947+00:00",
+    "updatedAt": "2026-12-18T20:43:48.948456+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158837,7 +158837,7 @@
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
       "head": "71e46df36730bdc0b3be2a3ccd7538e8deedb1cc",
-      "summary": "Tamir approved the script extraction at f86958bab5. Published the same source with DCO sign-off as 71e46df367, verified DCO success, and synchronized the PR description. Both test lanes and the nightly mode previously produced the same argument vectors as the inline workflow.",
+      "summary": "Local amendment removes host overrides and the RBE cgo constraint, uses the same RBE label for targets and workers, sets the nightly build target in its YAML invocation, and adds the shell license header. Both uncached native syscall smoke tests passed from an AMD64 coordinator, and aquery placed compilation and TestRunner on matching AMD64 and ARM64 execution platforms. The final YAML and rc spellings expand to the same platform options.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158848,18 +158848,25 @@
         "owner": "root",
         "sourceHead": "71e46df36730bdc0b3be2a3ccd7538e8deedb1cc",
         "providerHead": "71e46df36730bdc0b3be2a3ccd7538e8deedb1cc",
-        "observedAt": "2026-12-18T20:22:10.379947+00:00",
-        "disposition": "Tamir approved the script extraction at f86958bab5. Published the same source with DCO sign-off as 71e46df367, verified DCO success, and synchronized the PR description. Both test lanes and the nightly mode previously produced the same argument vectors as the inline workflow.",
+        "observedAt": "2026-12-18T20:43:48.948456+00:00",
+        "disposition": "Local amendment removes host overrides and the RBE cgo constraint, uses the same RBE label for targets and workers, sets the nightly build target in its YAML invocation, and adds the shell license header. Both uncached native syscall smoke tests passed from an AMD64 coordinator, and aquery placed compilation and TestRunner on matching AMD64 and ARM64 execution platforms. The final YAML and rc spellings expand to the same platform options.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18779",
-          "https://buildkite.com/gvisor/first-pass/builds/6540",
-          "https://gvisor.buildbuddy.io/invocation/62fae862-c307-4a97-ab02-0a3d0e16e835",
-          "https://gvisor.buildbuddy.io/invocation/14a753c7-841d-428e-b222-63e7f2f7cfa8"
+          "https://app.buildbuddy.io/invocation/f60877b1-40ac-4c9f-8c36-c3cd888603c1",
+          "https://app.buildbuddy.io/invocation/aff05761-c720-47a0-90f2-9e5cf4d4cfc5",
+          "https://app.buildbuddy.io/invocation/a719677c-1355-4669-96e5-fc7be0d9695f"
         ],
-        "nextAction": "Follow current-head CI, Etienne’s and Ryan’s reviews, and Etienne’s reply about the syscall test resource property.",
-        "recheckCondition": "A current-head check finishes or a reviewer replies."
+        "nextAction": "Tamir reviews local candidate b345f28c9b for publication.",
+        "recheckCondition": "Tamir reviews the amendment or the current PR head changes."
       },
-      "updatedAt": "2026-12-18T20:22:10.379947+00:00"
+      "updatedAt": "2026-12-18T20:43:48.948456+00:00",
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "title": "Review the simplified BuildBuddy platforms",
+        "summary": "Review the qualified local amendment before DCO certification and publication.",
+        "body": "From /Users/tamird/code/gvisor-build-migration, run git range-diff 71e46df36730bdc0b3be2a3ccd7538e8deedb1cc^..71e46df36730bdc0b3be2a3ccd7538e8deedb1cc b345f28c9b74a980c96c1140fb6b39ee9b7ac86e^..b345f28c9b74a980c96c1140fb6b39ee9b7ac86e. Both architecture smokes passed and the license checker passes.",
+        "url": "https://github.com/gvisor/gvisor/pull/18779"
+      }
     }
   ],
   "edges": [
