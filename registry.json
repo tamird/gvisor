@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T00:34:16.038365+00:00",
+    "updatedAt": "2026-12-18T00:39:43.067179+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -14759,7 +14759,7 @@
       "group": "bazel",
       "status": "Public CI passed; internal adapter compatibility under review",
       "head": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
-      "updatedAt": "2026-12-18T00:34:16.038365+00:00",
+      "updatedAt": "2026-12-18T00:39:43.067179+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "number": 15370,
       "reviewDecision": null,
@@ -15304,25 +15304,27 @@
           "https://app.buildbuddy.io/invocation/de2afa36-6733-4696-b083-c2c772ce7ab4"
         ],
         "publicCcTest": {
-          "sourceHead": "f560d3a54e45a32e0cf0fa89b60667a799736026",
-          "disposition": "Public cc_test experiment has a configuration gap",
-          "nextAction": "Keep the transition on the C++ test rule unless a public rules_cc entry point can preserve the test runner's target configuration. with_cfg transitions the binary and places both runners correctly, but runner attributes such as args and exec_properties still resolve in the caller's configuration.",
+          "sourceHead": "698ef15fbad8f8adc0b7c06621d373aa3802935a",
+          "disposition": "Derived C++ test uses the rules_cc macro and keeps the test rule transition",
+          "nextAction": "Review the rules_cc extension before upstream submission. Replace the temporary root-only patch with a released rules_cc dependency before delivering the gVisor amendment for downstream Bazel consumers.",
           "links": [
-            "https://github.com/tamird/gvisor/commit/f560d3a54e45a32e0cf0fa89b60667a799736026",
-            "https://app.buildbuddy.io/invocation/444baf52-2bda-4edd-8016-1c00d2022527"
+            "https://github.com/tamird/rules_cc/commit/324e4c05e58c60ccddd89d182a934bc4c1d477fb",
+            "https://github.com/tamird/gvisor/commit/698ef15fbad8f8adc0b7c06621d373aa3802935a",
+            "https://app.buildbuddy.io/invocation/bf7e7ec3-242a-423b-a825-9f1a722b1fbc",
+            "https://app.buildbuddy.io/invocation/53d2cd49-bded-4193-bbf9-e7b91bd73212"
           ]
         }
       },
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "331a1f521135bd36652cea525e26131317991a80",
+        "head": "698ef15fbad8f8adc0b7c06621d373aa3802935a",
         "baseHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
         "title": "Allow selected Go and C++ tests to run on multiple platforms",
-        "summary": "Keep the optional platform list and preserve musl for static Go tests with cgo.",
-        "body": "Allow selected tests to run on the platforms listed in their declarations. Each C++ variant runs on a worker matching its architecture. Static Go tests that use cgo select the musl platform for each architecture. Explicit suites preserve ordinary wildcard cquery workflows.",
-        "url": "https://github.com/tamird/gvisor/commit/331a1f521135bd36652cea525e26131317991a80",
-        "requestedAt": "2026-12-18T00:28:07.676Z"
+        "summary": "Use the public rules_cc macro for C++ test variants and keep the architecture transition on the test rule.",
+        "body": "Instantiate selected tests for each supported Linux platform from one declaration. Configure the test rule itself so its binary and test attributes use the variant platform. Let rules_cc apply its normal cc_test defaults to the derived rule. Expose variants through explicit suites and gate their analysis on configurations with both kinds of worker. This preserves single-platform wildcard cquery callers.",
+        "url": "https://github.com/tamird/gvisor/commit/698ef15fbad8f8adc0b7c06621d373aa3802935a",
+        "requestedAt": "2026-12-18T00:39:42.931072+00:00"
       }
     },
     {
