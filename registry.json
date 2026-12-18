@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T20:59:18.366311+00:00",
+    "updatedAt": "2026-12-18T22:10:01.440340+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158837,7 +158837,7 @@
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
       "head": "31e78aa044d2b70fa1bbff480e25aa692892014d",
-      "summary": "Tamir approved publication of 522dfc901d. Published the identical tree on #18779 with DCO as 31e78aa044 and updated the PR description. The README explains hosted AMD64 Bazel, ARM64 action execution, and credential handling.",
+      "summary": "The published AMD64 BuildBuddy workflow exhausted Bazel’s Java heap. ARM64 passed. First Pass 6545 timed out cloning from GitHub. Local candidate 628811f30f rebases onto master 130e014d3b and gives both test coordinators 16 GiB. The full AMD64 selection passed on a 16 GiB Remote Bazel coordinator with 1,532 passing targets.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158848,20 +158848,26 @@
         "owner": "root",
         "sourceHead": "31e78aa044d2b70fa1bbff480e25aa692892014d",
         "providerHead": "31e78aa044d2b70fa1bbff480e25aa692892014d",
-        "observedAt": "2026-12-18T20:59:18.366311+00:00",
-        "disposition": "Tamir approved publication of 522dfc901d. Published the identical tree on #18779 with DCO as 31e78aa044 and updated the PR description. The README explains hosted AMD64 Bazel, ARM64 action execution, and credential handling.",
+        "observedAt": "2026-12-18T22:10:01.440340+00:00",
+        "disposition": "The published AMD64 BuildBuddy workflow exhausted Bazel’s Java heap. ARM64 passed. First Pass 6545 timed out cloning from GitHub. Local candidate 628811f30f rebases onto master 130e014d3b and gives both test coordinators 16 GiB. The full AMD64 selection passed on a 16 GiB Remote Bazel coordinator with 1,532 passing targets.",
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/6543",
-          "https://gvisor.buildbuddy.io/invocation/a290adf8-54a8-4c96-a95e-cb132441d3be",
-          "https://gvisor.buildbuddy.io/invocation/197b664c-f151-41e8-a7d7-905d3f26d21c",
-          "https://app.buildbuddy.io/invocation/f60877b1-40ac-4c9f-8c36-c3cd888603c1",
-          "https://app.buildbuddy.io/invocation/aff05761-c720-47a0-90f2-9e5cf4d4cfc5",
-          "https://app.buildbuddy.io/invocation/a719677c-1355-4669-96e5-fc7be0d9695f"
+          "https://app.buildbuddy.io/invocation/fcf07e45-134c-49fa-8251-8a9d3205ff9a",
+          "https://app.buildbuddy.io/invocation/480eba46-94e6-456c-aa72-5af194c352dc",
+          "https://gvisor.buildbuddy.io/invocation/c54be989-1ed5-49fd-a7f1-a2fe9c6da500",
+          "https://buildkite.com/gvisor/first-pass/builds/6545"
         ],
-        "nextAction": "Follow current-head CI and reviewer feedback.",
-        "recheckCondition": "A current-head check finishes or a reviewer replies."
+        "nextAction": "Tamir reviews local candidate 628811f30f for publication.",
+        "recheckCondition": "Tamir reviews the amendment or the current PR head changes."
       },
-      "updatedAt": "2026-12-18T20:59:18.366311+00:00"
+      "updatedAt": "2026-12-18T22:10:01.440340+00:00",
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "title": "Review the BuildBuddy coordinator memory fix",
+        "summary": "Review the qualified rebased amendment for DCO certification and publication.",
+        "body": "From /Users/tamird/code/gvisor-build-migration, run git range-diff 31e78aa044d2b70fa1bbff480e25aa692892014d^..31e78aa044d2b70fa1bbff480e25aa692892014d 628811f30fc81ae1d27da5b9ca825f84dda02a71^..628811f30fc81ae1d27da5b9ca825f84dda02a71. Both test coordinators request 16 GiB. The AMD64 selection passed on a 16 GiB coordinator.",
+        "url": "https://github.com/gvisor/gvisor/pull/18779"
+      }
     }
   ],
   "edges": [
