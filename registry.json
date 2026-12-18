@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T16:30:28.641100+00:00",
+    "updatedAt": "2026-12-18T16:55:40.516005+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7922,10 +7922,10 @@
       "repo": "tamird/gvisor",
       "ref": "review/rbe-execution-combined",
       "title": "Run the Linux test graph on BuildBuddy",
-      "url": "https://github.com/tamird/gvisor/commit/0baf759c5ec62fcafd5f290709c05932dfffec19",
+      "url": "https://github.com/tamird/gvisor/commit/7d1723b8f1452be191e7573c4f9e604a035785d9",
       "group": "rbe",
-      "status": "Workflow smoke qualified; full graph has blockers",
-      "summary": "The workflow now uses a standalone BuildBuddy endpoint, default coordinator resources and a commented, subtractive test selection. The hosted AMD64 coordinator passed four native and systrap smokes on AMD64 and ARM64 workers and completed both release nondeterminism builds on default resources. Plain Bazel from a GitHub-hosted ARM64 coordinator passed both uncached smokes with 2,775 remote actions. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. The standalone full graph stopped compiling the freestanding RSEQ fixture because it could not find asm/signal.h. With the exact #16597 patch applied, the full selection reached execution. It exposed native pipe descriptor limits (#18728), native ARM64 procfs failures, and other runtime failures including RlimitTest.SetRlimitHigher, Unix socket cases, and vDSO monotonicity. The full workflow remains red.",
+      "status": "Both executor architectures qualified for review",
+      "summary": "Both hosted actions run Bazel on an AMD64 coordinator and explicitly pair matching target and execution platforms. The actions share one subtractive test selection. The architecture-specific syscall copies are gone. On each executor architecture, three uncached unit and syscall smokes passed, //:release built, and 1,592 workflow targets analyzed. The scheduled release command passed both uncached builds with no nondeterminism and no explicit generated BuildBuddy rc argument. The complete runtime suite remains gated by #16597 and the failures recorded for the previous combined source.",
       "followup": {
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -7939,20 +7939,19 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Review the combined workflow. Land #16597 before enabling the full graph, and address the remaining remote syscall failures using the recorded run. Enable an ARM64 BuildBuddy coordinator after the workflows pool has one.",
-        "recheckCondition": "Contributor review, prerequisite landings, or worker availability.",
-        "observedAt": "2026-12-18T16:30:28.641100+00:00",
+        "nextAction": "Review the combined workflow. Follow #16597 and address the recorded runtime failures before enabling the full selection.",
+        "recheckCondition": "Contributor review, prerequisite landings, or a result from the full selection.",
+        "observedAt": "2026-12-18T16:55:40.516005+00:00",
         "curatedAt": "2026-11-26T03:23:27.234261+00:00",
-        "disposition": "The workflow now uses a standalone BuildBuddy endpoint, default coordinator resources and a commented, subtractive test selection. The hosted AMD64 coordinator passed four native and systrap smokes on AMD64 and ARM64 workers and completed both release nondeterminism builds on default resources. Plain Bazel from a GitHub-hosted ARM64 coordinator passed both uncached smokes with 2,775 remote actions. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. The standalone full graph stopped compiling the freestanding RSEQ fixture because it could not find asm/signal.h. With the exact #16597 patch applied, the full selection reached execution. It exposed native pipe descriptor limits (#18728), native ARM64 procfs failures, and other runtime failures including RlimitTest.SetRlimitHigher, Unix socket cases, and vDSO monotonicity. The full workflow remains red.",
+        "disposition": "Both hosted actions run Bazel on an AMD64 coordinator and explicitly pair matching target and execution platforms. The actions share one subtractive test selection. The architecture-specific syscall copies are gone. On each executor architecture, three uncached unit and syscall smokes passed, //:release built, and 1,592 workflow targets analyzed. The scheduled release command passed both uncached builds with no nondeterminism and no explicit generated BuildBuddy rc argument. The complete runtime suite remains gated by #16597 and the failures recorded for the previous combined source.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/c947ac4b-2afb-44ba-8c6f-0ee174cd48b6",
-          "https://github.com/tamird/gvisor/actions/runs/50336285033",
-          "https://app.buildbuddy.io/invocation/602f7ab8-dcc8-44b3-b559-afe3d6064fbc",
-          "https://app.buildbuddy.io/invocation/45eb64d7-1992-4fa7-9707-7a755d846a5b",
-          "https://app.buildbuddy.io/invocation/57bb7906-5c99-469d-90a0-ba95e6df76e9",
+          "https://github.com/aya-rs/bpf-linker/pull/566",
+          "https://app.buildbuddy.io/invocation/7d417c42-e54e-465b-af2a-adb5cb46845d",
+          "https://app.buildbuddy.io/invocation/640788ac-06f8-4c01-82fc-40672fa6848c",
+          "https://app.buildbuddy.io/invocation/2da07880-e41e-4979-8d39-1ab1515f78c2",
           "https://app.buildbuddy.io/invocation/8d1839af-cd79-42a3-bacf-81a291049e39"
         ],
-        "sourceHead": "0baf759c5ec62fcafd5f290709c05932dfffec19",
+        "sourceHead": "7d1723b8f1452be191e7573c4f9e604a035785d9",
         "affinityCapacity": {
           "url": "https://github.com/tamird/gvisor/commit/3148581ed3dbd7c7edea029a557c56fdec6ef449",
           "invocation": "https://app.buildbuddy.io/invocation/8f02bd89-a9a2-4c49-a9fe-8c9442120614",
@@ -8006,27 +8005,27 @@
           "workflow": "4373a9df7815d36edacac4b91fb97b13d2976bfb"
         }
       },
-      "updatedAt": "2026-12-18T16:30:28.641100+00:00",
-      "head": "0baf759c5ec62fcafd5f290709c05932dfffec19",
+      "updatedAt": "2026-12-18T16:55:40.516005+00:00",
+      "head": "7d1723b8f1452be191e7573c4f9e604a035785d9",
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "0baf759c5ec62fcafd5f290709c05932dfffec19",
+        "head": "7d1723b8f1452be191e7573c4f9e604a035785d9",
         "baseHead": "6fb76e1bc5082dd953f25b3b063b679c44da08eb",
-        "url": "https://github.com/tamird/gvisor/commit/0baf759c5ec62fcafd5f290709c05932dfffec19",
+        "url": "https://github.com/tamird/gvisor/commit/7d1723b8f1452be191e7573c4f9e604a035785d9",
         "title": "Run the Linux test graph on BuildBuddy",
-        "summary": "The workflow now uses a standalone BuildBuddy endpoint, default coordinator resources and a commented, subtractive test selection. The hosted AMD64 coordinator passed four native and systrap smokes on AMD64 and ARM64 workers and completed both release nondeterminism builds on default resources. Plain Bazel from a GitHub-hosted ARM64 coordinator passed both uncached smokes with 2,775 remote actions. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. The standalone full graph stopped compiling the freestanding RSEQ fixture because it could not find asm/signal.h. With the exact #16597 patch applied, the full selection reached execution. It exposed native pipe descriptor limits (#18728), native ARM64 procfs failures, and other runtime failures including RlimitTest.SetRlimitHigher, Unix socket cases, and vDSO monotonicity. The full workflow remains red.",
-        "requestedAt": "2026-12-18T16:21:56.923978+00:00",
-        "body": "The workflow now uses a standalone BuildBuddy endpoint, default coordinator resources and a commented, subtractive test selection. The hosted AMD64 coordinator passed four native and systrap smokes on AMD64 and ARM64 workers and completed both release nondeterminism builds on default resources. Plain Bazel from a GitHub-hosted ARM64 coordinator passed both uncached smokes with 2,775 remote actions. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. The standalone full graph stopped compiling the freestanding RSEQ fixture because it could not find asm/signal.h. With the exact #16597 patch applied, the full selection reached execution. It exposed native pipe descriptor limits (#18728), native ARM64 procfs failures, and other runtime failures including RlimitTest.SetRlimitHigher, Unix socket cases, and vDSO monotonicity. The full workflow remains red.\n\n```sh\ngit range-diff 6fb76e1bc5082dd953f25b3b063b679c44da08eb..80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef 6fb76e1bc5082dd953f25b3b063b679c44da08eb..0baf759c5ec62fcafd5f290709c05932dfffec19\n```\n\n- https://app.buildbuddy.io/invocation/c947ac4b-2afb-44ba-8c6f-0ee174cd48b6\n- https://github.com/tamird/gvisor/actions/runs/50336285033\n- https://app.buildbuddy.io/invocation/602f7ab8-dcc8-44b3-b559-afe3d6064fbc\n- https://app.buildbuddy.io/invocation/45eb64d7-1992-4fa7-9707-7a755d846a5b\n- https://app.buildbuddy.io/invocation/57bb7906-5c99-469d-90a0-ba95e6df76e9\n- https://app.buildbuddy.io/invocation/8d1839af-cd79-42a3-bacf-81a291049e39",
-        "reviewCommand": "git range-diff 6fb76e1bc5082dd953f25b3b063b679c44da08eb..80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef 6fb76e1bc5082dd953f25b3b063b679c44da08eb..0baf759c5ec62fcafd5f290709c05932dfffec19"
+        "summary": "Both hosted actions run Bazel on an AMD64 coordinator and explicitly pair matching target and execution platforms. The actions share one subtractive test selection. The architecture-specific syscall copies are gone. On each executor architecture, three uncached unit and syscall smokes passed, //:release built, and 1,592 workflow targets analyzed. The scheduled release command passed both uncached builds with no nondeterminism and no explicit generated BuildBuddy rc argument. The complete runtime suite remains gated by #16597 and the failures recorded for the previous combined source.",
+        "requestedAt": "2026-12-18T16:55:40.516005+00:00",
+        "body": "Both hosted actions run Bazel on an AMD64 coordinator and explicitly pair matching target and execution platforms. The actions share one subtractive test selection. The architecture-specific syscall copies are gone. On each executor architecture, three uncached unit and syscall smokes passed, //:release built, and 1,592 workflow targets analyzed. The scheduled release command passed both uncached builds with no nondeterminism and no explicit generated BuildBuddy rc argument. The complete runtime suite remains gated by #16597 and the failures recorded for the previous combined source.\n\n```sh\ngit range-diff 6fb76e1bc5082dd953f25b3b063b679c44da08eb..0baf759c5ec62fcafd5f290709c05932dfffec19 6fb76e1bc5082dd953f25b3b063b679c44da08eb..7d1723b8f1452be191e7573c4f9e604a035785d9\n```\n\n- https://github.com/aya-rs/bpf-linker/pull/566\n- https://app.buildbuddy.io/invocation/7d417c42-e54e-465b-af2a-adb5cb46845d\n- https://app.buildbuddy.io/invocation/640788ac-06f8-4c01-82fc-40672fa6848c\n- https://app.buildbuddy.io/invocation/2da07880-e41e-4979-8d39-1ab1515f78c2\n- https://app.buildbuddy.io/invocation/8d1839af-cd79-42a3-bacf-81a291049e39",
+        "reviewCommand": "git range-diff 6fb76e1bc5082dd953f25b3b063b679c44da08eb..0baf759c5ec62fcafd5f290709c05932dfffec19 6fb76e1bc5082dd953f25b3b063b679c44da08eb..7d1723b8f1452be191e7573c4f9e604a035785d9"
       },
       "refinement": {
         "before": {
-          "head": "80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef",
+          "head": "0baf759c5ec62fcafd5f290709c05932dfffec19",
           "base": "6fb76e1bc5082dd953f25b3b063b679c44da08eb"
         },
         "after": {
-          "head": "0baf759c5ec62fcafd5f290709c05932dfffec19",
+          "head": "7d1723b8f1452be191e7573c4f9e604a035785d9",
           "base": "6fb76e1bc5082dd953f25b3b063b679c44da08eb"
         }
       }
@@ -140781,8 +140780,8 @@
       "title": "Expose the Node runtime image through Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "Awaiting a Bazel consumer or source-built image",
-      "updatedAt": "2026-12-18T16:21:56.923978+00:00",
+      "status": "Building a source-based Node image in Bazel",
+      "updatedAt": "2026-12-18T16:55:40.516005+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140792,13 +140791,13 @@
       "followup": {
         "owner": "root",
         "disposition": "Withdrew the prebuilt-only amendment because it deletes the recipe used by Buildkite to publish future images.",
-        "nextAction": "Keep Node patch qualification and release publication on the source context. If the Bazel workflow adopts the runtime suite, wire it to an image built from the same declared source and patches.",
-        "recheckCondition": "A Bazel runtime consumer needs the archive, or a source-built Bazel image replaces the existing producer.",
+        "nextAction": "Complete and qualify the source-built Node image and its runtime-test consumer. Preserve the native addons, Python harness and init behavior.",
+        "recheckCondition": "The amended source-built image is ready for review.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-18T16:21:56.923978+00:00",
+        "observedAt": "2026-12-18T16:55:40.516005+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/blob/6fb76e1bc5082dd953f25b3b063b679c44da08eb/.buildkite/release.yaml#L23-L31",
           "https://github.com/gvisor/gvisor/pull/17971"
@@ -140850,7 +140849,7 @@
           ]
         }
       },
-      "summary": "Withdrew 9b9560aa36. Buildkite publishes Node from its checked-in Dockerfile and patches through push-all-images. Deleting the source context stops future builds. The open PR only exposes an existing digest as a Bazel artifact.",
+      "summary": "The revision for #17971 will build Node from pinned upstream source and apply the existing test patches in the Bazel graph. The Node runtime test will consume the generated image. The separate digest-only approach was withdrawn.",
       "recheckCondition": "A Bazel runtime consumer needs the archive, or a source-built Bazel image replaces the existing producer."
     },
     {
