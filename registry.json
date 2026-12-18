@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T02:08:28.165206+00:00",
+    "updatedAt": "2026-12-18T02:12:27.980874+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -14757,10 +14757,10 @@
       "title": "Allow selected Go and C++ tests to run on multiple platforms",
       "url": "https://github.com/google/gvisor/pull/15370",
       "group": "bazel",
-      "status": "Review the direct test transition",
-      "head": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
-      "updatedAt": "2026-12-18T02:08:28.165206+00:00",
-      "summary": "Use the direct C++ test transition with a TODO to adopt the public macro once with_cfg can transition its test runner.",
+      "status": "Amendment published",
+      "head": "8f6deadfd8adc8ae3b9691390d88750fec6608e8",
+      "updatedAt": "2026-12-18T02:12:27.980874+00:00",
+      "summary": "Published the approved direct test transition and linked with_cfg #290 in source and PR description.",
       "number": 15370,
       "reviewDecision": null,
       "evidence": [
@@ -14966,6 +14966,20 @@
           "outcome": "approved",
           "at": "2026-11-13T15:11:10.238238+00:00",
           "postedURL": "https://github.com/tamird/gvisor/commit/d41dcb174"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "986c72da88e2538da51669d1282e01cc75423e56",
+          "baseHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
+          "title": "Allow selected Go and C++ tests to run on multiple platforms",
+          "summary": "Use the direct C++ test transition with a TODO to adopt the public macro once with_cfg can transition its test runner.",
+          "body": "Configure each selected test for its declared platform. Extend the C++ test rule directly so the transition applies to the runner as well as the binary. Track replacing the adapter with the public cc_test macro in with_cfg.bzl issue 290.",
+          "url": "https://github.com/tamird/gvisor/commit/986c72da88e2538da51669d1282e01cc75423e56",
+          "requestedAt": "2026-12-18T02:08:27.960022+00:00",
+          "outcome": "posted",
+          "at": "2026-12-18T02:12:27.980874+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/15370"
         }
       ],
       "dcoAmendment": {
@@ -14995,7 +15009,7 @@
         "sourceHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
         "observedAt": "2026-12-16T00:28:23.936Z",
         "disposition": "Resolved four addressed Ryan threads. The follow-up review confirms an internal adapter change is required and flags static non-pure architecture variants bypassing musl.",
-        "nextAction": "Review the direct transition amendment.",
+        "nextAction": "Follow CI and the outstanding native review requests.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938913736",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988674",
@@ -15309,17 +15323,6 @@
             "https://github.com/fmeum/with_cfg.bzl/issues/290"
           ]
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "986c72da88e2538da51669d1282e01cc75423e56",
-        "baseHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
-        "title": "Allow selected Go and C++ tests to run on multiple platforms",
-        "summary": "Use the direct C++ test transition with a TODO to adopt the public macro once with_cfg can transition its test runner.",
-        "body": "Configure each selected test for its declared platform. Extend the C++ test rule directly so the transition applies to the runner as well as the binary. Track replacing the adapter with the public cc_test macro in with_cfg.bzl issue 290.",
-        "url": "https://github.com/tamird/gvisor/commit/986c72da88e2538da51669d1282e01cc75423e56",
-        "requestedAt": "2026-12-18T02:08:27.960022+00:00"
       }
     },
     {
