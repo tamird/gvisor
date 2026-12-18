@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T03:32:22.112985+00:00",
+    "updatedAt": "2026-12-18T11:08:51.169715+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155888,13 +155888,13 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "merged",
-      "updatedAt": "2026-12-17T17:38:33.964923+00:00",
+      "updatedAt": "2026-12-18T11:08:51.169715+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "ca37dc85711d057a1a49e87a414a02d24c004e80",
         "observedAt": "2026-12-16T01:12:36.449Z",
         "disposition": "Merged as 48da9ac473. Timeout rollback published in #18760.",
-        "nextAction": "Follow the published LLVM follow-ups.",
+        "nextAction": "Run BenchmarkVLLM on the LLVM merge and immediate parent with a single pinned vLLM image and the same GPU worker and driver. The observed pass/fail bracket includes other changes, including the subsequent systrap stub change.",
         "recheckCondition": "Current-head check completion or new review.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/594c1bce-df32-4d70-aff7-f4f16a72f43f",
@@ -156105,6 +156105,16 @@
           "head": "ca37dc85711d057a1a49e87a414a02d24c004e80",
           "url": "https://buildkite.com/gvisor/first-pass/builds/6295#01a281ed-07b5-4a6e-9912-71cf8872812f",
           "result": "All 910 NoGo tests passed in a 54m12s job, 48s under the old 55m deadline. All other test jobs finished within 16m14s. Use this margin when evaluating the prepared timeout rollback."
+        },
+        "vllmStartupRegression": {
+          "status": "Confirmed upstream vLLM regression; cause unisolated",
+          "reported": "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7836329075",
+          "lastObservedPass": "https://buildkite.com/gvisor/pipeline/builds/57480#01a280e1-b17b-47ac-a45a-13250bfedf3b",
+          "passingCommit": "8ea2e5f2d15e4e3c7de4f9c8bae5e357d7ae37b2",
+          "firstObservedMasterFailure": "https://buildkite.com/gvisor/pipeline/builds/57546#01a286e0-745e-40ea-a9a0-9d9e00b9a316",
+          "failingMasterCommit": "3dec28cc6352f312b8c64bac45dd152c9831e5ad",
+          "repeatMasterFailure": "https://buildkite.com/gvisor/pipeline/builds/57552#01a287a8-4601-4ebd-b6e4-e91b23632db9",
+          "nextAction": "Run BenchmarkVLLM on the LLVM merge and immediate parent with a single pinned vLLM image and the same GPU worker and driver. The observed pass/fail bracket includes other changes, including the subsequent systrap stub change."
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
