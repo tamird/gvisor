@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T22:13:32.408111+00:00",
+    "updatedAt": "2026-12-18T22:38:18.126515+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158837,7 +158837,7 @@
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
       "head": "82bd8c28d65d042e6c8010d195cf06cd8d2bfbeb",
-      "summary": "Tamir approved publication of 628811f30f. Published the identical rebased source with DCO sign-off at 82bd8c28d6. The full AMD64 selection passed on a 16 GiB coordinator before publication. Exact-head checks are running.",
+      "summary": "AMD64 BuildBuddy passed at 82bd8c28d6. The ARM64 full lane failed only socket_unix_stream_test_runsc_ptrace, where PeerShutdownWakesHangupOnlyPoller timed out without POLLHUP. At that exact commit, 100 repetitions each of this target and the previously flaky socket_unix_seqpacket_local_test_runsc_systrap_shared passed (800 and 400 shard executions, no cache or retries). Started one full ARM64 workflow retry without source changes.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158848,18 +158848,18 @@
         "owner": "root",
         "sourceHead": "82bd8c28d65d042e6c8010d195cf06cd8d2bfbeb",
         "providerHead": "82bd8c28d65d042e6c8010d195cf06cd8d2bfbeb",
-        "observedAt": "2026-12-18T22:13:32.408111+00:00",
-        "disposition": "Tamir approved publication of 628811f30f. Published the identical rebased source with DCO sign-off at 82bd8c28d6. The full AMD64 selection passed on a 16 GiB coordinator before publication. Exact-head checks are running.",
+        "observedAt": "2026-12-18T22:38:18.126515+00:00",
+        "disposition": "AMD64 BuildBuddy passed at 82bd8c28d6. The ARM64 full lane failed only socket_unix_stream_test_runsc_ptrace, where PeerShutdownWakesHangupOnlyPoller timed out without POLLHUP. At that exact commit, 100 repetitions each of this target and the previously flaky socket_unix_seqpacket_local_test_runsc_systrap_shared passed (800 and 400 shard executions, no cache or retries). Started one full ARM64 workflow retry without source changes.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/fcf07e45-134c-49fa-8251-8a9d3205ff9a",
-          "https://app.buildbuddy.io/invocation/480eba46-94e6-456c-aa72-5af194c352dc",
-          "https://gvisor.buildbuddy.io/invocation/c54be989-1ed5-49fd-a7f1-a2fe9c6da500",
-          "https://buildkite.com/gvisor/first-pass/builds/6545"
+          "https://app.buildbuddy.io/invocation/793db894-dd72-4d75-bd0a-22a92cbaab2a",
+          "https://app.buildbuddy.io/invocation/c80ac97f-6e9b-4ac5-91f4-a529268326df",
+          "https://gvisor.buildbuddy.io/invocation/f8a4af4c-be73-4e4d-9b53-576ed890032c",
+          "https://gvisor.buildbuddy.io/invocation/5a1715d7-577e-4f1c-b69f-af5a7cd5485f"
         ],
-        "nextAction": "Follow exact-head CI and outstanding review threads.",
-        "recheckCondition": "A current-head check finishes or a reviewer replies."
+        "nextAction": "Read the exact-head full ARM64 retry for recurrence under suite load.",
+        "recheckCondition": "The ARM64 retry finishes or a reviewer replies."
       },
-      "updatedAt": "2026-12-18T22:13:32.408111+00:00"
+      "updatedAt": "2026-12-18T22:38:18.126515+00:00"
     }
   ],
   "edges": [
