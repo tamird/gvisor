@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T18:05:45.006836+00:00",
+    "updatedAt": "2026-12-18T18:10:27.058264+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -140786,8 +140786,8 @@
       "title": "Expose the Node runtime image through Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "Qualifying a source-built Node image",
-      "updatedAt": "2026-12-18T18:01:31.327626+00:00",
+      "status": "Paused for quota, awaiting Tamir",
+      "updatedAt": "2026-12-18T18:10:27.058264+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140796,15 +140796,16 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Withdrew the prebuilt-only amendment because it deletes the recipe used by Buildkite to publish future images.",
-        "nextAction": "Finish the image build and verify the maintained Docker runtime path with the exact archive and patched fixtures.",
-        "recheckCondition": "The source-built image and its patched runtime tests qualify.",
+        "disposition": "Paused at Tamir’s request. Canceled the active archive build. The Go runner compiled in prior qualification. The native Docker smoke is prepared locally and remains undispatched.",
+        "nextAction": "Tamir decides when to resume Node work on #17971.",
+        "recheckCondition": "Tamir explicitly asks to resume #17971.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-18T18:01:31.327626+00:00",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/6c17aa30402e9802f6c232b4a465aed70a1f8962",
           "https://app.buildbuddy.io/invocation/5dac16bb-340f-4c41-82bf-42722b172ec9"
         ],
         "attentionDispositions": [
@@ -140844,7 +140845,7 @@
         "frontierChecks": [
           "https://buildkite.com/gvisor/first-pass/builds/6290"
         ],
-        "stage": "Amendment ready for review",
+        "stage": "Paused pending Tamir’s direction",
         "mailSweep": {
           "head": "8d29d9a27201cdbebc55b577818bfc1e523a6144",
           "evidence": [
@@ -140854,8 +140855,16 @@
           ]
         }
       },
-      "summary": "The replacement builds Node and its native test addons from declared source, compiler and offline npm inputs. The Docker-backed Bazel runner compiles. The image build is resolving vendored Node 22/V8 compatibility with the declared LLVM compiler.",
-      "recheckCondition": "A Bazel runtime consumer needs the archive, or a source-built Bazel image replaces the existing producer."
+      "summary": "Paused the Node image migration at Tamir’s request to preserve qualification quota. Canceled the active BuildBuddy run and kept the source candidate. The source-built archive and Docker runtime smoke still need qualification.",
+      "recheckCondition": "A Bazel runtime consumer needs the archive, or a source-built Bazel image replaces the existing producer.",
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "title": "Resume the Node image migration",
+        "summary": "Tell me when to resume #17971.",
+        "body": "Node work is paused to preserve quota. Tell me when to resume. The remaining qualification is to build the source archive and run the Docker runtime smoke.",
+        "url": "https://github.com/gvisor/gvisor/pull/17971"
+      }
     },
     {
       "id": "pr:17982",
