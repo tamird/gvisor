@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T03:15:50.030243+00:00",
+    "updatedAt": "2026-12-18T03:32:22.112985+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7924,7 +7924,7 @@
       "title": "Configure remote builds and syscall tests",
       "url": "https://github.com/tamird/gvisor/commit/040b898143b2be9f7bf5aef86783029b3f0d2358",
       "group": "rbe",
-      "status": "Approved implementation; awaiting LLVM prerequisite",
+      "status": "LLVM landed; patch-equivalent rebase verified",
       "summary": "Opt-in BuildBuddy execution platforms, explicit AMD64 and ARM64 action placement, and Firecracker properties for native, ptrace and systrap syscall tests. The current fork commit preserves the approved execution patch and fixes the documented coordinator flags.",
       "followup": {
         "branchRefObservation": {
@@ -7939,7 +7939,7 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Review the combined remote config and publish after LLVM #18648 lands. Use explicit supported syscall targets until #18729 lands and qualified workers cover the remaining variants.",
+        "nextAction": "Review the initial BuildBuddy workflow stacked on the patch-equivalent RBE rebase.",
         "recheckCondition": "Contributor review or #18648 lands.",
         "observedAt": "2026-12-15T03:04:24.203666+00:00",
         "curatedAt": "2026-11-26T03:23:27.234261+00:00",
@@ -7999,9 +7999,14 @@
           "workflow": "https://tamird.buildbuddy.io/invocation/f0e95bbb-5b20-4741-8ed7-d8921f3319f6",
           "bazel": "https://tamird.buildbuddy.io/invocation/84ca032c-a558-4d9f-835c-57ead04eba57",
           "result": "Fork push triggered BuildBuddy in Tamir's organization before any PR or merge. AMD64 atomicbitops, native uname, and systrap uname all passed. Bazel reported 2,997 remote actions. The workflow adds one YAML file to the RBE candidate."
+        },
+        "workflowRebase": {
+          "base": "6fb76e1bc5082dd953f25b3b063b679c44da08eb",
+          "head": "4a69a79eb0e37377b20e00aade9f9cbc9a7b8bd2",
+          "workflow": "4373a9df7815d36edacac4b91fb97b13d2976bfb"
         }
       },
-      "updatedAt": "2026-12-18T03:15:50.030243+00:00",
+      "updatedAt": "2026-12-18T03:32:22.112985+00:00",
       "head": "040b898143b2be9f7bf5aef86783029b3f0d2358",
       "contributorReview": {
         "kind": "proposal",
@@ -158612,6 +158617,50 @@
         "deferredCandidate": "https://github.com/tamird/with_cfg.bzl/commit/2f94c6e1acb2f5fcb4c01a37b6f3abb2d1c0d6e1"
       },
       "updatedAt": "2026-12-18T02:02:59.122652+00:00"
+    },
+    {
+      "id": "branch:buildbuddy-workflows",
+      "type": "branch",
+      "repo": "tamird/gvisor",
+      "ref": "review/buildbuddy-workflow",
+      "head": "4373a9df7815d36edacac4b91fb97b13d2976bfb",
+      "url": "https://github.com/tamird/gvisor/commit/4373a9df7",
+      "group": "rbe",
+      "title": "Add initial BuildBuddy workflows for Linux",
+      "status": "Ready for source review",
+      "summary": "Run a production query without dev dependencies, one AMD64 unit and syscall test invocation, and a nightly fresh-runner release reproducibility check. Keep six targets on Buildkite until their worker capabilities and NVIDIA archive inputs are ready.",
+      "evidence": [
+        {
+          "label": "Production release query",
+          "url": "https://tamird.buildbuddy.io/invocation/90eac5b7-38a5-497a-8957-6b43c8ce7aad"
+        },
+        {
+          "label": "Linux AMD64, 381 passing test targets",
+          "url": "https://tamird.buildbuddy.io/invocation/42ef1327-3d54-49cd-bc95-8a416af32d74"
+        },
+        {
+          "label": "Nightly release reproducibility check",
+          "url": "https://tamird.buildbuddy.io/invocation/4677ed69-d02e-446c-80bf-33e24316c870"
+        }
+      ],
+      "contributorReview": {
+        "baseHead": "4a69a79eb0e37377b20e00aade9f9cbc9a7b8bd2",
+        "title": "Add initial BuildBuddy workflows for Linux",
+        "summary": "Run a production query without dev dependencies, one AMD64 unit and syscall test invocation, and a nightly fresh-runner release reproducibility check. Keep six targets on Buildkite until their worker capabilities and NVIDIA archive inputs are ready.",
+        "body": "Run a production query without dev dependencies, one AMD64 unit and syscall test invocation, and a nightly fresh-runner release reproducibility check. Keep six targets on Buildkite until their worker capabilities and NVIDIA archive inputs are ready.\n\nReview the workflow commit with git show 4373a9df7815d36edacac4b91fb97b13d2976bfb. The parent 4a69a79eb0e37377b20e00aade9f9cbc9a7b8bd2 is a patch-equivalent rebase of the existing RBE candidate on upstream 6fb76e1bc5. The production query and nightly action were verified on earlier revisions with the same commands. The AMD64 action passed at the exact review head, with nine targets executed and the rest cached.\n\n- [Production release query](https://tamird.buildbuddy.io/invocation/90eac5b7-38a5-497a-8957-6b43c8ce7aad)\n- [Linux AMD64, 381 passing test targets](https://tamird.buildbuddy.io/invocation/42ef1327-3d54-49cd-bc95-8a416af32d74)\n- [Nightly release reproducibility check](https://tamird.buildbuddy.io/invocation/4677ed69-d02e-446c-80bf-33e24316c870)",
+        "kind": "proposal",
+        "status": "pending",
+        "head": "4373a9df7815d36edacac4b91fb97b13d2976bfb",
+        "url": "https://github.com/tamird/gvisor/commit/4373a9df7",
+        "requestedAt": "2026-12-18T03:32:22.112985+00:00"
+      },
+      "followup": {
+        "owner": "root",
+        "sourceHead": "4373a9df7815d36edacac4b91fb97b13d2976bfb",
+        "nextAction": "Review the workflow and its rebased RBE prerequisite.",
+        "prerequisite": "https://github.com/tamird/gvisor/commit/4a69a79eb0e37377b20e00aade9f9cbc9a7b8bd2"
+      },
+      "updatedAt": "2026-12-18T03:32:22.112985+00:00"
     }
   ],
   "edges": [
