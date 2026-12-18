@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T00:28:08.278064+00:00",
+    "updatedAt": "2026-12-18T00:34:16.038365+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -14759,7 +14759,7 @@
       "group": "bazel",
       "status": "Public CI passed; internal adapter compatibility under review",
       "head": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
-      "updatedAt": "2026-12-18T00:28:08.278064+00:00",
+      "updatedAt": "2026-12-18T00:34:16.038365+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "number": 15370,
       "reviewDecision": null,
@@ -15302,7 +15302,16 @@
         "frontierChecks": [
           "https://app.buildbuddy.io/invocation/06fc0243-45ac-4f98-b521-81d90f651c6b",
           "https://app.buildbuddy.io/invocation/de2afa36-6733-4696-b083-c2c772ce7ab4"
-        ]
+        ],
+        "publicCcTest": {
+          "sourceHead": "f560d3a54e45a32e0cf0fa89b60667a799736026",
+          "disposition": "Public cc_test experiment has a configuration gap",
+          "nextAction": "Keep the transition on the C++ test rule unless a public rules_cc entry point can preserve the test runner's target configuration. with_cfg transitions the binary and places both runners correctly, but runner attributes such as args and exec_properties still resolve in the caller's configuration.",
+          "links": [
+            "https://github.com/tamird/gvisor/commit/f560d3a54e45a32e0cf0fa89b60667a799736026",
+            "https://app.buildbuddy.io/invocation/444baf52-2bda-4edd-8016-1c00d2022527"
+          ]
+        }
       },
       "contributorReview": {
         "kind": "amendment",
