@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T02:12:27.980874+00:00",
+    "updatedAt": "2026-12-18T02:15:03.803419+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -56226,7 +56226,7 @@
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
       "status": "First Pass red; declared clang-tidy prerequisite pending",
-      "updatedAt": "2026-12-17T19:29:55.250965+00:00",
+      "updatedAt": "2026-12-18T02:15:03.803419+00:00",
       "summary": "The published RSEQ helper disables implicit C++ runtime linkage. GNU linked the static helpers for AMD64 and ARM64, and the amended source passed all 14 AMD64 native cases. The earlier LLVM build linked both helpers with the hermetic-llvm #909 backport. With unmodified BCR LLVM 0.8.24, both fresh links failed to find dl and pthread before either syscall test started.\n\nApplying only the #909 backport to that release, with the published gVisor BUILD file unchanged, produced both static helpers on AMD64 LLVM workers. The ARM64 helper was cross-linked. Each linked ELF matched the digest of the helper used by its native syscall test. All 14 AMD64 and 13 ARM64 RSEQ cases passed with zero skips. Bazel exited zero. The reporting step missed the compact TestRunner rows, so this run did not verify the per-test worker image.\n\nOn export #17474, clang-tidy parsed both AMD64 assembly files as C. Skipping assembly exposed nine missing-header diagnostics in rseq.cc. With the lint filter, a direct integer header and Linux UAPI error constants, clang-tidy passed the C++ source. Removing the integer header brought back four diagnostics. The stock and revised static AMD64 binaries had byte-identical .text and .rodata sections and each passed registration, duplicate registration and unregistration.",
       "evidence": [
         {
@@ -56315,7 +56315,7 @@
         "sourceHead": "f3dff273743712230de8c005ab76df9d647ac44e",
         "observedAt": "2026-12-16T00:26:42.902Z",
         "disposition": "Native AMD64 RSEQ test passed with the LLVM freestanding runtime backport.",
-        "nextAction": "Check public CI on the published head.",
+        "nextAction": "Verify current-head First Pass clang-tidy and qualify the ASan test driver. Replied to the sanitizer and LLVM link findings.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/388ec1f2-bc88-4f28-8d42-bd3fae383e55",
           "https://app.buildbuddy.io/invocation/b4636904-9e9f-4e74-8bc0-4f26a8827478",
@@ -56371,7 +56371,7 @@
           "verifiedRebase": "e5e3412a9329b08a5c5634730535cb098de52f68",
           "result": "Range-diff is identical. Keep the published head until the remaining clang-tidy failure can be addressed."
         },
-        "stage": "Published and verified on GitHub",
+        "stage": "Review feedback to address",
         "qualificationCandidate": "3995a2eba961704f3960a8efa199239914584734",
         "frontierDiagnosis": "Carried the LLVM freestanding runtime fix. The standalone fixture linked on Linux.",
         "frontierChecks": [
@@ -82799,7 +82799,7 @@
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
       "status": "Approved amendment published; First Pass passed",
-      "updatedAt": "2026-12-18T00:28:08.278064+00:00",
+      "updatedAt": "2026-12-18T02:15:03.803419+00:00",
       "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
       "evidence": [
         {
@@ -82938,7 +82938,7 @@
         "sourceHead": "a5e6e7e10fa4442f400474960c13eddb4fc80f6b",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
         "disposition": "First Pass 6296 passed on the Glaze amendment.",
-        "nextAction": "Set GVISOR_SIDECAR_BINARIES_DIR from the release runfiles.",
+        "nextAction": "Set GVISOR_SIDECAR_BINARIES_DIR from the selected release's runfiles and qualify ordinary and race startup.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16803#discussion_r4940068718",
           "https://buildkite.com/gvisor/first-pass/builds/6055",
@@ -140685,7 +140685,7 @@
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
       "status": "First Pass failed on shared Checkescape report",
-      "updatedAt": "2026-12-18T00:28:08.278064+00:00",
+      "updatedAt": "2026-12-18T02:15:03.803419+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140695,7 +140695,7 @@
       "followup": {
         "owner": "root",
         "disposition": "GitHub reports mergeable. The rebase preserves both independent images/BUILD additions and the source edit lines match the previous head exactly.",
-        "nextAction": "Refresh the Node image pin against the current Dockerfile inputs and account for the missing consumer.",
+        "nextAction": "Verify the pinned Node context includes the current patches and switch the maintained image consumer before requesting re-review.",
         "recheckCondition": "Actual quota reset or new CI/review/source event.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
@@ -145465,7 +145465,7 @@
       "url": "https://github.com/google/gvisor/pull/18172",
       "status": "open",
       "group": "tests",
-      "updatedAt": "2026-12-18T00:28:08.278064+00:00",
+      "updatedAt": "2026-12-18T02:15:03.803419+00:00",
       "summary": "First Pass #3812 and DCO passed on 967524987. GitHub requested review from fvoznika and trantoji. The analyzer series reproduced FD 253 as a directory in both TestRunRecordsHostFS variants on amd64 and arm64. With only #18172 projected, the complete boot suite passed on both.",
       "evidence": [
         {
@@ -145510,7 +145510,7 @@
         "sourceHead": "e06179206152bf15411b505a7dba5998a58c58d2",
         "observedAt": "2026-12-14T15:31:41.389416+00:00",
         "curatedAt": "2026-12-03T22:23:55.756006+00:00",
-        "nextAction": "Reuse loader defaults in the no-root-container checkpoint fixture.",
+        "nextAction": "Reuse the shared loader defaults in the no-root checkpoint fixture and run the affected boot tests.",
         "recheckCondition": "A reviewer responds or the exact head changes.",
         "disposition": "The rebased e061792061 is mergeable and native CI passed. Replied to the PinRingFD note with the removal in #18612, then re-requested trantoji.",
         "mergeable": "MERGEABLE",
@@ -145930,7 +145930,7 @@
       "ref": "review/webhook-published-manifest",
       "head": "aeae4fdd3197751a156a931c5575acb1a609b112",
       "status": "CI green; maintainer approval pending",
-      "updatedAt": "2026-12-17T18:26:43.068232+00:00",
+      "updatedAt": "2026-12-18T02:15:03.803419+00:00",
       "summary": "Build the webhook archive with rules_img and stream it to host Docker. The deployment script checks the published image config against the manifest from the Bazel build before pinning its registry digest.",
       "evidence": [
         {
@@ -145946,8 +145946,8 @@
         "owner": "root",
         "sourceHead": "aeae4fdd3197751a156a931c5575acb1a609b112",
         "curatedAt": "2026-12-08T22:11:42.720750+00:00",
-        "stage": "Amendment ready for review",
-        "nextAction": "Review the archive and manifest changes. Bazel analysis passed for both webhook targets. The manifest fixture passed for OCI and Docker schema 2 and rejected stale configs.",
+        "stage": "Review feedback to address",
+        "nextAction": "Address both cache-boundary findings: propagate the selected Docker socket and read the digest manifest in the Bazel environment.",
         "recheckCondition": "Maintainer review, source change or PR state change.",
         "publication": {
           "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
@@ -154945,12 +154945,12 @@
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
       "status": "Approved amendment published; mergeable",
-      "updatedAt": "2026-12-18T00:28:08.278064+00:00",
+      "updatedAt": "2026-12-18T02:15:03.803419+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "0c867d46dedd6132d4614018548a7dab5dac5a8a",
-        "nextAction": "Review the guest-visible link-local scope ID change and add the syscall regression. Address inconsistent port types and shadowed socket error.",
+        "nextAction": "Preserve the original guest IPv4 link-local classification, check IPv6 scope IDs, and address the port type and socket error readability findings.",
         "recheckCondition": "Native CI or review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
@@ -156731,7 +156731,7 @@
       "number": 18689,
       "url": "https://github.com/google/gvisor/pull/18689",
       "group": "bazel",
-      "status": "First Pass passed; awaiting re-review",
+      "status": "Citation and pin wording amendment ready for review",
       "head": "8eb768cf365c218616d6b59352896d7f1809d2d5",
       "ref": "delivery/gazelle-0.55.0",
       "title": "Upgrade Gazelle to 0.55.0 and align Go dependencies",
@@ -156739,7 +156739,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "8eb768cf365c218616d6b59352896d7f1809d2d5",
-        "nextAction": "Narrow the PR and commit wording to the explicit aligned go_deps.module pins. Review the six transitive resolution differences separately.",
+        "nextAction": "Review the amended license citation and pin wording. The public PR description already uses the corrected citation and describes explicit pins.",
         "recheckCondition": "New CI or review result.",
         "nativeReviewRequests": [
           "EtiennePerot",
@@ -156808,7 +156808,7 @@
         },
         "stage": "Review feedback to address"
       },
-      "updatedAt": "2026-12-18T00:28:08.278064+00:00",
+      "updatedAt": "2026-12-18T02:15:03.803419+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -156862,7 +156862,18 @@
           "at": "2026-12-16T11:50:40.991325+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18689"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "8eb768cf365c218616d6b59352896d7f1809d2d5",
+        "head": "6ace0196fb8d65841ebcdc867b368da58d52fe65",
+        "url": "https://github.com/tamird/gvisor/commit/6ace0196fb8d65841ebcdc867b368da58d52fe65",
+        "title": "Review the Arrow notice citation and pin wording in #18689",
+        "summary": "Point the license rationale at the OpenSSL and SSLeay notices and describe which Bazel pins match the exported Go manifest.",
+        "body": "git range-diff 8eb768cf365c218616d6b59352896d7f1809d2d5^! 6ace0196fb8d65841ebcdc867b368da58d52fe65^!",
+        "requestedAt": "2026-12-18T02:15:03.803419+00:00"
+      }
     },
     {
       "id": "pr:bazel-contrib/rules_ruby:475",
