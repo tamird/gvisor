@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T20:57:29.095204+00:00",
+    "updatedAt": "2026-12-18T20:59:18.366311+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158836,8 +158836,8 @@
       "group": "rbe",
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
-      "head": "7c7013e5ea7f9c7232e79574111da58f4c5f3a7d",
-      "summary": "The local README amendment documents authenticated bb remote --script usage. It distinguishes the managed AMD64 Linux coordinator from ARM64 executors and explains how hosted versus direct Bazel gets credentials. The documented command matches the qualified ARM64 smoke.",
+      "head": "31e78aa044d2b70fa1bbff480e25aa692892014d",
+      "summary": "Tamir approved publication of 522dfc901d. Published the identical tree on #18779 with DCO as 31e78aa044 and updated the PR description. The README explains hosted AMD64 Bazel, ARM64 action execution, and credential handling.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158846,10 +158846,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "7c7013e5ea7f9c7232e79574111da58f4c5f3a7d",
-        "providerHead": "7c7013e5ea7f9c7232e79574111da58f4c5f3a7d",
-        "observedAt": "2026-12-18T20:57:29.095204+00:00",
-        "disposition": "The local README amendment documents authenticated bb remote --script usage. It distinguishes the managed AMD64 Linux coordinator from ARM64 executors and explains how hosted versus direct Bazel gets credentials. The documented command matches the qualified ARM64 smoke.",
+        "sourceHead": "31e78aa044d2b70fa1bbff480e25aa692892014d",
+        "providerHead": "31e78aa044d2b70fa1bbff480e25aa692892014d",
+        "observedAt": "2026-12-18T20:59:18.366311+00:00",
+        "disposition": "Tamir approved publication of 522dfc901d. Published the identical tree on #18779 with DCO as 31e78aa044 and updated the PR description. The README explains hosted AMD64 Bazel, ARM64 action execution, and credential handling.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6543",
           "https://gvisor.buildbuddy.io/invocation/a290adf8-54a8-4c96-a95e-cb132441d3be",
@@ -158858,18 +158858,10 @@
           "https://app.buildbuddy.io/invocation/aff05761-c720-47a0-90f2-9e5cf4d4cfc5",
           "https://app.buildbuddy.io/invocation/a719677c-1355-4669-96e5-fc7be0d9695f"
         ],
-        "nextAction": "Tamir reviews local candidate 522dfc901d for publication.",
-        "recheckCondition": "Tamir reviews the documentation or the current PR head changes."
+        "nextAction": "Follow current-head CI and reviewer feedback.",
+        "recheckCondition": "A current-head check finishes or a reviewer replies."
       },
-      "updatedAt": "2026-12-18T20:57:29.095204+00:00",
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "title": "Review the Remote Bazel usage documentation",
-        "summary": "Review the local documentation amendment before DCO certification and publication.",
-        "body": "From /Users/tamird/code/gvisor-build-migration, run git range-diff 7c7013e5ea7f9c7232e79574111da58f4c5f3a7d^..7c7013e5ea7f9c7232e79574111da58f4c5f3a7d 522dfc901de859ec85df3c9f8660dbf4574d9b68^..522dfc901de859ec85df3c9f8660dbf4574d9b68. The README documents the AMD64 coordinator, ARM64 execution, and credentials.",
-        "url": "https://github.com/gvisor/gvisor/pull/18779"
-      }
+      "updatedAt": "2026-12-18T20:59:18.366311+00:00"
     }
   ],
   "edges": [
