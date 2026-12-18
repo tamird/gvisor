@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T18:27:35.200095+00:00",
+    "updatedAt": "2026-12-18T18:32:52.697871+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158837,7 +158837,7 @@
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
       "head": "64834086410b0a33cf0174aaa5f766df4302b4e5",
-      "summary": "Documented why both workflow modes use --build_tests_only. Both BuildBuddy test lanes failed on 9a55e6d323. The available BuildBuddy credential cannot read the gVisor organization’s invocation logs.",
+      "summary": "BuildBuddy log access recovered. On 9a55e6d323 both lanes reached test execution with 1,590 selected targets. AMD64 reported 44 remote failures and ARM64 reported 47. Both had native mount and UNIX socket permission failures and native FUSE, kill, packet_mmap, tuntap and shim timeouts. All four shards of the systrap directfs pipe target failed on both architectures; the AMD64 log shows EMFILE at pipe2. The RSEQ compile error did not recur. The current comment-only head 6483408641 has new runs.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158848,18 +158848,19 @@
         "owner": "root",
         "sourceHead": "64834086410b0a33cf0174aaa5f766df4302b4e5",
         "providerHead": "64834086410b0a33cf0174aaa5f766df4302b4e5",
-        "observedAt": "2026-12-18T18:27:35.200095+00:00",
-        "disposition": "Documented why both workflow modes use --build_tests_only. Both BuildBuddy test lanes failed on 9a55e6d323. The available BuildBuddy credential cannot read the gVisor organization’s invocation logs.",
+        "observedAt": "2026-12-18T18:32:52.697871+00:00",
+        "disposition": "BuildBuddy log access recovered. On 9a55e6d323 both lanes reached test execution with 1,590 selected targets. AMD64 reported 44 remote failures and ARM64 reported 47. Both had native mount and UNIX socket permission failures and native FUSE, kill, packet_mmap, tuntap and shim timeouts. All four shards of the systrap directfs pipe target failed on both architectures; the AMD64 log shows EMFILE at pipe2. The RSEQ compile error did not recur. The current comment-only head 6483408641 has new runs.",
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/6504",
-          "https://gvisor.buildbuddy.io/invocation/9b5f9781-3617-464f-aa9f-78428b9b3db4",
-          "https://gvisor.buildbuddy.io/invocation/cd6b0d3c-cf61-4ecc-808c-674f7d7a171f",
+          "https://app.buildbuddy.io/invocation/4f37ba7f-72cd-42b2-9c06-23a75b18b9bc",
+          "https://app.buildbuddy.io/invocation/452969c2-2ee3-42e6-847e-68d5d1057097",
+          "https://gvisor.buildbuddy.io/invocation/93f8debf-2cc1-4691-aae2-302a930d01ce",
+          "https://gvisor.buildbuddy.io/invocation/304a960c-9c2e-4afc-9991-81565846ff45",
           "https://github.com/gvisor/gvisor/pull/16597"
         ],
-        "nextAction": "Read the failed BuildBuddy logs with access to the gVisor organization and classify each failure. Remove the RSEQ exclusions after #16597 lands.",
-        "recheckCondition": "Logs become available, an exact-head check finishes, a reviewer replies, or #16597 lands."
+        "nextAction": "Compare the current-head results with the recorded native worker failures, fd-limit failure, and timeouts before changing test selection. Remove the RSEQ exclusions after #16597 lands.",
+        "recheckCondition": "A current-head check finishes, a reviewer replies, or #16597 lands."
       },
-      "updatedAt": "2026-12-18T18:27:35.200095+00:00"
+      "updatedAt": "2026-12-18T18:32:52.697871+00:00"
     }
   ],
   "edges": [
