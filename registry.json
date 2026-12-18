@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T18:55:23.607493+00:00",
+    "updatedAt": "2026-12-18T19:12:52.201797+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158836,8 +158836,8 @@
       "group": "rbe",
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
-      "head": "63de83780013ba8890a7fbc1fc7900aa227cbe9b",
-      "summary": "Both expanded graphs on 6fd2cd9aae built successfully. AMD64 failed one vDSO directfs test because its clock read preceded the prior syscall read. ARM64 failed one native PTY shard because poll reported POLLOUT before the input flush. The current head documents and excludes both exact targets from test execution. Both new workflows are queued.",
+      "head": "fa0dc6d60ad84aa3ff2b88aca6578cd609cb9f95",
+      "summary": "AMD64 passed on 63de837800. ARM64 built the full selection but failed the POSIX timer overrun and syscall trace tests; the current head documents and excludes both labels from test execution. The first AMD64 run on fa0dc6d60a lost its Bazel server while downloading image build outputs (socket closed, exit 37). Retried that action once at the same commit; ARM64 was still running.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158846,20 +158846,21 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "63de83780013ba8890a7fbc1fc7900aa227cbe9b",
-        "providerHead": "63de83780013ba8890a7fbc1fc7900aa227cbe9b",
-        "observedAt": "2026-12-18T18:55:23.607493+00:00",
-        "disposition": "Both expanded graphs on 6fd2cd9aae built successfully. AMD64 failed one vDSO directfs test because its clock read preceded the prior syscall read. ARM64 failed one native PTY shard because poll reported POLLOUT before the input flush. The current head documents and excludes both exact targets from test execution. Both new workflows are queued.",
+        "sourceHead": "fa0dc6d60ad84aa3ff2b88aca6578cd609cb9f95",
+        "providerHead": "fa0dc6d60ad84aa3ff2b88aca6578cd609cb9f95",
+        "observedAt": "2026-12-18T19:12:52.201797+00:00",
+        "disposition": "AMD64 passed on 63de837800. ARM64 built the full selection but failed the POSIX timer overrun and syscall trace tests; the current head documents and excludes both labels from test execution. The first AMD64 run on fa0dc6d60a lost its Bazel server while downloading image build outputs (socket closed, exit 37). Retried that action once at the same commit; ARM64 was still running.",
         "evidence": [
-          "https://gvisor.buildbuddy.io/invocation/4848dea1-91db-4748-908c-ebfb140ac2a4",
-          "https://gvisor.buildbuddy.io/invocation/e2d04a6f-c2e7-4e12-8289-0bd896f81ac4",
-          "https://app.buildbuddy.io/invocation/a9ba5c7e-1502-456d-819d-954f3765c43d",
-          "https://app.buildbuddy.io/invocation/301abc77-6768-4241-9be3-68a2a568780f"
+          "https://gvisor.buildbuddy.io/invocation/daaa8ed9-bfa4-416a-a947-018d7e5d527f",
+          "https://gvisor.buildbuddy.io/invocation/6527d155-4393-4e29-a450-720153ff8e2f",
+          "https://gvisor.buildbuddy.io/invocation/ba725e0c-a90f-42e0-b210-58a47b071854",
+          "https://app.buildbuddy.io/invocation/573b28fe-0879-42c3-a824-bb7b7317a2ff",
+          "https://app.buildbuddy.io/invocation/70b63763-ab4d-4d32-a3af-2663eb6009c2"
         ],
         "nextAction": "Check the expanded build graph on both architectures. Add narrow, documented exclusions for confirmed blockers to the initial workflow. Remove the RSEQ exclusions after #16597 lands.",
         "recheckCondition": "Exact-head CI completes, a reviewer replies, or #16597 lands."
       },
-      "updatedAt": "2026-12-18T18:55:23.607493+00:00"
+      "updatedAt": "2026-12-18T19:12:52.201797+00:00"
     }
   ],
   "edges": [
