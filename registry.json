@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T22:38:18.126515+00:00",
+    "updatedAt": "2026-12-18T22:59:18.185535+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158836,8 +158836,8 @@
       "group": "rbe",
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
-      "head": "82bd8c28d65d042e6c8010d195cf06cd8d2bfbeb",
-      "summary": "AMD64 BuildBuddy passed at 82bd8c28d6. The ARM64 full lane failed only socket_unix_stream_test_runsc_ptrace, where PeerShutdownWakesHangupOnlyPoller timed out without POLLHUP. At that exact commit, 100 repetitions each of this target and the previously flaky socket_unix_seqpacket_local_test_runsc_systrap_shared passed (800 and 400 shard executions, no cache or retries). Started one full ARM64 workflow retry without source changes.",
+      "head": "c8ae695f82dc21f20304b80e9b944a3daea9b123",
+      "summary": "The 100-run stress check on 82bd8c28d6 passed all 1,200 Unix socket shard executions. Both targets remain enabled. The full ARM64 retry passed 1,528 of 1,532 targets. The published revision excludes only the four newly failing ARM64 targets (pipe, semaphore, loopback, and timers) from test execution. Exact-head DCO passed and BuildBuddy tests are pending.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158846,20 +158846,19 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "82bd8c28d65d042e6c8010d195cf06cd8d2bfbeb",
-        "providerHead": "82bd8c28d65d042e6c8010d195cf06cd8d2bfbeb",
-        "observedAt": "2026-12-18T22:38:18.126515+00:00",
-        "disposition": "AMD64 BuildBuddy passed at 82bd8c28d6. The ARM64 full lane failed only socket_unix_stream_test_runsc_ptrace, where PeerShutdownWakesHangupOnlyPoller timed out without POLLHUP. At that exact commit, 100 repetitions each of this target and the previously flaky socket_unix_seqpacket_local_test_runsc_systrap_shared passed (800 and 400 shard executions, no cache or retries). Started one full ARM64 workflow retry without source changes.",
+        "sourceHead": "c8ae695f82dc21f20304b80e9b944a3daea9b123",
+        "providerHead": "c8ae695f82dc21f20304b80e9b944a3daea9b123",
+        "observedAt": "2026-12-18T22:59:18.185535+00:00",
+        "disposition": "The 100-run stress check on 82bd8c28d6 passed all 1,200 Unix socket shard executions. Both targets remain enabled. The full ARM64 retry passed 1,528 of 1,532 targets. The published revision excludes only the four newly failing ARM64 targets (pipe, semaphore, loopback, and timers) from test execution. Exact-head DCO passed and BuildBuddy tests are pending.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/793db894-dd72-4d75-bd0a-22a92cbaab2a",
           "https://app.buildbuddy.io/invocation/c80ac97f-6e9b-4ac5-91f4-a529268326df",
-          "https://gvisor.buildbuddy.io/invocation/f8a4af4c-be73-4e4d-9b53-576ed890032c",
-          "https://gvisor.buildbuddy.io/invocation/5a1715d7-577e-4f1c-b69f-af5a7cd5485f"
+          "https://app.buildbuddy.io/invocation/7df1d193-eb2b-48a3-9cfe-ccd704ee0f79",
+          "https://github.com/gvisor/gvisor/pull/18779/checks"
         ],
-        "nextAction": "Read the exact-head full ARM64 retry for recurrence under suite load.",
-        "recheckCondition": "The ARM64 retry finishes or a reviewer replies."
+        "nextAction": "Follow exact-head CI and outstanding reviewer feedback.",
+        "recheckCondition": "BuildBuddy completes or a reviewer replies."
       },
-      "updatedAt": "2026-12-18T22:38:18.126515+00:00"
+      "updatedAt": "2026-12-18T22:59:18.185535+00:00"
     }
   ],
   "edges": [
