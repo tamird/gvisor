@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T02:01:08.140630+00:00",
+    "updatedAt": "2026-12-18T02:02:59.122652+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158435,32 +158435,23 @@
       "number": 281,
       "url": "https://github.com/fmeum/with_cfg.bzl/pull/281",
       "group": "bazel",
-      "status": "Review the test builder migration",
+      "status": "Awaiting maintainer guidance on #290",
       "title": "Support transitions on the test frontend",
       "head": "2ce6333e78d28bc81481e669dcc73fe62b08e4fa",
       "ref": "review/test-frontend-transition-motivation",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "2f94c6e1acb2f5fcb4c01a37b6f3abb2d1c0d6e1",
-        "baseHead": "2ce6333e78d28bc81481e669dcc73fe62b08e4fa",
-        "title": "Apply test transitions to the rule that owns TestRunner",
-        "summary": "Apply settings to the test runner by default. Test builders now return a third binding for the generated frontend. Callers unpacking two values must migrate.",
-        "body": "A wrapped test runs through a frontend. Applying settings only to its dependency leaves test flags and configurable arguments in the caller configuration. Apply the transition once on the frontend and let the wrapped target inherit it. Keep independent transitions for implicit outputs and explicit resets. Bazel requires a global ending in _test for each generated test rule. Return that binding as the third result of build() for tests, including a None placeholder on the direct extension path.",
-        "url": "https://github.com/tamird/with_cfg.bzl/commit/2f94c6e1acb2f5fcb4c01a37b6f3abb2d1c0d6e1",
-        "requestedAt": "2026-12-18T02:01:07.989376+00:00"
-      },
-      "summary": "Apply settings to the test runner by default. Test builders now return a third binding for the generated frontend. Callers unpacking two values must migrate.",
+      "summary": "The wrapped test gets 300 seconds instead of 17 on upstream d67d08c. Asked Fabian how to preserve the two-value build() API.",
       "followup": {
-        "nextAction": "Review the third binding for test builders before publishing #281.",
+        "nextAction": "Revisit the candidate when Fabian responds to #290 or #281.",
         "qualification281": {
           "sourceHead": "2f94c6e1acb2f5fcb4c01a37b6f3abb2d1c0d6e1",
           "linux": "https://app.buildbuddy.io/invocation/d21bd347-6b36-44cd-a91b-ad68ebca4318",
           "consumer": "https://app.buildbuddy.io/invocation/f5d8503b-8da6-4f5f-afee-2a57eb9bb346",
           "results": "25 library and docs tests passed. Linux passed five examples and built the stripped output. Both gVisor test runners and their C++ binaries share their variant configuration."
-        }
+        },
+        "discussion": "https://github.com/fmeum/with_cfg.bzl/issues/290",
+        "deferredCandidate": "https://github.com/tamird/with_cfg.bzl/commit/2f94c6e1acb2f5fcb4c01a37b6f3abb2d1c0d6e1"
       },
-      "updatedAt": "2026-12-18T02:01:08.140630+00:00"
+      "updatedAt": "2026-12-18T02:02:59.122652+00:00"
     }
   ],
   "edges": [
