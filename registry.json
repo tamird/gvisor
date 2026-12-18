@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T19:21:30.970690+00:00",
+    "updatedAt": "2026-12-18T19:22:36.130659+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158836,8 +158836,8 @@
       "group": "rbe",
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
-      "head": "73d8bbe230de48572d4365dc7745b44c5e55d80d",
-      "summary": "Both BuildBuddy architecture workflows and First Pass 6523 passed on fa0dc6d60a. KCFI #18218 landed during qualification and conflicted in test/runner/defs.bzl. The current head rebases onto KCFI and keeps both the KCFI wrapper and the Firecracker TestRunner settings. GitHub reports the PR mergeable. Exact-head checks have restarted.",
+      "head": "559679ce3305f34c2579d0ff222965e43c0668f7",
+      "summary": "Both BuildBuddy lanes and First Pass 6523 passed on fa0dc6d60a. KCFI #18218 landed during qualification. The current head preserves the KCFI wrapper and the Firecracker TestRunner settings, and adds the new RSEQ KCFI wrapper to the existing RSEQ exclusions because the wrapper builds the same broken fixture. GitHub reports the PR mergeable. Exact-head checks are running.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158846,14 +158846,14 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "73d8bbe230de48572d4365dc7745b44c5e55d80d",
-        "providerHead": "73d8bbe230de48572d4365dc7745b44c5e55d80d",
-        "observedAt": "2026-12-18T19:21:30.970690+00:00",
-        "disposition": "Both BuildBuddy architecture workflows and First Pass 6523 passed on fa0dc6d60a. KCFI #18218 landed during qualification and conflicted in test/runner/defs.bzl. The current head rebases onto KCFI and keeps both the KCFI wrapper and the Firecracker TestRunner settings. GitHub reports the PR mergeable. Exact-head checks have restarted.",
+        "sourceHead": "559679ce3305f34c2579d0ff222965e43c0668f7",
+        "providerHead": "559679ce3305f34c2579d0ff222965e43c0668f7",
+        "observedAt": "2026-12-18T19:22:36.130659+00:00",
+        "disposition": "Both BuildBuddy lanes and First Pass 6523 passed on fa0dc6d60a. KCFI #18218 landed during qualification. The current head preserves the KCFI wrapper and the Firecracker TestRunner settings, and adds the new RSEQ KCFI wrapper to the existing RSEQ exclusions because the wrapper builds the same broken fixture. GitHub reports the PR mergeable. Exact-head checks are running.",
         "evidence": [
-          "https://gvisor.buildbuddy.io/invocation/7f4466d7-1e51-4995-89da-7e602d47247b",
-          "https://gvisor.buildbuddy.io/invocation/f9de8d17-4ab8-4b1a-96e0-550d33add7f4",
-          "https://buildkite.com/gvisor/first-pass/builds/6525",
+          "https://gvisor.buildbuddy.io/invocation/99d322e5-6994-4505-9853-a6dcddbd3504",
+          "https://gvisor.buildbuddy.io/invocation/ee0c9ff5-c4d5-4d50-be0b-163702600e3b",
+          "https://buildkite.com/gvisor/first-pass/builds/6526",
           "https://app.buildbuddy.io/invocation/5ff8a0e0-aa3e-4079-a999-5fb484626d68",
           "https://app.buildbuddy.io/invocation/5b4cb585-25d3-46bf-909f-b5104676563c",
           "https://buildkite.com/gvisor/first-pass/builds/6523",
@@ -158862,7 +158862,7 @@
         "nextAction": "Check the expanded build graph on both architectures. Add narrow, documented exclusions for confirmed blockers to the initial workflow. Remove the RSEQ exclusions after #16597 lands.",
         "recheckCondition": "Exact-head CI completes, a reviewer replies, or #16597 lands."
       },
-      "updatedAt": "2026-12-18T19:21:30.970690+00:00"
+      "updatedAt": "2026-12-18T19:22:36.130659+00:00"
     }
   ],
   "edges": [
