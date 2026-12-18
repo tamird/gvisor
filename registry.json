@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T11:52:03.219174+00:00",
+    "updatedAt": "2026-12-18T14:10:08.280805+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -84002,15 +84002,23 @@
       "type": "pr",
       "repo": "bazel-contrib/rules_go",
       "ref": "feat/go-sdk-tool",
-      "head": "e5c031d996c853f04e391a0ad21fb982875e38bc",
+      "head": "0c9a1bb7bec48265b30bd9d6fdb360bfcd9ad13a",
       "number": 4772,
-      "title": "Let modules request Go SDK tools for build actions",
+      "title": "Let actions use commands from their selected Go SDK",
       "url": "https://github.com/bazel-contrib/rules_go/pull/4772",
       "group": "rbe",
       "status": "open",
-      "updatedAt": "2026-12-17T17:21:42.864310+00:00",
-      "summary": "Clarified separate development-only tool requests. Replied to the bootstrap, repository naming, required tool and duplicate binary findings. The SDK documentation thread is resolved.",
+      "updatedAt": "2026-12-18T14:10:08.280805+00:00",
+      "summary": "Published the mctx rename as a precursor and the action's selected SDK lookup as a second commit. macOS build_stdlib and from_go_mod_file passed. Posted replies to all 13 review threads. Native re-request for dzbarsky returned HTTP 404.",
       "evidence": [
+        {
+          "label": "Buildkite for 0c9a1bb7",
+          "url": "https://buildkite.com/bazel/rules-go-golang/builds/9504"
+        },
+        {
+          "label": "Responses to platform, version and bootstrap review",
+          "url": "https://github.com/bazel-contrib/rules_go/pull/4772#pullrequestreview-6411901649"
+        },
         {
           "label": "Buildkite for e5c031d99",
           "url": "https://buildkite.com/bazel/rules-go-golang/builds/9495"
@@ -84132,10 +84140,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "e5c031d996c853f04e391a0ad21fb982875e38bc",
-        "observedAt": "2026-12-17T17:21:33.617Z",
-        "disposition": "Clarified separate development-only tool requests. Replied to the bootstrap, repository naming, required tool and duplicate binary findings. The SDK documentation thread is resolved. Verified GitHub head and description. No native reviewer assigned. Repository access remains read-only.",
-        "nextAction": "Check Buildkite 9495 on completion and respond to maintainer review.",
+        "sourceHead": "0c9a1bb7bec48265b30bd9d6fdb360bfcd9ad13a",
+        "observedAt": "2026-12-18T14:10:08.280805+00:00",
+        "disposition": "Published the mctx rename as a precursor and the action's selected SDK lookup as a second commit. macOS build_stdlib and from_go_mod_file passed. Posted replies to all 13 review threads. Native re-request for dzbarsky returned HTTP 404.",
+        "nextAction": "Check Buildkite 9504 at completion and respond to maintainers.",
         "recheckCondition": "CI completes, a maintainer responds, review-request permissions change.",
         "evidence": [
           "https://buildkite.com/bazel/rules-go-golang/builds/9489",
@@ -84146,18 +84154,17 @@
         ],
         "mergeable": "MERGEABLE",
         "stage": "Awaiting CI and maintainer review",
-        "curatedAt": "2026-12-17T17:21:33.617Z",
+        "curatedAt": "2026-12-18T14:10:08.280805+00:00",
         "nativeReviewRequest": {
-          "reviewer": "fmeum",
+          "reviewer": "dzbarsky",
           "operation": "POST requested_reviewers",
           "httpStatus": 404,
-          "viewerPermission": "READ",
-          "observedAt": "2026-12-17T15:25:39Z",
-          "recheckCondition": "Maintainer response or a change in native repository permissions."
+          "observedAt": "2026-12-18T14:10:08.280805+00:00",
+          "recheckCondition": "Repository review-request permissions change."
         },
         "publicQualification": {
-          "head": "e5c031d996c853f04e391a0ad21fb982875e38bc",
-          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9495",
+          "head": "0c9a1bb7bec48265b30bd9d6fdb360bfcd9ad13a",
+          "build": "https://buildkite.com/bazel/rules-go-golang/builds/9504",
           "result": "PENDING",
           "mergeable": "MERGEABLE"
         }
