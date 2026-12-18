@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T20:15:42.035791+00:00",
+    "updatedAt": "2026-12-18T20:20:35.967104+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158837,7 +158837,7 @@
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
       "head": "8f5e162fd04ea7a50d0d17dd2841459575ac457e",
-      "summary": "Addressed Etienne’s two remaining README comments by removing the workflow overview and the hard-coded concurrency prose. The workflow itself is unchanged from f6bbd8baaa, on which both BuildBuddy lanes and the production-target check passed.",
+      "summary": "The local amendment extracts the shared test and nondeterminism commands into .github/scripts/ci-bazel.sh. Both CI test modes and the nightly mode produced identical arguments to the inline workflow; a narrower target pattern was also checked.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158848,8 +158848,8 @@
         "owner": "root",
         "sourceHead": "8f5e162fd04ea7a50d0d17dd2841459575ac457e",
         "providerHead": "8f5e162fd04ea7a50d0d17dd2841459575ac457e",
-        "observedAt": "2026-12-18T20:15:42.035791+00:00",
-        "disposition": "Addressed Etienne’s two remaining README comments by removing the workflow overview and the hard-coded concurrency prose. The workflow itself is unchanged from f6bbd8baaa, on which both BuildBuddy lanes and the production-target check passed.",
+        "observedAt": "2026-12-18T20:20:35.967104+00:00",
+        "disposition": "The local amendment extracts the shared test and nondeterminism commands into .github/scripts/ci-bazel.sh. Both CI test modes and the nightly mode produced identical arguments to the inline workflow; a narrower target pattern was also checked.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/5029946e-b51d-4d0b-a6d9-2fdc1b6d36f0",
           "https://app.buildbuddy.io/invocation/3ac99396-f8eb-4f37-bab2-cefc7365fe18",
@@ -158859,10 +158859,18 @@
           "https://github.com/gvisor/gvisor/pull/16507",
           "https://github.com/gvisor/gvisor/pull/15153"
         ],
-        "nextAction": "Follow current-head CI, the pending reviews, and Etienne’s reply about the syscall rule resource property.",
-        "recheckCondition": "Exact-head CI completes, a reviewer replies, or #16597 lands."
+        "nextAction": "Tamir reviews local candidate f86958bab5 for publication.",
+        "recheckCondition": "Tamir reviews the script extraction or the current PR head changes."
       },
-      "updatedAt": "2026-12-18T20:15:42.035791+00:00"
+      "updatedAt": "2026-12-18T20:20:35.967104+00:00",
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "title": "Review the extracted BuildBuddy script",
+        "summary": "Review the local amendment before DCO certification and publication.",
+        "body": "From /Users/tamird/code/gvisor-build-migration, run git range-diff 8f5e162fd04ea7a50d0d17dd2841459575ac457e^..8f5e162fd04ea7a50d0d17dd2841459575ac457e f86958bab551f1dc3ed9729c21dcdb7e4f6716ff^..f86958bab551f1dc3ed9729c21dcdb7e4f6716ff. The BuildBuddy workflow delegates to .github/scripts/ci-bazel.sh so developers can run the same selection locally.",
+        "url": "https://github.com/gvisor/gvisor/pull/18779"
+      }
     }
   ],
   "edges": [
