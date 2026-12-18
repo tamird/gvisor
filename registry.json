@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T18:37:19.715980+00:00",
+    "updatedAt": "2026-12-18T18:41:23.690606+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158836,8 +158836,8 @@
       "group": "rbe",
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
-      "head": "1cd2d2289145033adbe5760d08ba8e700963a01c",
-      "summary": "Removed --build_tests_only. Both test lanes and the nightly build include non-test targets. BuildBuddy uses existing tag filters and documented exact label exclusions. The nightly build still compiles tests excluded for runtime failures. The exact-head workflows are running.",
+      "head": "a17d7050061f80a7618d3aaab33b7ff3246b4c82",
+      "summary": "Removed --build_tests_only and documented exclusions by existing tags or exact labels. Both lanes on 1cd2d22891 hit the legacy coverage toolchain's undeclared patch command. This head excludes its eight automatically selected Debian archive and manifest roots, with a TODO for #16507. Both BuildBuddy lanes are running.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158846,23 +158846,22 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "1cd2d2289145033adbe5760d08ba8e700963a01c",
-        "providerHead": "1cd2d2289145033adbe5760d08ba8e700963a01c",
-        "observedAt": "2026-12-18T18:37:19.715980+00:00",
-        "disposition": "Removed --build_tests_only. Both test lanes and the nightly build include non-test targets. BuildBuddy uses existing tag filters and documented exact label exclusions. The nightly build still compiles tests excluded for runtime failures. The exact-head workflows are running.",
+        "sourceHead": "a17d7050061f80a7618d3aaab33b7ff3246b4c82",
+        "providerHead": "a17d7050061f80a7618d3aaab33b7ff3246b4c82",
+        "observedAt": "2026-12-18T18:41:23.690606+00:00",
+        "disposition": "Removed --build_tests_only and documented exclusions by existing tags or exact labels. Both lanes on 1cd2d22891 hit the legacy coverage toolchain's undeclared patch command. This head excludes its eight automatically selected Debian archive and manifest roots, with a TODO for #16507. Both BuildBuddy lanes are running.",
         "evidence": [
-          "https://gvisor.buildbuddy.io/invocation/ee257c75-0999-46b5-9262-380f9cad429a",
-          "https://gvisor.buildbuddy.io/invocation/984a2a31-6f00-4641-8989-c8ec101f0396",
-          "https://buildkite.com/gvisor/first-pass/builds/6513",
-          "https://app.buildbuddy.io/invocation/4f37ba7f-72cd-42b2-9c06-23a75b18b9bc",
-          "https://app.buildbuddy.io/invocation/452969c2-2ee3-42e6-847e-68d5d1057097",
-          "https://app.buildbuddy.io/invocation/241bd9ce-0c03-4338-86dd-1eddd24a5f41",
+          "https://gvisor.buildbuddy.io/invocation/4ce90105-5129-4447-bcb1-ec87256160b5",
+          "https://gvisor.buildbuddy.io/invocation/8be17a70-8486-4086-864a-6cadde291d45",
+          "https://app.buildbuddy.io/invocation/a8a4b7d3-c36a-4f46-a779-ed602744b7ce",
+          "https://app.buildbuddy.io/invocation/1987982d-efa4-454a-9191-812ef94efe83",
+          "https://github.com/gvisor/gvisor/pull/16507",
           "https://github.com/gvisor/gvisor/pull/16597"
         ],
         "nextAction": "Check the expanded build graph on both architectures. Add narrow, documented exclusions for confirmed blockers to the initial workflow. Remove the RSEQ exclusions after #16597 lands.",
         "recheckCondition": "Exact-head CI completes, a reviewer replies, or #16597 lands."
       },
-      "updatedAt": "2026-12-18T18:37:19.715980+00:00"
+      "updatedAt": "2026-12-18T18:41:23.690606+00:00"
     }
   ],
   "edges": [
