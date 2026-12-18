@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T11:35:22.392452+00:00",
+    "updatedAt": "2026-12-18T11:46:27.079663+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155888,7 +155888,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "merged",
-      "updatedAt": "2026-12-18T11:35:22.392452+00:00",
+      "updatedAt": "2026-12-18T11:46:27.079663+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "ca37dc85711d057a1a49e87a414a02d24c004e80",
@@ -156107,21 +156107,23 @@
           "result": "All 910 NoGo tests passed in a 54m12s job, 48s under the old 55m deadline. All other test jobs finished within 16m14s. Use this margin when evaluating the prepared timeout rollback."
         },
         "vllmStartupRegression": {
-          "status": "ABI collision demonstrated; vLLM startup fix pending workload verification",
+          "status": "Follow-up #18773 published; GPU workload confirmation pending",
           "reported": "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7836329075",
           "lastObservedPass": "https://buildkite.com/gvisor/pipeline/builds/57480#01a280e1-b17b-47ac-a45a-13250bfedf3b",
           "passingCommit": "8ea2e5f2d15e4e3c7de4f9c8bae5e357d7ae37b2",
           "firstObservedMasterFailure": "https://buildkite.com/gvisor/pipeline/builds/57546#01a286e0-745e-40ea-a9a0-9d9e00b9a316",
           "failingMasterCommit": "3dec28cc6352f312b8c64bac45dd152c9831e5ad",
           "repeatMasterFailure": "https://buildkite.com/gvisor/pipeline/builds/57552#01a287a8-4601-4ebd-b6e4-e91b23632db9",
-          "nextAction": "Review the export-map candidate and obtain a vLLM startup run on a GPU worker. The BuildBuddy hosted runner timed out pulling the pinned vLLM image before Python ran; do not claim the SIGSEGV fixed until the workload passes.",
-          "candidate": "https://github.com/tamird/gvisor/commit/a488d04b6",
+          "nextAction": "Follow #18773 exact-head CI and review. Run BenchmarkVLLM on a GPU worker to confirm the startup crash is fixed.",
+          "candidate": "https://github.com/gvisor/gvisor/pull/18773",
           "diagnosis": "The LLVM-built ioctl LD_PRELOAD hook exports _Unwind_RaiseException, __cxa_throw and operator new. LD_DEBUG on the failing master source shows system libstdc++ binding to hook runtime symbols. The candidate exports only ioctl and restores normal libstdc++/libgcc_s bindings.",
           "evidence": [
             "https://app.buildbuddy.io/invocation/88900eae-a474-4b0c-b6bf-236ed78053b1",
             "https://app.buildbuddy.io/invocation/15178fdf-c77e-4e1a-9fef-85b877a496ec",
             "https://github.com/tamird/gvisor/commit/a488d04b6"
-          ]
+          ],
+          "candidateHead": "9a439ab8294a5c8e5957d3e86e8bc414c196f45d",
+          "response": "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7839402566"
         }
       },
       "summary": "Published the review fixes for static LLVM links, configured NoGo, and test runfiles. Ryan was re-requested after the inline replies.",
@@ -158684,24 +158686,55 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/ioctl-hook-exports",
-      "head": "a488d04b64be30f7c4d7527876601512fdf75cb2",
+      "head": "9a439ab8294a5c8e5957d3e86e8bc414c196f45d",
       "url": "https://github.com/tamird/gvisor/commit/a488d04b6",
       "title": "Keep the GPU ioctl preload hook C++ runtime private",
       "group": "bazel",
-      "status": "Contributor review requested",
-      "summary": "The failing LLVM-built hook exports its static C++ runtime and unwinder. LD_DEBUG proves libstdc++ binds to those symbols when the hook is preloaded. An anonymous export map limits the hook to ioctl; exact-head Bazel build, readelf, loader bindings and Buildifier pass. A direct vLLM startup result is still needed to establish that this fixes its SIGSEGV; the hosted runner timed out pulling the pinned vLLM image.",
-      "contributorReview": {
-        "baseHead": "ab42d66e60901d92ebf751f80ec3134f93504e05",
-        "title": "Keep the GPU ioctl preload hook C++ runtime private",
-        "body": "The LLVM-built ioctl preload hook statically links C++ runtime, unwinder, protobuf and Abseil code. Its exported symbols cause the dynamic loader to bind system libstdc++ to the hook’s _Unwind_RaiseException and allocation functions. Export only ioctl, the preload entry point. The hook and sniffer communicate over a socket.\n\nOn the failing master source, readelf shows those C++ symbols exported and LD_DEBUG shows libstdc++ binding to the hook. On this candidate, the exact-head Bazel build succeeds, readelf shows only ioctl exported, and LD_DEBUG shows libstdc++ binding to itself and libgcc_s. Buildifier passes. This fixes the demonstrated ABI collision. The vLLM GPU startup result remains unverified: BuildBuddy timed out pulling the pinned vLLM image before execution.",
-        "summary": "Review the scoped export-map change. The original LLVM hook hijacks host C++ runtime bindings; the candidate restores them. GPU workload validation remains outstanding.",
-        "kind": "proposal",
-        "status": "pending",
-        "head": "a488d04b64be30f7c4d7527876601512fdf75cb2",
-        "url": "https://github.com/tamird/gvisor/commit/a488d04b6",
-        "requestedAt": "2026-12-18T11:35:22.392452+00:00"
+      "status": "Published in #18773",
+      "summary": "The approved export-map patch was published at a signed, patch-equivalent head with the revised cited commit message and matching PR description.",
+      "updatedAt": "2026-12-18T11:46:27.079663+00:00",
+      "settledReviews": [
+        {
+          "baseHead": "ab42d66e60901d92ebf751f80ec3134f93504e05",
+          "title": "Keep the GPU ioctl preload hook C++ runtime private",
+          "body": "The LLVM-built ioctl preload hook statically links C++ runtime, unwinder, protobuf and Abseil code. Its exported symbols cause the dynamic loader to bind system libstdc++ to the hook’s _Unwind_RaiseException and allocation functions. Export only ioctl, the preload entry point. The hook and sniffer communicate over a socket.\n\nOn the failing master source, readelf shows those C++ symbols exported and LD_DEBUG shows libstdc++ binding to the hook. On this candidate, the exact-head Bazel build succeeds, readelf shows only ioctl exported, and LD_DEBUG shows libstdc++ binding to itself and libgcc_s. Buildifier passes. This fixes the demonstrated ABI collision. The vLLM GPU startup result remains unverified: BuildBuddy timed out pulling the pinned vLLM image before execution.",
+          "summary": "Review the scoped export-map change. The original LLVM hook hijacks host C++ runtime bindings; the candidate restores them. GPU workload validation remains outstanding.",
+          "kind": "proposal",
+          "status": "settled",
+          "head": "a488d04b64be30f7c4d7527876601512fdf75cb2",
+          "url": "https://github.com/tamird/gvisor/commit/a488d04b6",
+          "requestedAt": "2026-12-18T11:35:22.392452+00:00",
+          "outcome": "posted",
+          "at": "2026-12-18T11:46:27.079663+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18773"
+        }
+      ],
+      "inactive": true
+    },
+    {
+      "id": "pr:18773",
+      "type": "pr",
+      "repo": "google/gvisor",
+      "number": 18773,
+      "url": "https://github.com/google/gvisor/pull/18773",
+      "group": "bazel",
+      "status": "open",
+      "title": "ioctl_sniffer: hide preload runtime symbols",
+      "head": "9a439ab8294a5c8e5957d3e86e8bc414c196f45d",
+      "summary": "Publish the approved export-map fix. The exact-head loader trace shows system libstdc++ binding to libstdc++ and libgcc_s rather than the LLVM-built preload hook. Ayush was requested for review; GPU vLLM startup remains unverified.",
+      "followup": {
+        "owner": "root",
+        "sourceHead": "9a439ab8294a5c8e5957d3e86e8bc414c196f45d",
+        "disposition": "Published at the signed exact head, mergeable and review-ready. Native Ayush review request was verified. GPU vLLM startup has not been rerun.",
+        "nextAction": "Follow exact-head CI and Ayush review, then run BenchmarkVLLM on a GPU worker to confirm the startup crash is fixed.",
+        "recheckCondition": "Exact-head CI completion, reviewer feedback, or GPU workload result.",
+        "evidence": [
+          "https://app.buildbuddy.io/invocation/88900eae-a474-4b0c-b6bf-236ed78053b1",
+          "https://app.buildbuddy.io/invocation/15178fdf-c77e-4e1a-9fef-85b877a496ec",
+          "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7839402566"
+        ]
       },
-      "updatedAt": "2026-12-18T11:35:22.392452+00:00"
+      "updatedAt": "2026-12-18T11:46:27.079663+00:00"
     }
   ],
   "edges": [
