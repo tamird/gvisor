@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-17T19:56:42.656962+00:00",
+    "updatedAt": "2026-12-18T00:28:08.278064+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -14759,7 +14759,7 @@
       "group": "bazel",
       "status": "Public CI passed; internal adapter compatibility under review",
       "head": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
-      "updatedAt": "2026-12-17T19:56:42.656962+00:00",
+      "updatedAt": "2026-12-18T00:28:08.278064+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "number": 15370,
       "reviewDecision": null,
@@ -14995,7 +14995,7 @@
         "sourceHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
         "observedAt": "2026-12-16T00:28:23.936Z",
         "disposition": "Resolved four addressed Ryan threads. The follow-up review confirms an internal adapter change is required and flags static non-pure architecture variants bypassing musl.",
-        "nextAction": "Review the optional platform-list amendment. Internal adapters need to accept platforms as a no-op and expose the shared constant before import.",
+        "nextAction": "Review the platform-list amendment and coordinate the internal adapter contract. Bazel analyzed both suites and cquery confirmed both static Go variants select musl.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938913736",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988674",
@@ -15300,19 +15300,20 @@
         "stage": "Amendment ready for review",
         "frontierDiagnosis": "Rebased and kept the landed LLVM wrappers. Analysis passed with both native execution platforms declared.",
         "frontierChecks": [
-          "https://app.buildbuddy.io/invocation/782d0b7d-26ea-435e-b54e-3ff623494f35"
+          "https://app.buildbuddy.io/invocation/06fc0243-45ac-4f98-b521-81d90f651c6b",
+          "https://app.buildbuddy.io/invocation/de2afa36-6733-4696-b083-c2c772ce7ab4"
         ]
       },
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "613f359628f04c5c267ce6675127a729f5f71beb",
+        "head": "331a1f521135bd36652cea525e26131317991a80",
         "baseHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
         "title": "Allow selected Go and C++ tests to run on multiple platforms",
-        "summary": "Accept an optional list of target platforms. Tests that want AMD64 and ARM64 use LINUX_TEST_PLATFORMS from the shared platform table.",
-        "body": "Instantiate selected tests on the target platforms specified in their declarations. The shared Linux platform list supplies AMD64 and ARM64 for tests that need both. Each C++ variant constrains its test execution group to a matching worker. Explicit suites and the analysis gate preserve single-platform wildcard cquery workflows.",
-        "url": "https://github.com/tamird/gvisor/commit/613f359628f04c5c267ce6675127a729f5f71beb",
-        "requestedAt": "2026-12-17T19:56:42.303Z"
+        "summary": "Keep the optional platform list and preserve musl for static Go tests with cgo.",
+        "body": "Allow selected tests to run on the platforms listed in their declarations. Each C++ variant runs on a worker matching its architecture. Static Go tests that use cgo select the musl platform for each architecture. Explicit suites preserve ordinary wildcard cquery workflows.",
+        "url": "https://github.com/tamird/gvisor/commit/331a1f521135bd36652cea525e26131317991a80",
+        "requestedAt": "2026-12-18T00:28:07.676Z"
       }
     },
     {
@@ -82789,7 +82790,7 @@
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
       "status": "Approved amendment published; First Pass passed",
-      "updatedAt": "2026-12-17T03:28:14.088502+00:00",
+      "updatedAt": "2026-12-18T00:28:08.278064+00:00",
       "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
       "evidence": [
         {
@@ -82928,7 +82929,7 @@
         "sourceHead": "a5e6e7e10fa4442f400474960c13eddb4fc80f6b",
         "observedAt": "2026-12-15T04:15:34.802438+00:00",
         "disposition": "First Pass 6296 passed on the Glaze amendment.",
-        "nextAction": "Follow current-head maintainer re-review.",
+        "nextAction": "Set GVISOR_SIDECAR_BINARIES_DIR from the release runfiles.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16803#discussion_r4940068718",
           "https://buildkite.com/gvisor/first-pass/builds/6055",
@@ -83210,7 +83211,7 @@
         "reviewerReplies": [
           "https://github.com/gvisor/gvisor/pull/16803#discussion_r4956318097"
         ],
-        "stage": "Amendment delivered",
+        "stage": "Review feedback to address",
         "publication": {
           "head": "a5e6e7e10fa4442f400474960c13eddb4fc80f6b",
           "approvedHead": "68a4a545bf",
@@ -140675,7 +140676,7 @@
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
       "status": "First Pass failed on shared Checkescape report",
-      "updatedAt": "2026-12-17T19:19:35.887835+00:00",
+      "updatedAt": "2026-12-18T00:28:08.278064+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140685,7 +140686,7 @@
       "followup": {
         "owner": "root",
         "disposition": "GitHub reports mergeable. The rebase preserves both independent images/BUILD additions and the source edit lines match the previous head exactly.",
-        "nextAction": "Follow the shared declared SDK objdump fix and Etienne’s existing review request. The public NoGo retries are exhausted.",
+        "nextAction": "Refresh the Node image pin against the current Dockerfile inputs and account for the missing consumer.",
         "recheckCondition": "Actual quota reset or new CI/review/source event.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
@@ -140731,7 +140732,8 @@
         "frontierDiagnosis": "//runsc/cmd/sentry:gvisor_sentry-race_nogo                               FAILED in 0.1s",
         "frontierChecks": [
           "https://buildkite.com/gvisor/first-pass/builds/6290"
-        ]
+        ],
+        "stage": "Review feedback to address"
       },
       "summary": "Published image-only source e17f88ffd remains OPEN/MERGEABLE with REVIEW_REQUIRED. DCO and native GitHub validation are green. FirstPass 2824 failed solely at pipeline upload before agent allocation: author 1535036 reached the rolling 30-day 360000 compute-minute quota. No source/test execution occurred in that build.",
       "recheckCondition": "Actual quota reset or new CI/review/source event."
@@ -145454,7 +145456,7 @@
       "url": "https://github.com/google/gvisor/pull/18172",
       "status": "open",
       "group": "tests",
-      "updatedAt": "2026-12-14T14:51:37.749030+00:00",
+      "updatedAt": "2026-12-18T00:28:08.278064+00:00",
       "summary": "First Pass #3812 and DCO passed on 967524987. GitHub requested review from fvoznika and trantoji. The analyzer series reproduced FD 253 as a directory in both TestRunRecordsHostFS variants on amd64 and arm64. With only #18172 projected, the complete boot suite passed on both.",
       "evidence": [
         {
@@ -145499,14 +145501,15 @@
         "sourceHead": "e06179206152bf15411b505a7dba5998a58c58d2",
         "observedAt": "2026-12-14T15:31:41.389416+00:00",
         "curatedAt": "2026-12-03T22:23:55.756006+00:00",
-        "nextAction": "Follow native requests to fvoznika, trantoji and kerumeto.",
+        "nextAction": "Reuse loader defaults in the no-root-container checkpoint fixture.",
         "recheckCondition": "A reviewer responds or the exact head changes.",
         "disposition": "The rebased e061792061 is mergeable and native CI passed. Replied to the PinRingFD note with the removal in #18612, then re-requested trantoji.",
         "mergeable": "MERGEABLE",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18172#issuecomment-7703047560",
           "https://github.com/gvisor/gvisor/pull/18172#discussion_r4915486583"
-        ]
+        ],
+        "stage": "Review feedback to address"
       },
       "recheckCondition": "Native CI completes, a reviewer responds, or the PR head changes."
     },
@@ -154933,12 +154936,12 @@
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
       "status": "Approved amendment published; mergeable",
-      "updatedAt": "2026-12-17T19:06:29.971990+00:00",
+      "updatedAt": "2026-12-18T00:28:08.278064+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
         "sourceHead": "0c867d46dedd6132d4614018548a7dab5dac5a8a",
-        "nextAction": "Verify public CI. Ayush and Ryan remain requested.",
+        "nextAction": "Review the guest-visible link-local scope ID change and add the syscall regression. Address inconsistent port types and shadowed socket error.",
         "recheckCondition": "Native CI or review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
@@ -154948,7 +154951,7 @@
         "observedAt": "2026-12-15T17:00:27.765914+00:00",
         "disposition": "GitHub verified the approved route amendment is mergeable. Route tests passed. Ayush and Ryan remain requested.",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35",
-        "stage": "Published approved amendment"
+        "stage": "Review feedback to address"
       },
       "evidence": [
         {
@@ -156727,7 +156730,7 @@
       "followup": {
         "owner": "root",
         "sourceHead": "8eb768cf365c218616d6b59352896d7f1809d2d5",
-        "nextAction": "Await existing native re-review. The published patch includes the previously addressed NoGo and dependency pin feedback.",
+        "nextAction": "Narrow the PR and commit wording to the explicit aligned go_deps.module pins. Review the six transitive resolution differences separately.",
         "recheckCondition": "New CI or review result.",
         "nativeReviewRequests": [
           "EtiennePerot",
@@ -156793,9 +156796,10 @@
           "source": "https://github.com/gvisor/gvisor/pull/18748",
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6283",
           "result": "First Pass 6283 passed at the published head. The cgroup-v2 container shard passed on retry."
-        }
+        },
+        "stage": "Review feedback to address"
       },
-      "updatedAt": "2026-12-17T01:25:43.440846+00:00",
+      "updatedAt": "2026-12-18T00:28:08.278064+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
