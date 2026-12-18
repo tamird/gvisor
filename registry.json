@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T20:43:48.948456+00:00",
+    "updatedAt": "2026-12-18T20:46:25.647629+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158836,8 +158836,8 @@
       "group": "rbe",
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
-      "head": "71e46df36730bdc0b3be2a3ccd7538e8deedb1cc",
-      "summary": "Local amendment removes host overrides and the RBE cgo constraint, uses the same RBE label for targets and workers, sets the nightly build target in its YAML invocation, and adds the shell license header. Both uncached native syscall smoke tests passed from an AMD64 coordinator, and aquery placed compilation and TestRunner on matching AMD64 and ARM64 execution platforms. The final YAML and rc spellings expand to the same platform options.",
+      "head": "7c7013e5ea7f9c7232e79574111da58f4c5f3a7d",
+      "summary": "Tamir approved publication of b345f28c9b. Published the identical tree on #18779 at 7c7013e5ea with verified DCO. The amendment simplifies RBE platform selection and adds the Apache license header. Both architecture smoke tests passed before publication; exact-head CI is running.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158846,27 +158846,22 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "71e46df36730bdc0b3be2a3ccd7538e8deedb1cc",
-        "providerHead": "71e46df36730bdc0b3be2a3ccd7538e8deedb1cc",
-        "observedAt": "2026-12-18T20:43:48.948456+00:00",
-        "disposition": "Local amendment removes host overrides and the RBE cgo constraint, uses the same RBE label for targets and workers, sets the nightly build target in its YAML invocation, and adds the shell license header. Both uncached native syscall smoke tests passed from an AMD64 coordinator, and aquery placed compilation and TestRunner on matching AMD64 and ARM64 execution platforms. The final YAML and rc spellings expand to the same platform options.",
+        "sourceHead": "7c7013e5ea7f9c7232e79574111da58f4c5f3a7d",
+        "providerHead": "7c7013e5ea7f9c7232e79574111da58f4c5f3a7d",
+        "observedAt": "2026-12-18T20:46:25.647629+00:00",
+        "disposition": "Tamir approved publication of b345f28c9b. Published the identical tree on #18779 at 7c7013e5ea with verified DCO. The amendment simplifies RBE platform selection and adds the Apache license header. Both architecture smoke tests passed before publication; exact-head CI is running.",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/6543",
+          "https://gvisor.buildbuddy.io/invocation/a290adf8-54a8-4c96-a95e-cb132441d3be",
+          "https://gvisor.buildbuddy.io/invocation/197b664c-f151-41e8-a7d7-905d3f26d21c",
           "https://app.buildbuddy.io/invocation/f60877b1-40ac-4c9f-8c36-c3cd888603c1",
           "https://app.buildbuddy.io/invocation/aff05761-c720-47a0-90f2-9e5cf4d4cfc5",
           "https://app.buildbuddy.io/invocation/a719677c-1355-4669-96e5-fc7be0d9695f"
         ],
-        "nextAction": "Tamir reviews local candidate b345f28c9b for publication.",
-        "recheckCondition": "Tamir reviews the amendment or the current PR head changes."
+        "nextAction": "Follow exact-head CI and Etienne’s and Ryan’s reviews.",
+        "recheckCondition": "A current-head check finishes or a reviewer replies."
       },
-      "updatedAt": "2026-12-18T20:43:48.948456+00:00",
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "title": "Review the simplified BuildBuddy platforms",
-        "summary": "Review the qualified local amendment before DCO certification and publication.",
-        "body": "From /Users/tamird/code/gvisor-build-migration, run git range-diff 71e46df36730bdc0b3be2a3ccd7538e8deedb1cc^..71e46df36730bdc0b3be2a3ccd7538e8deedb1cc b345f28c9b74a980c96c1140fb6b39ee9b7ac86e^..b345f28c9b74a980c96c1140fb6b39ee9b7ac86e. Both architecture smokes passed and the license checker passes.",
-        "url": "https://github.com/gvisor/gvisor/pull/18779"
-      }
+      "updatedAt": "2026-12-18T20:46:25.647629+00:00"
     }
   ],
   "edges": [
