@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T22:10:01.440340+00:00",
+    "updatedAt": "2026-12-18T22:13:32.408111+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158836,8 +158836,8 @@
       "group": "rbe",
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
-      "head": "31e78aa044d2b70fa1bbff480e25aa692892014d",
-      "summary": "The published AMD64 BuildBuddy workflow exhausted Bazel’s Java heap. ARM64 passed. First Pass 6545 timed out cloning from GitHub. Local candidate 628811f30f rebases onto master 130e014d3b and gives both test coordinators 16 GiB. The full AMD64 selection passed on a 16 GiB Remote Bazel coordinator with 1,532 passing targets.",
+      "head": "82bd8c28d65d042e6c8010d195cf06cd8d2bfbeb",
+      "summary": "Tamir approved publication of 628811f30f. Published the identical rebased source with DCO sign-off at 82bd8c28d6. The full AMD64 selection passed on a 16 GiB coordinator before publication. Exact-head checks are running.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158846,28 +158846,20 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "31e78aa044d2b70fa1bbff480e25aa692892014d",
-        "providerHead": "31e78aa044d2b70fa1bbff480e25aa692892014d",
-        "observedAt": "2026-12-18T22:10:01.440340+00:00",
-        "disposition": "The published AMD64 BuildBuddy workflow exhausted Bazel’s Java heap. ARM64 passed. First Pass 6545 timed out cloning from GitHub. Local candidate 628811f30f rebases onto master 130e014d3b and gives both test coordinators 16 GiB. The full AMD64 selection passed on a 16 GiB Remote Bazel coordinator with 1,532 passing targets.",
+        "sourceHead": "82bd8c28d65d042e6c8010d195cf06cd8d2bfbeb",
+        "providerHead": "82bd8c28d65d042e6c8010d195cf06cd8d2bfbeb",
+        "observedAt": "2026-12-18T22:13:32.408111+00:00",
+        "disposition": "Tamir approved publication of 628811f30f. Published the identical rebased source with DCO sign-off at 82bd8c28d6. The full AMD64 selection passed on a 16 GiB coordinator before publication. Exact-head checks are running.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/fcf07e45-134c-49fa-8251-8a9d3205ff9a",
           "https://app.buildbuddy.io/invocation/480eba46-94e6-456c-aa72-5af194c352dc",
           "https://gvisor.buildbuddy.io/invocation/c54be989-1ed5-49fd-a7f1-a2fe9c6da500",
           "https://buildkite.com/gvisor/first-pass/builds/6545"
         ],
-        "nextAction": "Tamir reviews local candidate 628811f30f for publication.",
-        "recheckCondition": "Tamir reviews the amendment or the current PR head changes."
+        "nextAction": "Follow exact-head CI and outstanding review threads.",
+        "recheckCondition": "A current-head check finishes or a reviewer replies."
       },
-      "updatedAt": "2026-12-18T22:10:01.440340+00:00",
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "title": "Review the BuildBuddy coordinator memory fix",
-        "summary": "Review the qualified rebased amendment for DCO certification and publication.",
-        "body": "From /Users/tamird/code/gvisor-build-migration, run git range-diff 31e78aa044d2b70fa1bbff480e25aa692892014d^..31e78aa044d2b70fa1bbff480e25aa692892014d 628811f30fc81ae1d27da5b9ca825f84dda02a71^..628811f30fc81ae1d27da5b9ca825f84dda02a71. Both test coordinators request 16 GiB. The AMD64 selection passed on a 16 GiB coordinator.",
-        "url": "https://github.com/gvisor/gvisor/pull/18779"
-      }
+      "updatedAt": "2026-12-18T22:13:32.408111+00:00"
     }
   ],
   "edges": [
