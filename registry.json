@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T16:21:56.923978+00:00",
+    "updatedAt": "2026-12-18T16:30:28.641100+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7924,8 +7924,8 @@
       "title": "Run the Linux test graph on BuildBuddy",
       "url": "https://github.com/tamird/gvisor/commit/0baf759c5ec62fcafd5f290709c05932dfffec19",
       "group": "rbe",
-      "status": "Revised combined proposal ready for review",
-      "summary": "The combined workflow sets a standalone BuildBuddy executor endpoint, uses default coordinator resources, and documents each test exclusion. The AMD64 hosted coordinator passed all four uncached native and systrap smokes on AMD64 and ARM64 workers. The full selection analyzed 2,795 targets on a fresh default coordinator with the experimental repository cache disabled. This amendment drops that cache flag after a warm runner failed to materialize the Go SDK executable. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. GitHub-hosted ARM64 plain Bazel, the full AMD64 test execution, and the nightly release check are qualifying separately.",
+      "status": "Workflow smoke qualified; full graph has blockers",
+      "summary": "The workflow now uses a standalone BuildBuddy endpoint, default coordinator resources and a commented, subtractive test selection. The hosted AMD64 coordinator passed four native and systrap smokes on AMD64 and ARM64 workers and completed both release nondeterminism builds on default resources. Plain Bazel from a GitHub-hosted ARM64 coordinator passed both uncached smokes with 2,775 remote actions. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. The standalone full graph stopped compiling the freestanding RSEQ fixture because it could not find asm/signal.h. With the exact #16597 patch applied, the full selection reached execution. It exposed native pipe descriptor limits (#18728), native ARM64 procfs failures, and other runtime failures including RlimitTest.SetRlimitHigher, Unix socket cases, and vDSO monotonicity. The full workflow remains red.",
       "followup": {
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -7939,16 +7939,18 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Review the combined proposal. Add the ARM64 hosted workflow when a Linux ARM64 coordinator is available in the workflows pool. Migrate the legacy x86_64 and aarch64 configs separately.",
-        "recheckCondition": "Contributor review or new runner/qualification evidence.",
-        "observedAt": "2026-12-18T16:21:56.923978+00:00",
+        "nextAction": "Review the combined workflow. Land #16597 before enabling the full graph, and address the remaining remote syscall failures using the recorded run. Enable an ARM64 BuildBuddy coordinator after the workflows pool has one.",
+        "recheckCondition": "Contributor review, prerequisite landings, or worker availability.",
+        "observedAt": "2026-12-18T16:30:28.641100+00:00",
         "curatedAt": "2026-11-26T03:23:27.234261+00:00",
-        "disposition": "The combined workflow sets a standalone BuildBuddy executor endpoint, uses default coordinator resources, and documents each test exclusion. The AMD64 hosted coordinator passed all four uncached native and systrap smokes on AMD64 and ARM64 workers. The full selection analyzed 2,795 targets on a fresh default coordinator with the experimental repository cache disabled. This amendment drops that cache flag after a warm runner failed to materialize the Go SDK executable. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. GitHub-hosted ARM64 plain Bazel, the full AMD64 test execution, and the nightly release check are qualifying separately.",
+        "disposition": "The workflow now uses a standalone BuildBuddy endpoint, default coordinator resources and a commented, subtractive test selection. The hosted AMD64 coordinator passed four native and systrap smokes on AMD64 and ARM64 workers and completed both release nondeterminism builds on default resources. Plain Bazel from a GitHub-hosted ARM64 coordinator passed both uncached smokes with 2,775 remote actions. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. The standalone full graph stopped compiling the freestanding RSEQ fixture because it could not find asm/signal.h. With the exact #16597 patch applied, the full selection reached execution. It exposed native pipe descriptor limits (#18728), native ARM64 procfs failures, and other runtime failures including RlimitTest.SetRlimitHigher, Unix socket cases, and vDSO monotonicity. The full workflow remains red.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/c947ac4b-2afb-44ba-8c6f-0ee174cd48b6",
           "https://github.com/tamird/gvisor/actions/runs/50336285033",
-          "https://app.buildbuddy.io/invocation/f9858905-ade7-4ebb-b5c3-cfa598a50152",
-          "https://app.buildbuddy.io/invocation/45eb64d7-1992-4fa7-9707-7a755d846a5b"
+          "https://app.buildbuddy.io/invocation/602f7ab8-dcc8-44b3-b559-afe3d6064fbc",
+          "https://app.buildbuddy.io/invocation/45eb64d7-1992-4fa7-9707-7a755d846a5b",
+          "https://app.buildbuddy.io/invocation/57bb7906-5c99-469d-90a0-ba95e6df76e9",
+          "https://app.buildbuddy.io/invocation/8d1839af-cd79-42a3-bacf-81a291049e39"
         ],
         "sourceHead": "0baf759c5ec62fcafd5f290709c05932dfffec19",
         "affinityCapacity": {
@@ -8004,7 +8006,7 @@
           "workflow": "4373a9df7815d36edacac4b91fb97b13d2976bfb"
         }
       },
-      "updatedAt": "2026-12-18T16:21:56.923978+00:00",
+      "updatedAt": "2026-12-18T16:30:28.641100+00:00",
       "head": "0baf759c5ec62fcafd5f290709c05932dfffec19",
       "contributorReview": {
         "kind": "proposal",
@@ -8013,9 +8015,9 @@
         "baseHead": "6fb76e1bc5082dd953f25b3b063b679c44da08eb",
         "url": "https://github.com/tamird/gvisor/commit/0baf759c5ec62fcafd5f290709c05932dfffec19",
         "title": "Run the Linux test graph on BuildBuddy",
-        "summary": "The combined workflow sets a standalone BuildBuddy executor endpoint, uses default coordinator resources, and documents each test exclusion. The AMD64 hosted coordinator passed all four uncached native and systrap smokes on AMD64 and ARM64 workers. The full selection analyzed 2,795 targets on a fresh default coordinator with the experimental repository cache disabled. This amendment drops that cache flag after a warm runner failed to materialize the Go SDK executable. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. GitHub-hosted ARM64 plain Bazel, the full AMD64 test execution, and the nightly release check are qualifying separately.",
+        "summary": "The workflow now uses a standalone BuildBuddy endpoint, default coordinator resources and a commented, subtractive test selection. The hosted AMD64 coordinator passed four native and systrap smokes on AMD64 and ARM64 workers and completed both release nondeterminism builds on default resources. Plain Bazel from a GitHub-hosted ARM64 coordinator passed both uncached smokes with 2,775 remote actions. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. The standalone full graph stopped compiling the freestanding RSEQ fixture because it could not find asm/signal.h. With the exact #16597 patch applied, the full selection reached execution. It exposed native pipe descriptor limits (#18728), native ARM64 procfs failures, and other runtime failures including RlimitTest.SetRlimitHigher, Unix socket cases, and vDSO monotonicity. The full workflow remains red.",
         "requestedAt": "2026-12-18T16:21:56.923978+00:00",
-        "body": "The combined workflow sets a standalone BuildBuddy executor endpoint, uses default coordinator resources, and documents each test exclusion. The AMD64 hosted coordinator passed all four uncached native and systrap smokes on AMD64 and ARM64 workers. The full selection analyzed 2,795 targets on a fresh default coordinator with the experimental repository cache disabled. This amendment drops that cache flag after a warm runner failed to materialize the Go SDK executable. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. GitHub-hosted ARM64 plain Bazel, the full AMD64 test execution, and the nightly release check are qualifying separately.\n\n```sh\ngit range-diff 6fb76e1bc5082dd953f25b3b063b679c44da08eb..80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef 6fb76e1bc5082dd953f25b3b063b679c44da08eb..0baf759c5ec62fcafd5f290709c05932dfffec19\n```\n\n- https://app.buildbuddy.io/invocation/c947ac4b-2afb-44ba-8c6f-0ee174cd48b6\n- https://github.com/tamird/gvisor/actions/runs/50336285033\n- https://app.buildbuddy.io/invocation/f9858905-ade7-4ebb-b5c3-cfa598a50152\n- https://app.buildbuddy.io/invocation/45eb64d7-1992-4fa7-9707-7a755d846a5b",
+        "body": "The workflow now uses a standalone BuildBuddy endpoint, default coordinator resources and a commented, subtractive test selection. The hosted AMD64 coordinator passed four native and systrap smokes on AMD64 and ARM64 workers and completed both release nondeterminism builds on default resources. Plain Bazel from a GitHub-hosted ARM64 coordinator passed both uncached smokes with 2,775 remote actions. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. The standalone full graph stopped compiling the freestanding RSEQ fixture because it could not find asm/signal.h. With the exact #16597 patch applied, the full selection reached execution. It exposed native pipe descriptor limits (#18728), native ARM64 procfs failures, and other runtime failures including RlimitTest.SetRlimitHigher, Unix socket cases, and vDSO monotonicity. The full workflow remains red.\n\n```sh\ngit range-diff 6fb76e1bc5082dd953f25b3b063b679c44da08eb..80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef 6fb76e1bc5082dd953f25b3b063b679c44da08eb..0baf759c5ec62fcafd5f290709c05932dfffec19\n```\n\n- https://app.buildbuddy.io/invocation/c947ac4b-2afb-44ba-8c6f-0ee174cd48b6\n- https://github.com/tamird/gvisor/actions/runs/50336285033\n- https://app.buildbuddy.io/invocation/602f7ab8-dcc8-44b3-b559-afe3d6064fbc\n- https://app.buildbuddy.io/invocation/45eb64d7-1992-4fa7-9707-7a755d846a5b\n- https://app.buildbuddy.io/invocation/57bb7906-5c99-469d-90a0-ba95e6df76e9\n- https://app.buildbuddy.io/invocation/8d1839af-cd79-42a3-bacf-81a291049e39",
         "reviewCommand": "git range-diff 6fb76e1bc5082dd953f25b3b063b679c44da08eb..80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef 6fb76e1bc5082dd953f25b3b063b679c44da08eb..0baf759c5ec62fcafd5f290709c05932dfffec19"
       },
       "refinement": {
@@ -56238,9 +56240,9 @@
       "title": "Build the RSEQ fixture with the C++ toolchain",
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
-      "status": "Amendment ready for source review",
-      "updatedAt": "2026-12-18T15:26:11.661604+00:00",
-      "summary": "Published the RSEQ amendment. The LLVM patch entry now links upstream PR 909 and explains when to remove the patch. The patch hunks and RSEQ fixture code match the reviewed candidate.",
+      "status": "First Pass passed; blocks the full BuildBuddy graph",
+      "updatedAt": "2026-12-18T16:30:28.641100+00:00",
+      "summary": "The current RSEQ amendment passes First Pass 6480. The standalone BuildBuddy workflow fails to build the old RSEQ fixture because the shell compile cannot find asm/signal.h. Qualification overlays this exact patch to build the fixture with the configured C++ toolchain.",
       "evidence": [
         {
           "label": "First Pass for beec6e7b09",
@@ -56330,13 +56332,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "beec6e7b096aa1bdb4a55f35688e40188968d0c6",
-        "observedAt": "2026-12-18T15:26:11.661604+00:00",
+        "observedAt": "2026-12-18T16:30:28.641100+00:00",
         "disposition": "Published the RSEQ amendment. The LLVM patch entry now links upstream PR 909 and explains when to remove the patch. The patch hunks and RSEQ fixture code match the reviewed candidate.",
-        "nextAction": "Follow First Pass 6480 and existing native review requests.",
+        "nextAction": "Follow the existing reviewer requests for this RBE prerequisite.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/388ec1f2-bc88-4f28-8d42-bd3fae383e55",
-          "https://app.buildbuddy.io/invocation/b4636904-9e9f-4e74-8bc0-4f26a8827478",
-          "https://github.com/hermeticbuild/hermetic-llvm/pull/909"
+          "https://buildkite.com/gvisor/first-pass/builds/6480",
+          "https://app.buildbuddy.io/invocation/57bb7906-5c99-469d-90a0-ba95e6df76e9",
+          "https://app.buildbuddy.io/invocation/8d1839af-cd79-42a3-bacf-81a291049e39"
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "Reviewer feedback or supplier #909 change.",
@@ -158814,6 +158816,17 @@
     }
   ],
   "edges": [
+    {
+      "from": "branch:rbe-execution-config",
+      "to": "pr:16597",
+      "type": "depends_on",
+      "reason": "The full remote syscall selection needs the RSEQ fixture to build with the configured C++ toolchain.",
+      "evidence": [
+        "https://github.com/gvisor/gvisor/pull/16597",
+        "https://app.buildbuddy.io/invocation/57bb7906-5c99-469d-90a0-ba95e6df76e9",
+        "https://app.buildbuddy.io/invocation/8d1839af-cd79-42a3-bacf-81a291049e39"
+      ]
+    },
     {
       "from": "pr:18648",
       "to": "branch:bazel-clang-tidy-llvm",
