@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T15:47:48.814794+00:00",
+    "updatedAt": "2026-12-18T15:53:55.168422+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155128,12 +155128,12 @@
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
       "status": "Amendment ready for source review",
-      "updatedAt": "2026-12-18T15:47:48.814794+00:00",
+      "updatedAt": "2026-12-18T15:53:55.168422+00:00",
       "summary": "Published the scope and helper amendment with the original err spelling restored. DCO passed. Verified native requests for Ryan and Ayush.",
       "followup": {
         "owner": "root",
         "sourceHead": "8833835d154ce6099f63c06cba992a862f99e286",
-        "nextAction": "Follow First Pass 6482 and Ryan's review.",
+        "nextAction": "Review the fixture convention amendment. The published source head remains the restored-err revision.",
         "recheckCondition": "Native CI or review.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
@@ -155240,7 +155240,19 @@
           "at": "2026-12-18T15:47:48.814794+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18343"
         }
-      ]
+      ],
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "title": "Use fixed CIDR literals consistently in test fixtures",
+        "baseHead": "8833835d154ce6099f63c06cba992a862f99e286",
+        "head": "9ee945e67b6c2bc9d53cb8d8a8ddd890b273277c",
+        "url": "https://github.com/tamird/gvisor/commit/9ee945e67b6c2bc9d53cb8d8a8ddd890b273277c",
+        "summary": "Use MustParsePrefix for fixed IPv4 and IPv6 CIDR fixtures across the repository. Use PrefixFrom for typed inputs with a separate length and for the intentionally invalid /33. Preserve host bits, mapped IPv6, and the existing tcpip prefix assertions. Nine targeted Bazel suites passed on the first sweep. The final revision passed the stack and multicast/broadcast targets after converting the remaining fixed well-known address pairs.",
+        "body": "Use MustParsePrefix for fixed IPv4 and IPv6 CIDR fixtures across the repository. Use PrefixFrom for typed inputs with a separate length and for the intentionally invalid /33. Preserve host bits, mapped IPv6, and the existing tcpip prefix assertions. Nine targeted Bazel suites passed on the first sweep. The final revision passed the stack and multicast/broadcast targets after converting the remaining fixed well-known address pairs.\n\n```sh\ngit range-diff 8833835d154ce6099f63c06cba992a862f99e286^! 9ee945e67b6c2bc9d53cb8d8a8ddd890b273277c^!\n```\n\n- https://app.buildbuddy.io/invocation/0eb9e085-f9ec-45c3-89bd-d3aabafb701e\n- https://app.buildbuddy.io/invocation/2d86d2d5-c51e-44ff-af19-c6431adc2221",
+        "reviewCommand": "git range-diff 8833835d154ce6099f63c06cba992a862f99e286^! 9ee945e67b6c2bc9d53cb8d8a8ddd890b273277c^!",
+        "requestedAt": "2026-12-18T15:53:55.168422+00:00"
+      }
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
