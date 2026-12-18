@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T00:39:43.067179+00:00",
+    "updatedAt": "2026-12-18T02:01:08.140630+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -14757,10 +14757,10 @@
       "title": "Allow selected Go and C++ tests to run on multiple platforms",
       "url": "https://github.com/google/gvisor/pull/15370",
       "group": "bazel",
-      "status": "Public CI passed; internal adapter compatibility under review",
+      "status": "Depends on with_cfg #281",
       "head": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
-      "updatedAt": "2026-12-18T00:39:43.067179+00:00",
-      "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
+      "updatedAt": "2026-12-18T02:01:08.140630+00:00",
+      "summary": "The public cc_test macro works with the transitioned test frontend. The rules_cc patch proposal is superseded.",
       "number": 15370,
       "reviewDecision": null,
       "evidence": [
@@ -14995,7 +14995,7 @@
         "sourceHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
         "observedAt": "2026-12-16T00:28:23.936Z",
         "disposition": "Resolved four addressed Ryan threads. The follow-up review confirms an internal adapter change is required and flags static non-pure architecture variants bypassing musl.",
-        "nextAction": "Review the platform-list amendment and coordinate the internal adapter contract. Bazel analyzed both suites and cquery confirmed both static Go variants select musl.",
+        "nextAction": "Use the released with_cfg frontend fix after #281. Replace the qualification pin before delivery.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938913736",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988674",
@@ -15304,27 +15304,13 @@
           "https://app.buildbuddy.io/invocation/de2afa36-6733-4696-b083-c2c772ce7ab4"
         ],
         "publicCcTest": {
-          "sourceHead": "698ef15fbad8f8adc0b7c06621d373aa3802935a",
-          "disposition": "Derived C++ test uses the rules_cc macro and keeps the test rule transition",
-          "nextAction": "Review the rules_cc extension before upstream submission. Replace the temporary root-only patch with a released rules_cc dependency before delivering the gVisor amendment for downstream Bazel consumers.",
+          "sourceHead": "823d09faaeea32485f8dc28e9b9fef17aed9d9f6",
           "links": [
-            "https://github.com/tamird/rules_cc/commit/324e4c05e58c60ccddd89d182a934bc4c1d477fb",
-            "https://github.com/tamird/gvisor/commit/698ef15fbad8f8adc0b7c06621d373aa3802935a",
-            "https://app.buildbuddy.io/invocation/bf7e7ec3-242a-423b-a825-9f1a722b1fbc",
-            "https://app.buildbuddy.io/invocation/53d2cd49-bded-4193-bbf9-e7b91bd73212"
+            "https://app.buildbuddy.io/invocation/f5d8503b-8da6-4f5f-afee-2a57eb9bb346",
+            "https://github.com/fmeum/with_cfg.bzl/pull/281",
+            "https://github.com/tamird/gvisor/commit/823d09faaeea32485f8dc28e9b9fef17aed9d9f6"
           ]
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "698ef15fbad8f8adc0b7c06621d373aa3802935a",
-        "baseHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
-        "title": "Allow selected Go and C++ tests to run on multiple platforms",
-        "summary": "Use the public rules_cc macro for C++ test variants and keep the architecture transition on the test rule.",
-        "body": "Instantiate selected tests for each supported Linux platform from one declaration. Configure the test rule itself so its binary and test attributes use the variant platform. Let rules_cc apply its normal cc_test defaults to the derived rule. Expose variants through explicit suites and gate their analysis on configurations with both kinds of worker. This preserves single-platform wildcard cquery callers.",
-        "url": "https://github.com/tamird/gvisor/commit/698ef15fbad8f8adc0b7c06621d373aa3802935a",
-        "requestedAt": "2026-12-18T00:39:42.931072+00:00"
       }
     },
     {
@@ -153290,12 +153276,12 @@
       "title": "Support transitions on the test frontend",
       "url": "https://github.com/fmeum/with_cfg.bzl/pull/281",
       "group": "bazel",
-      "status": "Upstream PR open",
-      "summary": "Native CI passed on Linux, macOS and Windows. The current head is awaiting maintainer review. The existing gVisor consumer run passed a fresh cgroup-v1 test with the frontend change.",
-      "updatedAt": "2026-12-07T08:06:12.902Z",
+      "status": "Published",
+      "summary": "Published as fmeum/with_cfg.bzl#281.",
+      "updatedAt": "2026-12-18T02:01:08.140630+00:00",
       "followup": {
         "owner": "root",
-        "nextAction": "Follow upstream review and a compatible release. Reuse the existing gVisor consumer evidence.",
+        "nextAction": "Track review on #281.",
         "recheckCondition": "Review feedback, a new head, or an upstream merge and release.",
         "fixtures": "https://app.buildbuddy.io/invocation/601e1f0d-73a7-41cb-b802-ea8368d97322",
         "formatting": "https://app.buildbuddy.io/invocation/54fe44d5-ad69-4b00-b73f-33138460985e",
@@ -158441,6 +158427,40 @@
           "postedURL": "https://github.com/google/gvisor/pull/18762"
         }
       ]
+    },
+    {
+      "id": "pr:fmeum/with_cfg.bzl:281",
+      "type": "pr",
+      "repo": "fmeum/with_cfg.bzl",
+      "number": 281,
+      "url": "https://github.com/fmeum/with_cfg.bzl/pull/281",
+      "group": "bazel",
+      "status": "Review the test builder migration",
+      "title": "Support transitions on the test frontend",
+      "head": "2ce6333e78d28bc81481e669dcc73fe62b08e4fa",
+      "ref": "review/test-frontend-transition-motivation",
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "2f94c6e1acb2f5fcb4c01a37b6f3abb2d1c0d6e1",
+        "baseHead": "2ce6333e78d28bc81481e669dcc73fe62b08e4fa",
+        "title": "Apply test transitions to the rule that owns TestRunner",
+        "summary": "Apply settings to the test runner by default. Test builders now return a third binding for the generated frontend. Callers unpacking two values must migrate.",
+        "body": "A wrapped test runs through a frontend. Applying settings only to its dependency leaves test flags and configurable arguments in the caller configuration. Apply the transition once on the frontend and let the wrapped target inherit it. Keep independent transitions for implicit outputs and explicit resets. Bazel requires a global ending in _test for each generated test rule. Return that binding as the third result of build() for tests, including a None placeholder on the direct extension path.",
+        "url": "https://github.com/tamird/with_cfg.bzl/commit/2f94c6e1acb2f5fcb4c01a37b6f3abb2d1c0d6e1",
+        "requestedAt": "2026-12-18T02:01:07.989376+00:00"
+      },
+      "summary": "Apply settings to the test runner by default. Test builders now return a third binding for the generated frontend. Callers unpacking two values must migrate.",
+      "followup": {
+        "nextAction": "Review the third binding for test builders before publishing #281.",
+        "qualification281": {
+          "sourceHead": "2f94c6e1acb2f5fcb4c01a37b6f3abb2d1c0d6e1",
+          "linux": "https://app.buildbuddy.io/invocation/d21bd347-6b36-44cd-a91b-ad68ebca4318",
+          "consumer": "https://app.buildbuddy.io/invocation/f5d8503b-8da6-4f5f-afee-2a57eb9bb346",
+          "results": "25 library and docs tests passed. Linux passed five examples and built the stripped output. Both gVisor test runners and their C++ binaries share their variant configuration."
+        }
+      },
+      "updatedAt": "2026-12-18T02:01:08.140630+00:00"
     }
   ],
   "edges": [
