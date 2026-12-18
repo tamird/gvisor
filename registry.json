@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T18:18:15.502496+00:00",
+    "updatedAt": "2026-12-18T18:27:35.200095+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -158836,8 +158836,8 @@
       "group": "rbe",
       "status": "open",
       "title": "Run the Linux test graph on BuildBuddy",
-      "head": "9a55e6d32342a39fb2a7038e1d4aca8bf18140bc",
-      "summary": "The shared BuildBuddy workflow excludes the four RSEQ test labels it would otherwise select. The RSEQ genrule cannot find asm/signal.h on the workers. Remove the label exclusions when #16597 supplies the fixture through the C++ toolchain.",
+      "head": "64834086410b0a33cf0174aaa5f766df4302b4e5",
+      "summary": "Documented why both workflow modes use --build_tests_only. Both BuildBuddy test lanes failed on 9a55e6d323. The available BuildBuddy credential cannot read the gVisor organization’s invocation logs.",
       "evidence": [
         {
           "label": "Published PR",
@@ -158846,20 +158846,20 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "9a55e6d32342a39fb2a7038e1d4aca8bf18140bc",
-        "providerHead": "9a55e6d32342a39fb2a7038e1d4aca8bf18140bc",
-        "observedAt": "2026-12-18T18:18:15.502496+00:00",
-        "disposition": "The shared BuildBuddy workflow excludes the four RSEQ test labels it would otherwise select. The RSEQ genrule cannot find asm/signal.h on the workers. Remove the label exclusions when #16597 supplies the fixture through the C++ toolchain.",
+        "sourceHead": "64834086410b0a33cf0174aaa5f766df4302b4e5",
+        "providerHead": "64834086410b0a33cf0174aaa5f766df4302b4e5",
+        "observedAt": "2026-12-18T18:27:35.200095+00:00",
+        "disposition": "Documented why both workflow modes use --build_tests_only. Both BuildBuddy test lanes failed on 9a55e6d323. The available BuildBuddy credential cannot read the gVisor organization’s invocation logs.",
         "evidence": [
           "https://buildkite.com/gvisor/first-pass/builds/6504",
           "https://gvisor.buildbuddy.io/invocation/9b5f9781-3617-464f-aa9f-78428b9b3db4",
           "https://gvisor.buildbuddy.io/invocation/cd6b0d3c-cf61-4ecc-808c-674f7d7a171f",
           "https://github.com/gvisor/gvisor/pull/16597"
         ],
-        "nextAction": "Check the new BuildBuddy and First Pass results and follow Etienne’s and Ryan’s reviews. Remove the four RSEQ exclusions after #16597 lands.",
-        "recheckCondition": "A required check finishes, a reviewer replies, or #16597 lands."
+        "nextAction": "Read the failed BuildBuddy logs with access to the gVisor organization and classify each failure. Remove the RSEQ exclusions after #16597 lands.",
+        "recheckCondition": "Logs become available, an exact-head check finishes, a reviewer replies, or #16597 lands."
       },
-      "updatedAt": "2026-12-18T18:18:15.502496+00:00"
+      "updatedAt": "2026-12-18T18:27:35.200095+00:00"
     }
   ],
   "edges": [
