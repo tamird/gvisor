@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T14:39:26.642468+00:00",
+    "updatedAt": "2026-12-18T15:26:11.661604+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -56234,14 +56234,18 @@
       "repo": "google/gvisor",
       "number": 16597,
       "ref": "review/rseq-native-cc",
-      "head": "f3dff273743712230de8c005ab76df9d647ac44e",
+      "head": "beec6e7b096aa1bdb4a55f35688e40188968d0c6",
       "title": "Build the RSEQ fixture with the C++ toolchain",
       "url": "https://github.com/google/gvisor/pull/16597",
       "group": "bazel",
       "status": "Amendment ready for source review",
-      "updatedAt": "2026-12-18T02:30:11.749342+00:00",
-      "summary": "The published RSEQ helper disables implicit C++ runtime linkage. GNU linked the static helpers for AMD64 and ARM64, and the amended source passed all 14 AMD64 native cases. The earlier LLVM build linked both helpers with the hermetic-llvm #909 backport. With unmodified BCR LLVM 0.8.24, both fresh links failed to find dl and pthread before either syscall test started.\n\nApplying only the #909 backport to that release, with the published gVisor BUILD file unchanged, produced both static helpers on AMD64 LLVM workers. The ARM64 helper was cross-linked. Each linked ELF matched the digest of the helper used by its native syscall test. All 14 AMD64 and 13 ARM64 RSEQ cases passed with zero skips. Bazel exited zero. The reporting step missed the compact TestRunner rows, so this run did not verify the per-test worker image.\n\nOn export #17474, clang-tidy parsed both AMD64 assembly files as C. Skipping assembly exposed nine missing-header diagnostics in rseq.cc. With the lint filter, a direct integer header and Linux UAPI error constants, clang-tidy passed the C++ source. Removing the integer header brought back four diagnostics. The stock and revised static AMD64 binaries had byte-identical .text and .rodata sections and each passed registration, duplicate registration and unregistration.",
+      "updatedAt": "2026-12-18T15:26:11.661604+00:00",
+      "summary": "Published the RSEQ amendment. The LLVM patch entry now links upstream PR 909 and explains when to remove the patch. The patch hunks and RSEQ fixture code match the reviewed candidate.",
       "evidence": [
+        {
+          "label": "First Pass for beec6e7b09",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/6480"
+        },
         {
           "label": "Published amendment with the qualified lint and headers",
           "url": "https://github.com/tamird/gvisor/commit/e46a1e757"
@@ -56325,10 +56329,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "f3dff273743712230de8c005ab76df9d647ac44e",
-        "observedAt": "2026-12-16T00:26:42.902Z",
-        "disposition": "Native AMD64 RSEQ test passed with the LLVM freestanding runtime backport.",
-        "nextAction": "Review the amended commit and qualification evidence.",
+        "sourceHead": "beec6e7b096aa1bdb4a55f35688e40188968d0c6",
+        "observedAt": "2026-12-18T15:26:11.661604+00:00",
+        "disposition": "Published the RSEQ amendment. The LLVM patch entry now links upstream PR 909 and explains when to remove the patch. The patch hunks and RSEQ fixture code match the reviewed candidate.",
+        "nextAction": "Follow First Pass 6480 and existing native review requests.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/388ec1f2-bc88-4f28-8d42-bd3fae383e55",
           "https://app.buildbuddy.io/invocation/b4636904-9e9f-4e74-8bc0-4f26a8827478",
@@ -56398,6 +56402,12 @@
             "https://app.buildbuddy.io/invocation/27893f3b-f8a1-4447-a8a5-7faf3f586879",
             "https://github.com/gvisor/gvisor/pull/16597#discussion_r4972084059"
           ]
+        },
+        "publicQualification": {
+          "head": "beec6e7b096aa1bdb4a55f35688e40188968d0c6",
+          "build": "https://buildkite.com/gvisor/first-pass/builds/6480",
+          "result": "PENDING",
+          "mergeable": "MERGEABLE"
         }
       },
       "settledReviews": [
@@ -56436,6 +56446,21 @@
           "outcome": "posted",
           "at": "2026-12-17T17:59:39.801796+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/16597"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "title": "Keep the RSEQ fixture freestanding under ASan",
+          "summary": "Suppress the sanitizer runtime at the fixture link and cite the upstream LLVM PR. With the same compile/link flags, the standalone fixture builds and ordinary native AMD64 RSEQ passes. Full ASan test execution still stops at the vDSO link because the pinned LLVM toolchain lacks libclang_rt.asan_static.a.",
+          "baseHead": "f3dff273743712230de8c005ab76df9d647ac44e",
+          "head": "343c480d5246b01ce227d0d42757fd0253dee717",
+          "requestedAt": "2026-12-18T02:30:04.145Z",
+          "url": "https://github.com/tamird/gvisor/commit/343c480d5246b01ce227d0d42757fd0253dee717",
+          "body": "Suppress the sanitizer runtime at the fixture link and cite the upstream LLVM PR. With the same compile/link flags, the standalone fixture builds and ordinary native AMD64 RSEQ passes. Full ASan test execution still stops at the vDSO link because the pinned LLVM toolchain lacks libclang_rt.asan_static.a.\n\n```sh\ngit range-diff f3dff273743712230de8c005ab76df9d647ac44e^! 343c480d5246b01ce227d0d42757fd0253dee717^!\n```\n\n- https://app.buildbuddy.io/invocation/9d906b60-663c-41fe-8c10-14a58cfd6888\n- https://app.buildbuddy.io/invocation/17995baa-a64a-45da-9632-fea1f071622e\n- https://app.buildbuddy.io/invocation/27893f3b-f8a1-4447-a8a5-7faf3f586879\n- https://github.com/gvisor/gvisor/pull/16597#discussion_r4972084059",
+          "reviewCommand": "git range-diff f3dff273743712230de8c005ab76df9d647ac44e^! 343c480d5246b01ce227d0d42757fd0253dee717^!",
+          "outcome": "posted",
+          "at": "2026-12-18T15:26:11.661604+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/16597"
         }
       ],
       "dcoAmendment": {
@@ -56460,19 +56485,7 @@
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Upstream review"
       },
-      "recheckCondition": "Maintainer review, import, remaining required check, or source change.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "title": "Keep the RSEQ fixture freestanding under ASan",
-        "summary": "Suppress the sanitizer runtime at the fixture link and cite the upstream LLVM PR. With the same compile/link flags, the standalone fixture builds and ordinary native AMD64 RSEQ passes. Full ASan test execution still stops at the vDSO link because the pinned LLVM toolchain lacks libclang_rt.asan_static.a.",
-        "baseHead": "f3dff273743712230de8c005ab76df9d647ac44e",
-        "head": "343c480d5246b01ce227d0d42757fd0253dee717",
-        "requestedAt": "2026-12-18T02:30:04.145Z",
-        "url": "https://github.com/tamird/gvisor/commit/343c480d5246b01ce227d0d42757fd0253dee717",
-        "body": "Suppress the sanitizer runtime at the fixture link and cite the upstream LLVM PR. With the same compile/link flags, the standalone fixture builds and ordinary native AMD64 RSEQ passes. Full ASan test execution still stops at the vDSO link because the pinned LLVM toolchain lacks libclang_rt.asan_static.a.\n\n```sh\ngit range-diff f3dff273743712230de8c005ab76df9d647ac44e^! 343c480d5246b01ce227d0d42757fd0253dee717^!\n```\n\n- https://app.buildbuddy.io/invocation/9d906b60-663c-41fe-8c10-14a58cfd6888\n- https://app.buildbuddy.io/invocation/17995baa-a64a-45da-9632-fea1f071622e\n- https://app.buildbuddy.io/invocation/27893f3b-f8a1-4447-a8a5-7faf3f586879\n- https://github.com/gvisor/gvisor/pull/16597#discussion_r4972084059",
-        "reviewCommand": "git range-diff f3dff273743712230de8c005ab76df9d647ac44e^! 343c480d5246b01ce227d0d42757fd0253dee717^!"
-      }
+      "recheckCondition": "Maintainer review, import, remaining required check, or source change."
     },
     {
       "id": "pr:16598",
@@ -82828,14 +82841,18 @@
       "repo": "google/gvisor",
       "number": 16803,
       "ref": "proposals/make-race-target-mode",
-      "head": "a5e6e7e10fa4442f400474960c13eddb4fc80f6b",
+      "head": "c25d90d93d2d7ed56f18c39f00d90e411eb4f929",
       "title": "Run the ordinary and race startup smokes as Bazel tests",
       "url": "https://github.com/google/gvisor/pull/16803",
       "group": "bazel",
       "status": "Amendment ready for source review",
-      "updatedAt": "2026-12-18T02:30:11.749342+00:00",
-      "summary": "Published the patch-equivalent rebase and verified GitHub reports mergeable. Current-base Bazel analysis selects the race launcher and Sentry. The hosted build timed out before running the smoke test.",
+      "updatedAt": "2026-12-18T15:26:11.661604+00:00",
+      "summary": "Published the startup smoke amendment. The no-sandbox explanation sits on the tag and the BuildBuddy properties cite the executor docs. Smoke behavior and execution properties match the approved candidate.",
       "evidence": [
+        {
+          "label": "First Pass for c25d90d93d",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/6479"
+        },
         {
           "label": "Native AMD64 Make smoke tests booted both guests, checked all eight files per release, and matched both installed launchers and Sentries to their explicitly built binaries",
           "url": "https://github.com/tamird/gvisor/actions/runs/41381866216/artifacts/13113569543"
@@ -82955,6 +82972,21 @@
           "outcome": "posted",
           "at": "2026-12-17T02:57:43.602316+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/16803"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "title": "Select sidecars from the same release in both startup smokes",
+          "summary": "Select gvisor-bin from the tested release. Ordinary and race AMD64 smokes passed uncached on the LLVM overlay with an invalid ambient path. The exact-head build stopped in the older procumounter link.",
+          "baseHead": "a5e6e7e10fa4442f400474960c13eddb4fc80f6b",
+          "head": "2bf4c49c193ba853ffcb94f1353ab5cf528df6bb",
+          "requestedAt": "2026-12-18T02:30:04.145Z",
+          "url": "https://github.com/tamird/gvisor/commit/2bf4c49c193ba853ffcb94f1353ab5cf528df6bb",
+          "body": "Select gvisor-bin from the tested release. Ordinary and race AMD64 smokes passed uncached on the LLVM overlay with an invalid ambient path. The exact-head build stopped in the older procumounter link.\n\n```sh\ngit range-diff a5e6e7e10fa4442f400474960c13eddb4fc80f6b^! 2bf4c49c193ba853ffcb94f1353ab5cf528df6bb^!\n```\n\n- https://app.buildbuddy.io/invocation/0f84ebc6-08cd-4a50-871b-81d7ef43aa2e\n- https://app.buildbuddy.io/invocation/4e3d2409-b1e0-446d-8be2-724822bcdfd6\n- https://github.com/gvisor/gvisor/pull/16803#discussion_r4972104620",
+          "reviewCommand": "git range-diff a5e6e7e10fa4442f400474960c13eddb4fc80f6b^! 2bf4c49c193ba853ffcb94f1353ab5cf528df6bb^!",
+          "outcome": "posted",
+          "at": "2026-12-18T15:26:11.661604+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/16803"
         }
       ],
       "refinement": {
@@ -82969,10 +83001,10 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "a5e6e7e10fa4442f400474960c13eddb4fc80f6b",
-        "observedAt": "2026-12-15T04:15:34.802438+00:00",
-        "disposition": "First Pass 6296 passed on the Glaze amendment.",
-        "nextAction": "Review the amended commit and qualification evidence.",
+        "sourceHead": "c25d90d93d2d7ed56f18c39f00d90e411eb4f929",
+        "observedAt": "2026-12-18T15:26:11.661604+00:00",
+        "disposition": "Published the startup smoke amendment. The no-sandbox explanation sits on the tag and the BuildBuddy properties cite the executor docs. Smoke behavior and execution properties match the approved candidate.",
+        "nextAction": "Follow First Pass 6479 and existing native review requests.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16803#discussion_r4940068718",
           "https://buildkite.com/gvisor/first-pass/builds/6055",
@@ -83277,6 +83309,12 @@
             "https://app.buildbuddy.io/invocation/4e3d2409-b1e0-446d-8be2-724822bcdfd6",
             "https://github.com/gvisor/gvisor/pull/16803#discussion_r4972104620"
           ]
+        },
+        "publicQualification": {
+          "head": "c25d90d93d2d7ed56f18c39f00d90e411eb4f929",
+          "build": "https://buildkite.com/gvisor/first-pass/builds/6479",
+          "result": "PENDING",
+          "mergeable": "MERGEABLE"
         }
       },
       "dcoAmendment": {
@@ -83306,18 +83344,6 @@
         "result": "equivalent",
         "method": "reviewed-context-only",
         "verifiedAt": "2026-12-07T21:11:24.203+00:00"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "title": "Select sidecars from the same release in both startup smokes",
-        "summary": "Select gvisor-bin from the tested release. Ordinary and race AMD64 smokes passed uncached on the LLVM overlay with an invalid ambient path. The exact-head build stopped in the older procumounter link.",
-        "baseHead": "a5e6e7e10fa4442f400474960c13eddb4fc80f6b",
-        "head": "2bf4c49c193ba853ffcb94f1353ab5cf528df6bb",
-        "requestedAt": "2026-12-18T02:30:04.145Z",
-        "url": "https://github.com/tamird/gvisor/commit/2bf4c49c193ba853ffcb94f1353ab5cf528df6bb",
-        "body": "Select gvisor-bin from the tested release. Ordinary and race AMD64 smokes passed uncached on the LLVM overlay with an invalid ambient path. The exact-head build stopped in the older procumounter link.\n\n```sh\ngit range-diff a5e6e7e10fa4442f400474960c13eddb4fc80f6b^! 2bf4c49c193ba853ffcb94f1353ab5cf528df6bb^!\n```\n\n- https://app.buildbuddy.io/invocation/0f84ebc6-08cd-4a50-871b-81d7ef43aa2e\n- https://app.buildbuddy.io/invocation/4e3d2409-b1e0-446d-8be2-724822bcdfd6\n- https://github.com/gvisor/gvisor/pull/16803#discussion_r4972104620",
-        "reviewCommand": "git range-diff a5e6e7e10fa4442f400474960c13eddb4fc80f6b^! 2bf4c49c193ba853ffcb94f1353ab5cf528df6bb^!"
       }
     },
     {
@@ -140754,7 +140780,7 @@
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
       "status": "Amendment ready for source review",
-      "updatedAt": "2026-12-18T02:30:11.749342+00:00",
+      "updatedAt": "2026-12-18T15:26:11.661604+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140764,7 +140790,7 @@
       "followup": {
         "owner": "root",
         "disposition": "GitHub reports mergeable. The rebase preserves both independent images/BUILD additions and the source edit lines match the previous head exactly.",
-        "nextAction": "Review the amended commit and qualification evidence.",
+        "nextAction": "Review the revised commit message on the live proposal card.",
         "recheckCondition": "Actual quota reset or new CI/review/source event.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
@@ -140826,14 +140852,14 @@
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "title": "Use the pinned Bazel Node image in the AMD64 runtime tests",
+        "title": "Use a digest-pinned Node image for AMD64 runtime tests",
         "summary": "Pin the manifest that contains the current Node Docker context patches, put the image in the existing module pull section, and connect it to the maintained runtime loader. The archive built and its loaded tag and config match the registry manifest. Dry runs verified the final Make routing. The Node workload itself was not run.",
         "baseHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
-        "head": "8d29d9a27201cdbebc55b577818bfc1e523a6144",
+        "head": "0b0e6465320dab5aaede3d639a497548d6ad59e6",
         "requestedAt": "2026-12-18T02:30:04.145Z",
-        "url": "https://github.com/tamird/gvisor/commit/8d29d9a27201cdbebc55b577818bfc1e523a6144",
-        "body": "Pin the manifest that contains the current Node Docker context patches, put the image in the existing module pull section, and connect it to the maintained runtime loader. The archive built and its loaded tag and config match the registry manifest. Dry runs verified the final Make routing. The Node workload itself was not run.\n\n```sh\ngit range-diff e4452d1a9c8542d7ba9cb413c12d7ed2106993dc^! 8d29d9a27201cdbebc55b577818bfc1e523a6144^!\n```\n\n- https://app.buildbuddy.io/invocation/43adfda4-d3e1-439a-8404-17011508be25\n- https://app.buildbuddy.io/invocation/d75e1fd6-2ae0-416c-ac91-9a75cd963f98\n- https://github.com/gvisor/gvisor/pull/17971#discussion_r4972091069",
-        "reviewCommand": "git range-diff e4452d1a9c8542d7ba9cb413c12d7ed2106993dc^! 8d29d9a27201cdbebc55b577818bfc1e523a6144^!"
+        "url": "https://github.com/tamird/gvisor/commit/0b0e6465320dab5aaede3d639a497548d6ad59e6",
+        "body": "Rewrote the commit message to explain how AMD64 loads the patched Node image from a digest-pinned Bazel archive and why IMAGE_TAG must use the loaded image ID to invalidate cached results when MODULE.bazel changes. The tree is identical to 8d29d9a272. Reuse the archive and routing validation from the prior candidate.\n\n```sh\ngit range-diff 8d29d9a27201cdbebc55b577818bfc1e523a6144^! 0b0e6465320dab5aaede3d639a497548d6ad59e6^!\n```\n\n- https://app.buildbuddy.io/invocation/43adfda4-d3e1-439a-8404-17011508be25\n- https://app.buildbuddy.io/invocation/d75e1fd6-2ae0-416c-ac91-9a75cd963f98",
+        "reviewCommand": "git range-diff 8d29d9a27201cdbebc55b577818bfc1e523a6144^! 0b0e6465320dab5aaede3d639a497548d6ad59e6^!"
       }
     },
     {
@@ -145549,14 +145575,18 @@
       "type": "pr",
       "number": 18172,
       "title": "Share loader argument defaults across boot tests",
-      "head": "e06179206152bf15411b505a7dba5998a58c58d2",
+      "head": "1e9f9f1aacffd3e79fdc3640d4123bb93125973f",
       "ref": "fix/shared-loader-test-args",
       "url": "https://github.com/google/gvisor/pull/18172",
       "status": "Amendment ready for source review",
       "group": "tests",
-      "updatedAt": "2026-12-18T02:30:11.749342+00:00",
-      "summary": "First Pass #3812 and DCO passed on 967524987. GitHub requested review from fvoznika and trantoji. The analyzer series reproduced FD 253 as a directory in both TestRunRecordsHostFS variants on amd64 and arm64. With only #18172 projected, the complete boot suite passed on both.",
+      "updatedAt": "2026-12-18T15:26:11.661604+00:00",
+      "summary": "Published the approved fixture defaults. The signed-off source tree matches 1d3c6593dd. The complete boot test passed on the recorded LLVM overlay.",
       "evidence": [
+        {
+          "label": "First Pass for 1e9f9f1aac",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/6481"
+        },
         {
           "label": "AMD64 boot suite",
           "url": "https://github.com/tamird/gvisor/actions/runs/47177987412"
@@ -145596,12 +145626,12 @@
       ],
       "followup": {
         "owner": "fd_review",
-        "sourceHead": "e06179206152bf15411b505a7dba5998a58c58d2",
-        "observedAt": "2026-12-14T15:31:41.389416+00:00",
+        "sourceHead": "1e9f9f1aacffd3e79fdc3640d4123bb93125973f",
+        "observedAt": "2026-12-18T15:26:11.661604+00:00",
         "curatedAt": "2026-12-03T22:23:55.756006+00:00",
-        "nextAction": "Review the amended commit and qualification evidence.",
+        "nextAction": "Follow First Pass 6481 and existing native review requests.",
         "recheckCondition": "A reviewer responds or the exact head changes.",
-        "disposition": "The rebased e061792061 is mergeable and native CI passed. Replied to the PinRingFD note with the removal in #18612, then re-requested trantoji.",
+        "disposition": "Published the approved fixture defaults. The signed-off source tree matches 1d3c6593dd. The complete boot test passed on the recorded LLVM overlay.",
         "mergeable": "MERGEABLE",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18172#issuecomment-7703047560",
@@ -145615,21 +145645,32 @@
             "https://app.buildbuddy.io/invocation/b66d0168-7d16-4880-8ffd-164cf21852b6",
             "https://github.com/gvisor/gvisor/pull/18172#discussion_r4972097838"
           ]
+        },
+        "publicQualification": {
+          "head": "1e9f9f1aacffd3e79fdc3640d4123bb93125973f",
+          "build": "https://buildkite.com/gvisor/first-pass/builds/6481",
+          "result": "PENDING",
+          "mergeable": "MERGEABLE"
         }
       },
       "recheckCondition": "Native CI completes, a reviewer responds, or the PR head changes.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "title": "Share loader defaults with the no-root checkpoint fixture",
-        "summary": "Use testLoaderArgs for the no-root fixture and retain its empty spec, controller FD, CPU count, and no-root flag. The complete boot test passed uncached with the full amendment on the declared LLVM overlay. The exact-head build stopped in the older sighandler link before tests ran.",
-        "baseHead": "e06179206152bf15411b505a7dba5998a58c58d2",
-        "head": "1d3c6593ddcdd957d726f77c484d1bc1856fe888",
-        "requestedAt": "2026-12-18T02:30:04.145Z",
-        "url": "https://github.com/tamird/gvisor/commit/1d3c6593ddcdd957d726f77c484d1bc1856fe888",
-        "body": "Use testLoaderArgs for the no-root fixture and retain its empty spec, controller FD, CPU count, and no-root flag. The complete boot test passed uncached with the full amendment on the declared LLVM overlay. The exact-head build stopped in the older sighandler link before tests ran.\n\n```sh\ngit range-diff e06179206152bf15411b505a7dba5998a58c58d2^! 1d3c6593ddcdd957d726f77c484d1bc1856fe888^!\n```\n\n- https://app.buildbuddy.io/invocation/152d6306-20ce-4cba-8feb-9bd8255836e5\n- https://app.buildbuddy.io/invocation/b66d0168-7d16-4880-8ffd-164cf21852b6\n- https://github.com/gvisor/gvisor/pull/18172#discussion_r4972097838",
-        "reviewCommand": "git range-diff e06179206152bf15411b505a7dba5998a58c58d2^! 1d3c6593ddcdd957d726f77c484d1bc1856fe888^!"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "title": "Share loader defaults with the no-root checkpoint fixture",
+          "summary": "Use testLoaderArgs for the no-root fixture and retain its empty spec, controller FD, CPU count, and no-root flag. The complete boot test passed uncached with the full amendment on the declared LLVM overlay. The exact-head build stopped in the older sighandler link before tests ran.",
+          "baseHead": "e06179206152bf15411b505a7dba5998a58c58d2",
+          "head": "1d3c6593ddcdd957d726f77c484d1bc1856fe888",
+          "requestedAt": "2026-12-18T02:30:04.145Z",
+          "url": "https://github.com/tamird/gvisor/commit/1d3c6593ddcdd957d726f77c484d1bc1856fe888",
+          "body": "Use testLoaderArgs for the no-root fixture and retain its empty spec, controller FD, CPU count, and no-root flag. The complete boot test passed uncached with the full amendment on the declared LLVM overlay. The exact-head build stopped in the older sighandler link before tests ran.\n\n```sh\ngit range-diff e06179206152bf15411b505a7dba5998a58c58d2^! 1d3c6593ddcdd957d726f77c484d1bc1856fe888^!\n```\n\n- https://app.buildbuddy.io/invocation/152d6306-20ce-4cba-8feb-9bd8255836e5\n- https://app.buildbuddy.io/invocation/b66d0168-7d16-4880-8ffd-164cf21852b6\n- https://github.com/gvisor/gvisor/pull/18172#discussion_r4972097838",
+          "reviewCommand": "git range-diff e06179206152bf15411b505a7dba5998a58c58d2^! 1d3c6593ddcdd957d726f77c484d1bc1856fe888^!",
+          "outcome": "posted",
+          "at": "2026-12-18T15:26:11.661604+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18172"
+        }
+      ]
     },
     {
       "id": "branch:state-map-fixture-inventory",
