@@ -2,6 +2,8 @@
 
 load("@bazel_skylib//rules:native_binary.bzl", "native_test")
 load("//tools:defs.bzl", "default_platform", "platform_capabilities", "platforms", "save_restore_platforms")
+load("//tools/bazeldefs:defs.bzl", "ARM64_PLATFORM_SETTINGS")
+load("//tools/bazeldefs:platforms.bzl", "REMOTE_SYSCALL_PLATFORMS", "syscall_test_exec_properties")
 
 # Maps platform names to a GVISOR_PLATFORM_SUPPORT environment variable consumed by platform_util.cc
 _platform_support_env_vars = {
@@ -11,6 +13,22 @@ _platform_support_env_vars = {
     ]))
     for platform, support in platform_capabilities.items()
 }
+
+def _arm64_syscall_config(_settings, _attr):
+    return ARM64_PLATFORM_SETTINGS
+
+def _arm64_syscall_test_impl(ctx):
+    return ctx.super()
+
+_arm64_syscall_test = rule(
+    implementation = _arm64_syscall_test_impl,
+    parent = native_test,
+    cfg = transition(
+        implementation = _arm64_syscall_config,
+        inputs = [],
+        outputs = ARM64_PLATFORM_SETTINGS.keys(),
+    ),
+)
 
 def _syscall_test(
         test,
@@ -152,6 +170,8 @@ def _syscall_test(
     if platform == "ptrace":
         runner_args.append("--trace")
 
+    kwargs["exec_properties"] = syscall_test_exec_properties(platform, kwargs.get("exec_properties", {}))
+
     runner = Label("//test/runner:runner")
     launch_args = ["--syscall-test", "$(rootpath %s)" % runner, "$(rootpath %s)" % test]
 
@@ -159,15 +179,24 @@ def _syscall_test(
     if requires_atime and (platform == "native" or not use_tmpfs):
         launch_args.append("--require-atime")
 
-    native_test(
-        name = name,
+    attributes = dict(
         src = Label("//test/runner/setup_container"),
-        out = name,
         args = launch_args + runner_args + args,
         data = [runner, test],
         tags = tags,
         **kwargs,
     )
+    native_test(name = name, out = name, **attributes)
+
+    if platform in REMOTE_SYSCALL_PLATFORMS:
+        # The remote graph includes ARM64 syscall tests alongside the normal
+        # targets. Keep them invisible to test wildcards on local workers.
+        attributes["target_compatible_with"] = attributes.get("target_compatible_with", []) + select({
+            "//tools/bazeldefs:rbe": [],
+            "//conditions:default": ["@platforms//:incompatible"],
+        })
+        arm64_name = name + "_arm64"
+        _arm64_syscall_test(name = arm64_name, out = arm64_name, **attributes)
 
 def all_platforms():
     """All platforms returns a list of all platforms."""

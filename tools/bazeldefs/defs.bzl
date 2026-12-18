@@ -70,16 +70,15 @@ arch_config = [
     "//command_line_option:platforms",
 ]
 
+ARM64_PLATFORM_SETTINGS = {
+    "//command_line_option:cpu": "aarch64",
+    "//command_line_option:platforms": "//tools/bazeldefs:linux_arm64",
+}
+
 def arm64_config(_settings, _attr):
-    return {
-        # Disable the inherited race setting for cross-architecture generation.
-        # Targets with an explicit race attribute still use instrumentation.
-        "@io_bazel_rules_go//go/config:race": False,
-        "//command_line_option:cpu": "aarch64",
-        # Permit targets that explicitly enable race instrumentation to use cgo.
-        # Ordinary targets still inherit the pure build setting from .bazelrc.
-        "//command_line_option:platforms": "//tools/bazeldefs:linux_arm64",
-    }
+    # Disable inherited race for cross-architecture build artifacts.
+    # Targets with an explicit race attribute still use instrumentation.
+    return ARM64_PLATFORM_SETTINGS | {"@io_bazel_rules_go//go/config:race": False}
 
 def amd64_config(_settings, _attr):
     return {

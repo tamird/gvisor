@@ -544,6 +544,11 @@ img_pull(
 )
 
 ### Toolchains
+register_execution_platforms(
+    "//tools/bazeldefs:rbe_linux_amd64",
+    "//tools/bazeldefs:rbe_linux_arm64",
+)
+
 register_toolchains("@llvm//toolchain:all")
 
 ### Go

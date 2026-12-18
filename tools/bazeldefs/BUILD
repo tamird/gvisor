@@ -6,6 +6,31 @@ package(
     licenses = ["notice"],
 )
 
+# Inherit the Go cgo constraints and select the corresponding BuildBuddy worker.
+# https://github.com/buildbuddy-io/buildbuddy/blob/512156d030e7ea22f006727063b21ca6ca3f698f/server/util/platform/platform.go
+[
+    platform(
+        name = "rbe_linux_" + arch,
+        exec_properties = {
+            "Arch": arch,
+            "OSFamily": "linux",
+            "container-image": "docker://docker.io/library/ubuntu@sha256:b8b6ee6aa931ecd9d0d952abc34dc0e5f7c6a30c6bb71b079fe399fde0329c02",
+            "workload-isolation-type": "oci",
+        },
+        parents = ["@io_bazel_rules_go//go/toolchain:linux_%s_cgo" % arch],
+        required_settings = [":rbe"],
+    )
+    for arch in [
+        "amd64",
+        "arm64",
+    ]
+]
+
+config_setting(
+    name = "rbe",
+    define_values = {"rbe": "true"},
+)
+
 bzl_library(
     name = "platforms_bzl",
     srcs = ["platforms.bzl"],
@@ -21,7 +46,7 @@ bzl_library(
 bzl_library(
     name = "defs_bzl",
     srcs = ["defs.bzl"],
-    visibility = ["//visibility:private"],
+    visibility = ["//test/runner:__pkg__"],
     deps = [
         "@bazel_skylib//rules/directory:providers",
         "@rules_cc//cc/common",

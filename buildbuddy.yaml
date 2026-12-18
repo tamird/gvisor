@@ -1,0 +1,76 @@
+actions:
+  - name: Check production targets (BuildBuddy)
+    triggers: &triggers
+      pull_request:
+        branches:
+          - master
+      push:
+        branches:
+          - master
+    steps:
+      - run: >-
+          bazel query --ignore_dev_dependency --lockfile_mode=off
+          'deps(//:release)' --output=label_kind >/dev/null
+
+  - name: Linux tests (AMD64 coordinator)
+    triggers: *triggers
+    arch: amd64
+    steps:
+      - run: |
+          # Bazel takes a single comma-separated test_tag_filters value.
+          excluded_tags=(
+            -local             # Must use the coordinator's host environment.
+            -no-remote         # Target explicitly disallows remote execution and caching.
+            -no-remote-exec    # Target explicitly disallows remote execution.
+            -requires-kvm      # TODO: Route to executors with hardware virtualization.
+            -requires-gpu      # TODO: Route to GPU executors with declared drivers.
+            -requires-slimvm   # TODO: Declare the slimvm worker requirements.
+            -runsc_kvm         # TODO: Route runsc KVM tests to hardware KVM executors.
+            -runsc_slimvm      # TODO: Declare the slimvm worker requirements.
+            -allsave           # TODO: Qualify the save/restore suite on remote workers.
+            -nogo              # TODO: Move these legacy aspect checks to declared NoGo validation.
+            -perf              # TODO: Run performance tests on isolated benchmark workers.
+          )
+          excluded_targets=(
+            -//test/benchmarks/...             # TODO: Declare the workload images and benchmark workers.
+            -//test/compatibility/...          # TODO: Load the compatibility images from declared archives.
+            -//test/e2e/...                    # TODO: Declare the images and Docker runtime setup.
+            -//test/fuse_host:fusehost_test    # TODO: Route to a worker that supports nested mount namespaces.
+            -//test/gpu/...                    # TODO: Declare GPU images and worker capabilities.
+            -//test/iptables/...               # TODO: Declare the iptables fixture and its network setup.
+            -//test/kubernetes/...             # TODO: Provision a test-owned Kubernetes cluster.
+            -//test/moby/...                   # TODO: Declare the Moby integration inputs and Docker daemon.
+            -//test/packetdrill/...            # TODO: Declare packetdrill and the network namespace setup.
+            -//test/packetimpact/...           # TODO: Declare the packetimpact images and network topology.
+            -//test/root/...                   # TODO: Supply a test-owned Docker daemon and declared images.
+            -//test/rtnetlink/...              # TODO: Declare iproute2 and netcat in the test runfiles.
+            -//test/runtimes/...               # TODO: Load runtime images from declared archives.
+            -//test/tpu/...                    # TODO: Route to executors with TPU devices.
+            -//examples/sandboxexec/go/docprocessor:docprocessor_test  # TODO: Supply a namespace-capable worker.
+            -//pkg/sentry/devices/nvproxy:nvproxy_driver_parity_test     # TODO: Declare the NVIDIA driver archives (gVisor #18332).
+            -//runsc/sandbox:sandbox_test                              # TODO: Declare the sandbox test capabilities.
+            -//runsc/specutils:specutils_test                          # TODO: Support namespace cleanup on remote workers.
+            -//sandboxexec/sandbox:sandbox_test                        # TODO: Supply a namespace-capable worker.
+            -//sandboxexec/sandbox/python:sandbox_py_test              # TODO: Supply a namespace-capable worker.
+          )
+          bazel test --config=remote --build_tests_only --test_output=errors \
+            --test_tag_filters="$(IFS=,; echo "${excluded_tags[*]}")" \
+            //... -- "${excluded_targets[@]}"
+
+  - name: Release nondeterminism check (BuildBuddy)
+    triggers:
+      schedule:
+        crons:
+          - "0 4 * * *"
+    platform_properties:
+      recycle-runner: false
+    steps:
+      # The runner generates this rc with the workflow's identity and BES
+      # settings. Pass it to bb because the detector resolves rc files before
+      # it calls the runner's bazel wrapper.
+      # https://github.com/buildbuddy-io/buildbuddy/blob/512156d030e7ea22f006727063b21ca6ca3f698f/enterprise/server/cmd/ci_runner/main.go#L255-L263
+      # https://github.com/buildbuddy-io/buildbuddy/blob/512156d030e7ea22f006727063b21ca6ca3f698f/cli/detect/nondeterminism.go#L354-L360
+      - run: >-
+          bb detect nondeterminism
+          --bazel_command="--bazelrc=${BUILDBUDDY_CI_RUNNER_ROOT_DIR:?}/buildbuddy.bazelrc
+          build --config=remote //:release"

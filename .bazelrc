@@ -81,6 +81,31 @@ build:x86_64 --platforms=//tools/bazeldefs:linux_amd64
 build:aarch64 --cpu=aarch64
 build:aarch64 --platforms=//tools/bazeldefs:linux_arm64
 
+# Use the same executor from Workflows, CI, and developer checkouts.
+# Supply credentials through the BuildBuddy CLI or the invoking CI environment.
+build:remote --remote_executor=grpcs://remote.buildbuddy.io
+# Register the remote execution platforms and include cross-architecture tests.
+build:remote --define=rbe=true
+# Schedule build and test actions remotely so missing worker capabilities surface.
+build:remote --spawn_strategy=remote
+build:remote --noremote_local_fallback
+test:remote --strategy=TestRunner=remote
+# Keep remote workers fed independently of the coordinator's CPU count.
+build:remote --jobs=400
+# Uploads otherwise hold the action-preparation semaphore and delay new work.
+# https://github.com/bazelbuild/bazel/issues/28734
+build:remote --noexperimental_throttle_remote_action_building
+# Compress transfers and split large blobs for upload and download.
+build:remote --remote_cache_compression
+build:remote --experimental_remote_cache_chunking
+# Record RPCs and action results to diagnose cache and executor failures.
+build:remote --remote_grpc_log=bazel-remote-grpc.log
+build:remote --execution_log_compact_file=execution_log.binpb.zst
+# Include target labels and outputs in the timing profile to identify slow actions.
+build:remote --noslim_profile
+build:remote --experimental_profile_include_target_label
+build:remote --experimental_profile_include_primary_output
+
 # Use prebuilt protoc to speed up builds.
 common --@com_google_protobuf//bazel/toolchains:prefer_prebuilt_protoc
 common --incompatible_enable_proto_toolchain_resolution=true
