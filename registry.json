@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T02:30:11.749342+00:00",
+    "updatedAt": "2026-12-18T02:41:32.233160+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155048,7 +155048,7 @@
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
       "status": "Amendment ready for source review",
-      "updatedAt": "2026-12-18T02:30:11.749342+00:00",
+      "updatedAt": "2026-12-18T02:41:32.233160+00:00",
       "summary": "Remove the remaining explicit net.IP uses and move address conversions to API boundaries.",
       "followup": {
         "owner": "root",
@@ -155067,9 +155067,9 @@
         "mailSweep": {
           "head": "97ac8b9bbc6388ecf6a5e272d8d3cbdee79854e3",
           "evidence": [
-            "https://github.com/tamird/gvisor/actions/runs/50209524333",
-            "https://github.com/gvisor/gvisor/pull/18343#discussion_r4972077887",
-            "https://github.com/tamird/gvisor/actions/runs/50209802431"
+            "https://github.com/tamird/gvisor/actions/runs/50210580200/job/154853794978",
+            "https://github.com/tamird/gvisor/actions/runs/50211098589",
+            "https://github.com/gvisor/gvisor/pull/18343#discussion_r4972077887"
           ]
         }
       },
@@ -155138,12 +155138,12 @@
         "kind": "amendment",
         "status": "pending",
         "title": "Address scope ID and test helper review on the netip conversion",
-        "summary": "Restore unchanged prefix fixtures, use uint16 ports consistently, name the two socket errors distinctly, and add a dual-stack recvfrom regression for the PR's existing scope ID fix. The first exact-source hosted run failed before tests because sandboxed Clang could not access source inputs. The retry uses the same source with local compile strategy.",
+        "summary": "Restore unchanged prefix fixtures, make test ports consistent, clarify socket errors, and add a dual-stack recvfrom regression for the existing scope ID fix. The new test passed without skipping on native AMD64 Linux at the exact candidate. The gVisor replay and related Go builds are running on the same candidate.",
         "baseHead": "0c867d46dedd6132d4614018548a7dab5dac5a8a",
         "head": "97ac8b9bbc6388ecf6a5e272d8d3cbdee79854e3",
         "requestedAt": "2026-12-18T02:30:04.145Z",
         "url": "https://github.com/tamird/gvisor/commit/97ac8b9bbc6388ecf6a5e272d8d3cbdee79854e3",
-        "body": "Restore unchanged prefix fixtures, use uint16 ports consistently, name the two socket errors distinctly, and add a dual-stack recvfrom regression for the PR's existing scope ID fix. The first exact-source hosted run failed before tests because sandboxed Clang could not access source inputs. The retry uses the same source with local compile strategy.\n\n```sh\ngit range-diff 0c867d46dedd6132d4614018548a7dab5dac5a8a^! 97ac8b9bbc6388ecf6a5e272d8d3cbdee79854e3^!\n```\n\n- https://github.com/tamird/gvisor/actions/runs/50209524333\n- https://github.com/gvisor/gvisor/pull/18343#discussion_r4972077887\n- https://github.com/tamird/gvisor/actions/runs/50209802431",
+        "body": "Restore unchanged prefix fixtures, make test ports consistent, clarify socket errors, and add a dual-stack recvfrom regression for the existing scope ID fix. The new test passed without skipping on native AMD64 Linux at the exact candidate. The gVisor replay and related Go builds are running on the same candidate.\n\n```sh\ngit range-diff 0c867d46dedd6132d4614018548a7dab5dac5a8a^! 97ac8b9bbc6388ecf6a5e272d8d3cbdee79854e3^!\n```\n\n- https://github.com/tamird/gvisor/actions/runs/50210580200/job/154853794978\n- https://github.com/tamird/gvisor/actions/runs/50211098589\n- https://github.com/gvisor/gvisor/pull/18343#discussion_r4972077887",
         "reviewCommand": "git range-diff 0c867d46dedd6132d4614018548a7dab5dac5a8a^! 97ac8b9bbc6388ecf6a5e272d8d3cbdee79854e3^!"
       }
     },
