@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T11:46:27.079663+00:00",
+    "updatedAt": "2026-12-18T11:52:03.219174+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -155888,7 +155888,7 @@
       "group": "bazel",
       "url": "https://github.com/google/gvisor/pull/18648",
       "status": "merged",
-      "updatedAt": "2026-12-18T11:46:27.079663+00:00",
+      "updatedAt": "2026-12-18T11:52:03.219174+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "ca37dc85711d057a1a49e87a414a02d24c004e80",
@@ -156122,7 +156122,7 @@
             "https://app.buildbuddy.io/invocation/15178fdf-c77e-4e1a-9fef-85b877a496ec",
             "https://github.com/tamird/gvisor/commit/a488d04b6"
           ],
-          "candidateHead": "9a439ab8294a5c8e5957d3e86e8bc414c196f45d",
+          "candidateHead": "4729ca04b1fbcd4bc2611daae8c1fc3675d89281",
           "response": "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7839402566"
         }
       },
@@ -158686,13 +158686,13 @@
       "type": "branch",
       "repo": "tamird/gvisor",
       "ref": "review/ioctl-hook-exports",
-      "head": "9a439ab8294a5c8e5957d3e86e8bc414c196f45d",
+      "head": "4729ca04b1fbcd4bc2611daae8c1fc3675d89281",
       "url": "https://github.com/tamird/gvisor/commit/a488d04b6",
       "title": "Keep the GPU ioctl preload hook C++ runtime private",
       "group": "bazel",
       "status": "Published in #18773",
-      "summary": "The approved export-map patch was published at a signed, patch-equivalent head with the revised cited commit message and matching PR description.",
-      "updatedAt": "2026-12-18T11:46:27.079663+00:00",
+      "summary": "The approved patch is published at a message-equivalent head with the Buildifier make-location warning fixed by using execpath. The branch is inactive because #18773 owns delivery.",
+      "updatedAt": "2026-12-18T11:52:03.219174+00:00",
       "settledReviews": [
         {
           "baseHead": "ab42d66e60901d92ebf751f80ec3134f93504e05",
@@ -158720,12 +158720,12 @@
       "group": "bazel",
       "status": "open",
       "title": "ioctl_sniffer: hide preload runtime symbols",
-      "head": "9a439ab8294a5c8e5957d3e86e8bc414c196f45d",
-      "summary": "Publish the approved export-map fix. The exact-head loader trace shows system libstdc++ binding to libstdc++ and libgcc_s rather than the LLVM-built preload hook. Ayush was requested for review; GPU vLLM startup remains unverified.",
+      "head": "4729ca04b1fbcd4bc2611daae8c1fc3675d89281",
+      "summary": "The revised cited description matches the commit. The exact-head amendment uses execpath for the export map after Buildifier rejected location. Ayush has a verified native review request; full CI and GPU startup remain pending.",
       "followup": {
         "owner": "root",
-        "sourceHead": "9a439ab8294a5c8e5957d3e86e8bc414c196f45d",
-        "disposition": "Published at the signed exact head, mergeable and review-ready. Native Ayush review request was verified. GPU vLLM startup has not been rerun.",
+        "sourceHead": "4729ca04b1fbcd4bc2611daae8c1fc3675d89281",
+        "disposition": "Published at the signed-off exact head with the Buildifier warning fixed. Ayush review request verified. Exact-head CI and GPU vLLM startup remain pending.",
         "nextAction": "Follow exact-head CI and Ayush review, then run BenchmarkVLLM on a GPU worker to confirm the startup crash is fixed.",
         "recheckCondition": "Exact-head CI completion, reviewer feedback, or GPU workload result.",
         "evidence": [
@@ -158734,7 +158734,7 @@
           "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7839402566"
         ]
       },
-      "updatedAt": "2026-12-18T11:46:27.079663+00:00"
+      "updatedAt": "2026-12-18T11:52:03.219174+00:00"
     }
   ],
   "edges": [
