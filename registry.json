@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-18T15:53:55.168422+00:00",
+    "updatedAt": "2026-12-18T16:21:56.923978+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -7922,10 +7922,10 @@
       "repo": "tamird/gvisor",
       "ref": "review/rbe-execution-combined",
       "title": "Run the Linux test graph on BuildBuddy",
-      "url": "https://github.com/tamird/gvisor/commit/80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef",
+      "url": "https://github.com/tamird/gvisor/commit/0baf759c5ec62fcafd5f290709c05932dfffec19",
       "group": "rbe",
-      "status": "LLVM landed; patch-equivalent rebase verified",
-      "summary": "Combine the workflow and remote execution changes. Register AMD64 and ARM64 workers in Bazel and put the ARM64 syscall execution requirements on test targets. The workflow starts at //... and lists exclusions. The AMD64 and ARM64 native and systrap uname tests passed on the preceding combined revision. The final revision resolves both TestRunner architectures through MODULE.bazel and successfully analyzed 2,795 workflow tests on BuildBuddy. The full test selection has not been executed.",
+      "status": "Revised combined proposal ready for review",
+      "summary": "The combined workflow sets a standalone BuildBuddy executor endpoint, uses default coordinator resources, and documents each test exclusion. The AMD64 hosted coordinator passed all four uncached native and systrap smokes on AMD64 and ARM64 workers. The full selection analyzed 2,795 targets on a fresh default coordinator with the experimental repository cache disabled. This amendment drops that cache flag after a warm runner failed to materialize the Go SDK executable. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. GitHub-hosted ARM64 plain Bazel, the full AMD64 test execution, and the nightly release check are qualifying separately.",
       "followup": {
         "branchRefObservation": {
           "repo": "tamird/gvisor",
@@ -7939,16 +7939,18 @@
           "owner": "root"
         },
         "owner": "root",
-        "nextAction": "Review the combined proposal. Replace the legacy x86_64 and aarch64 Bazel configs separately as their callers move into target-declared platform selection.",
-        "recheckCondition": "Contributor review or #18648 lands.",
-        "observedAt": "2026-12-18T15:47:48.814794+00:00",
+        "nextAction": "Review the combined proposal. Add the ARM64 hosted workflow when a Linux ARM64 coordinator is available in the workflows pool. Migrate the legacy x86_64 and aarch64 configs separately.",
+        "recheckCondition": "Contributor review or new runner/qualification evidence.",
+        "observedAt": "2026-12-18T16:21:56.923978+00:00",
         "curatedAt": "2026-11-26T03:23:27.234261+00:00",
-        "disposition": "Combine the workflow and remote execution changes. Register AMD64 and ARM64 workers in Bazel and put the ARM64 syscall execution requirements on test targets. The workflow starts at //... and lists exclusions. The AMD64 and ARM64 native and systrap uname tests passed on the preceding combined revision. The final revision resolves both TestRunner architectures through MODULE.bazel and successfully analyzed 2,795 workflow tests on BuildBuddy. The full test selection has not been executed.",
+        "disposition": "The combined workflow sets a standalone BuildBuddy executor endpoint, uses default coordinator resources, and documents each test exclusion. The AMD64 hosted coordinator passed all four uncached native and systrap smokes on AMD64 and ARM64 workers. The full selection analyzed 2,795 targets on a fresh default coordinator with the experimental repository cache disabled. This amendment drops that cache flag after a warm runner failed to materialize the Go SDK executable. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. GitHub-hosted ARM64 plain Bazel, the full AMD64 test execution, and the nightly release check are qualifying separately.",
         "evidence": [
-          "https://app.buildbuddy.io/invocation/8ba64be0-8205-46cc-9eb4-fc1d216551c8",
-          "https://app.buildbuddy.io/invocation/1bb3d388-6d3c-4227-b590-dc4c65b16187"
+          "https://app.buildbuddy.io/invocation/c947ac4b-2afb-44ba-8c6f-0ee174cd48b6",
+          "https://github.com/tamird/gvisor/actions/runs/50336285033",
+          "https://app.buildbuddy.io/invocation/f9858905-ade7-4ebb-b5c3-cfa598a50152",
+          "https://app.buildbuddy.io/invocation/45eb64d7-1992-4fa7-9707-7a755d846a5b"
         ],
-        "sourceHead": "80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef",
+        "sourceHead": "0baf759c5ec62fcafd5f290709c05932dfffec19",
         "affinityCapacity": {
           "url": "https://github.com/tamird/gvisor/commit/3148581ed3dbd7c7edea029a557c56fdec6ef449",
           "invocation": "https://app.buildbuddy.io/invocation/8f02bd89-a9a2-4c49-a9fe-8c9442120614",
@@ -8002,27 +8004,27 @@
           "workflow": "4373a9df7815d36edacac4b91fb97b13d2976bfb"
         }
       },
-      "updatedAt": "2026-12-18T15:47:48.814794+00:00",
-      "head": "80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef",
+      "updatedAt": "2026-12-18T16:21:56.923978+00:00",
+      "head": "0baf759c5ec62fcafd5f290709c05932dfffec19",
       "contributorReview": {
         "kind": "proposal",
         "status": "pending",
-        "head": "80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef",
+        "head": "0baf759c5ec62fcafd5f290709c05932dfffec19",
         "baseHead": "6fb76e1bc5082dd953f25b3b063b679c44da08eb",
-        "url": "https://github.com/tamird/gvisor/commit/80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef",
+        "url": "https://github.com/tamird/gvisor/commit/0baf759c5ec62fcafd5f290709c05932dfffec19",
         "title": "Run the Linux test graph on BuildBuddy",
-        "summary": "Combine the workflow and remote execution changes. Register AMD64 and ARM64 workers in Bazel and put the ARM64 syscall execution requirements on test targets. The workflow starts at //... and lists exclusions. The AMD64 and ARM64 native and systrap uname tests passed on the preceding combined revision. The final revision resolves both TestRunner architectures through MODULE.bazel and successfully analyzed 2,795 workflow tests on BuildBuddy. The full test selection has not been executed.",
-        "body": "Combine the workflow and remote execution changes. Register AMD64 and ARM64 workers in Bazel and put the ARM64 syscall execution requirements on test targets. The workflow starts at //... and lists exclusions. The AMD64 and ARM64 native and systrap uname tests passed on the preceding combined revision. The final revision resolves both TestRunner architectures through MODULE.bazel and successfully analyzed 2,795 workflow tests on BuildBuddy. The full test selection has not been executed.\n\n```sh\ngit range-diff 6fb76e1bc5082dd953f25b3b063b679c44da08eb..4373a9df7815d36edacac4b91fb97b13d2976bfb 6fb76e1bc5082dd953f25b3b063b679c44da08eb..80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef\n```\n- https://app.buildbuddy.io/invocation/8ba64be0-8205-46cc-9eb4-fc1d216551c8\n- https://app.buildbuddy.io/invocation/1bb3d388-6d3c-4227-b590-dc4c65b16187",
-        "requestedAt": "2026-12-18T15:47:48.814794+00:00",
-        "reviewCommand": "git range-diff 6fb76e1bc5082dd953f25b3b063b679c44da08eb..4373a9df7815d36edacac4b91fb97b13d2976bfb 6fb76e1bc5082dd953f25b3b063b679c44da08eb..80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef"
+        "summary": "The combined workflow sets a standalone BuildBuddy executor endpoint, uses default coordinator resources, and documents each test exclusion. The AMD64 hosted coordinator passed all four uncached native and systrap smokes on AMD64 and ARM64 workers. The full selection analyzed 2,795 targets on a fresh default coordinator with the experimental repository cache disabled. This amendment drops that cache flag after a warm runner failed to materialize the Go SDK executable. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. GitHub-hosted ARM64 plain Bazel, the full AMD64 test execution, and the nightly release check are qualifying separately.",
+        "requestedAt": "2026-12-18T16:21:56.923978+00:00",
+        "body": "The combined workflow sets a standalone BuildBuddy executor endpoint, uses default coordinator resources, and documents each test exclusion. The AMD64 hosted coordinator passed all four uncached native and systrap smokes on AMD64 and ARM64 workers. The full selection analyzed 2,795 targets on a fresh default coordinator with the experimental repository cache disabled. This amendment drops that cache flag after a warm runner failed to materialize the Go SDK executable. BuildBuddy rejected the Linux ARM64 coordinator because its workflows pool has no matching executor. GitHub-hosted ARM64 plain Bazel, the full AMD64 test execution, and the nightly release check are qualifying separately.\n\n```sh\ngit range-diff 6fb76e1bc5082dd953f25b3b063b679c44da08eb..80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef 6fb76e1bc5082dd953f25b3b063b679c44da08eb..0baf759c5ec62fcafd5f290709c05932dfffec19\n```\n\n- https://app.buildbuddy.io/invocation/c947ac4b-2afb-44ba-8c6f-0ee174cd48b6\n- https://github.com/tamird/gvisor/actions/runs/50336285033\n- https://app.buildbuddy.io/invocation/f9858905-ade7-4ebb-b5c3-cfa598a50152\n- https://app.buildbuddy.io/invocation/45eb64d7-1992-4fa7-9707-7a755d846a5b",
+        "reviewCommand": "git range-diff 6fb76e1bc5082dd953f25b3b063b679c44da08eb..80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef 6fb76e1bc5082dd953f25b3b063b679c44da08eb..0baf759c5ec62fcafd5f290709c05932dfffec19"
       },
       "refinement": {
         "before": {
-          "head": "4373a9df7815d36edacac4b91fb97b13d2976bfb",
+          "head": "80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef",
           "base": "6fb76e1bc5082dd953f25b3b063b679c44da08eb"
         },
         "after": {
-          "head": "80ef6a5101ad2b7c601e1f72f6e5a8a180e872ef",
+          "head": "0baf759c5ec62fcafd5f290709c05932dfffec19",
           "base": "6fb76e1bc5082dd953f25b3b063b679c44da08eb"
         }
       }
@@ -140777,8 +140779,8 @@
       "title": "Expose the Node runtime image through Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "Amendment ready for source review",
-      "updatedAt": "2026-12-18T15:47:48.814794+00:00",
+      "status": "Awaiting a Bazel consumer or source-built image",
+      "updatedAt": "2026-12-18T16:21:56.923978+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140787,16 +140789,17 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "GitHub reports mergeable. The rebase preserves both independent images/BUILD additions and the source edit lines match the previous head exactly.",
-        "nextAction": "Review the Node Docker context deletion in the updated proposal card.",
-        "recheckCondition": "Actual quota reset or new CI/review/source event.",
+        "disposition": "Withdrew the prebuilt-only amendment because it deletes the recipe used by Buildkite to publish future images.",
+        "nextAction": "Keep Node patch qualification and release publication on the source context. If the Bazel workflow adopts the runtime suite, wire it to an image built from the same declared source and patches.",
+        "recheckCondition": "A Bazel runtime consumer needs the archive, or a source-built Bazel image replaces the existing producer.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
-        "providerHead": "e17f88ffdd7a4e532f187741a4c58b7b09c109fc",
+        "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-25T16:16:29.141419+00:00",
+        "observedAt": "2026-12-18T16:21:56.923978+00:00",
         "evidence": [
-          "https://buildkite.com/gvisor/first-pass/builds/2824"
+          "https://github.com/gvisor/gvisor/blob/6fb76e1bc5082dd953f25b3b063b679c44da08eb/.buildkite/release.yaml#L23-L31",
+          "https://github.com/gvisor/gvisor/pull/17971"
         ],
         "attentionDispositions": [
           {
@@ -140845,20 +140848,8 @@
           ]
         }
       },
-      "summary": "Published image-only source e17f88ffd remains OPEN/MERGEABLE with REVIEW_REQUIRED. DCO and native GitHub validation are green. FirstPass 2824 failed solely at pipeline upload before agent allocation: author 1535036 reached the rolling 30-day 360000 compute-minute quota. No source/test execution occurred in that build.",
-      "recheckCondition": "Actual quota reset or new CI/review/source event.",
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "title": "Use a digest-pinned Node image for AMD64 runtime tests",
-        "summary": "Remove the unused AMD64 Node Dockerfile and its four patches now that Bazel loads the pinned image. The Dockerfile and Bazel context inventories no longer overlap, so drop the deduplication added only for Node. The image digest and runtime test wiring are the same.",
-        "baseHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
-        "head": "9b9560aa36e90bb28cf7e903095e7968b3e810d9",
-        "requestedAt": "2026-12-18T02:30:04.145Z",
-        "url": "https://github.com/tamird/gvisor/commit/9b9560aa36e90bb28cf7e903095e7968b3e810d9",
-        "body": "Remove the unused AMD64 Node Dockerfile and its four patches now that Bazel loads the pinned image. The Dockerfile and Bazel context inventories no longer overlap, so drop the deduplication added only for Node. The image digest and runtime test wiring are the same.\n\n```sh\ngit range-diff 0b0e6465320dab5aaede3d639a497548d6ad59e6^! 9b9560aa36e90bb28cf7e903095e7968b3e810d9^!\n```",
-        "reviewCommand": "git range-diff 0b0e6465320dab5aaede3d639a497548d6ad59e6^! 9b9560aa36e90bb28cf7e903095e7968b3e810d9^!"
-      }
+      "summary": "Withdrew 9b9560aa36. Buildkite publishes Node from its checked-in Dockerfile and patches through push-all-images. Deleting the source context stops future builds. The open PR only exposes an existing digest as a Bazel artifact.",
+      "recheckCondition": "A Bazel runtime consumer needs the archive, or a source-built Bazel image replaces the existing producer."
     },
     {
       "id": "pr:17982",
@@ -155123,25 +155114,24 @@
       "repo": "google/gvisor",
       "number": 18343,
       "ref": "review/netfilter-action-landed-base",
-      "head": "8833835d154ce6099f63c06cba992a862f99e286",
+      "head": "22df51933d38043dc432084a84f1ddb9f7d9465e",
       "title": "Replace the remaining uses of net.IP with netip",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Amendment ready for source review",
-      "updatedAt": "2026-12-18T15:53:55.168422+00:00",
-      "summary": "Published the scope and helper amendment with the original err spelling restored. DCO passed. Verified native requests for Ryan and Ayush.",
+      "status": "Published consistent CIDR fixtures",
+      "updatedAt": "2026-12-18T16:21:56.923978+00:00",
+      "summary": "Published the signed-off, source-identical CIDR amendment. Test fixtures use MustParsePrefix for fixed CIDRs and PrefixFrom for separate typed address and length inputs or deliberately invalid prefixes. DCO passed. First Pass 6485 was pending at delivery.",
       "followup": {
         "owner": "root",
-        "sourceHead": "8833835d154ce6099f63c06cba992a862f99e286",
-        "nextAction": "Review the fixture convention amendment. The published source head remains the restored-err revision.",
-        "recheckCondition": "Native CI or review.",
+        "sourceHead": "22df51933d38043dc432084a84f1ddb9f7d9465e",
+        "nextAction": "Follow First Pass 6485 and Ryan's upstream review. Ryan and Ayush are already requested.",
+        "recheckCondition": "First Pass 6485 reaches a terminal state or a reviewer replies.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/6ca280e1f7c633cf1caba51ee7c879bddf9ee996",
-          "https://github.com/gvisor/gvisor/pull/14916",
-          "https://app.buildbuddy.io/invocation/e87a37da-0e89-4495-804e-df91988a418f"
+          "https://buildkite.com/gvisor/first-pass/builds/6485",
+          "https://app.buildbuddy.io/invocation/2d86d2d5-c51e-44ff-af19-c6431adc2221"
         ],
-        "observedAt": "2026-12-18T15:47:48.814794+00:00",
-        "disposition": "Published the scope and helper amendment with the original err spelling restored. DCO passed. Verified native requests for Ryan and Ayush.",
+        "observedAt": "2026-12-18T16:21:56.923978+00:00",
+        "disposition": "Published consistent CIDR fixtures",
         "auditCandidate": "https://github.com/tamird/gvisor/commit/d82c02c35",
         "stage": "Amendment ready for review",
         "mailSweep": {
@@ -155159,7 +155149,8 @@
           "build": "https://buildkite.com/gvisor/first-pass/builds/6482",
           "result": "PENDING",
           "mergeable": "MERGEABLE"
-        }
+        },
+        "providerHead": "22df51933d38043dc432084a84f1ddb9f7d9465e"
       },
       "evidence": [
         {
@@ -155239,20 +155230,23 @@
           "outcome": "posted",
           "at": "2026-12-18T15:47:48.814794+00:00",
           "postedURL": "https://github.com/google/gvisor/pull/18343"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "title": "Use fixed CIDR literals consistently in test fixtures",
+          "baseHead": "8833835d154ce6099f63c06cba992a862f99e286",
+          "head": "9ee945e67b6c2bc9d53cb8d8a8ddd890b273277c",
+          "url": "https://github.com/tamird/gvisor/commit/9ee945e67b6c2bc9d53cb8d8a8ddd890b273277c",
+          "summary": "Use MustParsePrefix for fixed IPv4 and IPv6 CIDR fixtures across the repository. Use PrefixFrom for typed inputs with a separate length and for the intentionally invalid /33. Preserve host bits, mapped IPv6, and the existing tcpip prefix assertions. Nine targeted Bazel suites passed on the first sweep. The final revision passed the stack and multicast/broadcast targets after converting the remaining fixed well-known address pairs.",
+          "body": "Use MustParsePrefix for fixed IPv4 and IPv6 CIDR fixtures across the repository. Use PrefixFrom for typed inputs with a separate length and for the intentionally invalid /33. Preserve host bits, mapped IPv6, and the existing tcpip prefix assertions. Nine targeted Bazel suites passed on the first sweep. The final revision passed the stack and multicast/broadcast targets after converting the remaining fixed well-known address pairs.\n\n```sh\ngit range-diff 8833835d154ce6099f63c06cba992a862f99e286^! 9ee945e67b6c2bc9d53cb8d8a8ddd890b273277c^!\n```\n\n- https://app.buildbuddy.io/invocation/0eb9e085-f9ec-45c3-89bd-d3aabafb701e\n- https://app.buildbuddy.io/invocation/2d86d2d5-c51e-44ff-af19-c6431adc2221",
+          "reviewCommand": "git range-diff 8833835d154ce6099f63c06cba992a862f99e286^! 9ee945e67b6c2bc9d53cb8d8a8ddd890b273277c^!",
+          "requestedAt": "2026-12-18T15:53:55.168422+00:00",
+          "outcome": "posted",
+          "at": "2026-12-18T16:21:56.923978+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18343"
         }
-      ],
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "title": "Use fixed CIDR literals consistently in test fixtures",
-        "baseHead": "8833835d154ce6099f63c06cba992a862f99e286",
-        "head": "9ee945e67b6c2bc9d53cb8d8a8ddd890b273277c",
-        "url": "https://github.com/tamird/gvisor/commit/9ee945e67b6c2bc9d53cb8d8a8ddd890b273277c",
-        "summary": "Use MustParsePrefix for fixed IPv4 and IPv6 CIDR fixtures across the repository. Use PrefixFrom for typed inputs with a separate length and for the intentionally invalid /33. Preserve host bits, mapped IPv6, and the existing tcpip prefix assertions. Nine targeted Bazel suites passed on the first sweep. The final revision passed the stack and multicast/broadcast targets after converting the remaining fixed well-known address pairs.",
-        "body": "Use MustParsePrefix for fixed IPv4 and IPv6 CIDR fixtures across the repository. Use PrefixFrom for typed inputs with a separate length and for the intentionally invalid /33. Preserve host bits, mapped IPv6, and the existing tcpip prefix assertions. Nine targeted Bazel suites passed on the first sweep. The final revision passed the stack and multicast/broadcast targets after converting the remaining fixed well-known address pairs.\n\n```sh\ngit range-diff 8833835d154ce6099f63c06cba992a862f99e286^! 9ee945e67b6c2bc9d53cb8d8a8ddd890b273277c^!\n```\n\n- https://app.buildbuddy.io/invocation/0eb9e085-f9ec-45c3-89bd-d3aabafb701e\n- https://app.buildbuddy.io/invocation/2d86d2d5-c51e-44ff-af19-c6431adc2221",
-        "reviewCommand": "git range-diff 8833835d154ce6099f63c06cba992a862f99e286^! 9ee945e67b6c2bc9d53cb8d8a8ddd890b273277c^!",
-        "requestedAt": "2026-12-18T15:53:55.168422+00:00"
-      }
+      ]
     },
     {
       "id": "pr:keith/buildifier-prebuilt:182",
