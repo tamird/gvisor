@@ -17,8 +17,10 @@ package proc
 import (
 	"context"
 	"errors"
+	"flag"
 	"fmt"
 	"io"
+	"math"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -26,11 +28,13 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"syscall"
 	"testing"
 	"time"
 
 	"github.com/containerd/containerd/v2/pkg/protobuf/types"
 	"github.com/containerd/containerd/v2/pkg/stdio"
+	"github.com/containerd/errdefs"
 	runc "github.com/containerd/go-runc"
 	"golang.org/x/sys/unix"
 	"gvisor.dev/gvisor/pkg/shim/v1/extension"
@@ -100,6 +104,7 @@ func BenchmarkRuntimeLockBurst(b *testing.B) {
 }
 
 func TestRuntimeLockCancellationHandoff(t *testing.T) {
+	t.Parallel()
 	p := New("test", nil, stdio.Stdio{})
 	for i := 0; i < 100; i++ {
 		ctx, cancel := context.WithCancel(context.Background())
@@ -148,17 +153,128 @@ type testProcessMonitor struct{}
 func (testProcessMonitor) Subscribe() chan runc.Exit  { return make(chan runc.Exit) }
 func (testProcessMonitor) Unsubscribe(chan runc.Exit) {}
 
-func newRuntimeWedgedInit(t *testing.T) *Init {
+func TestMain(m *testing.M) {
+	flag.Parse()
+	// The tests mostly wait for timeouts, not for CPUs, so do not limit how
+	// many of them run at once unless -test.parallel is set.
+	parallelSet := false
+	flag.Visit(func(f *flag.Flag) {
+		if f.Name == "test.parallel" {
+			parallelSet = true
+		}
+	})
+	if !parallelSet {
+		if err := flag.Set("test.parallel", strconv.Itoa(math.MaxInt32)); err != nil {
+			panic(err)
+		}
+	}
+	// The test binary acts as a helper when a test runs it as runsc. See
+	// init.
+	if err := os.Setenv("GVISOR_SHIM_TEST_RUNTIME_HELPER", "1"); err != nil {
+		panic(err)
+	}
+	os.Exit(m.Run())
+}
+
+// testTimeouts returns short timeouts for tests.
+func testTimeouts() timeouts {
+	return timeouts{
+		runsc:           200 * time.Millisecond,
+		longRunsc:       200 * time.Millisecond,
+		fuseWatchdog:    50 * time.Millisecond,
+		fuseKill:        100 * time.Millisecond,
+		fuseKillSIGKILL: 50 * time.Millisecond,
+		fuseKillAll:     25 * time.Millisecond,
+	}
+}
+
+func TestTimeoutOrder(t *testing.T) {
+	t.Parallel()
+	for name, timeouts := range map[string]timeouts{"Default": defaultTimeouts, "Test": testTimeouts(), "Cause": causeTimeouts()} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			if timeouts.longRunsc < timeouts.runsc {
+				t.Errorf("longRunsc %v < runsc %v", timeouts.longRunsc, timeouts.runsc)
+			}
+			for field, watchdog := range map[string]time.Duration{
+				"fuseWatchdog":    timeouts.fuseWatchdog,
+				"fuseKill":        timeouts.fuseKill,
+				"fuseKillSIGKILL": timeouts.fuseKillSIGKILL,
+				"fuseKillAll":     timeouts.fuseKillAll,
+			} {
+				if watchdog <= 0 || watchdog >= timeouts.runsc {
+					t.Errorf("%s %v is not in (0, runsc %v)", field, watchdog, timeouts.runsc)
+				}
+			}
+		})
+	}
+}
+
+// succeedingRunscTimeout is the shim deadline of tests in which a fake runsc
+// must return before the deadline, also on a loaded machine.
+const succeedingRunscTimeout = time.Second
+
+// writeExecutable writes an executable file. It holds syscall.ForkLock, so
+// that no process that a parallel test forks inherits the open file. Such a
+// process makes exec of the file fail with ETXTBSY until it calls exec itself.
+func writeExecutable(path string, data []byte) error {
+	syscall.ForkLock.RLock()
+	defer syscall.ForkLock.RUnlock()
+	return os.WriteFile(path, data, 0o755)
+}
+
+// writeFakeRunsc writes a shell script to a new file and returns its path.
+func writeFakeRunsc(t *testing.T, script string) string {
 	t.Helper()
-	old, oldLong := runscTimeout, runscLongOperationTimeout
-	runscTimeout = 200 * time.Millisecond
-	runscLongOperationTimeout = runscTimeout
-	t.Cleanup(func() { runscTimeout, runscLongOperationTimeout = old, oldLong })
 	fake := filepath.Join(t.TempDir(), "fake-runsc")
-	if err := os.WriteFile(fake, []byte("#!/bin/sh\nexec >/dev/null 2>&1\nexec sleep 60\n"), 0o755); err != nil {
+	if err := writeExecutable(fake, []byte("#!/bin/sh\n"+script+"\n")); err != nil {
 		t.Fatalf("write fake runsc: %v", err)
 	}
-	p := New("test", &runsccmd.Runsc{Command: fake, Root: t.TempDir()}, stdio.Stdio{})
+	return fake
+}
+
+// wedgedRunsc is a fake runsc script that never returns.
+const wedgedRunsc = "exec >/dev/null 2>&1\nexec sleep 60"
+
+// deleteHangsRunsc returns a fake runsc script that appends a line to marker
+// and never returns for runsc delete, and succeeds for other commands.
+func deleteHangsRunsc(marker string) string {
+	return "for arg do\nif [ \"$arg\" = delete ]; then\necho delete >> " + strconv.Quote(marker) + "\n" + wedgedRunsc + "\nfi\ndone\nexit 0"
+}
+
+// requireCause checks that err wraps errRunscTimeout, or, if callerDeadline is
+// set, context.DeadlineExceeded but not errRunscTimeout.
+func requireCause(t *testing.T, err error, callerDeadline bool) {
+	t.Helper()
+	if callerDeadline {
+		if !errors.Is(err, context.DeadlineExceeded) || errors.Is(err, errRunscTimeout) {
+			t.Fatalf("error = %v, want caller deadline", err)
+		}
+	} else if !errors.Is(err, errRunscTimeout) {
+		t.Fatalf("error = %v, want %v", err, errRunscTimeout)
+	}
+}
+
+// waitForFile waits until path exists.
+func waitForFile(t *testing.T, path string) {
+	t.Helper()
+	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(time.Millisecond) {
+		if _, err := os.Stat(path); err == nil {
+			return
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("%s did not appear", path)
+		}
+	}
+}
+
+// newRuntimeWedgedInit returns a running Init with test timeouts whose runsc
+// never returns.
+func newRuntimeWedgedInit(t *testing.T) *Init {
+	t.Helper()
+	p := New("test", &runsccmd.Runsc{Command: writeFakeRunsc(t, wedgedRunsc), Root: t.TempDir()}, stdio.Stdio{})
+	p.timeouts = testTimeouts()
+	p.unmountRootfs = func(string, int) error { return nil }
 	p.initState = &runningState{p: p}
 	return p
 }
@@ -168,38 +284,6 @@ func requireBounded(t *testing.T, start time.Time) {
 	if elapsed := time.Since(start); elapsed > 2*time.Second {
 		t.Fatalf("operation returned after %v, want under 2s", elapsed)
 	}
-}
-
-func TestRuntimeCallsAreBounded(t *testing.T) {
-	for _, tc := range []struct {
-		name string
-		call func(*Init) error
-	}{
-		{"Status", func(p *Init) error { _, err := p.Status(context.Background()); return err }},
-		{"Stats", func(p *Init) error { _, err := p.Stats(context.Background(), "test"); return err }},
-		{"Kill", func(p *Init) error { return p.Kill(context.Background(), uint32(unix.SIGTERM), false) }},
-		{"Update", func(p *Init) error { return p.Update(context.Background(), &types.Any{Value: []byte(`{}`)}) }},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			p := newRuntimeWedgedInit(t)
-			start := time.Now()
-			if err := tc.call(p); err == nil {
-				t.Fatalf("%s succeeded against a wedged runsc", tc.name)
-			}
-			requireBounded(t, start)
-		})
-	}
-}
-
-func TestCreateWedgedRunscIsBounded(t *testing.T) {
-	p := newRuntimeWedgedInit(t)
-	p.Bundle = t.TempDir()
-	t.Cleanup(p.closeIO)
-	start := time.Now()
-	if err := p.Create(context.Background(), &CreateConfig{ID: p.id, Bundle: p.Bundle}); err == nil {
-		t.Fatal("Create succeeded against a wedged runsc")
-	}
-	requireBounded(t, start)
 }
 
 func init() {
@@ -245,14 +329,19 @@ func sandboxIdentityProcess(t *testing.T, bundle, executable string) (*exec.Cmd,
 	return process, w
 }
 
+// TestCreatePinsOnlyMatchingSandbox does not run in parallel because some of
+// its subtests call t.Setenv.
 func TestCreatePinsOnlyMatchingSandbox(t *testing.T) {
-	t.Setenv("GVISOR_SHIM_TEST_RUNTIME_HELPER", "1")
 	probe := testPidfd(t, os.Getpid())
 	_ = unix.Close(probe)
 	for _, name := range []string{"Matching", "MatchingSymlink", "MatchingPATH", "MatchingBundleSymlink", "MatchingBundleTrailingSlash", "MatchingBundleRelative", "WrongBundle", "UnrelatedProcess", "SpoofedExecutable", "FailedIO", "Sidecar", "PluginSidecar", "OverrideSidecar", "LinkedSidecar", "WrongSidecar"} {
 		t.Run(name, func(t *testing.T) {
+			// t.Setenv changes the environment of the whole process.
+			if name != "MatchingPATH" && name != "OverrideSidecar" {
+				t.Parallel()
+			}
 			p := newRuntimeWedgedInit(t)
-			runscLongOperationTimeout = 5 * time.Second
+			p.timeouts.longRunsc = 5 * time.Second
 			p.Sandbox = true
 			p.Platform = fakePlatform{}
 			p.Bundle = t.TempDir()
@@ -295,7 +384,7 @@ func TestCreatePinsOnlyMatchingSandbox(t *testing.T) {
 					t.Fatal(err)
 				}
 				cli := filepath.Join(t.TempDir(), "runsc")
-				if err := os.WriteFile(cli, payload, 0o755); err != nil {
+				if err := writeExecutable(cli, payload); err != nil {
 					t.Fatal(err)
 				}
 				p.runtime.Command = cli
@@ -312,12 +401,12 @@ func TestCreatePinsOnlyMatchingSandbox(t *testing.T) {
 					sentryName = "gvisor_sentry_plugin_stack"
 				}
 				processExe = filepath.Join(dir, sentryName)
-				if err := os.WriteFile(processExe, payload, 0o755); err != nil {
+				if err := writeExecutable(processExe, payload); err != nil {
 					t.Fatal(err)
 				}
 				if name == "WrongSidecar" {
 					processExe = filepath.Join(t.TempDir(), sentryName)
-					if err := os.WriteFile(processExe, payload, 0o755); err != nil {
+					if err := writeExecutable(processExe, payload); err != nil {
 						t.Fatal(err)
 					}
 				}
@@ -369,9 +458,9 @@ func TestCreatePinsOnlyMatchingSandbox(t *testing.T) {
 }
 
 func TestPinnedSandboxRemainsOwnedAcrossExec(t *testing.T) {
-	t.Setenv("GVISOR_SHIM_TEST_RUNTIME_HELPER", "1")
+	t.Parallel()
 	p := newRuntimeWedgedInit(t)
-	runscLongOperationTimeout = 5 * time.Second
+	p.timeouts.longRunsc = 5 * time.Second
 	wedgedCommand := p.runtime.Command
 	p.Sandbox = true
 	p.Bundle = t.TempDir()
@@ -421,9 +510,8 @@ func TestPinnedSandboxRemainsOwnedAcrossExec(t *testing.T) {
 	if !changed {
 		t.Fatal("sandbox did not exec sleep with its original PID")
 	}
-	poll := []unix.PollFd{{Fd: int32(p.sandboxPidfd), Events: unix.POLLIN}}
-	if n, err := unix.Poll(poll, 0); err != nil || n != 0 {
-		t.Fatalf("pidfd lost the live sandbox across exec: %d, %v", n, err)
+	if exited, err := pidfdExited(p.sandboxPidfd); err != nil || exited {
+		t.Fatalf("pidfd lost the live sandbox across exec: %t, %v", exited, err)
 	}
 	p.runtime.Command = wedgedCommand
 	if err := p.Kill(context.Background(), uint32(unix.SIGKILL), true); err == nil {
@@ -442,10 +530,15 @@ func TestPinnedSandboxRemainsOwnedAcrossExec(t *testing.T) {
 }
 
 func TestFuseStatusRetryPreservesOutcome(t *testing.T) {
+	t.Parallel()
 	for _, name := range []string{"Stopped", "Error", "Running"} {
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			p := newRuntimeWedgedInit(t)
-			runscTimeout = 3 * time.Second
+			// The retry must finish before the watchdog expires again. Only the
+			// first call waits for the watchdog.
+			p.timeouts.fuseWatchdog = time.Second
+			p.timeouts.runsc = 3 * time.Second
 			p.FuseAbort = true
 			result := "echo '{\"status\":\"running\"}'"
 			switch name {
@@ -455,10 +548,7 @@ func TestFuseStatusRetryPreservesOutcome(t *testing.T) {
 				result = "echo 'unexpected state failure' >&2; exit 1"
 			}
 			flag := filepath.Join(t.TempDir(), "first-call")
-			script := "#!/bin/sh\nif [ ! -e '" + flag + "' ]; then : > '" + flag + "'; exec >/dev/null 2>&1; exec sleep 60; fi\n" + result + "\n"
-			if err := os.WriteFile(p.runtime.Command, []byte(script), 0o755); err != nil {
-				t.Fatal(err)
-			}
+			p.runtime.Command = writeFakeRunsc(t, "if [ ! -e '"+flag+"' ]; then : > '"+flag+"'; "+strings.ReplaceAll(wedgedRunsc, "\n", "; ")+"; fi\n"+result)
 			status, err := p.Status(context.Background())
 			if name == "Error" {
 				if err == nil || !strings.Contains(err.Error(), "unexpected state failure") {
@@ -477,31 +567,9 @@ func TestFuseStatusRetryPreservesOutcome(t *testing.T) {
 	}
 }
 
-func TestExecRuntimeCallsAreBounded(t *testing.T) {
-	for _, name := range []string{"Start", "Kill"} {
-		t.Run(name, func(t *testing.T) {
-			p := newRuntimeWedgedInit(t)
-			p.Monitor = testProcessMonitor{}
-			e := &execProcess{parent: p, path: t.TempDir(), id: "exec", internalPid: 1, waitBlock: make(chan struct{})}
-			e.execState = &execCreatedState{p: e}
-			start := time.Now()
-			var err error
-			if name == "Start" {
-				err = e.Start(context.Background())
-			} else {
-				err = e.Kill(context.Background(), uint32(unix.SIGKILL), true)
-			}
-			if err == nil {
-				t.Fatalf("exec %s succeeded against a wedged runsc", name)
-			}
-			requireBounded(t, start)
-			_ = e.delete(context.Background())
-		})
-	}
-}
-
 func TestExecCanceledCallerDoesNotWaitBehindLock(t *testing.T) {
-	e := &execProcess{}
+	t.Parallel()
+	e := &execProcess{parent: newRuntimeWedgedInit(t)}
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	ctx, cancel := context.WithCancel(context.Background())
@@ -518,8 +586,8 @@ func TestExecCanceledCallerDoesNotWaitBehindLock(t *testing.T) {
 }
 
 func TestExecDeleteBoundsIOWaitAndCanRetry(t *testing.T) {
-	_ = newRuntimeWedgedInit(t)
-	e := &execProcess{}
+	t.Parallel()
+	e := &execProcess{parent: newRuntimeWedgedInit(t)}
 	e.execState = &execStoppedState{p: e}
 	e.wg.Add(1)
 	start := time.Now()
@@ -535,19 +603,15 @@ func TestExecDeleteBoundsIOWaitAndCanRetry(t *testing.T) {
 }
 
 func TestDeleteClosesPidfdBeforeFailedUnmount(t *testing.T) {
+	t.Parallel()
 	p := newRuntimeWedgedInit(t)
+	p.timeouts.runsc = succeedingRunscTimeout
 	p.Sandbox = true
 	p.sandboxPidfd = testPidfd(t, os.Getpid())
 	t.Cleanup(p.closeSandboxPidfd)
 	p.initState = &stoppedState{process: p}
-	fake := filepath.Join(t.TempDir(), "successful-runsc")
-	if err := os.WriteFile(fake, []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	p.runtime.Command = fake
-	old := unmountRootfs
-	unmountRootfs = func(string, int) error { return unix.EBUSY }
-	t.Cleanup(func() { unmountRootfs = old })
+	p.runtime.Command = writeFakeRunsc(t, "exit 0")
+	p.unmountRootfs = func(string, int) error { return unix.EBUSY }
 	if err := p.Delete(context.Background()); !errors.Is(err, unix.EBUSY) {
 		t.Fatalf("Delete error = %v, want unmount failure", err)
 	}
@@ -557,18 +621,13 @@ func TestDeleteClosesPidfdBeforeFailedUnmount(t *testing.T) {
 }
 
 func TestInitDeleteBoundsIOWaitAndCanRetry(t *testing.T) {
+	t.Parallel()
 	p := newRuntimeWedgedInit(t)
+	p.timeouts.runsc = succeedingRunscTimeout
 	p.Sandbox = true
 	_, pipe := pinnedTestProcess(t, p)
-	oldUnmount := unmountRootfs
-	unmountRootfs = func(string, int) error { return nil }
-	t.Cleanup(func() { unmountRootfs = oldUnmount })
 	p.initState = &stoppedState{process: p}
-	fake := filepath.Join(t.TempDir(), "successful-runsc")
-	if err := os.WriteFile(fake, []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	p.runtime.Command = fake
+	p.runtime.Command = writeFakeRunsc(t, "exit 0")
 	p.io = &closerIO{}
 	p.wg.Add(1)
 	releaseIO := sync.OnceFunc(p.wg.Done)
@@ -592,7 +651,10 @@ func TestInitDeleteBoundsIOWaitAndCanRetry(t *testing.T) {
 }
 
 func TestInitCallsObserveCancellationWhileLocked(t *testing.T) {
+	t.Parallel()
 	p := newRuntimeWedgedInit(t)
+	// The subtests do not run in parallel, because they need the lock that
+	// this function releases when it returns.
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	ctx, cancel := context.WithCancel(context.Background())
@@ -622,11 +684,12 @@ func TestInitCallsObserveCancellationWhileLocked(t *testing.T) {
 }
 
 func TestRuntimeDeadlineIncludesLockWait(t *testing.T) {
+	t.Parallel()
 	p := New("lock-wait", nil, stdio.Stdio{})
 	mu := &p.mu
 	mu.Lock()
 	start := time.Now()
-	timer := time.AfterFunc(50*time.Millisecond, mu.Unlock)
+	timer := time.AfterFunc(300*time.Millisecond, mu.Unlock)
 	defer timer.Stop()
 	ctx, unlock, err := lockRuntimeFor(mu, context.Background(), time.Second)
 	if err != nil {
@@ -634,7 +697,8 @@ func TestRuntimeDeadlineIncludesLockWait(t *testing.T) {
 	}
 	defer unlock()
 	deadline, ok := ctx.Deadline()
-	if !ok || deadline.After(start.Add(time.Second+20*time.Millisecond)) {
+	// Without the lock wait, the deadline is at least 300ms later.
+	if !ok || deadline.After(start.Add(time.Second+150*time.Millisecond)) {
 		t.Fatalf("runtime deadline = %v, want lock wait included", deadline)
 	}
 }
@@ -665,7 +729,14 @@ func pinnedTestProcess(t *testing.T, p *Init) (*exec.Cmd, *os.File) {
 
 func requireLiveProcess(t *testing.T, r *os.File) {
 	t.Helper()
-	if err := r.SetReadDeadline(time.Now().Add(25 * time.Millisecond)); err != nil {
+	requireLiveProcessFor(t, r, 25*time.Millisecond)
+}
+
+// requireLiveProcessFor checks that the process that holds the write end of r
+// stays alive for d.
+func requireLiveProcessFor(t *testing.T, r *os.File, d time.Duration) {
+	t.Helper()
+	if err := r.SetReadDeadline(time.Now().Add(d)); err != nil {
 		t.Fatal(err)
 	}
 	var buf [1]byte
@@ -674,51 +745,316 @@ func requireLiveProcess(t *testing.T, r *os.File) {
 	}
 }
 
+// TestExplicitSandboxKillAfterFuseWatchdog covers an explicit SIGKILL --all
+// with FUSE abort, after the FUSE watchdog stops the state query. If the shim's
+// deadline ends, the shim kills the sandbox through its pidfd.
 func TestExplicitSandboxKillAfterFuseWatchdog(t *testing.T) {
-	for _, callerDeadline := range []bool{false, true} {
-		name := "ShimDeadline"
-		if callerDeadline {
-			name = "CallerDeadline"
+	t.Parallel()
+	for _, tc := range []struct {
+		name   string
+		script string
+	}{
+		// runsc never returns, so the shim aborts FUSE and runs runsc kill,
+		// which the deadline stops.
+		{name: "Wedged", script: wedgedRunsc},
+		// A child holds the output pipe of runsc state until after both
+		// deadlines, so the stopped query returns only after the deadline of
+		// Kill.
+		{name: "LateState", script: "sleep 0.6 &\nexec sleep 60"},
+	} {
+		for _, callerDeadline := range []bool{false, true} {
+			name := tc.name + "/ShimDeadline"
+			if callerDeadline {
+				name = tc.name + "/CallerDeadline"
+			}
+			t.Run(name, func(t *testing.T) {
+				t.Parallel()
+				p := newRuntimeWedgedInit(t)
+				p.runtime.Command = writeFakeRunsc(t, tc.script)
+				p.timeouts.runsc = 400 * time.Millisecond
+				p.timeouts.fuseWatchdog = 100 * time.Millisecond
+				p.Sandbox = true
+				p.FuseAbort = true
+				_, pipe := pinnedTestProcess(t, p)
+				neighbor := New("neighbor", nil, stdio.Stdio{})
+				_, neighborPipe := pinnedTestProcess(t, neighbor)
+				// Take start before the caller's deadline begins, so that a
+				// return at the deadline is not measured as early.
+				start := time.Now()
+				ctx := context.Background()
+				deadline := p.timeouts.runsc
+				if callerDeadline {
+					deadline = 300 * time.Millisecond
+					var cancel context.CancelFunc
+					ctx, cancel = context.WithTimeout(ctx, deadline)
+					defer cancel()
+				}
+				requireCause(t, p.Kill(ctx, uint32(unix.SIGKILL), true), callerDeadline)
+				if elapsed := time.Since(start); elapsed < deadline {
+					t.Fatalf("Kill returned after %v, before its deadline of %v", elapsed, deadline)
+				}
+				requireBounded(t, start)
+				if callerDeadline {
+					requireLiveProcess(t, pipe)
+				} else {
+					if err := pipe.SetReadDeadline(time.Now().Add(time.Second)); err != nil {
+						t.Fatal(err)
+					}
+					var buf [1]byte
+					if _, err := pipe.Read(buf[:]); !errors.Is(err, io.EOF) {
+						t.Fatalf("sandbox survived explicit SIGKILL --all after the shim deadline: %v", err)
+					}
+				}
+				requireLiveProcess(t, neighborPipe)
+			})
 		}
-		t.Run(name, func(t *testing.T) {
+	}
+}
+
+// causeTimeouts returns the timeouts of TestWedgedRunscCallsReturnCause. The
+// FUSE watchdog expires after causeCallerDeadline, and the retry after it is
+// stopped by the shim's deadline.
+func causeTimeouts() timeouts {
+	return timeouts{
+		runsc:           time.Second,
+		longRunsc:       time.Second,
+		fuseWatchdog:    600 * time.Millisecond,
+		fuseKill:        600 * time.Millisecond,
+		fuseKillSIGKILL: 600 * time.Millisecond,
+		fuseKillAll:     600 * time.Millisecond,
+	}
+}
+
+// causeCallerDeadline is long enough for a fake runsc to start, also on a
+// loaded machine.
+const causeCallerDeadline = 300 * time.Millisecond
+
+// TestWedgedRunscCallsReturnCause checks that a runsc call that a deadline or
+// a cancellation stops returns the cause: errRunscTimeout for the shim's
+// deadline, context.DeadlineExceeded for a shorter caller deadline, and the
+// cause of a caller cancellation. The fake runsc writes a marker, to prove that
+// the call reached runsc.
+func TestWedgedRunscCallsReturnCause(t *testing.T) {
+	t.Parallel()
+	created := func(_ *testing.T, p *Init) {
+		p.Sandbox = true
+		p.initState = &createdState{p: p}
+	}
+	stopped := func(_ *testing.T, p *Init) {
+		p.initState = &stoppedState{process: p}
+	}
+	newExec := func(t *testing.T, p *Init) *execProcess {
+		p.Monitor = testProcessMonitor{}
+		e := &execProcess{parent: p, path: t.TempDir(), id: "exec", internalPid: 1, waitBlock: make(chan struct{})}
+		e.execState = &execCreatedState{p: e}
+		t.Cleanup(func() { _ = e.delete(context.Background()) })
+		return e
+	}
+	status := func(_ *testing.T, ctx context.Context, p *Init) error {
+		_, err := p.Status(ctx)
+		return err
+	}
+	kill := func(_ *testing.T, ctx context.Context, p *Init) error {
+		return p.Kill(ctx, uint32(unix.SIGTERM), false)
+	}
+	deleteInit := func(_ *testing.T, ctx context.Context, p *Init) error { return p.Delete(ctx) }
+	for _, tc := range []struct {
+		name      string
+		fuseAbort bool
+		// callerOnly is set when the FUSE watchdog decides the result unless
+		// the caller stops the call first.
+		callerOnly bool
+		// onlyDelete is set when runsc kill must succeed, and only runsc
+		// delete hangs.
+		onlyDelete bool
+		setup      func(*testing.T, *Init)
+		call       func(*testing.T, context.Context, *Init) error
+	}{
+		{
+			name: "Create",
+			setup: func(t *testing.T, p *Init) {
+				p.Bundle = t.TempDir()
+				t.Cleanup(p.closeIO)
+			},
+			call: func(_ *testing.T, ctx context.Context, p *Init) error {
+				return p.Create(ctx, &CreateConfig{ID: p.id, Bundle: p.Bundle})
+			},
+		},
+		{
+			name:  "Start",
+			setup: created,
+			call:  func(_ *testing.T, ctx context.Context, p *Init) error { return p.Start(ctx) },
+		},
+		{
+			name:  "Restore",
+			setup: created,
+			call: func(t *testing.T, ctx context.Context, p *Init) error {
+				return p.Restore(ctx, &extension.RestoreConfig{ImagePath: t.TempDir()})
+			},
+		},
+		{
+			name: "Checkpoint",
+			call: func(_ *testing.T, ctx context.Context, p *Init) error {
+				return p.CheckpointSandbox(ctx, &runsccmd.CheckpointOpts{})
+			},
+		},
+		{
+			name: "RuntimeCall",
+			call: func(_ *testing.T, ctx context.Context, p *Init) error {
+				return p.RuntimeCall(ctx, func(ctx context.Context, r *runsccmd.Runsc) error {
+					_, err := r.State(ctx, p.id)
+					return err
+				})
+			},
+		},
+		{
+			name: "Stats",
+			call: func(_ *testing.T, ctx context.Context, p *Init) error {
+				_, err := p.Stats(ctx, p.id)
+				return err
+			},
+		},
+		{
+			name: "Update",
+			call: func(_ *testing.T, ctx context.Context, p *Init) error {
+				return p.Update(ctx, &types.Any{Value: []byte(`{}`)})
+			},
+		},
+		{name: "Status", call: status},
+		// The shim's deadline stops the state query that follows the FUSE
+		// abort.
+		{name: "StatusWithFuseAbort", fuseAbort: true, call: status},
+		{name: "Kill", call: kill},
+		// After the FUSE watchdog, Kill reports that the process does not
+		// exist.
+		{name: "KillWithFuseAbort", fuseAbort: true, callerOnly: true, call: kill},
+		{name: "Delete", onlyDelete: true, setup: stopped, call: deleteInit},
+		// The shim's deadline stops the runsc delete that follows the FUSE
+		// abort.
+		{name: "DeleteWithFuseAbort", fuseAbort: true, onlyDelete: true, setup: stopped, call: deleteInit},
+		{
+			name: "ExecStart",
+			call: func(t *testing.T, ctx context.Context, p *Init) error { return newExec(t, p).Start(ctx) },
+		},
+		{
+			name: "ExecKill",
+			call: func(t *testing.T, ctx context.Context, p *Init) error {
+				return newExec(t, p).Kill(ctx, uint32(unix.SIGKILL), false)
+			},
+		},
+	} {
+		for _, mode := range []string{"ShimDeadline", "CallerDeadline", "CallerCancel"} {
+			if tc.callerOnly && mode == "ShimDeadline" {
+				continue
+			}
+			t.Run(tc.name+"/"+mode, func(t *testing.T) {
+				t.Parallel()
+				p := newRuntimeWedgedInit(t)
+				p.timeouts = causeTimeouts()
+				p.Platform = fakePlatform{}
+				p.FuseAbort = tc.fuseAbort
+				marker := filepath.Join(t.TempDir(), "runsc-started")
+				if tc.onlyDelete {
+					p.runtime.Command = writeFakeRunsc(t, deleteHangsRunsc(marker))
+				} else {
+					p.runtime.Command = writeFakeRunsc(t, "echo started >> "+strconv.Quote(marker)+"\n"+wedgedRunsc)
+				}
+				if tc.setup != nil {
+					tc.setup(t, p)
+				}
+				ctx := context.Background()
+				canceled := errors.New("caller canceled")
+				switch mode {
+				case "CallerDeadline":
+					var cancel context.CancelFunc
+					ctx, cancel = context.WithTimeout(ctx, causeCallerDeadline)
+					defer cancel()
+				case "CallerCancel":
+					var cancel context.CancelCauseFunc
+					ctx, cancel = context.WithCancelCause(ctx)
+					defer cancel(nil)
+					go func() {
+						waitForFile(t, marker)
+						cancel(canceled)
+					}()
+				}
+				start := time.Now()
+				err := tc.call(t, ctx, p)
+				if mode == "CallerCancel" {
+					if !errors.Is(err, canceled) {
+						t.Fatalf("error = %v, want %v", err, canceled)
+					}
+				} else {
+					requireCause(t, err, mode == "CallerDeadline")
+				}
+				requireBounded(t, start)
+				if _, err := os.Stat(marker); err != nil {
+					t.Fatalf("call did not reach runsc: %v", err)
+				}
+			})
+		}
+	}
+}
+
+// TestRunscFailureWithLiveContext checks that a runsc failure before any
+// deadline is not reported as a deadline.
+func TestRunscFailureWithLiveContext(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct {
+		name string
+		call func(*testing.T, context.Context, *Init) error
+		want error
+	}{
+		{
+			name: "ExecKill",
+			call: func(t *testing.T, ctx context.Context, p *Init) error {
+				e := &execProcess{parent: p, path: t.TempDir(), id: "exec", internalPid: 1, waitBlock: make(chan struct{})}
+				e.execState = &execRunningState{p: e}
+				return e.Kill(ctx, uint32(unix.SIGKILL), false)
+			},
+			want: errdefs.ErrNotFound,
+		},
+		{
+			name: "RuntimeCall",
+			call: func(_ *testing.T, ctx context.Context, p *Init) error {
+				return p.RuntimeCall(ctx, func(ctx context.Context, r *runsccmd.Runsc) error {
+					_, err := r.State(ctx, p.id)
+					return err
+				})
+			},
+		},
+		{
+			name: "Stats",
+			call: func(_ *testing.T, ctx context.Context, p *Init) error {
+				_, err := p.Stats(ctx, p.id)
+				return err
+			},
+		},
+		{
+			name: "Update",
+			call: func(_ *testing.T, ctx context.Context, p *Init) error {
+				return p.Update(ctx, &types.Any{Value: []byte(`{}`)})
+			},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			p := newRuntimeWedgedInit(t)
-			runscTimeout = 2 * time.Second
-			p.Sandbox = true
-			p.FuseAbort = true
-			_, pipe := pinnedTestProcess(t, p)
-			neighbor := New("neighbor", nil, stdio.Stdio{})
-			_, neighborPipe := pinnedTestProcess(t, neighbor)
-			ctx := context.Background()
-			wantCause := errRunscTimeout
-			if callerDeadline {
-				var cancel context.CancelFunc
-				ctx, cancel = context.WithTimeout(ctx, 1200*time.Millisecond)
-				defer cancel()
-				wantCause = context.DeadlineExceeded
+			p.timeouts.runsc = succeedingRunscTimeout
+			p.runtime.Command = writeFakeRunsc(t, "exit 1")
+			err := tc.call(t, context.Background(), p)
+			if err == nil || errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled) {
+				t.Fatalf("error = %v, want a runsc failure", err)
 			}
-			start := time.Now()
-			if err := p.Kill(ctx, uint32(unix.SIGKILL), true); !errors.Is(err, wantCause) {
-				t.Fatalf("Kill error = %v, want %v after failed FUSE abort", err, wantCause)
+			if tc.want != nil && !errors.Is(err, tc.want) {
+				t.Fatalf("error = %v, want %v", err, tc.want)
 			}
-			if elapsed := time.Since(start); elapsed < time.Second || elapsed > 4*time.Second {
-				t.Fatalf("Kill returned after %v, want FUSE watchdog followed by runtime deadline", elapsed)
-			}
-			if callerDeadline {
-				requireLiveProcess(t, pipe)
-			} else {
-				if err := pipe.SetReadDeadline(time.Now().Add(time.Second)); err != nil {
-					t.Fatal(err)
-				}
-				var buf [1]byte
-				if _, err := pipe.Read(buf[:]); !errors.Is(err, io.EOF) {
-					t.Fatalf("sandbox survived failed FUSE abort and explicit SIGKILL --all: %v", err)
-				}
-			}
-			requireLiveProcess(t, neighborPipe)
 		})
 	}
 }
 
+// TestSandboxExitClosesDeadPidfd does not run in parallel: it checks that a
+// descriptor number is closed, and a parallel test can reuse the number.
 func TestSandboxExitClosesDeadPidfd(t *testing.T) {
 	p := newRuntimeWedgedInit(t)
 	p.Sandbox = true
@@ -743,8 +1079,10 @@ func TestSandboxExitClosesDeadPidfd(t *testing.T) {
 }
 
 func TestInitExitRetainsLiveSandboxForExplicitDelete(t *testing.T) {
+	t.Parallel()
 	for _, status := range []int{0, InternalErrorCode} {
 		t.Run(strconv.Itoa(status), func(t *testing.T) {
+			t.Parallel()
 			p := newRuntimeWedgedInit(t)
 			p.Sandbox = true
 			p.Platform = fakePlatform{}
@@ -775,6 +1113,7 @@ func TestInitExitRetainsLiveSandboxForExplicitDelete(t *testing.T) {
 }
 
 func TestOnlyExplicitSandboxTeardownEscalates(t *testing.T) {
+	t.Parallel()
 	for _, tc := range []struct {
 		name           string
 		sandbox        bool
@@ -811,6 +1150,7 @@ func TestOnlyExplicitSandboxTeardownEscalates(t *testing.T) {
 		{name: "Checkpoint", sandbox: true, operation: "Checkpoint"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			p := newRuntimeWedgedInit(t)
 			p.Sandbox = tc.sandbox
 			p.FuseAbort = tc.fuseAbort
@@ -873,46 +1213,16 @@ func TestOnlyExplicitSandboxTeardownEscalates(t *testing.T) {
 	}
 }
 
-func TestLongRuntimeOperationsAreBounded(t *testing.T) {
-	for _, name := range []string{"Start", "Restore", "Checkpoint"} {
-		t.Run(name, func(t *testing.T) {
-			p := newRuntimeWedgedInit(t)
-			p.Platform = fakePlatform{}
-			p.Sandbox = true
-			p.initState = &createdState{p: p}
-			start := time.Now()
-			var err error
-			switch name {
-			case "Start":
-				err = p.Start(context.Background())
-			case "Restore":
-				err = p.Restore(context.Background(), &extension.RestoreConfig{ImagePath: t.TempDir()})
-			case "Checkpoint":
-				p.initState = &runningState{p: p}
-				err = p.CheckpointSandbox(context.Background(), &runsccmd.CheckpointOpts{})
-			}
-			if err == nil {
-				t.Fatal("operation succeeded against a wedged runtime")
-			}
-			requireBounded(t, start)
-		})
-	}
-}
-
 func TestDeleteBoundsBlockedUnmountAndReusesWorker(t *testing.T) {
+	t.Parallel()
 	p := newRuntimeWedgedInit(t)
 	p.Rootfs = t.TempDir()
 	p.initState = &stoppedState{process: p}
-	fake := filepath.Join(t.TempDir(), "successful-runsc")
-	if err := os.WriteFile(fake, []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	p.runtime.Command = fake
-	old := unmountRootfs
+	p.runtime.Command = writeFakeRunsc(t, "exit 0")
 	release, finished := make(chan struct{}), make(chan struct{})
 	var calls atomic.Int32
 	var finishOnce sync.Once
-	unmountRootfs = func(path string, flags int) error {
+	p.unmountRootfs = func(path string, flags int) error {
 		calls.Add(1)
 		defer finishOnce.Do(func() { close(finished) })
 		if path != p.Rootfs || flags != 0 {
@@ -922,7 +1232,7 @@ func TestDeleteBoundsBlockedUnmountAndReusesWorker(t *testing.T) {
 		return nil
 	}
 	unblock := sync.OnceFunc(func() { close(release) })
-	t.Cleanup(func() { unblock(); <-finished; unmountRootfs = old })
+	t.Cleanup(func() { unblock(); <-finished })
 	for range 2 {
 		start := time.Now()
 		if err := p.Delete(context.Background()); !errors.Is(err, errRunscTimeout) {
@@ -941,36 +1251,29 @@ func TestDeleteBoundsBlockedUnmountAndReusesWorker(t *testing.T) {
 }
 
 func TestTeardownDoesNotInterruptCheckpoint(t *testing.T) {
+	t.Parallel()
 	p := newRuntimeWedgedInit(t)
-	runscTimeout = 100 * time.Millisecond
-	runscLongOperationTimeout = 3 * time.Second
+	p.timeouts.runsc = 100 * time.Millisecond
+	p.timeouts.longRunsc = 3 * time.Second
 	p.Sandbox = true
 	_, pipe := pinnedTestProcess(t, p)
 	dir := t.TempDir()
 	marker := filepath.Join(dir, "checkpoint-started")
-	fake := filepath.Join(dir, "runsc")
-	script := "#!/bin/sh\necho started > " + strconv.Quote(marker) + "\nexec sleep 1\n"
-	if err := os.WriteFile(fake, []byte(script), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	p.runtime.Command = fake
+	release := filepath.Join(dir, "checkpoint-release")
+	// The checkpoint lasts until the test releases it, after both teardown
+	// calls.
+	p.runtime.Command = writeFakeRunsc(t, "echo started > "+strconv.Quote(marker)+"\nwhile [ ! -e "+strconv.Quote(release)+" ]; do sleep 0.01; done")
 	done := make(chan error, 1)
 	go func() { done <- p.CheckpointSandbox(context.Background(), &runsccmd.CheckpointOpts{}) }()
 	t.Cleanup(func() {
+		if err := os.WriteFile(release, nil, 0o600); err != nil {
+			t.Error(err)
+		}
 		if err := <-done; err != nil {
 			t.Errorf("checkpoint failed: %v", err)
 		}
 	})
-	deadline := time.Now().Add(time.Second)
-	for {
-		if _, err := os.Stat(marker); err == nil {
-			break
-		}
-		if time.Now().After(deadline) {
-			t.Fatal("checkpoint did not start")
-		}
-		time.Sleep(time.Millisecond)
-	}
+	waitForFile(t, marker)
 	for _, call := range []func() error{
 		func() error { return p.Delete(context.Background()) },
 		func() error { return p.Kill(context.Background(), uint32(unix.SIGKILL), true) },
@@ -992,16 +1295,14 @@ func (*outputTestIO) Stderr() io.ReadCloser   { return io.NopCloser(strings.NewR
 func (p *outputTestIO) Close() error          { return p.output.Close() }
 
 func TestDeleteClosesBlockedOutputPipe(t *testing.T) {
+	t.Parallel()
 	p := newRuntimeWedgedInit(t)
+	p.timeouts.runsc = succeedingRunscTimeout
 	p.Sandbox = true
 	p.initState = &stoppedState{process: p}
 	_, sandboxPipe := pinnedTestProcess(t, p)
 	dir := t.TempDir()
-	fake := filepath.Join(dir, "runsc")
-	if err := os.WriteFile(fake, []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	p.runtime.Command = fake
+	p.runtime.Command = writeFakeRunsc(t, "exit 0")
 	path := filepath.Join(dir, "stdout")
 	if err := unix.Mkfifo(path, 0o600); err != nil {
 		t.Fatal(err)
@@ -1044,14 +1345,14 @@ func TestDeleteClosesBlockedOutputPipe(t *testing.T) {
 	case <-ctx.Done():
 		t.Fatal("timed-out deletion left the output copy blocked")
 	}
-	old := unmountRootfs
-	unmountRootfs = func(string, int) error { return nil }
-	t.Cleanup(func() { unmountRootfs = old })
 	if err := p.Delete(context.Background()); err != nil {
 		t.Fatalf("Delete retry after closing output: %v", err)
 	}
 }
 
+// TestFailedDeleteRetainsOnlyLivePidfd does not run in parallel: it checks
+// that a descriptor number is closed, and a parallel test can reuse the
+// number.
 func TestFailedDeleteRetainsOnlyLivePidfd(t *testing.T) {
 	for _, exited := range []bool{false, true} {
 		t.Run(strconv.FormatBool(exited), func(t *testing.T) {
@@ -1064,14 +1365,7 @@ func TestFailedDeleteRetainsOnlyLivePidfd(t *testing.T) {
 				_ = sandbox.Process.Kill()
 				_ = sandbox.Wait()
 			}
-			fake := filepath.Join(t.TempDir(), "runsc")
-			if err := os.WriteFile(fake, []byte("#!/bin/sh\nexit 1\n"), 0o755); err != nil {
-				t.Fatal(err)
-			}
-			p.runtime.Command = fake
-			oldUnmount := unmountRootfs
-			unmountRootfs = func(string, int) error { return nil }
-			t.Cleanup(func() { unmountRootfs = oldUnmount })
+			p.runtime.Command = writeFakeRunsc(t, "exit 1")
 			if err := p.Delete(context.Background()); err == nil {
 				t.Fatal("failed runtime delete reported success")
 			}
@@ -1087,9 +1381,7 @@ func TestFailedDeleteRetainsOnlyLivePidfd(t *testing.T) {
 					t.Fatal("failed delete discarded the live sandbox identity")
 				}
 				requireLiveProcess(t, pipe)
-				if err := os.WriteFile(fake, []byte("#!/bin/sh\nexec >/dev/null 2>&1\nexec sleep 60\n"), 0o755); err != nil {
-					t.Fatal(err)
-				}
+				p.runtime.Command = writeFakeRunsc(t, wedgedRunsc)
 				if err := p.Delete(context.Background()); !errors.Is(err, errRunscTimeout) {
 					t.Fatalf("wedged retry error = %v", err)
 				}
@@ -1106,9 +1398,13 @@ func TestFailedDeleteRetainsOnlyLivePidfd(t *testing.T) {
 }
 
 func TestDeleteTimeoutAfterSuccessfulKill(t *testing.T) {
+	t.Parallel()
 	for _, sandboxTask := range []bool{true, false} {
 		t.Run(fmt.Sprintf("Sandbox=%t", sandboxTask), func(t *testing.T) {
+			t.Parallel()
 			p := newRuntimeWedgedInit(t)
+			// runsc kill must succeed before runsc delete reaches the deadline.
+			p.timeouts.runsc = succeedingRunscTimeout
 			p.initState = &stoppedState{process: p}
 			p.Sandbox = sandboxTask
 			sandbox := exec.Command("sleep", "60")
@@ -1123,14 +1419,8 @@ func TestDeleteTimeoutAfterSuccessfulKill(t *testing.T) {
 				t.Fatal(err)
 			}
 			t.Cleanup(func() { _ = neighbor.Process.Kill(); _ = neighbor.Wait() })
-			dir := t.TempDir()
-			fake := filepath.Join(dir, "delete-wedged-runsc")
-			marker := filepath.Join(dir, "delete-reached")
-			script := "#!/bin/sh\nfor arg do\nif [ \"$arg\" = delete ]; then\necho reached > " + strconv.Quote(marker) + "\nexec >/dev/null 2>&1\nexec sleep 60\nfi\ndone\nexit 0\n"
-			if err := os.WriteFile(fake, []byte(script), 0o755); err != nil {
-				t.Fatal(err)
-			}
-			p.runtime.Command = fake
+			marker := filepath.Join(t.TempDir(), "delete-reached")
+			p.runtime.Command = writeFakeRunsc(t, deleteHangsRunsc(marker))
 			start := time.Now()
 			if err := p.Delete(context.Background()); err == nil {
 				t.Fatal("Delete succeeded against wedged delete command")
