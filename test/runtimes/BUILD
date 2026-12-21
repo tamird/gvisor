@@ -29,6 +29,12 @@ runtime_test(
 )
 
 runtime_test(
+    name = "nodejs26.15.1",
+    lang = "nodejs",
+    shard_count = most_shards,
+)
+
+runtime_test(
     name = "php8.5.11",
     lang = "php",
     shard_count = more_shards,

@@ -1,3 +1,5 @@
+load("@rules_img//img:image.bzl", "image_manifest")
+load("@rules_img//img:layer.bzl", "file_metadata", "image_layer")
 load("@rules_pkg//pkg:mappings.bzl", "pkg_attributes", "pkg_files")
 load("//images:img.bzl", "image_outputs")
 load("//tools:defs.bzl", "go_binary", "pkg_tar")
@@ -103,4 +105,42 @@ image_outputs(
         "@platforms//cpu:x86_64": "@test_ubi10_init_amd64",
     }),
     image_name = "ubi10-init",
+)
+
+image_layer(
+    name = "node_runtime_executables",
+    srcs = select({
+        "@platforms//cpu:aarch64": {
+            "/node/out/Release/node": "@node_runtime_arm64//:bin/node",
+            "/usr/bin/dumb-init": "@node_runtime_init_aarch64//file",
+        },
+        "@platforms//cpu:x86_64": {
+            "/node/out/Release/node": "@node_runtime_x64//:bin/node",
+            "/usr/bin/dumb-init": "@node_runtime_init_x86_64//file",
+        },
+    }),
+    create_parent_directories = "enabled",
+    default_metadata = file_metadata(mode = "0755"),
+    include_runfiles = False,
+    tags = ["manual"],
+)
+
+image_manifest(
+    name = "node_runtime",
+    base = "@test_python",
+    cmd = [],
+    entrypoint = ["/usr/bin/dumb-init"],
+    layers = [
+        "@node_runtime_tests//:tests",
+        ":node_runtime_executables",
+    ],
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//os:linux"],
+    working_dir = "/node",
+)
+
+image_outputs(
+    name = "runtime_nodejs26",
+    image = ":node_runtime",
+    image_name = "runtimes/nodejs26.15.1",
 )

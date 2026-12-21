@@ -34,6 +34,16 @@ NodeJS   | 22.2.0  | `make nodejs22.2.0-runtime-tests`
 Php      | 8.5.11  | `make php8.5.11-runtime-tests`
 Python   | 3.12.3  | `make python3.12.3-runtime-tests`
 
+The Node.js 26.15.1 test image is available for focused qualification. It
+uses the upstream executable and test sources. The Node.js 22.2.0 CI
+suite also builds native test fixtures, which this image does not yet
+include. To exercise an individual JavaScript test against Node.js 26:
+
+```sh
+make nodejs26.15.1-runtime-tests \
+  RUNTIME_TESTS_FILTER=parallel/test-http-outgoing-end-cork.js
+```
+
 You can modify the runtime test behaviors by passing in the following `make`
 variables:
 

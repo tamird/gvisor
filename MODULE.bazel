@@ -284,6 +284,45 @@ http_archive(
     urls = ["https://github.com/linux-test-project/ltp/releases/download/20260930/ltp-full-20260930.tar.xz"],
 )
 
+# Use the released Node executable and the test tree from the same release.
+# https://nodejs.org/dist/v26.15.1/SHASUMS256.txt
+http_archive(
+    name = "node_runtime_tests",
+    build_file = "//images:node-runtime-tests.BUILD",
+    sha256 = "d8c56403ffefb6540335541eb03261a3bb107ada6f4f5798b39890f35556e1f7",
+    strip_prefix = "node-v26.15.1",
+    urls = ["https://nodejs.org/dist/v26.15.1/node-v26.15.1.tar.xz"],
+)
+
+[
+    http_archive(
+        name = "node_runtime_" + arch,
+        build_file_content = 'exports_files(["bin/node"])',
+        sha256 = sha256,
+        strip_prefix = "node-v26.15.1-linux-" + arch,
+        urls = ["https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-" + arch + ".tar.xz"],
+    )
+    for arch, sha256 in {
+        "arm64": "47740c479c839dec174bfffccda8207540211c4d33031759fa168472f2fa6420",
+        "x64": "382e7f8a496c242fcfa2063d23d7904cb5b0629a6cb059e26548f047511e41ae",
+    }.items()
+]
+
+# Keep the runtime tests' process reaper from the Docker-built images.
+# https://github.com/Yelp/dumb-init/releases/download/v1.2.5/sha256sums
+[
+    http_file(
+        name = "node_runtime_init_" + arch,
+        executable = True,
+        sha256 = sha256,
+        urls = ["https://github.com/Yelp/dumb-init/releases/download/v1.2.5/dumb-init_1.2.5_" + arch],
+    )
+    for arch, sha256 in {
+        "aarch64": "b7d648f97154a99c539b63c55979cd29f005f88430fb383007fe3458340b795e",
+        "x86_64": "e874b55f3279ca41415d290c512a7ba9d08f98041b28ae7c2acb19a545f1c4df",
+    }.items()
+]
+
 # Pin both architectures of the existing test distributions. Image assembly
 # uses declared layers and does not require a Docker daemon.
 img_pull = use_repo_rule("@rules_img//img:pull.bzl", "pull")

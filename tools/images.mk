@@ -49,6 +49,7 @@ header ?= echo --- $(1) >&2
 REMOTE_IMAGE_PREFIX ?= us-central1-docker.pkg.dev/gvisor-presubmit/gvisor-presubmit-images
 LOCAL_IMAGE_PREFIX  ?= gvisor.dev/images
 BAZEL_IMAGE_CONTEXTS := \
+  runtimes_nodejs26.15.1=//images:runtime_nodejs26_context \
   ubi10-init=//images:ubi10_init_context \
   benchmarks_profile-helper=//images/benchmarks/profile-helper:profile_helper_context \
   benchmarks_alpine=//images:benchmark_alpine_context \
