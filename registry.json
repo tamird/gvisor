@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-21T23:05:51.507366+00:00",
+    "updatedAt": "2026-12-21T23:14:31.974697+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -130988,7 +130988,7 @@
       "repo": "google/gvisor",
       "number": 17643,
       "ref": "proposal/python312-client-socket",
-      "head": "f53efaa631df5ccfab6ad6f868205ae7de344cf7",
+      "head": "bdbd7e8a8e97bb8ddd62fc1782d3a0921a2c4907",
       "title": "Keep Python’s test socket open for its client",
       "url": "https://github.com/google/gvisor/pull/17643",
       "group": "runtime",
@@ -130999,18 +130999,15 @@
         "https://github.com/python/cpython/pull/160218"
       ],
       "followup": {
-        "sourceHead": "f53efaa631df5ccfab6ad6f868205ae7de344cf7",
+        "sourceHead": "bdbd7e8a8e97bb8ddd62fc1782d3a0921a2c4907",
         "owner": "root",
-        "nextAction": "Follow maintainer review, exact published-head checks and any matching import; handle new substantive feedback in the existing workstream. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source f53efaa631df5ccfab6ad6f868205ae7de344cf7; observed 2026-11-17T19:29:29.454062+00:00): build 1605 has buildkite/first-pass/pr FAILURE. Provider rejected latest failed job attempts before agent assignment: GitHub author 1535036 reached 36000 compute-minutes/day. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Track quota clearance with the upstream CI owner; reconcile any evidenced prior bootstrap/runtime failure separately before an authorized retry. Do not infer a source regression or rebase all branches from shared bootstrap exposure. Recheck: Provider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "nextAction": "Review the source citation amendment. The public description already links to the landed change.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nProvider quota clears or required-check state/source head changes; resume through the existing CI investigation, with no additional poller.",
+        "observedAt": "2026-12-21T23:14:31.974697+00:00",
+        "recheckCondition": "Approval of adb32d37b5.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/17643",
-          "https://github.com/tamird/gvisor/commit/ca7ba9f41af7723e6b8a56b212714da3343dc3e7",
-          "https://github.com/tamird/gvisor/commit/f53efaa631df5ccfab6ad6f868205ae7de344cf7",
-          "https://buildkite.com/gvisor/first-pass/builds/1605",
-          "https://buildkite.com/gvisor/first-pass/builds/1605#01a1eae3-d117-4c68-b7e0-12e154ba3b85"
+          "https://github.com/python/cpython/commit/61308aca34adfa3a72937e8e0a225c15c6638699",
+          "https://github.com/tamird/gvisor/commit/adb32d37b5d0439039a1bc865e90b35d33b08ab9"
         ],
         "attentionDispositions": [
           {
@@ -131038,9 +131035,12 @@
         "frontierDiagnosis": ":pipeline: Pipeline upload exited 80",
         "frontierChecks": [
           "https://buildkite.com/gvisor/first-pass/builds/1605"
-        ]
+        ],
+        "providerHead": "bdbd7e8a8e97bb8ddd62fc1782d3a0921a2c4907",
+        "candidateHead": "adb32d37b5d0439039a1bc865e90b35d33b08ab9",
+        "disposition": "The public PR description now cites the landed CPython commit. The amendment updates the same citation in the vendored patch header and leaves the patch hunks byte-for-byte identical. The public head still has Manning’s approval."
       },
-      "updatedAt": "2026-12-17T19:19:35.887835+00:00",
+      "updatedAt": "2026-12-21T23:14:31.974697+00:00",
       "dcoAmendment": {
         "oldHead": "ca7ba9f41af7723e6b8a56b212714da3343dc3e7",
         "newHead": "f53efaa631df5ccfab6ad6f868205ae7de344cf7",
@@ -131062,6 +131062,25 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": null
+      },
+      "refinement": {
+        "before": {
+          "head": "bdbd7e8a8e97bb8ddd62fc1782d3a0921a2c4907"
+        },
+        "after": {
+          "head": "adb32d37b5d0439039a1bc865e90b35d33b08ab9"
+        }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "baseHead": "bdbd7e8a8e97bb8ddd62fc1782d3a0921a2c4907",
+        "head": "adb32d37b5d0439039a1bc865e90b35d33b08ab9",
+        "url": "https://github.com/tamird/gvisor/commit/adb32d37b5d0439039a1bc865e90b35d33b08ab9",
+        "title": "Keep Python’s test socket open for its client",
+        "body": "The Python runtime suite intermittently fails testSourceAddress with\nEBADF. The server thread can run its unittest cleanups while the client\nthread is still calling getsockname() on the same socket.\n\nApply Nikita Mikhailov's CPython fix [1] to the test sources\nin our Python 3.12.3 image. Leave the socket close in clientTearDown(),\nwhich runs on the client thread. Python 3.12.16 still registers the\nredundant close on the server thread.\n\n[1]: https://github.com/python/cpython/commit/61308aca34adfa3a72937e8e0a225c15c6638699",
+        "summary": "The public PR description now cites the landed CPython commit. The amendment updates the same citation in the vendored patch header and leaves the patch hunks byte-for-byte identical. The public head still has Manning’s approval.",
+        "requestedAt": "2026-12-21T23:14:31.974697+00:00"
       }
     },
     {
@@ -158804,24 +158823,34 @@
       "number": 18761,
       "url": "https://github.com/google/gvisor/pull/18761",
       "group": "release",
-      "status": "open",
-      "head": "359c4d876578d08c36c550752b2736d271e21bb8",
-      "title": "Build the Go branch archive without the builder image",
+      "status": "Published revision; awaiting CI and review",
+      "head": "8350a5704dda889534b4c17eb817008127b221f7",
+      "title": "Check exported Go sources without the builder image",
       "followup": {
         "owner": "root",
-        "nextAction": "Review the revised comment and commit message. Parsed Buildkite configuration and the two GitHub build jobs match the previous candidate.",
-        "sourceHead": "359c4d876578d08c36c550752b2736d271e21bb8",
-        "candidateHead": "e2abdb4a3aa324450571abb10586b44ec98ccd07",
-        "observedAt": "2026-12-21T23:05:51.507366+00:00",
-        "disposition": "The Go workflow runs go_branch.sh and builds the generated branch on pull requests and before publishing from master. Buildkite continues to compile the export on all existing platforms and keeps its checkout available for cleanup.",
+        "nextAction": "Check the GitHub Go job and First Pass against the published head. Follow the existing review requests.",
+        "sourceHead": "8350a5704dda889534b4c17eb817008127b221f7",
+        "candidateHead": "8350a5704dda889534b4c17eb817008127b221f7",
+        "observedAt": "2026-12-21T23:14:31.974697+00:00",
+        "disposition": "Published the approved tree and synchronized the PR description. The GitHub Go job still runs go_branch.sh on pull requests and master. Replied to both review threads and re-requested Ryan. DCO passed.",
         "evidence": [
-          "https://github.com/tamird/gvisor/blob/e2abdb4a3aa324450571abb10586b44ec98ccd07/.github/workflows/go.yml",
-          "https://github.com/tamird/gvisor/commit/e2abdb4a3aa324450571abb10586b44ec98ccd07",
-          "https://github.com/tamird/gvisor/actions/runs/50907066684"
+          "https://github.com/gvisor/gvisor/pull/18761/commits/8350a5704dda889534b4c17eb817008127b221f7",
+          "https://github.com/gvisor/gvisor/actions/runs/50922417199/job/157194171009",
+          "https://buildkite.com/gvisor/first-pass/builds/6822",
+          "https://reviewable.io/reviews/gvisor/gvisor/18761#gh-4981666428",
+          "https://reviewable.io/reviews/gvisor/gvisor/18761#gh-4981666435"
         ],
-        "recheckCondition": "Approval of e2abdb4a3a."
+        "recheckCondition": "Terminal checks or review for the published revision.",
+        "providerHead": "8350a5704dda889534b4c17eb817008127b221f7",
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "e2abdb4a3aa324450571abb10586b44ec98ccd07",
+          "publishedHead": "8350a5704dda889534b4c17eb817008127b221f7",
+          "at": "2026-12-21T23:14:31.974697+00:00",
+          "note": "Published the approved tree and synchronized the PR description. The GitHub Go job still runs go_branch.sh on pull requests and master. Replied to both review threads and re-requested Ryan. DCO passed."
+        }
       },
-      "updatedAt": "2026-12-21T23:05:51.507366+00:00",
+      "updatedAt": "2026-12-21T23:14:31.974697+00:00",
       "refinement": {
         "before": {
           "head": "359c4d876578d08c36c550752b2736d271e21bb8"
@@ -158830,17 +158859,22 @@
           "head": "e2abdb4a3aa324450571abb10586b44ec98ccd07"
         }
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "e2abdb4a3aa324450571abb10586b44ec98ccd07",
-        "baseHead": "359c4d876578d08c36c550752b2736d271e21bb8",
-        "url": "https://github.com/tamird/gvisor/commit/e2abdb4a3aa324450571abb10586b44ec98ccd07",
-        "title": "Check exported Go sources without the builder image",
-        "body": "Consumers build the exported gVisor module from the go branch.\nBuildkite checks that the exported sources compile for Linux, macOS,\nWindows, FreeBSD, and OpenBSD. Those checks need the exported files\nand the Go toolchain. They can skip starting the builder image and\ncreating a Git commit.\n\nBuild the export with the host Bazel and compile it in a temporary\ndirectory. Keep the source checkout so Buildkite can run its\npost-command hook, which stops Bazel and removes its temporary\ndirectory.\n\nThe Go workflow runs tools/go_branch.sh on pull requests and builds\nthe generated branch. It repeats both steps on master before publishing\nthe branch.",
-        "summary": "The Go workflow runs go_branch.sh and builds the generated branch on pull requests and before publishing from master. Buildkite continues to compile the export on all existing platforms and keeps its checkout available for cleanup.",
-        "requestedAt": "2026-12-21T23:05:51.507366+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "e2abdb4a3aa324450571abb10586b44ec98ccd07",
+          "baseHead": "359c4d876578d08c36c550752b2736d271e21bb8",
+          "url": "https://github.com/tamird/gvisor/commit/e2abdb4a3aa324450571abb10586b44ec98ccd07",
+          "title": "Check exported Go sources without the builder image",
+          "body": "Consumers build the exported gVisor module from the go branch.\nBuildkite checks that the exported sources compile for Linux, macOS,\nWindows, FreeBSD, and OpenBSD. Those checks need the exported files\nand the Go toolchain. They can skip starting the builder image and\ncreating a Git commit.\n\nBuild the export with the host Bazel and compile it in a temporary\ndirectory. Keep the source checkout so Buildkite can run its\npost-command hook, which stops Bazel and removes its temporary\ndirectory.\n\nThe Go workflow runs tools/go_branch.sh on pull requests and builds\nthe generated branch. It repeats both steps on master before publishing\nthe branch.",
+          "summary": "The Go workflow runs go_branch.sh and builds the generated branch on pull requests and before publishing from master. Buildkite continues to compile the export on all existing platforms and keeps its checkout available for cleanup.",
+          "requestedAt": "2026-12-21T23:05:51.507366+00:00",
+          "outcome": "posted",
+          "at": "2026-12-21T23:14:31.974697+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/18761"
+        }
+      ]
     },
     {
       "id": "pr:18762",
