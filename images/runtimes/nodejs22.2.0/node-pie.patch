@@ -1,0 +1,10 @@
+diff --git a/node.gyp b/node.gyp
+--- a/node.gyp
++++ b/node.gyp
+@@ -529,2 +529,6 @@
+       'target_name': '<(node_core_target_name)',
+       'type': 'executable',
++      # V8's Linux tick processor expects the executable to load at a high
++      # base address so it can rebase the ELF symbol offsets.
++      # https://github.com/nodejs/node/blob/v22.2.0/deps/v8/tools/tickprocessor.mjs#L115-L130
++      'ldflags': [ '-pie' ],
