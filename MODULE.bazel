@@ -21,6 +21,7 @@ bazel_dep(name = "llvm", version = "0.8.27")
 bazel_dep(name = "libbpf", version = "1.7.0.bcr.1")
 bazel_dep(name = "rules_shell", version = "0.8.0")
 bazel_dep(name = "rules_qemu", version = "0.3.0")
+bazel_dep(name = "rules_distroless", version = "0.9.4")
 bazel_dep(name = "rules_foreign_cc", version = "0.16.0")
 bazel_dep(name = "with_cfg.bzl", version = "1.1.0")
 bazel_dep(name = "grpc", version = "1.86.1", repo_name = "com_github_grpc_grpc")
@@ -163,6 +164,31 @@ http_file(
     sha256 = "e874b55f3279ca41415d290c512a7ba9d08f98041b28ae7c2acb19a545f1c4df",
     urls = ["https://github.com/Yelp/dumb-init/releases/download/v1.2.5/dumb-init_1.2.5_x86_64"],
 )
+
+# V8 reads the GNU binutils output format when symbolizing native profiles.
+# Use packages from the same distribution as the runtime image.
+node_runtime_apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
+node_runtime_apt.sources_list(
+    architectures = ["amd64"],
+    components = ["main"],
+    suites = [
+        "jammy",
+        "jammy-updates",
+        "jammy-security",
+    ],
+    types = ["deb"],
+    uris = ["https://snapshot.ubuntu.com/ubuntu/20260928T000000Z"],
+)
+node_runtime_apt.install(
+    dependency_set = "node_runtime_binutils",
+    packages = ["binutils-x86-64-linux-gnu:amd64"],
+    suites = [
+        "jammy",
+        "jammy-updates",
+        "jammy-security",
+    ],
+)
+use_repo(node_runtime_apt, "node_runtime_binutils")
 
 http_archive(
     name = "libpluginstack",

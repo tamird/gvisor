@@ -78,6 +78,10 @@ def _package(runtime_dir: str, jobs: int, archives: list[str]) -> None:
         check=True,
     )
 
+  # The release archive contains this empty directory, which the Bazel
+  # source glob omits. WASI's readdir test counts it among the fixture entries.
+  Path("test/fixtures/wasi/subdir").mkdir(exist_ok=True)
+
   # Keep the source tree, the test harness and fixtures, and the binaries
   # built by test-build. GYP's object directories contain build intermediates.
   with tarfile.open(output, "w", format=tarfile.PAX_FORMAT) as archive:
