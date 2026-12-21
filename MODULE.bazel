@@ -113,6 +113,11 @@ http_archive(
 python = use_extension("@rules_python//python/extensions:python.bzl", "python")
 python.defaults(python_version = "3.11")
 python.toolchain(python_version = "3.11")
+use_repo(
+    python,
+    node_fixture_python_amd64 = "python_3_11_x86_64-unknown-linux-gnu",
+    node_fixture_python_arm64 = "python_3_11_aarch64-unknown-linux-gnu",
+)
 
 ### Linux headers
 # BPF programs use these Linux UAPI headers even when another project builds
@@ -284,20 +289,53 @@ http_archive(
     urls = ["https://github.com/linux-test-project/ltp/releases/download/20260930/ltp-full-20260930.tar.xz"],
 )
 
-# Use the released Node executable and the test tree from the same release.
-# https://nodejs.org/dist/v26.15.1/SHASUMS256.txt
-http_archive(
+# The release tarball omits Corepack and the ESLint tests exercised by the
+# runtime suite. Pin the matching Git tree for test sources.
+node_test_source = use_repo_rule("@bazel_tools//tools/build_defs/repo:git.bzl", "new_git_repository")
+
+node_test_source(
     name = "node_runtime_tests",
     build_file = "//images:node-runtime-tests.BUILD",
-    sha256 = "d8c56403ffefb6540335541eb03261a3bb107ada6f4f5798b39890f35556e1f7",
+    commit = "941629326e97614302fbb7094fc4881da338ca26",
+    patch_args = ["-p1"],
+    patches = ["//images:node-runtime-test-selection.patch"],
+    remote = "https://github.com/nodejs/node.git",
+)
+
+node_test_npm = use_repo_rule("//images:node-test-npm.bzl", "node_test_npm")
+
+node_test_npm(
+    name = "node_runtime_npm",
+    locks = [
+        "@node_runtime_tests//:tools/doc/package-lock.json",
+        "@node_runtime_tests//:tools/eslint/package-lock.json",
+    ],
+)
+
+# Pin executable and header archives using the published release checksums.
+# https://nodejs.org/dist/v26.15.1/SHASUMS256.txt
+http_archive(
+    name = "node_runtime_headers",
+    build_file_content = """
+filegroup(name = "headers", srcs = glob(["include/**"]), visibility = ["//visibility:public"])
+exports_files(["include/node/node.h"])
+""",
+    sha256 = "b589750e35617c729deecfaf978f3b29148c835774eab0b6c5c8d2e6f102575d",
     strip_prefix = "node-v26.15.1",
-    urls = ["https://nodejs.org/dist/v26.15.1/node-v26.15.1.tar.xz"],
+    urls = ["https://nodejs.org/dist/v26.15.1/node-v26.15.1-headers.tar.xz"],
 )
 
 [
     http_archive(
         name = "node_runtime_" + arch,
-        build_file_content = 'exports_files(["bin/node"])',
+        build_file_content = """
+filegroup(
+    name = "node_gyp",
+    srcs = glob(["lib/node_modules/npm/**"]),
+    visibility = ["//visibility:public"],
+)
+exports_files(["bin/node"])
+""",
         sha256 = sha256,
         strip_prefix = "node-v26.15.1-linux-" + arch,
         urls = ["https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-" + arch + ".tar.xz"],

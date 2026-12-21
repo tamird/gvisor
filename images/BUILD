@@ -1,5 +1,6 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "make")
 load("@rules_img//img:image.bzl", "image_manifest")
-load("@rules_img//img:layer.bzl", "file_metadata", "image_layer")
+load("@rules_img//img:layer.bzl", "file_metadata", "image_layer", "layer_from_tar")
 load("@rules_pkg//pkg:mappings.bzl", "pkg_attributes", "pkg_files")
 load("//images:img.bzl", "image_outputs")
 load("//tools:defs.bzl", "go_binary", "pkg_tar")
@@ -125,6 +126,60 @@ image_layer(
     tags = ["manual"],
 )
 
+_NODE_FIXTURE_TOOLS = {
+    "aarch64": ("@node_runtime_arm64", "@node_fixture_python_arm64"),
+    "x86_64": ("@node_runtime_x64", "@node_fixture_python_amd64"),
+}
+
+[
+    make(
+        name = "node_runtime_fixtures_" + arch,
+        args = ['-f "$$EXT_BUILD_ROOT$$/$(execpath :node-runtime-fixtures.mk)"'],
+        build_data = [
+            "node-runtime-fixtures.mk",
+            "node_runtime_fixtures.py",
+            "@node_runtime_headers//:headers",
+            "@node_runtime_npm//:archives",
+            "@node_runtime_headers//:include/node/node.h",
+            node + "//:bin/node",
+            node + "//:node_gyp",
+            python + "//:bin/python3",
+            python + "//:files",
+        ],
+        env = {
+            "FIXTURE_SCRIPT": "$$EXT_BUILD_ROOT$$/$(execpath :node_runtime_fixtures.py)",
+            "NODE": "$$EXT_BUILD_ROOT$$/$(execpath " + node + "//:bin/node)",
+            "NODE_NPM_ARCHIVES": "$(execpaths @node_runtime_npm//:archives)",
+            "NODE_HEADER": "$$EXT_BUILD_ROOT$$/$(execpath @node_runtime_headers//:include/node/node.h)",
+            "PYTHON": "$$EXT_BUILD_ROOT$$/$(execpath " + python + "//:bin/python3)",
+        },
+        exec_compatible_with = [
+            "@platforms//cpu:" + arch,
+            "@platforms//os:linux",
+        ],
+        lib_source = "@node_runtime_tests//:fixture_sources",
+        out_data_files = ["fixtures.tar"],
+        out_headers_only = True,
+        out_include_dir = "",
+        tags = ["manual"],
+        target_compatible_with = [
+            "@platforms//cpu:" + arch,
+            "@platforms//os:linux",
+        ],
+        targets = ["fixtures"],
+    )
+    for arch, (node, python) in _NODE_FIXTURE_TOOLS.items()
+]
+
+layer_from_tar(
+    name = "node_runtime_fixture_layer",
+    src = select({
+        "@platforms//cpu:" + arch: ":node_runtime_fixtures_" + arch
+        for arch in _NODE_FIXTURE_TOOLS
+    }),
+    tags = ["manual"],
+)
+
 image_manifest(
     name = "node_runtime",
     base = "@test_python",
@@ -133,6 +188,7 @@ image_manifest(
     layers = [
         "@node_runtime_tests//:tests",
         ":node_runtime_executables",
+        ":node_runtime_fixture_layer",
     ],
     tags = ["manual"],
     target_compatible_with = ["@platforms//os:linux"],
