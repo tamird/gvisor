@@ -40,6 +40,7 @@ import (
 	"github.com/docker/docker/errdefs"
 	"github.com/docker/docker/pkg/stdcopy"
 	"github.com/docker/go-connections/nat"
+	"golang.org/x/sys/unix"
 	"gvisor.dev/gvisor/pkg/sync"
 	"gvisor.dev/gvisor/pkg/test/testutil"
 )
@@ -219,6 +220,14 @@ func (c *Container) EnsureImageLoaded(ctx context.Context, archive, imageID stri
 		return err
 	}
 	defer input.Close()
+	// Runtime test shards share the archive. Serialize cold loads and check
+	// the daemon again after taking the lock.
+	if err := unix.Flock(int(input.Fd()), unix.LOCK_EX); err != nil {
+		return fmt.Errorf("lock image archive: %w", err)
+	}
+	if err := inspect(); !errdefs.IsNotFound(err) {
+		return err
+	}
 	response, err := c.client.ImageLoad(ctx, input, client.ImageLoadWithQuiet(true))
 	if err != nil {
 		return err
