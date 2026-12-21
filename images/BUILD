@@ -180,6 +180,16 @@ layer_from_tar(
     tags = ["manual"],
 )
 
+# The release executable's config also drives tests that compare process.config
+# against the configure output.
+image_layer(
+    name = "node_runtime_config_layer",
+    srcs = {"/node/config.gypi": "@node_runtime_headers//:include/node/config.gypi"},
+    default_metadata = file_metadata(mode = "0644"),
+    include_runfiles = False,
+    tags = ["manual"],
+)
+
 image_manifest(
     name = "node_runtime",
     base = "@test_python",
@@ -187,6 +197,7 @@ image_manifest(
     entrypoint = ["/usr/bin/dumb-init"],
     layers = [
         "@node_runtime_tests//:tests",
+        ":node_runtime_config_layer",
         ":node_runtime_executables",
         ":node_runtime_fixture_layer",
     ],
@@ -195,8 +206,17 @@ image_manifest(
     working_dir = "/node",
 )
 
+filegroup(
+    name = "runtime_nodejs26_manifest",
+    srcs = [":node_runtime"],
+    output_group = "root_blob",
+    tags = ["manual"],
+    visibility = ["//test/runtimes:__pkg__"],
+)
+
 image_outputs(
     name = "runtime_nodejs26",
+    archive_visibility = ["//test/runtimes:__pkg__"],
     image = ":node_runtime",
     image_name = "runtimes/nodejs26.15.1",
 )

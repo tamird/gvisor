@@ -75,6 +75,56 @@ exceptions:
       test containers and is not linked into released gVisor binaries.
       Its source archive and GPLv2 license are retained with the build inputs,
       and the test image includes the license text.
+  - dependency: npm/nodejs/doc/node_modules/@orama/core
+    license: AGPL-3.0
+    exception_rationale: >-
+      Used by the locked prerequisites for Node.js documentation
+      tests in the runtime test image, not linked into runsc or supplied
+      as a declared input to gVisor release artifacts.
+  - dependency: npm/nodejs/doc/node_modules/@orama/oramacore-events-parser
+    license: AGPL-3.0
+    exception_rationale: >-
+      Used by the locked prerequisites for Node.js documentation
+      tests in the runtime test image, not linked into runsc or supplied
+      as a declared input to gVisor release artifacts.
+  - dependency: npm/nodejs/doc/node_modules/lightningcss-wasm
+    license: MPL-2.0
+    exception_rationale: >-
+      Used by the locked prerequisites for Node.js documentation
+      tests in the runtime test image, not linked into runsc or supplied
+      as a declared input to gVisor release artifacts.
+  - dependency: npm/nodejs/eslint/node_modules/caniuse-lite
+    license: CC-BY-4.0
+    exception_rationale: >-
+      Used by the locked prerequisites for Node.js ESLint rule
+      tests in the runtime test image, not linked into runsc or supplied
+      as a declared input to gVisor release artifacts.
+  - dependency: npm/nodejs/eslint/node_modules/minimatch
+    license: BlueOak-1.0.0
+    exception_rationale: >-
+      Used by the locked prerequisites for Node.js ESLint rule
+      tests in the runtime test image, not linked into runsc or supplied
+      as a declared input to gVisor release artifacts.
+  - dependency: npm/nodejs/eslint/node_modules/spdx-exceptions
+    license: CC-BY-3.0
+    exception_rationale: >-
+      Used by the locked prerequisites for Node.js ESLint rule
+      tests in the runtime test image, not linked into runsc or supplied
+      as a declared input to gVisor release artifacts.
+  - dependency: npm/nodejs/eslint/node_modules/spdx-license-ids
+    license: CC0-1.0
+    exception_rationale: >-
+      Used by the locked prerequisites for Node.js ESLint rule
+      tests in the runtime test image, not linked into runsc or supplied
+      as a declared input to gVisor release artifacts.
+  - dependency: npm/nodejs/eslint/node_modules/uri-js
+    license: BSD-2-Clause-Views
+    exception_rationale: >-
+      Used by the locked prerequisites for Node.js ESLint rule
+      tests in the runtime test image, not linked into runsc or supplied
+      as a declared input to gVisor release artifacts.
+      The full notice includes the BSD views and conclusions clause;
+      the package manifest uses the shorter BSD-2-Clause identifier.
   - dependency: plugin_dpdk
     license:
       - BSD-3-Clause

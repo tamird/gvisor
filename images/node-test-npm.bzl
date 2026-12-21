@@ -3,6 +3,9 @@
 def _node_test_npm_impl(ctx):
     archives = {}
     for lock in ctx.attr.locks:
+        shrinkwrap = ctx.path(lock).dirname.get_child("npm-shrinkwrap.json")
+        if shrinkwrap.exists:
+            fail("{}: npm-shrinkwrap.json overrides the audited package lock".format(lock))
         packages = json.decode(ctx.read(lock))["packages"]
         for path, package in packages.items():
             if not path:
