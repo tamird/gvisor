@@ -97,6 +97,14 @@ type chunk struct {
 
 	// The expected hash after current chunk. Only used in uncompress mode.
 	sum []byte
+
+	// limit is the maximum size of the uncompressed data. Only used in
+	// uncompress mode.
+	limit int
+
+	// inline is true if uncompressed is a slice of the caller's buffer.
+	// Only used in uncompress mode.
+	inline bool
 }
 
 // newChunk allocates a new chunk object (or pulls one from the pool). Buffers
@@ -138,8 +146,10 @@ type worker struct {
 	input    chan *chunk
 	output   chan result
 
-	// scratch is a temporary buffer used for marshalling. This is declared
-	// up front here to avoid reallocation. Only this worker's goroutine uses it.
+	// scratch is a temporary buffer used for marshalling, and for the read
+	// that checks that a chunk has no more data than its limit. It is a field
+	// so that it does not escape to the heap for each chunk. Only this
+	// worker's goroutine uses it.
 	scratch [4]byte
 }
 
@@ -220,8 +230,12 @@ func (w *worker) work(compress bool, level int) {
 			}
 
 			// Decode the input.
-			if _, err := io.Copy(c.uncompressed, fr); err != nil {
+			if err := w.decode(c.uncompressed, fr, c.limit); err != nil {
 				w.output <- result{c, err}
+				continue
+			}
+			if c.compressed.Len() != 0 {
+				w.output <- result{c, ErrTrailingData}
 				continue
 			}
 		}
@@ -229,6 +243,40 @@ func (w *worker) work(compress bool, level int) {
 		// Send the output.
 		w.output <- result{c, nil}
 	}
+}
+
+// decode decompresses all of r into buf, which must be empty. It returns
+// errChunkSize if the data is larger than limit.
+//
+// If the capacity of buf is at least limit, the data stays in the memory that
+// buf has on entry. Otherwise decode allocates limit bytes for buf once.
+func (w *worker) decode(buf *bytes.Buffer, r io.Reader, limit int) error {
+	b := buf.AvailableBuffer()
+	if cap(b) < limit {
+		b = make([]byte, 0, limit)
+	}
+	for len(b) < limit {
+		n, err := r.Read(b[len(b):limit])
+		b = b[:len(b)+n]
+		if err == io.EOF {
+			// Use b as the contents of buf without a copy.
+			*buf = *bytes.NewBuffer(b)
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+	}
+	// The data must end here.
+	_, err := io.ReadFull(r, w.scratch[:1])
+	if err == nil {
+		return errChunkSize
+	}
+	if err != io.EOF {
+		return err
+	}
+	*buf = *bytes.NewBuffer(b)
+	return nil
 }
 
 type hashPool struct {
@@ -444,6 +492,12 @@ type Reader struct {
 	// keyed is true if the stream contains hashes. It is immutable.
 	keyed bool
 
+	// short is true if Read got a chunk that is shorter than the chunk size.
+	// Such a chunk must be the last one.
+	//
+	// +checklocks:mu
+	short bool
+
 	// scratch is a temporary buffer used for marshalling. This is declared
 	// unfront here to avoid reallocation.
 	//
@@ -474,6 +528,9 @@ func NewReader(in io.ReadCloser, key []byte) (*Reader, error) {
 		return nil, err
 	}
 	r.chunkSize = binary.BigEndian.Uint32(r.scratch[:4])
+	if r.chunkSize == 0 || r.chunkSize > maxFlateChunkSize {
+		return nil, errChunkSize
+	}
 
 	if r.hashPool != nil {
 		h := r.hashPool.getHash()
@@ -501,6 +558,34 @@ var errNewBuffer = errors.New("buffer ready")
 
 // ErrHashMismatch is returned if the hash does not match.
 var ErrHashMismatch = errors.New("hash mismatch")
+
+// errChunkSize is returned if a chunk size is not valid: the chunk size in the
+// stream header is out of range, the compressed size of a chunk is more than
+// maxCompressedLen, a chunk decompresses to more than the chunk size, or a
+// chunk other than the last one decompresses to less.
+var errChunkSize = errors.New("invalid chunk size")
+
+// maxFlateChunkSize is the largest chunk size that NewReader and NewWriter
+// accept. For each chunk in its workers, Reader allocates at most
+// maxCompressedLen(chunkSize) bytes for the compressed data and chunkSize
+// bytes for the decompressed data. Thus this limits the memory that a stream
+// can make Reader allocate.
+const maxFlateChunkSize = 4 << 20 // 4 MiB
+
+// maxCompressedLen is the largest compressed size of a chunk that Reader
+// accepts for the given chunk size.
+//
+// In a flate block, a Huffman code has at most 15 bits. A literal is one code,
+// and a match of at least 3 bytes is two codes and at most 13 extra bits for
+// the distance and 5 for the length, so Huffman-coded data is at most 16 bits
+// for each byte. compress/flate ends a block when the block has many tokens,
+// when its window is full, or at the end of the stream, so the rest of the
+// bound has room for the headers of the blocks. compress/flate can also write
+// a stored block, which adds 5 bytes to at most 64 KiB, if that is smaller,
+// but the bound does not depend on it.
+func maxCompressedLen(chunkSize uint32) uint32 {
+	return 3*chunkSize + 4096
+}
 
 // Read implements io.Reader.Read.
 //
@@ -573,17 +658,29 @@ func (r *Reader) read(p []byte) (int, error) {
 	// adjustable by the callback below.
 	done := 0
 
-	// Total bytes pending in the asynchronous workers for buffers. This is
-	// used to process the proper regions of the input as inline buffers.
-	var (
-		pendingPre    = r.nextInput - r.nextOutput
-		pendingInline = 0
-	)
+	// Inline chunks that are still in the asynchronous workers.
+	pendingInline := 0
 
 	// Define our callback for completed work.
+	//
+	// schedule invokes this callback with r.mu held, but checklocks does
+	// not propagate the lock state through the callback parameter.
 	callback := func(c *chunk) error {
-		// Check for an inline buffer.
-		if pendingPre == 0 && pendingInline > 0 {
+		// The offsets of inline chunks in p assume that each chunk
+		// before them has the full chunk size, so only the last chunk
+		// can be shorter. A chunk follows c if it is still in the
+		// workers, or if Read reads it later.
+		if r.short { // +checklocksignore
+			return errChunkSize
+		}
+		if c.uncompressed.Len() < int(r.chunkSize) {
+			if r.nextInput != r.nextOutput { // +checklocksignore
+				return errChunkSize
+			}
+			r.short = true // +checklocksignore
+		}
+
+		if c.inline {
 			pendingInline--
 			done += c.uncompressed.Len()
 			return nil
@@ -594,11 +691,9 @@ func (r *Reader) read(p []byte) (int, error) {
 		// time. This error code is handled specially below.
 		//
 		// Read returns c.uncompressed to bufPool after consuming it.
-		if pendingPre > 0 {
-			pendingPre--
-		}
-		// schedule invokes this callback with r.mu held, but checklocks does
-		// not propagate the lock state through the callback parameter.
+		// r.buf is nil here. Read waits for results only when r.buf
+		// is empty, or in the drain below, which runs only after Read
+		// used all chunks before the last inline chunk.
 		r.buf = c.uncompressed // +checklocksignore
 		return errNewBuffer
 	}
@@ -647,17 +742,35 @@ func (r *Reader) read(p []byte) (int, error) {
 				return done, err
 			}
 		}
+		if r.short {
+			// A chunk follows a short chunk.
+			return done, errChunkSize
+		}
 		l := binary.BigEndian.Uint32(r.scratch[:4])
+		if l > maxCompressedLen(r.chunkSize) {
+			// Check before the data is read, so that the stream
+			// cannot make Reader hold a large chunk before its hash
+			// is checked.
+			return done, errChunkSize
+		}
 
 		// Read this chunk and schedule decompression.
+		// Allocate exactly l bytes if the buffer is too small, so
+		// that the buffer does not grow past l.
 		compressed := bufPool.Get().(*bytes.Buffer)
-		if _, err := io.CopyN(compressed, r.in, int64(l)); err != nil {
+		if compressed.Cap() < int(l) {
+			bufPool.Put(compressed)
+			compressed = bytes.NewBuffer(make([]byte, 0, l))
+		}
+		b := compressed.AvailableBuffer()[:l]
+		if _, err := io.ReadFull(r.in, b); err != nil {
 			// Some other error occurred; see above.
 			if err == io.EOF {
 				err = io.ErrUnexpectedEOF
 			}
 			return done, err
 		}
+		*compressed = *bytes.NewBuffer(b)
 
 		var sum []byte
 		if r.hashPool != nil {
@@ -670,21 +783,19 @@ func (r *Reader) read(p []byte) (int, error) {
 			}
 		}
 
-		// Are we doing inline decoding?
-		//
-		// Note that we need to check the length here against
-		// bytes.MinRead, since the bytes library will choose to grow
-		// the slice if the available capacity is not at least
-		// bytes.MinRead. This limits inline decoding to chunkSizes
-		// that are at least bytes.MinRead (which is not unreasonable).
+		// Are we doing inline decoding? Each chunk in the workers
+		// comes before this one in p. The capacity of an inline
+		// buffer stops decode from writing past the chunk's part of p.
 		var c *chunk
-		start := done + ((pendingPre + pendingInline) * int(r.chunkSize))
-		if len(p) >= start+int(r.chunkSize) && len(p) >= start+bytes.MinRead {
-			c = newChunk(r.lastSum, sum, compressed, bytes.NewBuffer(p[start:start]))
+		start := done + (r.nextInput-r.nextOutput)*int(r.chunkSize)
+		if end := start + int(r.chunkSize); len(p) >= end {
+			c = newChunk(r.lastSum, sum, compressed, bytes.NewBuffer(p[start:start:end]))
+			c.inline = true
 			pendingInline++
 		} else {
 			c = newChunk(r.lastSum, sum, compressed, nil)
 		}
+		c.limit = int(r.chunkSize)
 		r.lastSum = sum
 		if err := r.schedule(c, callback); err == errNewBuffer {
 			// A new buffer was completed while we were reading.
@@ -758,10 +869,14 @@ var _ io.Writer = (*Writer)(nil)
 // generated and written out for compressed bytes. See package comments for
 // details.
 //
-// The recommended chunkSize is on the order of 1M. Extra memory may be
+// chunkSize must be at least 1 and at most 4 MiB. The recommended chunkSize is
+// on the order of 1M. Extra memory may be
 // buffered (in the form of read-ahead, or buffered writes), and is limited to
 // O(chunkSize * [1+GOMAXPROCS]).
 func NewWriter(out io.Writer, key []byte, chunkSize uint32, level int) (*Writer, error) {
+	if chunkSize == 0 || chunkSize > maxFlateChunkSize {
+		return nil, errChunkSize
+	}
 	w := &Writer{
 		pool: pool{
 			chunkSize: chunkSize,
@@ -879,9 +994,9 @@ func (w *Writer) Write(p []byte) (done int, err error) {
 
 	for done < len(p) {
 		// Construct an inline buffer if we're doing an inline
-		// encoding; see above regarding the bytes.MinRead constraint.
+		// encoding.
 		inline := false
-		if w.buf.Len() == 0 && len(p) >= done+int(w.chunkSize) && len(p) >= done+bytes.MinRead {
+		if w.buf.Len() == 0 && len(p) >= done+int(w.chunkSize) {
 			bufPool.Put(w.buf) // Return to the pool; never scheduled.
 			w.buf = bytes.NewBuffer(p[done : done+int(w.chunkSize)])
 			inline = true

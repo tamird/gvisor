@@ -56,7 +56,8 @@ const maxVerifiedChunkSize = 1 << 20 // 1 MiB
 // ErrUnverifiedData shows that the reader gave data that no hash covers.
 var ErrUnverifiedData = errors.New("stream contains unverified data")
 
-// ErrTrailingData shows that the stream does not end where the caller stopped.
+// ErrTrailingData shows that the stream does not end where the caller stopped,
+// or that a chunk of a compressed stream has data after its flate stream.
 var ErrTrailingData = errors.New("unexpected trailing data in stream")
 
 // SimpleReader is a reader for uncompressed image containing hashes.
