@@ -37,7 +37,6 @@
 #include <sys/syscall.h>
 #include <sys/types.h>
 #include <sys/uio.h>
-#include <time.h>
 #include <unistd.h>
 
 #include <algorithm>
@@ -68,7 +67,6 @@
 #include "test/util/save_util.h"
 #include "test/util/socket_util.h"
 #include "test/util/test_util.h"
-#include "test/util/timer_util.h"
 
 namespace gvisor {
 namespace testing {
@@ -875,16 +873,14 @@ TEST_F(TuntapTest, TCPNonBlockingConnectFailsArpResolution) {
               SyscallFailsWithErrno(EINPROGRESS));
 
   // Poll can report POLLERR before POLLHUP. Poll until it reports both.
-  const absl::Time deadline = absl::Now() + absl::Seconds(10);
   struct pollfd pfd = {
       .fd = sender.get(),
       .events = POLLIN | POLLOUT,
   };
   while (true) {
-    ASSERT_THAT(poll(&pfd, 1, MillisecondsUntil(deadline)),
+    ASSERT_THAT(RetryEINTR(poll)(&pfd, 1, kInfiniteTimeout),
                 SyscallSucceedsWithValue(1));
-    if (pfd.revents == (POLLIN | POLLOUT | POLLHUP | POLLERR) ||
-        absl::Now() >= deadline) {
+    if (pfd.revents == (POLLIN | POLLOUT | POLLHUP | POLLERR)) {
       break;
     }
     // poll returns at once while POLLERR is set, so wait between calls.
@@ -940,18 +936,11 @@ TEST_F(TuntapTest, TruncatedReadConsumesPacket) {
                        AsSockAddr(&dest), sizeof(dest)),
                 SyscallSucceedsWithValue(message.size()));
     const size_t headers = sizeof(packet.ip) + sizeof(packet.udp);
-    const absl::Time deadline = Now(CLOCK_MONOTONIC) + absl::Seconds(5);
     ssize_t n;
     for (;;) {
-      const int timeout =
-          absl::ToInt64Milliseconds(deadline - Now(CLOCK_MONOTONIC));
-      ASSERT_GT(timeout, 0) << "Timed out waiting for " << message;
       pollfd pfd = {tun.fd.get(), POLLIN, 0};
-      const int ready = poll(&pfd, 1, timeout);
-      if (ready < 0 && errno == EINTR) {
-        continue;
-      }
-      ASSERT_THAT(ready, SyscallSucceedsWithValue(1))
+      ASSERT_THAT(RetryEINTR(poll)(&pfd, 1, kInfiniteTimeout),
+                  SyscallSucceedsWithValue(1))
           << "Waiting for " << message;
       ASSERT_NE(pfd.revents & POLLIN, 0);
       n = read(tun.fd.get(), &packet, headers + prefix);
@@ -988,8 +977,6 @@ TEST_F(TuntapTest, RawPacketSocket) {
       kTunName, kTapIPAddr, false /* tap */, true /* no_pi */));
   FileDescriptor packet_sock =
       ASSERT_NO_ERRNO_AND_VALUE(Socket(AF_PACKET, SOCK_RAW, htons(ETH_P_IP)));
-
-  constexpr int kInfiniteTimeout = -1;
 
   uint8_t hardware_address_length = 0;
   if (IsRunningOnGvisor()) {

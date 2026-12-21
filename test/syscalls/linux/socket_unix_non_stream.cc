@@ -25,6 +25,7 @@
 #include <unistd.h>
 
 #include <algorithm>
+#include <atomic>
 #include <cerrno>
 #include <cstdint>
 #include <functional>
@@ -33,11 +34,10 @@
 
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
-#include "absl/time/clock.h"
-#include "absl/time/time.h"
 #include "test/syscalls/linux/unix_domain_socket_test_util.h"
 #include "test/util/memory_util.h"
 #include "test/util/posix_error.h"
+#include "test/util/proc_util.h"
 #include "test/util/save_util.h"
 #include "test/util/socket_util.h"
 #include "test/util/test_util.h"
@@ -466,7 +466,8 @@ TEST_P(UnixNonStreamSocketPairTest, PollAfterFullShutdown) {
   EXPECT_EQ(poll_fd.revents, POLLIN | POLLOUT | POLLRDHUP | POLLHUP);
 }
 
-constexpr int kBlockedPollTimeoutMs = 3000;
+// Timeout for a poll that the trigger must not wake.
+constexpr int kUnwokenPollTimeoutMs = 3000;
 
 struct BlockedPollResult {
   int ret;
@@ -475,20 +476,20 @@ struct BlockedPollResult {
 
 // Blocks a poller on fd in a background thread — with an events mask that
 // contains no data events, only POLLRDHUP or the implicit POLLHUP/POLLERR
-// (events=0) — then runs trigger() and reports how poll returned. A kernel
-// that fails to wake hangup-only waiters on shutdown makes poll ride out
-// its full timeout and return 0.
-BlockedPollResult PollDuringTrigger(int fd, int16_t events,
+// (events=0) — then runs trigger() and reports how poll returned. With a
+// timeout_ms of kInfiniteTimeout, a kernel that fails to wake hangup-only
+// waiters on shutdown makes the test hang.
+BlockedPollResult PollDuringTrigger(int fd, int16_t events, int timeout_ms,
                                     const std::function<void()>& trigger) {
   BlockedPollResult res = {};
   struct pollfd pfd = {fd, events, 0};
+  std::atomic<pid_t> poller_tid = 0;
   ScopedThread t([&] {
-    res.ret = RetryEINTR(poll)(&pfd, 1, kBlockedPollTimeoutMs);
+    poller_tid = gettid();
+    res.ret = RetryEINTR(poll)(&pfd, 1, timeout_ms);
     res.revents = pfd.revents;
   });
-  // Give the poller time to block. If the trigger still wins the race, the
-  // test degrades to checking poll's entry-time readiness.
-  absl::SleepFor(absl::Milliseconds(300));
+  EXPECT_NO_ERRNO(WaitUntilInterruptibleSleep(getpid(), poller_tid));
   trigger();
   t.Join();
   return res;
@@ -502,8 +503,9 @@ TEST_P(UnixNonStreamSocketPairTest, ShutdownWakesHangupOnlyPoller) {
   auto sockets = ASSERT_NO_ERRNO_AND_VALUE(NewSocketPair());
   const int fd = sockets->first_fd();
 
-  BlockedPollResult res = PollDuringTrigger(
-      fd, 0, [fd] { ASSERT_THAT(shutdown(fd, SHUT_RDWR), SyscallSucceeds()); });
+  BlockedPollResult res = PollDuringTrigger(fd, 0, kInfiniteTimeout, [fd] {
+    ASSERT_THAT(shutdown(fd, SHUT_RDWR), SyscallSucceeds());
+  });
   EXPECT_EQ(res.ret, 1);
   EXPECT_EQ(res.revents, POLLHUP);
 }
@@ -514,9 +516,9 @@ TEST_P(UnixNonStreamSocketPairTest, ReadShutdownWakesRdHupOnlyPoller) {
   auto sockets = ASSERT_NO_ERRNO_AND_VALUE(NewSocketPair());
   const int fd = sockets->first_fd();
 
-  BlockedPollResult res = PollDuringTrigger(fd, POLLRDHUP, [fd] {
-    ASSERT_THAT(shutdown(fd, SHUT_RD), SyscallSucceeds());
-  });
+  BlockedPollResult res = PollDuringTrigger(
+      fd, POLLRDHUP, kInfiniteTimeout,
+      [fd] { ASSERT_THAT(shutdown(fd, SHUT_RD), SyscallSucceeds()); });
   EXPECT_EQ(res.ret, 1);
   EXPECT_EQ(res.revents, POLLRDHUP);
 }
@@ -537,6 +539,7 @@ TEST_P(UnixNonStreamSocketPairTest, WriteShutdownPeerRdHupWakeup) {
   const int peer = sockets->second_fd();
   BlockedPollResult res = PollDuringTrigger(
       sockets->first_fd(), POLLRDHUP,
+      type == SOCK_SEQPACKET ? kInfiniteTimeout : kUnwokenPollTimeoutMs,
       [peer] { ASSERT_THAT(shutdown(peer, SHUT_WR), SyscallSucceeds()); });
   if (type == SOCK_SEQPACKET) {
     EXPECT_EQ(res.ret, 1);
