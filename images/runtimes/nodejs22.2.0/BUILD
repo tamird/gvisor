@@ -2,6 +2,7 @@ load("@rules_foreign_cc//foreign_cc:defs.bzl", "configure_make")
 load("@rules_img//img:image.bzl", "image_manifest")
 load("@rules_img//img:layer.bzl", "file_metadata", "image_layer", "layer_from_tar")
 load("//images:img.bzl", "image_outputs")
+load("//tools:defs.bzl", "pkg_tar")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -69,6 +70,31 @@ layer_from_tar(
     tags = ["manual"],
 )
 
+pkg_tar(
+    name = "runtime_test_support",
+    # Jammy and the Node tree provide the parent directories. Creating
+    # them here would overwrite their metadata, including /root's mode.
+    create_parents = False,
+    # Bazel's source glob omits this empty directory from the Node
+    # distribution, but the WASI readdir test counts it as a fixture entry.
+    empty_dirs = [_RUNTIME_DIRECTORY.lstrip("/") + "/test/fixtures/wasi/subdir"],
+    tags = ["manual"],
+    # Keep the base image's libc and package database. These are the
+    # binutils tools, notices and shared libraries absent from the base.
+    deps = [
+        "@node_runtime_binutils//binutils-common:data",
+        "@node_runtime_binutils//binutils-x86-64-linux-gnu:data",
+        "@node_runtime_binutils//libbinutils:data",
+        "@node_runtime_binutils//libctf0:data",
+    ],
+)
+
+layer_from_tar(
+    name = "runtime_test_support_layer",
+    src = ":runtime_test_support",
+    tags = ["manual"],
+)
+
 image_layer(
     name = "runtime_tools_layer",
     srcs = {
@@ -78,6 +104,10 @@ image_layer(
     create_parent_directories = "enabled",
     file_metadata = {"/usr/bin/dumb-init": file_metadata(mode = "0755")},
     symlinks = {
+        # V8 calls the unprefixed tool names and parses GNU objdump's
+        # section file offsets to turn virtual addresses into symbol offsets.
+        "/usr/bin/nm": "/usr/bin/x86_64-linux-gnu-nm",
+        "/usr/bin/objdump": "/usr/bin/x86_64-linux-gnu-objdump",
         "/usr/bin/python3": "/opt/python/bin/python3.10",
         "/usr/bin/python3.10": "/opt/python/bin/python3.10",
     },
@@ -91,6 +121,7 @@ image_manifest(
     entrypoint = ["/usr/bin/dumb-init"],
     layers = [
         ":node_tests_layer",
+        ":runtime_test_support_layer",
         ":runtime_tools_layer",
     ],
     tags = ["manual"],
