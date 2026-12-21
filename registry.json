@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-21T22:24:26.574655+00:00",
+    "updatedAt": "2026-12-21T22:41:34.023268+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -100384,16 +100384,18 @@
           "head": "5ecd022f3e5b61739afec601d98690a99cd2b1cf"
         },
         "after": {
-          "head": "24e50ab4a342f5f7ba6ef9fa849a3e56dba2a9a0"
+          "head": "d428bc6719ca5987256cf272c4db01b21420ccea"
         }
       },
       "followup": {
         "owner": "root",
         "sourceHead": "5ecd022f3e5b61739afec601d98690a99cd2b1cf",
-        "observedAt": "2026-12-21T22:24:26.574655+00:00",
-        "disposition": "Use parameterized multicast option tests, independent getsockopt output storage and uint8_t for one-byte reads. The 17 cases passed on each of native Linux, systrap netstack, and systrap hostinet.",
-        "nextAction": "Review the revised tests. After approval, publish the amendment and reply on the two existing threads.",
+        "observedAt": "2026-12-21T22:41:34.023268+00:00",
+        "disposition": "Give zero-length, short and full IPv4 reads separate tests, and distinguish the default and updated values in the dual-stack test. All 13 cases passed on each of native Linux, systrap netstack, and systrap hostinet.",
+        "nextAction": "Review the amended source and PR description.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/d428bc6719ca5987256cf272c4db01b21420ccea",
+          "https://github.com/tamird/gvisor/actions/runs/50916466445",
           "https://github.com/tamird/gvisor/commit/24e50ab4a342f5f7ba6ef9fa849a3e56dba2a9a0",
           "https://github.com/tamird/gvisor/actions/runs/50913293452",
           "https://github.com/tamird/gvisor/commit/6cf7db4bbb1285273112f4e51483281787c864be",
@@ -100418,7 +100420,7 @@
           "https://app.buildbuddy.io/invocation/d32e3242-7586-4194-9ca9-8293d456a5eb"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Approval of 24e50ab4a3.",
+        "recheckCondition": "Approval of d428bc6719.",
         "latestContributorDecision": {
           "outcome": "approved",
           "head": "e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
@@ -100431,9 +100433,9 @@
           "https://app.buildbuddy.io/invocation/6a2c7d93-47b1-459c-ac3b-7316f6c8e2ae"
         ],
         "stage": "Published and verified on GitHub",
-        "candidateHead": "24e50ab4a342f5f7ba6ef9fa849a3e56dba2a9a0"
+        "candidateHead": "d428bc6719ca5987256cf272c4db01b21420ccea"
       },
-      "updatedAt": "2026-12-21T22:24:26.574655+00:00",
+      "updatedAt": "2026-12-21T22:41:34.023268+00:00",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
@@ -100459,13 +100461,13 @@
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "24e50ab4a342f5f7ba6ef9fa849a3e56dba2a9a0",
+        "head": "d428bc6719ca5987256cf272c4db01b21420ccea",
         "baseHead": "5ecd022f3e5b61739afec601d98690a99cd2b1cf",
-        "url": "https://github.com/tamird/gvisor/commit/24e50ab4a342f5f7ba6ef9fa849a3e56dba2a9a0",
+        "url": "https://github.com/tamird/gvisor/commit/d428bc6719ca5987256cf272c4db01b21420ccea",
         "title": "Implement IPv6 multicast hop and loopback options",
         "body": "OpenJDK’s DatagramSocketMulticasting test failed when #16059 exposed a\nmulticast-capable interface. Its default DatagramSocket reads\nIPV6_MULTICAST_HOPS even when sending to an IPv4 group. Netstack\nreturned ENOPROTOOPT. In IPv4-only mode, the JDK reads IP_MULTICAST_TTL\nand IP_MULTICAST_LOOP into a one-byte buffer, which netstack also\nrejected [1] [2].\n\nKeep IPv4 and IPv6 multicast settings independent. On a dual-stack\nsocket sending to an IPv4-mapped group, Linux uses the IPv4 TTL and the\nIPv6 socket’s loopback setting [3]. Change the connected route’s\nloopback policy when the application sets the option. A send that\nalready acquired the route keeps its original policy. With host\nnetworking, forward IPV6_MULTICAST_LOOP to the host socket.\n\nShared syscall cases cover short IPv4 and IPv6 option reads, independent\nvalues, and delivery over a real multicast interface. Stock delivered a\npacket after the sender disabled loopback. Linux, corrected netstack and corrected\nhostinet delivered the following packet with IPv4 TTL 11 [4] [5]. The\noriginal Java test also completed on eth0 in both its default and\nIPv4-only modes [6]. A focused writer test sends two packets after\nchanging the option. Mutating the old route incorrectly disables\nloopback for the first packet; retaining its acquired route passes, as\ndo the full network suite and its analyzer [7].\n\n[1]: https://buildkite.com/organizations/gvisor/pipelines/pipeline/builds/52852/jobs/01a18479-3be3-4571-8423-f723c54a33b6/log\n[2]: https://github.com/tamird/gvisor/actions/runs/41131750771/artifacts/13013753296\n[3]: https://github.com/torvalds/linux/blob/7d0a66e4b/net/core/sock.c#L774-L790\n[4]: https://github.com/tamird/gvisor/actions/runs/41139775803/artifacts/13017933283\n[5]: https://github.com/tamird/gvisor/actions/runs/41143755175/artifacts/13020224398\n[6]: https://github.com/tamird/gvisor/actions/runs/41143755175/artifacts/13020616149\n[7]: https://github.com/tamird/gvisor/actions/runs/41145500718/artifacts/13021260853",
-        "summary": "Use parameterized multicast option tests, independent getsockopt output storage and uint8_t for one-byte reads. The 17 cases passed on each of native Linux, systrap netstack, and systrap hostinet.",
-        "requestedAt": "2026-12-21T22:24:26.574655+00:00"
+        "summary": "Give zero-length, short and full IPv4 reads separate tests, and distinguish the default and updated values in the dual-stack test. All 13 cases passed on each of native Linux, systrap netstack, and systrap hostinet.",
+        "requestedAt": "2026-12-21T22:41:34.023268+00:00"
       }
     },
     {
@@ -140861,7 +140863,7 @@
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
       "status": "Bazel source cutover qualifying on current master",
-      "updatedAt": "2026-12-21T22:24:26.574655+00:00",
+      "updatedAt": "2026-12-21T22:41:34.023268+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140870,15 +140872,16 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Node image and seven directfs smoke cases passed. The full suite exposed two profiler timeouts and a WASI fixture directory lost by Bazel globbing. Non-directfs could not start the prewarmer from the runner temp path.",
-        "nextAction": "The dependency catalog was regenerated and verified. The runtime tree is identical to source 9d9d4bdc1a outside the generated catalog. Wait for the runtime qualification through both filesystem modes.",
-        "recheckCondition": "Terminal corrected Node runtime qualification.",
+        "disposition": "Verified the regenerated module-license catalog. Inspected the selected GNU package layer and restored the archive’s empty WASI directory. The current source preserves the base image’s libraries, package database and parent directory modes.",
+        "nextAction": "Verify the final support layer and full Node suite on both filesystem modes. The single-commit review branch has the same tracked source tree as the qualified runtime candidate apart from the workflow plan.",
+        "recheckCondition": "Terminal result of current selected-package runtime qualification.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-21T22:24:26.574655+00:00",
+        "observedAt": "2026-12-21T22:41:34.023268+00:00",
         "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/50915993550",
           "https://github.com/tamird/gvisor/actions/runs/50912999077",
           "https://github.com/tamird/gvisor/actions/runs/50906010510",
           "https://github.com/tamird/gvisor/actions/runs/50911688046",
@@ -140935,7 +140938,7 @@
             "https://github.com/gvisor/gvisor/pull/17971#discussion_r4972091069"
           ]
         },
-        "candidateHead": "78451b9983acd1ed3ec4706c28c3b185062f1613"
+        "candidateHead": "efd6470fc2188b279704b88c8fac9f2ba62ec5ce"
       },
       "summary": "BuildBuddy compiled Node 22.2.0, embedtest and the native addons on the rebased source. The archive write failed because foreign_cc expansion added a literal dollar sign to the output path. The current revision reads INSTALLDIR directly and is qualifying image assembly, cold shard loading, and both filesystem modes. The Docker helper tests and 374-entry license audit passed.",
       "recheckCondition": "The source-built image and both runtime modes report terminal outcomes."
@@ -155582,7 +155585,7 @@
       "group": "runtime",
       "status": "open",
       "head": "fad199dfb9886db6ce50c30b88fac0127ca81c86",
-      "updatedAt": "2026-12-21T22:16:57.287349+00:00",
+      "updatedAt": "2026-12-21T22:41:34.023268+00:00",
       "summary": "Approved default-readiness amendment is published at 1a77a516b. DCO passes and the PR is mergeable. Ayush received the substantive reply and a native review request; Lucas remains requested. Fresh GitHub checks and First Pass #5664 are running.",
       "followup": {
         "owner": "root",
@@ -155613,8 +155616,13 @@
         ],
         "mergeable": "MERGEABLE",
         "candidateHead": "35ba83319e46a2ec184199674bac7b40d8106eaa",
-        "observedAt": "2026-12-21T22:16:57.287349+00:00",
-        "disposition": "Published the approved amendment, synchronized the PR description, and replied on the original review thread."
+        "observedAt": "2026-12-21T22:41:34.023268+00:00",
+        "disposition": "Published the approved amendment, synchronized the PR description, and replied on the original review thread.",
+        "frontierDiagnosis": "DCO and Buildkite First Pass passed. BuildBuddy reported a Sentry self-reexec permission error on AMD64 and ptrace proc and host-network loopback failures on ARM64. The focused overlay test passed on the source-equivalent tree.",
+        "frontierChecks": [
+          "https://gvisor.buildbuddy.io/invocation/3e3ba500-4475-445b-abcb-e6429c39b0ff",
+          "https://gvisor.buildbuddy.io/invocation/1aad8eaa-af3f-45bc-b737-9246fb06ab69"
+        ]
       },
       "refinement": {
         "before": {
@@ -158025,7 +158033,7 @@
         "publicFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6101",
         "sourceHead": "644cb878414875355485ff440e7984dc81bc93ea",
         "candidateHead": "b85e91fb5354afcc41e06928c2ced3cd2e1300a3",
-        "observedAt": "2026-12-21T22:16:57.287349+00:00",
+        "observedAt": "2026-12-21T22:41:34.023268+00:00",
         "disposition": "Published the approved amendment, synchronized the PR description, and replied on the original review thread.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18704#discussion_r5008653044",
@@ -158033,9 +158041,13 @@
           "https://github.com/tamird/gvisor/actions/runs/50907143199",
           "https://github.com/gvisor/gvisor/pull/18704#discussion_r4981393790"
         ],
-        "recheckCondition": "New review or exact-head CI."
+        "recheckCondition": "New review or exact-head CI.",
+        "frontierDiagnosis": "DCO and Buildkite First Pass passed. The ARM64 BuildBuddy Linux suite reported a ptrace proc timeout and eventfd and UNIX stream failures.",
+        "frontierChecks": [
+          "https://gvisor.buildbuddy.io/invocation/65f72348-4c01-4b55-ad8b-90197cfbd45b"
+        ]
       },
-      "updatedAt": "2026-12-21T22:16:57.287349+00:00",
+      "updatedAt": "2026-12-21T22:41:34.023268+00:00",
       "refinement": {
         "before": {
           "head": "598b22f74474932a690565738791fe9161af2727"
@@ -158816,39 +158828,40 @@
       "title": "Build the Go branch archive without the builder image",
       "followup": {
         "owner": "root",
-        "nextAction": "Review the amended source comment. The Buildkite post-command hook remains a check for the published revision.",
+        "nextAction": "Review the amended source and PR description.",
         "sourceHead": "359c4d876578d08c36c550752b2736d271e21bb8",
-        "candidateHead": "36968df9cd58fc1c7d46bac1941b787d7800728b",
-        "observedAt": "2026-12-21T22:16:57.287349+00:00",
-        "disposition": "Explain beside the Buildkite anchor why these jobs build the archive instead of generating Go branch history. The parsed YAML is identical to the previously qualified amendment.",
+        "candidateHead": "21283d3d70589d5fe28c6078133891d9019dabdc",
+        "observedAt": "2026-12-21T22:41:34.023268+00:00",
+        "disposition": "Explain that the generated export is compiled for Go consumers and why preserving the source checkout keeps the job cleanup hook available. The parsed Buildkite pipeline is unchanged from the previously qualified code.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/21283d3d70589d5fe28c6078133891d9019dabdc",
+          "https://github.com/tamird/gvisor/actions/runs/50907066684",
           "https://github.com/tamird/gvisor/commit/36968df9cd58fc1c7d46bac1941b787d7800728b",
           "https://github.com/tamird/gvisor/commit/fd9820437b7e01d72ce78971838ad89aaf5ed604",
-          "https://github.com/tamird/gvisor/actions/runs/50907066684",
           "https://reviewable.io/reviews/gvisor/gvisor/18761#gh-4981666428",
           "https://reviewable.io/reviews/gvisor/gvisor/18761#gh-4981666435"
         ],
-        "recheckCondition": "Approval of 36968df9cd."
+        "recheckCondition": "Approval of 21283d3d70."
       },
-      "updatedAt": "2026-12-21T22:16:57.287349+00:00",
+      "updatedAt": "2026-12-21T22:41:34.023268+00:00",
       "refinement": {
         "before": {
           "head": "359c4d876578d08c36c550752b2736d271e21bb8"
         },
         "after": {
-          "head": "36968df9cd58fc1c7d46bac1941b787d7800728b"
+          "head": "21283d3d70589d5fe28c6078133891d9019dabdc"
         }
       },
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "36968df9cd58fc1c7d46bac1941b787d7800728b",
+        "head": "21283d3d70589d5fe28c6078133891d9019dabdc",
         "baseHead": "359c4d876578d08c36c550752b2736d271e21bb8",
-        "url": "https://github.com/tamird/gvisor/commit/36968df9cd58fc1c7d46bac1941b787d7800728b",
-        "title": "Build the Go branch archive without the builder image",
-        "body": "Generate the Go branch from the declared Bazel export using the host\nBazel launcher. Stage the extracted files in the merge index with\ngit add and preserve the modes recorded in the archive.\n\nBuild the exported module directly in the six Buildkite Go checks.\nKeep the source checkout in place so the post-command hook can\nstop Bazel and remove its temporary directory. The GitHub jobs\nstill generate and validate the Go branch itself.",
-        "summary": "Explain beside the Buildkite anchor why these jobs build the archive instead of generating Go branch history. The parsed YAML is identical to the previously qualified amendment.",
-        "requestedAt": "2026-12-21T22:16:57.287349+00:00"
+        "url": "https://github.com/tamird/gvisor/commit/21283d3d70589d5fe28c6078133891d9019dabdc",
+        "title": "Build Go exports without the builder image",
+        "body": "The generated go branch lets consumers build gVisor as a Go module.\nBuildkite checks that the exported module compiles on several\nplatforms. Starting the builder image and generating a Git commit\nadd work to checks that only need the exported files.\n\nBuild the export with the host Bazel and compile it in a temporary\ndirectory. The generated go branch has no Buildkite hooks, so keep\nthe source checkout in place to let post-command stop Bazel and\nremove its temporary directory. The GitHub jobs still create the\nbranch for validation and publication.",
+        "summary": "Explain that the generated export is compiled for Go consumers and why preserving the source checkout keeps the job cleanup hook available. The parsed Buildkite pipeline is unchanged from the previously qualified code.",
+        "requestedAt": "2026-12-21T22:41:34.023268+00:00"
       }
     },
     {
