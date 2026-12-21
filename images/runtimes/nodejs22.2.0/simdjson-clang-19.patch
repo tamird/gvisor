@@ -1,0 +1,18 @@
+diff --git a/deps/simdjson/simdjson.h b/deps/simdjson/simdjson.h
+--- a/deps/simdjson/simdjson.h
++++ b/deps/simdjson/simdjson.h
+@@ -6281,3 +6281,3 @@
+   simdjson_inline void call_print_newline() {
+-      this->print_newline();
++      static_cast<formatter*>(this)->print_newline();
+   }
+@@ -6285,3 +6285,3 @@
+   simdjson_inline void call_print_indents(size_t depth) {
+-      this->print_indents(depth);
++      static_cast<formatter*>(this)->print_indents(depth);
+   }
+@@ -6289,3 +6289,3 @@
+   simdjson_inline void call_print_space() {
+-      this->print_space();
++      static_cast<formatter*>(this)->print_space();
+   }

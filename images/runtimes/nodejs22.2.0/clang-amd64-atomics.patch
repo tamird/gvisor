@@ -1,0 +1,12 @@
+diff --git a/node.gyp b/node.gyp
+--- a/node.gyp
++++ b/node.gyp
+@@ -505,6 +505,7 @@
+           '-Wl,-bnoerrmsg',
+         ],
+       }],
+-      ['OS=="linux" and clang==1', {
++      # The declared x64 LLVM toolchain supplies atomics through compiler-rt.
++      ['OS=="linux" and clang==1 and target_arch!="x64"', {
+         'libraries': ['-latomic'],
+       }],
