@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-21T22:41:34.023268+00:00",
+    "updatedAt": "2026-12-21T23:02:35.417969+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -140862,8 +140862,8 @@
       "title": "Expose the Node runtime image through Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "Bazel source cutover qualifying on current master",
-      "updatedAt": "2026-12-21T22:41:34.023268+00:00",
+      "status": "Investigating a runtime test failure in the Bazel-built image",
+      "updatedAt": "2026-12-21T23:02:35.417969+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140872,25 +140872,22 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Verified the regenerated module-license catalog. Inspected the selected GNU package layer and restored the archive’s empty WASI directory. The current source preserves the base image’s libraries, package database and parent directory modes.",
-        "nextAction": "Verify the final support layer and full Node suite on both filesystem modes. The single-commit review branch has the same tracked source tree as the qualified runtime candidate apart from the workflow plan.",
-        "recheckCondition": "Terminal result of current selected-package runtime qualification.",
+        "disposition": "The fixture timed out on the Bazel-built image. Both images generated profiles on runc and systrap with each directfs setting. The legacy native profile included a JS: f entry, and the Bazel-built image accounted for all sampled ticks in systrap; a test expecting UNKNOWN can keep retrying in that case. The Node source and npm catalog verify. The current catalog does not enumerate the apt payloads or the Python interpreter selected by rules_python.",
+        "nextAction": "Compare the exact existing suite in both directfs modes. Verify a narrowly scoped V8 fixture correction before rebuilding the image with it if needed.",
+        "recheckCondition": "Terminal full comparison and focused profiler fixture results.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-21T22:41:34.023268+00:00",
+        "observedAt": "2026-12-21T23:02:35.417969+00:00",
         "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/50917880545",
+          "https://github.com/tamird/gvisor/actions/runs/50919746599",
+          "https://github.com/tamird/gvisor/actions/runs/50920644286",
           "https://github.com/tamird/gvisor/actions/runs/50915993550",
           "https://github.com/tamird/gvisor/actions/runs/50912999077",
-          "https://github.com/tamird/gvisor/actions/runs/50906010510",
-          "https://github.com/tamird/gvisor/actions/runs/50911688046",
-          "https://github.com/tamird/gvisor/actions/runs/50912249578",
-          "https://github.com/tamird/gvisor/actions/runs/50896722932",
-          "https://github.com/tamird/gvisor/commit/dfc939202722e80754efd345e374b9ac7b0344e9",
-          "https://github.com/gvisor/gvisor/pull/18779",
-          "https://app.buildbuddy.io/invocation/5d41f74b-b297-43e8-956e-dfd33f56fbc3",
-          "https://app.buildbuddy.io/invocation/c5d2a94a-c9c1-46b2-9073-e85965766d2a"
+          "https://github.com/tamird/gvisor/actions/runs/50918302482",
+          "https://github.com/tamird/gvisor/commit/9c0eecfde228b2b3b06f6ee5f9c3cbdccda0578e"
         ],
         "attentionDispositions": [
           {
@@ -140938,10 +140935,10 @@
             "https://github.com/gvisor/gvisor/pull/17971#discussion_r4972091069"
           ]
         },
-        "candidateHead": "efd6470fc2188b279704b88c8fac9f2ba62ec5ce"
+        "candidateHead": "9c0eecfde228b2b3b06f6ee5f9c3cbdccda0578e"
       },
-      "summary": "BuildBuddy compiled Node 22.2.0, embedtest and the native addons on the rebased source. The archive write failed because foreign_cc expansion added a literal dollar sign to the output path. The current revision reads INSTALLDIR directly and is qualifying image assembly, cold shard loading, and both filesystem modes. The Docker helper tests and 374-entry license audit passed.",
-      "recheckCondition": "The source-built image and both runtime modes report terminal outcomes."
+      "summary": "BuildBuddy compiled Node 22.2.0, its embedding executable and native addons from declared inputs. The runtime layer contains GNU symbol tools and preserves the empty WASI fixture. The legacy image passed the focused profiler and WASI tests. A profile comparison shows that Node 22 labels JavaScript samples JS:, while the failing fixture looks for LazyCompile or falls back to UNKNOWN. A focused check of a named JavaScript sample and both full filesystem-mode suites are in progress.",
+      "recheckCondition": "The focused fixture and the full Node runtime comparison report terminal results."
     },
     {
       "id": "pr:17982",
