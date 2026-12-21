@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-21T23:14:31.974697+00:00",
+    "updatedAt": "2026-12-21T23:29:55.391569+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -100404,10 +100404,13 @@
       "followup": {
         "owner": "root",
         "sourceHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d",
-        "observedAt": "2026-12-21T23:05:51.507366+00:00",
-        "disposition": "Published the approved source with an identical tree and a DCO sign-off. Replied to both review threads and requested nybidari again. Existing requests to carzh and manninglucas remain. DCO passed.",
-        "nextAction": "Check required CI for the new public head and follow the outstanding review.",
+        "observedAt": "2026-12-21T23:29:55.391569+00:00",
+        "disposition": "Published the approved tree and replied to both review threads. DCO, First Pass 6824 and BuildBuddy AMD64 passed on the published head. NYBidari has a renewed request.",
+        "nextAction": "Follow BuildBuddy ARM64, the main Buildkite pipeline and the reviewers.",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/6824",
+          "https://buildkite.com/gvisor/pipeline/builds/57707",
+          "https://gvisor.buildbuddy.io/invocation/adab4ad5-cdbe-455f-abc9-9540f851a2f6",
           "https://github.com/gvisor/gvisor/pull/16875/commits/35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d",
           "https://reviewable.io/reviews/gvisor/gvisor/16875#gh-4984834800",
           "https://reviewable.io/reviews/gvisor/gvisor/16875#gh-4984843969",
@@ -100430,7 +100433,7 @@
         "candidateHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d",
         "providerHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d"
       },
-      "updatedAt": "2026-12-21T23:05:51.507366+00:00",
+      "updatedAt": "2026-12-21T23:29:55.391569+00:00",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
@@ -130988,26 +130991,26 @@
       "repo": "google/gvisor",
       "number": 17643,
       "ref": "proposal/python312-client-socket",
-      "head": "bdbd7e8a8e97bb8ddd62fc1782d3a0921a2c4907",
+      "head": "e0798d6183b08c50d0bd7153bb294f5c03c3418c",
       "title": "Keep Python’s test socket open for its client",
       "url": "https://github.com/google/gvisor/pull/17643",
       "group": "runtime",
-      "status": "open",
+      "status": "Published citation; awaiting refreshed approval",
       "summary": "Apply the proposed CPython socket-lifetime fix to the Python 3.12.3 runtime test image. The source is already published; DCO reconciliation does not establish new runtime qualification or approval.",
       "evidence": [
         "https://github.com/gvisor/gvisor/pull/17643",
         "https://github.com/python/cpython/pull/160218"
       ],
       "followup": {
-        "sourceHead": "bdbd7e8a8e97bb8ddd62fc1782d3a0921a2c4907",
+        "sourceHead": "e0798d6183b08c50d0bd7153bb294f5c03c3418c",
         "owner": "root",
-        "nextAction": "Review the source citation amendment. The public description already links to the landed change.",
+        "nextAction": "Follow renewed review and CI on the published head.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-21T23:14:31.974697+00:00",
-        "recheckCondition": "Approval of adb32d37b5.",
+        "observedAt": "2026-12-21T23:29:55.391569+00:00",
+        "recheckCondition": "New review or terminal checks on the public head.",
         "evidence": [
-          "https://github.com/python/cpython/commit/61308aca34adfa3a72937e8e0a225c15c6638699",
-          "https://github.com/tamird/gvisor/commit/adb32d37b5d0439039a1bc865e90b35d33b08ab9"
+          "https://github.com/python/cpython/commit/61308aca3",
+          "https://github.com/gvisor/gvisor/pull/17643/commits/e0798d6183b08c50d0bd7153bb294f5c03c3418c"
         ],
         "attentionDispositions": [
           {
@@ -131036,11 +131039,18 @@
         "frontierChecks": [
           "https://buildkite.com/gvisor/first-pass/builds/1605"
         ],
-        "providerHead": "bdbd7e8a8e97bb8ddd62fc1782d3a0921a2c4907",
-        "candidateHead": "adb32d37b5d0439039a1bc865e90b35d33b08ab9",
-        "disposition": "The public PR description now cites the landed CPython commit. The amendment updates the same citation in the vendored patch header and leaves the patch hunks byte-for-byte identical. The public head still has Manning’s approval."
+        "providerHead": "e0798d6183b08c50d0bd7153bb294f5c03c3418c",
+        "candidateHead": "e0798d6183b08c50d0bd7153bb294f5c03c3418c",
+        "disposition": "Published the CPython citation change using 61308aca3 in the PR description and patch header. The applied patch hunks are identical. DCO passed. GitHub dismissed the prior approval on update, and manninglucas has been re-requested.",
+        "latestContributorDecision": {
+          "outcome": "approved",
+          "head": "adb32d37b5d0439039a1bc865e90b35d33b08ab9",
+          "publishedHead": "e0798d6183b08c50d0bd7153bb294f5c03c3418c",
+          "at": "2026-12-21T23:29:55.391569+00:00",
+          "note": "Published the CPython citation change using 61308aca3 in the PR description and patch header. The applied patch hunks are identical. DCO passed. GitHub dismissed the prior approval on update, and manninglucas has been re-requested."
+        }
       },
-      "updatedAt": "2026-12-21T23:14:31.974697+00:00",
+      "updatedAt": "2026-12-21T23:29:55.391569+00:00",
       "dcoAmendment": {
         "oldHead": "ca7ba9f41af7723e6b8a56b212714da3343dc3e7",
         "newHead": "f53efaa631df5ccfab6ad6f868205ae7de344cf7",
@@ -131071,17 +131081,22 @@
           "head": "adb32d37b5d0439039a1bc865e90b35d33b08ab9"
         }
       },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "bdbd7e8a8e97bb8ddd62fc1782d3a0921a2c4907",
-        "head": "adb32d37b5d0439039a1bc865e90b35d33b08ab9",
-        "url": "https://github.com/tamird/gvisor/commit/adb32d37b5d0439039a1bc865e90b35d33b08ab9",
-        "title": "Keep Python’s test socket open for its client",
-        "body": "The Python runtime suite intermittently fails testSourceAddress with\nEBADF. The server thread can run its unittest cleanups while the client\nthread is still calling getsockname() on the same socket.\n\nApply Nikita Mikhailov's CPython fix [1] to the test sources\nin our Python 3.12.3 image. Leave the socket close in clientTearDown(),\nwhich runs on the client thread. Python 3.12.16 still registers the\nredundant close on the server thread.\n\n[1]: https://github.com/python/cpython/commit/61308aca34adfa3a72937e8e0a225c15c6638699",
-        "summary": "The public PR description now cites the landed CPython commit. The amendment updates the same citation in the vendored patch header and leaves the patch hunks byte-for-byte identical. The public head still has Manning’s approval.",
-        "requestedAt": "2026-12-21T23:14:31.974697+00:00"
-      }
+      "settledReviews": [
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "baseHead": "bdbd7e8a8e97bb8ddd62fc1782d3a0921a2c4907",
+          "head": "adb32d37b5d0439039a1bc865e90b35d33b08ab9",
+          "url": "https://github.com/tamird/gvisor/commit/adb32d37b5d0439039a1bc865e90b35d33b08ab9",
+          "title": "Keep Python’s test socket open for its client",
+          "body": "The Python runtime suite intermittently fails testSourceAddress with\nEBADF. The server thread can run its unittest cleanups while the client\nthread is still calling getsockname() on the same socket.\n\nApply Nikita Mikhailov's CPython fix [1] to the test sources\nin our Python 3.12.3 image. Leave the socket close in clientTearDown(),\nwhich runs on the client thread. Python 3.12.16 still registers the\nredundant close on the server thread.\n\n[1]: https://github.com/python/cpython/commit/61308aca34adfa3a72937e8e0a225c15c6638699",
+          "summary": "The public PR description now cites the landed CPython commit. The amendment updates the same citation in the vendored patch header and leaves the patch hunks byte-for-byte identical. The public head still has Manning’s approval.",
+          "requestedAt": "2026-12-21T23:14:31.974697+00:00",
+          "outcome": "posted",
+          "at": "2026-12-21T23:29:55.391569+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/17643"
+        }
+      ]
     },
     {
       "id": "pr:17733",
@@ -140865,8 +140880,8 @@
       "title": "Expose the Node runtime image through Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "Investigating a runtime test failure in the Bazel-built image",
-      "updatedAt": "2026-12-21T23:02:35.417969+00:00",
+      "status": "Position-independent Node image qualifying",
+      "updatedAt": "2026-12-21T23:29:55.391569+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140875,22 +140890,22 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "The fixture timed out on the Bazel-built image. Both images generated profiles on runc and systrap with each directfs setting. The legacy native profile included a JS: f entry, and the Bazel-built image accounted for all sampled ticks in systrap; a test expecting UNKNOWN can keep retrying in that case. The Node source and npm catalog verify. The current catalog does not enumerate the apt payloads or the Python interpreter selected by rules_python.",
-        "nextAction": "Compare the exact existing suite in both directfs modes. Verify a narrowly scoped V8 fixture correction before rebuilding the image with it if needed.",
-        "recheckCondition": "Terminal full comparison and focused profiler fixture results.",
+        "disposition": "The prior full suite had two failed profiler shards on each directfs setting. The profile control confirmed a sample belonged to MakeContext after accounting for the Node image's 0x200000 base, but V8 did not report that symbol. A larger GNU nm buffer did not repair the address mapping. The revised image adjusts the executable's link and keeps the two profiler tests and WASI coverage.",
+        "nextAction": "Verify executable type, focused profiler and WASI cases, and full suites in both directfs modes.",
+        "recheckCondition": "Terminal results from the position-independent build.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-21T23:02:35.417969+00:00",
+        "observedAt": "2026-12-21T23:29:55.391569+00:00",
         "evidence": [
-          "https://github.com/tamird/gvisor/actions/runs/50917880545",
-          "https://github.com/tamird/gvisor/actions/runs/50919746599",
+          "https://github.com/tamird/gvisor/actions/runs/50925367810",
+          "https://github.com/tamird/gvisor/actions/runs/50924393844",
+          "https://github.com/tamird/gvisor/actions/runs/50922770621",
           "https://github.com/tamird/gvisor/actions/runs/50920644286",
-          "https://github.com/tamird/gvisor/actions/runs/50915993550",
+          "https://github.com/tamird/gvisor/actions/runs/50917880545",
           "https://github.com/tamird/gvisor/actions/runs/50912999077",
-          "https://github.com/tamird/gvisor/actions/runs/50918302482",
-          "https://github.com/tamird/gvisor/commit/9c0eecfde228b2b3b06f6ee5f9c3cbdccda0578e"
+          "https://github.com/tamird/gvisor/commit/b4d016c15562cca386edc6d298a95ada5c68ef09"
         ],
         "attentionDispositions": [
           {
@@ -140938,10 +140953,10 @@
             "https://github.com/gvisor/gvisor/pull/17971#discussion_r4972091069"
           ]
         },
-        "candidateHead": "9c0eecfde228b2b3b06f6ee5f9c3cbdccda0578e"
+        "candidateHead": "b4d016c15562cca386edc6d298a95ada5c68ef09"
       },
-      "summary": "BuildBuddy compiled Node 22.2.0, its embedding executable and native addons from declared inputs. The runtime layer contains GNU symbol tools and preserves the empty WASI fixture. The legacy image passed the focused profiler and WASI tests. A profile comparison shows that Node 22 labels JavaScript samples JS:, while the failing fixture looks for LazyCompile or falls back to UNKNOWN. A focused check of a named JavaScript sample and both full filesystem-mode suites are in progress.",
-      "recheckCondition": "The focused fixture and the full Node runtime comparison report terminal results."
+      "summary": "The full AMD64 Node suite reproduced two profiler timeouts in both directfs modes. A named JavaScript sample fixture passed three times per runtime on native Linux and both systrap modes. The C++ profile comparison traced the missing symbol to V8 omitting the base of the fixed-address Node executable. The revised Node build uses position-independent code and links the main executable as PIE, as in the legacy Jammy image.",
+      "recheckCondition": "The rebuilt image and both full runtime suites finish."
     },
     {
       "id": "pr:17982",
@@ -158828,14 +158843,14 @@
       "title": "Check exported Go sources without the builder image",
       "followup": {
         "owner": "root",
-        "nextAction": "Check the GitHub Go job and First Pass against the published head. Follow the existing review requests.",
+        "nextAction": "Follow First Pass, BuildBuddy ARM64 and the existing reviews.",
         "sourceHead": "8350a5704dda889534b4c17eb817008127b221f7",
         "candidateHead": "8350a5704dda889534b4c17eb817008127b221f7",
-        "observedAt": "2026-12-21T23:14:31.974697+00:00",
-        "disposition": "Published the approved tree and synchronized the PR description. The GitHub Go job still runs go_branch.sh on pull requests and master. Replied to both review threads and re-requested Ryan. DCO passed.",
+        "observedAt": "2026-12-21T23:29:55.391569+00:00",
+        "disposition": "The GitHub Go PR job ran tools/go_branch.sh and built the generated branch successfully on the published head. DCO and BuildBuddy AMD64 passed. Ryan and Etienne have review requests.",
         "evidence": [
-          "https://github.com/gvisor/gvisor/pull/18761/commits/8350a5704dda889534b4c17eb817008127b221f7",
           "https://github.com/gvisor/gvisor/actions/runs/50922417199/job/157194171009",
+          "https://github.com/gvisor/gvisor/pull/18761/commits/8350a5704dda889534b4c17eb817008127b221f7",
           "https://buildkite.com/gvisor/first-pass/builds/6822",
           "https://reviewable.io/reviews/gvisor/gvisor/18761#gh-4981666428",
           "https://reviewable.io/reviews/gvisor/gvisor/18761#gh-4981666435"
@@ -158850,7 +158865,7 @@
           "note": "Published the approved tree and synchronized the PR description. The GitHub Go job still runs go_branch.sh on pull requests and master. Replied to both review threads and re-requested Ryan. DCO passed."
         }
       },
-      "updatedAt": "2026-12-21T23:14:31.974697+00:00",
+      "updatedAt": "2026-12-21T23:29:55.391569+00:00",
       "refinement": {
         "before": {
           "head": "359c4d876578d08c36c550752b2736d271e21bb8"
