@@ -312,29 +312,19 @@ node_test_npm(
     ],
 )
 
-# Pin executable and header archives using the published release checksums.
+# The release archives include architecture-specific headers and configuration.
 # https://nodejs.org/dist/v26.15.1/SHASUMS256.txt
-http_archive(
-    name = "node_runtime_headers",
-    build_file_content = """
-filegroup(name = "headers", srcs = glob(["include/**"]), visibility = ["//visibility:public"])
-exports_files(["include/node/config.gypi", "include/node/node.h"])
-""",
-    sha256 = "b589750e35617c729deecfaf978f3b29148c835774eab0b6c5c8d2e6f102575d",
-    strip_prefix = "node-v26.15.1",
-    urls = ["https://nodejs.org/dist/v26.15.1/node-v26.15.1-headers.tar.xz"],
-)
-
 [
     http_archive(
         name = "node_runtime_" + arch,
         build_file_content = """
+filegroup(name = "headers", srcs = glob(["include/**"]), visibility = ["//visibility:public"])
 filegroup(
     name = "node_gyp",
     srcs = glob(["lib/node_modules/npm/**"]),
     visibility = ["//visibility:public"],
 )
-exports_files(["bin/node"])
+exports_files(["bin/node", "include/node/config.gypi"])
 """,
         sha256 = sha256,
         strip_prefix = "node-v26.15.1-linux-" + arch,

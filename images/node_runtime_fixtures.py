@@ -26,8 +26,8 @@ import tempfile
 
 def package_fixtures(output: Path) -> None:
     node = Path(os.environ["NODE"])
-    headers = Path(os.environ["NODE_HEADER"]).parents[2]
-    node_gyp = node.parents[1] / "lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js"
+    release = node.parents[1]
+    node_gyp = release / "lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js"
     source = Path.cwd()
 
     with tempfile.TemporaryDirectory(dir=source) as directory:
@@ -45,7 +45,7 @@ def package_fixtures(output: Path) -> None:
         env["npm_config_fund"] = "false"
         env["npm_config_cache"] = str(workspace / "npm-cache")
         env["PATH"] = f"{node.parent}:{env['PATH']}"
-        npm = node.parents[1] / "lib/node_modules/npm/bin/npm-cli.js"
+        npm = release / "lib/node_modules/npm/bin/npm-cli.js"
         archives = [
             Path(os.environ["EXT_BUILD_ROOT"]) / archive
             for archive in os.environ["NODE_NPM_ARCHIVES"].split()
@@ -68,7 +68,7 @@ def package_fixtures(output: Path) -> None:
         for suite in ("addons", "js-native-api", "node-api", "sqlite", "ffi"):
             subprocess.run(
                 [sys.executable, "tools/build_addons.py", f"test/{suite}",
-                 "--headers-dir", headers, "--out-dir", node.parent,
+                 "--headers-dir", release, "--out-dir", node.parent,
                  "--node-gyp", node_gyp, "--loglevel", "warn"],
                 cwd=workspace,
                 env=env,

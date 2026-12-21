@@ -108,28 +108,25 @@ image_outputs(
     image_name = "ubi10-init",
 )
 
+_NODE_FIXTURE_TOOLS = {
+    "aarch64": ("@node_runtime_arm64", "@node_fixture_python_arm64"),
+    "x86_64": ("@node_runtime_x64", "@node_fixture_python_amd64"),
+}
+
 image_layer(
     name = "node_runtime_executables",
     srcs = select({
-        "@platforms//cpu:aarch64": {
-            "/node/out/Release/node": "@node_runtime_arm64//:bin/node",
-            "/usr/bin/dumb-init": "@node_runtime_init_aarch64//file",
-        },
-        "@platforms//cpu:x86_64": {
-            "/node/out/Release/node": "@node_runtime_x64//:bin/node",
-            "/usr/bin/dumb-init": "@node_runtime_init_x86_64//file",
-        },
+        "@platforms//cpu:" + arch: {
+            "/node/out/Release/node": node + "//:bin/node",
+            "/usr/bin/dumb-init": "@node_runtime_init_" + arch + "//file",
+        }
+        for arch, (node, _) in _NODE_FIXTURE_TOOLS.items()
     }),
     create_parent_directories = "enabled",
     default_metadata = file_metadata(mode = "0755"),
     include_runfiles = False,
     tags = ["manual"],
 )
-
-_NODE_FIXTURE_TOOLS = {
-    "aarch64": ("@node_runtime_arm64", "@node_fixture_python_arm64"),
-    "x86_64": ("@node_runtime_x64", "@node_fixture_python_amd64"),
-}
 
 [
     make(
@@ -138,10 +135,9 @@ _NODE_FIXTURE_TOOLS = {
         build_data = [
             "node-runtime-fixtures.mk",
             "node_runtime_fixtures.py",
-            "@node_runtime_headers//:headers",
             "@node_runtime_npm//:archives",
-            "@node_runtime_headers//:include/node/node.h",
             node + "//:bin/node",
+            node + "//:headers",
             node + "//:node_gyp",
             python + "//:bin/python3",
             python + "//:files",
@@ -150,7 +146,6 @@ _NODE_FIXTURE_TOOLS = {
             "FIXTURE_SCRIPT": "$$EXT_BUILD_ROOT$$/$(execpath :node_runtime_fixtures.py)",
             "NODE": "$$EXT_BUILD_ROOT$$/$(execpath " + node + "//:bin/node)",
             "NODE_NPM_ARCHIVES": "$(execpaths @node_runtime_npm//:archives)",
-            "NODE_HEADER": "$$EXT_BUILD_ROOT$$/$(execpath @node_runtime_headers//:include/node/node.h)",
             "PYTHON": "$$EXT_BUILD_ROOT$$/$(execpath " + python + "//:bin/python3)",
         },
         exec_compatible_with = [
@@ -184,7 +179,10 @@ layer_from_tar(
 # against the configure output.
 image_layer(
     name = "node_runtime_config_layer",
-    srcs = {"/node/config.gypi": "@node_runtime_headers//:include/node/config.gypi"},
+    srcs = select({
+        "@platforms//cpu:" + arch: {"/node/config.gypi": node + "//:include/node/config.gypi"}
+        for arch, (node, _) in _NODE_FIXTURE_TOOLS.items()
+    }),
     default_metadata = file_metadata(mode = "0644"),
     include_runfiles = False,
     tags = ["manual"],
