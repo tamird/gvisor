@@ -1,0 +1,66 @@
+name: TCP receive-buffer qualification
+on:
+  push:
+    branches: [qualification/recvbuf-filled-socket]
+permissions:
+  contents: read
+jobs:
+  packets:
+    if: github.repository == 'tamird/gvisor' && github.actor == github.repository_owner
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Check namespace support and select the source
+        run: |
+          set -euo pipefail
+          source=f953e5bb0eb64cd4db2fcf309ad9a3a5b74abb97
+          test "$(git rev-parse HEAD^)" = "$source"
+          git checkout --detach "$source"
+          test "$(git rev-parse HEAD)" = "$source"
+          unshare --user --map-root-user --net -- test -e /sys/class/net/lo
+      - name: Run receive-buffer tests on both DUTs
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$BUILDBUDDY_API_KEY"
+          umask 077
+          key_file="$RUNNER_TEMP/recvbuf-buildbuddy-key"
+          printf '%s' "$BUILDBUDDY_API_KEY" > "$key_file"
+          unset BUILDBUDDY_API_KEY
+          trap 'rm -f "$key_file"' EXIT
+          export BUILDBUDDY_API_KEY_FILE="$key_file"
+          helper="$RUNNER_TEMP/recvbuf-buildbuddy-helper"
+          git show "$GITHUB_SHA:.github/qualification/credential_helper.py" > "$helper"
+          chmod 700 "$helper"
+          status=0
+          for dut in native netstack; do
+            log="$RUNNER_TEMP/recvbuf-$dut.log"
+            if ! bazel test --config=x86_64 --config=remote_amd64 \
+              --platforms=//tools/bazeldefs:linux_amd64 --lockfile_mode=off \
+              --experimental_remote_downloader= --strategy=TestRunner=local \
+              --credential_helper="remote.buildbuddy.io=$helper" \
+              --bes_backend=grpcs://remote.buildbuddy.io \
+              --bes_results_url=https://app.buildbuddy.io/invocation/ \
+              --test_sharding_strategy=disabled --nocache_test_results \
+              --test_env=GO_TEST_WRAP_TESTV=1 --test_timeout=360 \
+              --test_filter='^TestReduceRecvBuf$' --flaky_test_attempts=1 \
+              --runs_per_test=4 --test_output=all \
+              "//test/packetimpact/tests:tcp_rcv_buf_space_${dut}_test" 2>&1 | tee "$log"; then
+              status=1
+              continue
+            fi
+            test "$(grep -c '^--- PASS: TestReduceRecvBuf ' "$log")" -eq 4 || status=1
+          done
+          git diff --quiet
+          exit "$status"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: recvbuf-dut-logs
+          path: ${{ runner.temp }}/recvbuf-*.log
+          retention-days: 14
