@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-21T20:33:40.068217+00:00",
+    "updatedAt": "2026-12-21T20:50:52.381695+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -140787,7 +140787,7 @@
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
       "status": "Bazel source cutover qualifying on current master",
-      "updatedAt": "2026-12-21T20:33:40.068217+00:00",
+      "updatedAt": "2026-12-21T20:50:52.381695+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140796,19 +140796,20 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Move the existing Node 22.2.0 test image into Bazel without changing the Node version or the Buildkite lanes. The Node 26 prebuilt experiment passed focused runtime cases but lacked embedtest and used a different C++ ABI from the Bazel-built addons. The source-build revision keeps the embedding and native-addon coverage and sits on top of the landed BuildBuddy configuration.",
+        "disposition": "The Node 22.2.0 Bazel source cutover is on the landed BuildBuddy configuration. AMD64 execution-platform analysis and Docker helper tests passed. The license audit passed for 374 dependencies. Hosted AMD64 is qualifying cold archive loading, embedding and native addon cases, and both filesystem modes against the same source tree.",
         "nextAction": "Finish the BuildBuddy image build and the hosted qualification of both directfs and goferfs. Surface the complete revision and PR description for review once those results are available.",
         "recheckCondition": "The source-built image and both runtime modes report terminal outcomes.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-21T20:33:40.068217+00:00",
+        "observedAt": "2026-12-21T20:50:52.381695+00:00",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/3607fc989e56cdfceab9ee87dea9679ac93c97fb",
+          "https://github.com/tamird/gvisor/commit/b61961f56d66fbb85b7c4363ec6c46951af13152",
           "https://github.com/gvisor/gvisor/pull/18779",
-          "https://app.buildbuddy.io/invocation/5d41f74b-b297-43e8-956e-dfd33f56fbc3",
-          "https://github.com/tamird/gvisor/actions/runs/50892765458",
+          "https://app.buildbuddy.io/invocation/0330b20e-ee58-4637-8dc3-f9e376dfe473",
+          "https://app.buildbuddy.io/invocation/c5d2a94a-c9c1-46b2-9073-e85965766d2a",
+          "https://github.com/tamird/gvisor/actions/runs/50894997649",
           "https://github.com/tamird/gvisor/actions/runs/50885838867/job/157069111083"
         ],
         "attentionDispositions": [
@@ -140857,9 +140858,9 @@
             "https://github.com/gvisor/gvisor/pull/17971#discussion_r4972091069"
           ]
         },
-        "candidateHead": "3607fc989e56cdfceab9ee87dea9679ac93c97fb"
+        "candidateHead": "b61961f56d66fbb85b7c4363ec6c46951af13152"
       },
-      "summary": "Move the existing Node 22.2.0 test image into Bazel without changing the Node version or the Buildkite lanes. The Node 26 prebuilt experiment passed focused runtime cases but lacked embedtest and used a different C++ ABI from the Bazel-built addons. The source-build revision keeps the embedding and native-addon coverage and sits on top of the landed BuildBuddy configuration.",
+      "summary": "The Node 22.2.0 Bazel source cutover is on the landed BuildBuddy configuration. AMD64 execution-platform analysis and Docker helper tests passed. The license audit passed for 374 dependencies. Hosted AMD64 is qualifying cold archive loading, embedding and native addon cases, and both filesystem modes against the same source tree.",
       "recheckCondition": "The source-built image and both runtime modes report terminal outcomes."
     },
     {
