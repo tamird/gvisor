@@ -33,6 +33,7 @@ go_test(
     size = "small",
     srcs = ["procumounter_test.go"],
     data = [":procumounter_binary"],
+    namespaces = True,
     deps = [
         "//pkg/test/testutil",
         "@org_golang_x_sys//unix:go_default_library",

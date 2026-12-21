@@ -32,6 +32,7 @@ go_test(
     name = "bwrap_test",
     srcs = ["bwrap_test.go"],
     embed = [":bwrap"],
+    namespaces = True,
     deps = [
         "//pkg/test/testutil",
         "//runsc/config",

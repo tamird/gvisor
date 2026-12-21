@@ -50,6 +50,7 @@ go_test(
         "specutils_test.go",
     ],
     embed = [":specutils"],
+    namespaces = True,
     deps = [
         "//pkg/sentry/devices/nvproxy/nvconf",
         "//runsc/config",

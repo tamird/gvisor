@@ -50,8 +50,10 @@ go_test(
         "gofer_mount_test.go",
     ],
     embed = [":sandboxsetup"],
+    namespaces = True,
     deps = [
         "//pkg/cpuid",
+        "//pkg/test/testutil",
         "//runsc/config",
         "//runsc/specutils",
         "@com_github_opencontainers_runtime_spec//specs-go:go_default_library",

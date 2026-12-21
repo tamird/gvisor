@@ -58,6 +58,7 @@ go_test(
     size = "small",
     srcs = ["chroot_test.go"],
     embed = [":sentrycmd"],
+    namespaces = True,
     deps = [
         "//runsc/config",
         "//runsc/specutils",
