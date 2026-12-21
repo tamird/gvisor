@@ -80,23 +80,30 @@ def _package(output: Path, runtime_dir: str, jobs: int, archives: list[str]) -> 
   # Keep the source tree, the test harness and fixtures, and the binaries
   # built by test-build. GYP's object directories contain build intermediates.
   with tarfile.open(output, "w", format=tarfile.PAX_FORMAT) as archive:
-    for path in sorted(Path.cwd().iterdir()):
-      arcname = f"{runtime_dir.lstrip('/')}/{path.name}"
-      archive.add(path, arcname, filter=_test_tree_member)
+    _add_test_tree(archive, Path.cwd(), runtime_dir.lstrip("/"), Path())
 
 
-def _test_tree_member(member: tarfile.TarInfo) -> tarfile.TarInfo | None:
-  parts = Path(member.name).parts[2:]
-  # The generated Make files refer to the build tools by absolute path.
-  # config.gypi is also generated, but the test harness reads it at runtime.
-  if parts in (("config.mk",), ("config.status",)):
-    return None
-  if parts[:1] == ("out",) and (parts[-1] == "Makefile" or parts[-1].endswith(".mk")):
-    return None
-  if parts[:2] == ("out", "tools") or any(
-      part in {".deps", "__pycache__", "obj.host", "obj.target"} for part in parts
-  ):
-    return None
+def _add_test_tree(archive: tarfile.TarFile, source: Path, root: str, relative: Path) -> None:
+  parts = relative.parts
+  if parts:
+    if parts in (("config.mk",), ("config.status",)):
+      return
+    if parts[:2] == ("out", "tools") or relative.name in {".deps", "__pycache__", "obj.host", "obj.target"}:
+      return
+    # The generated Make and addon configuration files contain absolute paths.
+    if parts[0] == "out" or (parts[0] == "test" and len(parts) > 3 and parts[3] == "build"):
+      if relative.name in {"Makefile", "config.gypi"} or relative.suffix == ".mk":
+        return
+    # Filter paths before tar can register their inodes. GYP hardlinks the
+    # shipped binaries with object-directory entries omitted from the image.
+    archive.add(source / relative, f"{root}/{relative}", recursive=False, filter=_test_tree_member)
+  directory = source / relative
+  if directory.is_dir() and not directory.is_symlink():
+    for child in sorted(directory.iterdir()):
+      _add_test_tree(archive, source, root, relative / child.name)
+
+
+def _test_tree_member(member: tarfile.TarInfo) -> tarfile.TarInfo:
   if member.issym():
     root = "/".join(member.name.split("/")[:2])
     target = posixpath.normpath(posixpath.join(posixpath.dirname(member.name), member.linkname))

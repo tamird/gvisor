@@ -39,12 +39,17 @@ configure_make(
         _PYTHON,
     ] + _CXX_RUNTIME.values(),
     configure_in_place = True,
+    # config.gypi goes in the image. Use Node’s normal prefix so it does
+    # not contain the temporary directory selected by configure_make.
+    configure_options = ["--prefix=/usr/local"],
     configure_prefix = _PACKAGE_TESTS + " configure " + " ".join([
         "\"$$EXT_BUILD_ROOT$$/$(execpath {})\"".format(lib)
         for lib in _CXX_RUNTIME.values()
     ]) + " --",
     exec_compatible_with = _AMD64_LINUX,
     exec_properties = {
+        # Reserve the CPUs used by Make and memory for concurrent V8 compilation.
+        # https://www.buildbuddy.io/docs/rbe-platforms/#runner-resource-allocation
         "EstimatedCPU": str(_BUILD_JOBS),
         "EstimatedMemory": "16000000000",
     },

@@ -41,6 +41,8 @@ node_source = repository_rule(
 )
 
 def _npm_cache_inputs_impl(rctx):
+    if rctx.path(rctx.attr.lock).dirname.get_child("npm-shrinkwrap.json").exists:
+        fail("npm-shrinkwrap.json would override the audited Node.js package lock")
     packages = json.decode(rctx.read(rctx.attr.lock))["packages"]
     archives = {}
     for path, package in packages.items():
