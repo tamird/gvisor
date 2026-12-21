@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-21T21:50:23.786654+00:00",
+    "updatedAt": "2026-12-21T21:53:26.256092+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -14779,7 +14779,7 @@
       "group": "bazel",
       "status": "Amendment published",
       "head": "8f6deadfd8adc8ae3b9691390d88750fec6608e8",
-      "updatedAt": "2026-12-21T21:50:23.786654+00:00",
+      "updatedAt": "2026-12-21T21:53:26.256092+00:00",
       "summary": "Published the approved direct test transition and linked with_cfg #290 in source and PR description.",
       "number": 15370,
       "reviewDecision": null,
@@ -14938,7 +14938,7 @@
           "head": "8f6deadfd8adc8ae3b9691390d88750fec6608e8"
         },
         "after": {
-          "head": "433745c5fd0ec87385f591a571cfd6d658d03734"
+          "head": "0f398df72e83765ea690602d84d082050d3a2e77"
         }
       },
       "settledReviews": [
@@ -15027,13 +15027,16 @@
       "followup": {
         "owner": "root",
         "sourceHead": "8f6deadfd8adc8ae3b9691390d88750fec6608e8",
-        "observedAt": "2026-12-21T21:49:45.205906+00:00",
-        "disposition": "Restore architectures at the shared tools adapter, remove the unused musl variant, and reject static cgo architecture variants.",
-        "nextAction": "Check wildcard and mixed-architecture targets. A maintainer still needs to confirm the internal adapter can accept architectures.",
+        "observedAt": "2026-12-21T21:53:26.256092+00:00",
+        "disposition": "Restore the architectures parameter through the public adapter and reject unsupported static cgo variants. Buildifier, wildcard cquery and all four AMD64/ARM64 Go and C++ tests passed on the identical tree at 433745c5fd. A maintainer still needs to confirm the internal wrappers accept architectures.",
+        "nextAction": "Review the candidate. After approval, update the PR source and description and reply on the existing threads.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/433745c5fd0ec87385f591a571cfd6d658d03734",
+          "https://github.com/tamird/gvisor/commit/0f398df72e83765ea690602d84d082050d3a2e77",
           "https://github.com/tamird/gvisor/actions/runs/50906939208",
           "https://github.com/tamird/gvisor/actions/runs/50907120094",
+          "https://reviewable.io/reviews/gvisor/gvisor/15370#gh-4981782167",
+          "https://reviewable.io/reviews/gvisor/gvisor/15370#gh-4981782180",
+          "https://github.com/tamird/gvisor/commit/433745c5fd0ec87385f591a571cfd6d658d03734",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938913736",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988674",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988669",
@@ -15041,7 +15044,7 @@
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988708"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Terminal qualification and source review.",
+        "recheckCondition": "Approval of 0f398df72e.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -15346,7 +15349,18 @@
             "https://github.com/fmeum/with_cfg.bzl/issues/290"
           ]
         },
-        "candidateHead": "433745c5fd0ec87385f591a571cfd6d658d03734"
+        "candidateHead": "0f398df72e83765ea690602d84d082050d3a2e77"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "0f398df72e83765ea690602d84d082050d3a2e77",
+        "baseHead": "8f6deadfd8adc8ae3b9691390d88750fec6608e8",
+        "url": "https://github.com/tamird/gvisor/commit/0f398df72e83765ea690602d84d082050d3a2e77",
+        "title": "Allow selected Go and C++ tests to run on multiple platforms",
+        "body": "Let tests list the Linux architectures they need, and create one\ntest per architecture from the existing declaration. Use atomicbitops\nto exercise architecture-specific Go code and posix_error to check\nC++ worker placement.\n\nUse the public build adapter so the shared BUILD files load no\nBazel-specific rules. The ordinary test stays available for wildcard\nbuilds. Run the architecture suite explicitly with workers for both\nCPUs. Reject static cgo architecture variants because the test\nplatform transition selects GNU platforms and the static cgo test\nrequires musl.\n\nExtend the C++ test rule directly to configure both the test runner\nand its binary. Switch to the public cc_test macro once with_cfg\ncan transition the runner [1].\n\n[1]: https://github.com/fmeum/with_cfg.bzl/issues/290",
+        "summary": "Restore the architectures parameter through the public adapter and reject unsupported static cgo variants. Buildifier, wildcard cquery and all four AMD64/ARM64 Go and C++ tests passed on the identical tree at 433745c5fd. A maintainer still needs to confirm the internal wrappers accept architectures.",
+        "requestedAt": "2026-12-21T21:53:26.256092+00:00"
       }
     },
     {
@@ -100376,13 +100390,15 @@
       "followup": {
         "owner": "root",
         "sourceHead": "5ecd022f3e5b61739afec601d98690a99cd2b1cf",
-        "observedAt": "2026-12-21T21:49:45.205906+00:00",
-        "disposition": "Enable truncated IPV6_MULTICAST_HOPS reads in hostinet, reuse skType, and exercise one-byte getsockopt in the existing syscall test.",
-        "nextAction": "Verify native Linux, netstack and hostinet before publication.",
+        "observedAt": "2026-12-21T21:53:26.256092+00:00",
+        "disposition": "Allow short IPv6 multicast hop reads in hostinet and reuse the existing socket type. The focused option test passed on native Linux, systrap netstack, and systrap hostinet.",
+        "nextAction": "Review the candidate. After approval, update the PR source and description and reply on the existing threads.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/84beb70d92f1914488b489a35080690b78017006",
           "https://github.com/tamird/gvisor/actions/runs/50906574134",
           "https://github.com/tamird/gvisor/actions/runs/50907448937",
+          "https://github.com/gvisor/gvisor/pull/16875#discussion_r4984843969",
+          "https://github.com/gvisor/gvisor/pull/16875#discussion_r4984834800",
           "https://github.com/gvisor/gvisor/pull/16875#issuecomment-7721682533",
           "https://github.com/google/gvisor/pull/16875",
           "https://github.com/tamird/gvisor/commit/0a70689c3",
@@ -100398,7 +100414,7 @@
           "https://app.buildbuddy.io/invocation/d32e3242-7586-4194-9ca9-8293d456a5eb"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Terminal qualification and source review.",
+        "recheckCondition": "Approval of 84beb70d92.",
         "latestContributorDecision": {
           "outcome": "approved",
           "head": "e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
@@ -100413,7 +100429,7 @@
         "stage": "Published and verified on GitHub",
         "candidateHead": "84beb70d92f1914488b489a35080690b78017006"
       },
-      "updatedAt": "2026-12-21T21:50:23.786654+00:00",
+      "updatedAt": "2026-12-21T21:53:26.256092+00:00",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
@@ -100435,6 +100451,17 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer"
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "84beb70d92f1914488b489a35080690b78017006",
+        "baseHead": "5ecd022f3e5b61739afec601d98690a99cd2b1cf",
+        "url": "https://github.com/tamird/gvisor/commit/84beb70d92f1914488b489a35080690b78017006",
+        "title": "Implement IPv6 multicast hop and loopback options",
+        "body": "OpenJDK’s DatagramSocketMulticasting test failed when #16059 exposed a\nmulticast-capable interface. Its default DatagramSocket reads\nIPV6_MULTICAST_HOPS even when sending to an IPv4 group. Netstack\nreturned ENOPROTOOPT. In IPv4-only mode, the JDK reads IP_MULTICAST_TTL\nand IP_MULTICAST_LOOP into a one-byte buffer, which netstack also\nrejected [1] [2].\n\nKeep IPv4 and IPv6 multicast settings independent. On a dual-stack\nsocket sending to an IPv4-mapped group, Linux uses the IPv4 TTL and the\nIPv6 socket’s loopback setting [3]. Change the connected route’s\nloopback policy when the application sets the option. A send that\nalready acquired the route keeps its original policy. With host\nnetworking, forward IPV6_MULTICAST_LOOP to the host socket\nand allow short IPV6_MULTICAST_HOPS reads.\n\nShared syscall cases cover short IPv4 and IPv6 option reads, independent\nvalues, and delivery over a real multicast interface. Stock delivered a\npacket after the sender disabled loopback. Linux, corrected netstack\nand corrected hostinet delivered the following packet with IPv4 TTL 11\n[4] [5]. The\noriginal Java test also completed on eth0 in both its default and\nIPv4-only modes [6]. A focused writer test sends two packets after\nchanging the option. Mutating the old route incorrectly disables\nloopback for the first packet; retaining its acquired route passes, as\ndo the full network suite and its analyzer [7].\n\n[1]: https://buildkite.com/organizations/gvisor/pipelines/pipeline/builds/52852/jobs/01a18479-3be3-4571-8423-f723c54a33b6/log\n[2]: https://github.com/tamird/gvisor/actions/runs/41131750771/artifacts/13013753296\n[3]: https://github.com/torvalds/linux/blob/7d0a66e4b/net/core/sock.c#L774-L790\n[4]: https://github.com/tamird/gvisor/actions/runs/41139775803/artifacts/13017933283\n[5]: https://github.com/tamird/gvisor/actions/runs/41143755175/artifacts/13020224398\n[6]: https://github.com/tamird/gvisor/actions/runs/41143755175/artifacts/13020616149\n[7]: https://github.com/tamird/gvisor/actions/runs/41145500718/artifacts/13021260853",
+        "summary": "Allow short IPv6 multicast hop reads in hostinet and reuse the existing socket type. The focused option test passed on native Linux, systrap netstack, and systrap hostinet.",
+        "requestedAt": "2026-12-21T21:53:26.256092+00:00"
       }
     },
     {
@@ -155548,17 +155575,18 @@
       "group": "runtime",
       "status": "open",
       "head": "1a77a516b55eb9e2c8f7057da2700e797866d37c",
-      "updatedAt": "2026-12-21T21:50:23.786654+00:00",
+      "updatedAt": "2026-12-21T21:53:26.256092+00:00",
       "summary": "Approved default-readiness amendment is published at 1a77a516b. DCO passes and the PR is mergeable. Ayush received the substantive reply and a native review request; Lucas remains requested. Fresh GitHub checks and First Pass #5664 are running.",
       "followup": {
         "owner": "root",
         "sourceHead": "1a77a516b55eb9e2c8f7057da2700e797866d37c",
-        "nextAction": "Verify native Linux and systrap before publication.",
-        "recheckCondition": "Terminal qualification and source review.",
+        "nextAction": "Review the candidate. After approval, update the PR source and description and reply on the existing threads.",
+        "recheckCondition": "Approval of 35ba83319e.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/35ba83319e46a2ec184199674bac7b40d8106eaa",
           "https://github.com/tamird/gvisor/actions/runs/50906804444",
           "https://github.com/tamird/gvisor/actions/runs/50907448863",
+          "https://reviewable.io/reviews/gvisor/gvisor/18627#gh-4904795351",
           "https://github.com/gvisor/gvisor/pull/18627",
           "https://github.com/tamird/gvisor/actions/runs/49121694041",
           "https://github.com/tamird/gvisor/actions/runs/49121697263",
@@ -155578,8 +155606,8 @@
         ],
         "mergeable": "MERGEABLE",
         "candidateHead": "35ba83319e46a2ec184199674bac7b40d8106eaa",
-        "observedAt": "2026-12-21T21:49:45.205906+00:00",
-        "disposition": "Add one syscall test for poll readiness and epoll EPERM on the same descriptor before and after overlay copy-up."
+        "observedAt": "2026-12-21T21:53:26.256092+00:00",
+        "disposition": "Check poll readiness and epoll EPERM on the same regular file before and after overlay copy-up. The syscall test executed and passed on native Linux and systrap."
       },
       "refinement": {
         "before": {
@@ -155588,6 +155616,17 @@
         "after": {
           "head": "35ba83319e46a2ec184199674bac7b40d8106eaa"
         }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "35ba83319e46a2ec184199674bac7b40d8106eaa",
+        "baseHead": "1a77a516b55eb9e2c8f7057da2700e797866d37c",
+        "url": "https://github.com/tamird/gvisor/commit/35ba83319e46a2ec184199674bac7b40d8106eaa",
+        "title": "Use default readiness for overlay regular files",
+        "body": "Forwarding waiter operations to the backing file can leave a\nregistration attached to the lower file after copy-up.\n\nUse the VFS defaults for overlay regular files. Linux reports read\nand write readiness from poll and rejects epoll_ctl(ADD) with EPERM\nboth before and after copy-up.\n\nCOMPATIBILITY:SYNTHETIC",
+        "summary": "Check poll readiness and epoll EPERM on the same regular file before and after overlay copy-up. The syscall test executed and passed on native Linux and systrap.",
+        "requestedAt": "2026-12-21T21:53:26.256092+00:00"
       }
     },
     {
@@ -157970,19 +158009,20 @@
       "head": "598b22f74474932a690565738791fe9161af2727",
       "followup": {
         "owner": "root",
-        "nextAction": "Confirm the staged-binaries checker builds on the rebased source.",
+        "nextAction": "Review the candidate. After approval, update the PR source and description and reply on the existing threads.",
         "publicFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6101",
         "sourceHead": "598b22f74474932a690565738791fe9161af2727",
         "candidateHead": "b85e91fb5354afcc41e06928c2ced3cd2e1300a3",
-        "observedAt": "2026-12-21T21:49:45.205906+00:00",
-        "disposition": "Use the existing Buildkite step condition and remove the shell guard. The extracted command forwarded a fixture and failed on an empty object with pipefail.",
+        "observedAt": "2026-12-21T21:53:26.256092+00:00",
+        "disposition": "Remove the redundant shell condition so an empty staging path fails. The Bazel checker built. The extracted Buildkite command forwarded a fixture archive and propagated an empty-object failure through the pipe.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/b85e91fb5354afcc41e06928c2ced3cd2e1300a3",
-          "https://github.com/tamird/gvisor/actions/runs/50907143199"
+          "https://github.com/tamird/gvisor/actions/runs/50907143199",
+          "https://github.com/gvisor/gvisor/pull/18704#discussion_r4981393790"
         ],
-        "recheckCondition": "Terminal qualification and source review."
+        "recheckCondition": "Approval of b85e91fb53."
       },
-      "updatedAt": "2026-12-21T21:50:23.786654+00:00",
+      "updatedAt": "2026-12-21T21:53:26.256092+00:00",
       "refinement": {
         "before": {
           "head": "598b22f74474932a690565738791fe9161af2727"
@@ -157990,6 +158030,17 @@
         "after": {
           "head": "b85e91fb5354afcc41e06928c2ced3cd2e1300a3"
         }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "b85e91fb5354afcc41e06928c2ced3cd2e1300a3",
+        "baseHead": "598b22f74474932a690565738791fe9161af2727",
+        "url": "https://github.com/tamird/gvisor/commit/b85e91fb5354afcc41e06928c2ced3cd2e1300a3",
+        "title": "Check staged release archives with a Bazel tool",
+        "body": "The staged-binaries job downloads a release archive and compares its\nentries against the Bazel-generated release manifest. Move the\ncomparison into a Go tool with the manifest in its runfiles, so\nBuildkite can run the check without Make or a host tar program.\n\nKeep the authenticated GCS read in the CI job and pass the archive\nto the checker on stdin. Report missing members and reject corrupt\ngzip streams.\n\nAssisted-by: Codex",
+        "summary": "Remove the redundant shell condition so an empty staging path fails. The Bazel checker built. The extracted Buildkite command forwarded a fixture archive and propagated an empty-object failure through the pipe.",
+        "requestedAt": "2026-12-21T21:53:26.256092+00:00"
       }
     },
     {
@@ -158747,18 +158798,20 @@
       "title": "Build the Go branch archive without the builder image",
       "followup": {
         "owner": "root",
-        "nextAction": "Verify Bazel export on the rebased source. Actual Buildkite post-command behavior remains a publication check.",
+        "nextAction": "Review the candidate. After approval, update the PR source and description and reply on the existing threads.",
         "sourceHead": "359c4d876578d08c36c550752b2736d271e21bb8",
         "candidateHead": "fd9820437b7e01d72ce78971838ad89aaf5ed604",
-        "observedAt": "2026-12-21T21:49:45.205906+00:00",
-        "disposition": "Build the exported module in a temporary directory in all six Buildkite checks so post-command still runs in the source checkout. Use one Git staging command for branch generation.",
+        "observedAt": "2026-12-21T21:53:26.256092+00:00",
+        "disposition": "Build the Go export in a temporary directory so the six Buildkite checks retain their post-command hook. Bazel built go_export.zip. The six YAML command lists parsed and passed shell syntax checks. The Buildkite post-command hook will be verified on the published revision.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/fd9820437b7e01d72ce78971838ad89aaf5ed604",
-          "https://github.com/tamird/gvisor/actions/runs/50907066684"
+          "https://github.com/tamird/gvisor/actions/runs/50907066684",
+          "https://reviewable.io/reviews/gvisor/gvisor/18761#gh-4981666428",
+          "https://reviewable.io/reviews/gvisor/gvisor/18761#gh-4981666435"
         ],
-        "recheckCondition": "Terminal qualification and source review."
+        "recheckCondition": "Approval of fd9820437b."
       },
-      "updatedAt": "2026-12-21T21:50:23.786654+00:00",
+      "updatedAt": "2026-12-21T21:53:26.256092+00:00",
       "refinement": {
         "before": {
           "head": "359c4d876578d08c36c550752b2736d271e21bb8"
@@ -158766,6 +158819,17 @@
         "after": {
           "head": "fd9820437b7e01d72ce78971838ad89aaf5ed604"
         }
+      },
+      "contributorReview": {
+        "kind": "amendment",
+        "status": "pending",
+        "head": "fd9820437b7e01d72ce78971838ad89aaf5ed604",
+        "baseHead": "359c4d876578d08c36c550752b2736d271e21bb8",
+        "url": "https://github.com/tamird/gvisor/commit/fd9820437b7e01d72ce78971838ad89aaf5ed604",
+        "title": "Build the Go branch archive without the builder image",
+        "body": "Generate the Go branch from the declared Bazel export using the host\nBazel launcher. Stage the extracted files in the merge index with\ngit add and preserve the modes recorded in the archive.\n\nBuild the exported module directly in the six Buildkite Go checks.\nKeep the source checkout in place so the post-command hook can\nstop Bazel and remove its temporary directory. The GitHub jobs\nstill generate and validate the Go branch itself.",
+        "summary": "Build the Go export in a temporary directory so the six Buildkite checks retain their post-command hook. Bazel built go_export.zip. The six YAML command lists parsed and passed shell syntax checks. The Buildkite post-command hook will be verified on the published revision.",
+        "requestedAt": "2026-12-21T21:53:26.256092+00:00"
       }
     },
     {
