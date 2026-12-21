@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-21T23:02:35.417969+00:00",
+    "updatedAt": "2026-12-21T23:05:51.507366+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -100308,11 +100308,11 @@
       "repo": "google/gvisor",
       "number": 16875,
       "ref": "research/ipv6-multicast-socket-options",
-      "head": "5ecd022f3e5b61739afec601d98690a99cd2b1cf",
+      "head": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d",
       "title": "Implement IPv6 multicast hop and loopback options",
       "url": "https://github.com/google/gvisor/pull/16875",
       "group": "runtime",
-      "status": "open",
+      "status": "Published revision; awaiting CI and review",
       "summary": "OpenJDK reached eth0 with the interface flags from #16059, then failed to read IPV6_MULTICAST_HOPS. Five shared syscall cases on both gVisor network modes now agree with Linux, including which packet a connected dual-stack sender loops back.",
       "evidence": [
         {
@@ -100377,6 +100377,20 @@
           "title": "Implement IPv6 multicast hop and loopback options",
           "body": "OpenJDK’s DatagramSocketMulticasting test failed when #16059 exposed a\nmulticast-capable interface. Its default DatagramSocket reads\nIPV6_MULTICAST_HOPS even when sending to an IPv4 group. Netstack\nreturned ENOPROTOOPT. In IPv4-only mode, the JDK reads IP_MULTICAST_TTL\nand IP_MULTICAST_LOOP into a one-byte buffer, which netstack also\nrejected [1] [2].\n\nKeep IPv4 and IPv6 multicast settings independent. On a dual-stack\nsocket sending to an IPv4-mapped group, Linux uses the IPv4 TTL and the\nIPv6 socket’s loopback setting [3]. Change the connected route’s\nloopback policy when the application sets the option. A send that\nalready acquired the route keeps its original policy. With host\nnetworking, forward IPV6_MULTICAST_LOOP to the host socket.\n\nFive shared syscall cases cover option lengths, independent values, and\ndelivery over a real multicast interface. Stock delivered a packet after\nthe sender disabled loopback. Linux, corrected netstack and corrected\nhostinet delivered the following packet with IPv4 TTL 11 [4] [5]. The\noriginal Java test also completed on eth0 in both its default and\nIPv4-only modes [6]. A focused writer test sends two packets after\nchanging the option. Mutating the old route incorrectly disables\nloopback for the first packet; retaining its acquired route passes, as\ndo the full network suite and its analyzer [7].\n\n[1]: https://buildkite.com/organizations/gvisor/pipelines/pipeline/builds/52852/jobs/01a18479-3be3-4571-8423-f723c54a33b6/log\n[2]: https://github.com/tamird/gvisor/actions/runs/41131750771/artifacts/13013753296\n[3]: https://github.com/torvalds/linux/blob/7d0a66e4b/net/core/sock.c#L774-L790\n[4]: https://github.com/tamird/gvisor/actions/runs/41139775803/artifacts/13017933283\n[5]: https://github.com/tamird/gvisor/actions/runs/41143755175/artifacts/13020224398\n[6]: https://github.com/tamird/gvisor/actions/runs/41143755175/artifacts/13020616149\n[7]: https://github.com/tamird/gvisor/actions/runs/41145500718/artifacts/13021260853",
           "url": "https://github.com/tamird/gvisor/commit/0a70689c3"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "d428bc6719ca5987256cf272c4db01b21420ccea",
+          "baseHead": "5ecd022f3e5b61739afec601d98690a99cd2b1cf",
+          "url": "https://github.com/tamird/gvisor/commit/d428bc6719ca5987256cf272c4db01b21420ccea",
+          "title": "Implement IPv6 multicast hop and loopback options",
+          "body": "OpenJDK’s DatagramSocketMulticasting test failed when #16059 exposed a\nmulticast-capable interface. Its default DatagramSocket reads\nIPV6_MULTICAST_HOPS even when sending to an IPv4 group. Netstack\nreturned ENOPROTOOPT. In IPv4-only mode, the JDK reads IP_MULTICAST_TTL\nand IP_MULTICAST_LOOP into a one-byte buffer, which netstack also\nrejected [1] [2].\n\nKeep IPv4 and IPv6 multicast settings independent. On a dual-stack\nsocket sending to an IPv4-mapped group, Linux uses the IPv4 TTL and the\nIPv6 socket’s loopback setting [3]. Change the connected route’s\nloopback policy when the application sets the option. A send that\nalready acquired the route keeps its original policy. With host\nnetworking, forward IPV6_MULTICAST_LOOP to the host socket.\n\nShared syscall cases cover short IPv4 and IPv6 option reads, independent\nvalues, and delivery over a real multicast interface. Stock delivered a\npacket after the sender disabled loopback. Linux, corrected netstack and corrected\nhostinet delivered the following packet with IPv4 TTL 11 [4] [5]. The\noriginal Java test also completed on eth0 in both its default and\nIPv4-only modes [6]. A focused writer test sends two packets after\nchanging the option. Mutating the old route incorrectly disables\nloopback for the first packet; retaining its acquired route passes, as\ndo the full network suite and its analyzer [7].\n\n[1]: https://buildkite.com/organizations/gvisor/pipelines/pipeline/builds/52852/jobs/01a18479-3be3-4571-8423-f723c54a33b6/log\n[2]: https://github.com/tamird/gvisor/actions/runs/41131750771/artifacts/13013753296\n[3]: https://github.com/torvalds/linux/blob/7d0a66e4b/net/core/sock.c#L774-L790\n[4]: https://github.com/tamird/gvisor/actions/runs/41139775803/artifacts/13017933283\n[5]: https://github.com/tamird/gvisor/actions/runs/41143755175/artifacts/13020224398\n[6]: https://github.com/tamird/gvisor/actions/runs/41143755175/artifacts/13020616149\n[7]: https://github.com/tamird/gvisor/actions/runs/41145500718/artifacts/13021260853",
+          "summary": "Give zero-length, short and full IPv4 reads separate tests, and distinguish the default and updated values in the dual-stack test. All 13 cases passed on each of native Linux, systrap netstack, and systrap hostinet.",
+          "requestedAt": "2026-12-21T22:41:34.023268+00:00",
+          "outcome": "posted",
+          "at": "2026-12-21T23:05:51.507366+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/16875"
         }
       ],
       "refinement": {
@@ -100389,53 +100403,34 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "5ecd022f3e5b61739afec601d98690a99cd2b1cf",
-        "observedAt": "2026-12-21T22:41:34.023268+00:00",
-        "disposition": "Give zero-length, short and full IPv4 reads separate tests, and distinguish the default and updated values in the dual-stack test. All 13 cases passed on each of native Linux, systrap netstack, and systrap hostinet.",
-        "nextAction": "Review the amended source and PR description.",
+        "sourceHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d",
+        "observedAt": "2026-12-21T23:05:51.507366+00:00",
+        "disposition": "Published the approved source with an identical tree and a DCO sign-off. Replied to both review threads and requested nybidari again. Existing requests to carzh and manninglucas remain. DCO passed.",
+        "nextAction": "Check required CI for the new public head and follow the outstanding review.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/d428bc6719ca5987256cf272c4db01b21420ccea",
-          "https://github.com/tamird/gvisor/actions/runs/50916466445",
-          "https://github.com/tamird/gvisor/commit/24e50ab4a342f5f7ba6ef9fa849a3e56dba2a9a0",
-          "https://github.com/tamird/gvisor/actions/runs/50913293452",
-          "https://github.com/tamird/gvisor/commit/6cf7db4bbb1285273112f4e51483281787c864be",
-          "https://github.com/tamird/gvisor/actions/runs/50911964628",
-          "https://github.com/tamird/gvisor/commit/84beb70d92f1914488b489a35080690b78017006",
-          "https://github.com/tamird/gvisor/actions/runs/50906574134",
-          "https://github.com/tamird/gvisor/actions/runs/50907448937",
-          "https://github.com/gvisor/gvisor/pull/16875#discussion_r4984843969",
-          "https://github.com/gvisor/gvisor/pull/16875#discussion_r4984834800",
-          "https://github.com/gvisor/gvisor/pull/16875#issuecomment-7721682533",
-          "https://github.com/google/gvisor/pull/16875",
-          "https://github.com/tamird/gvisor/commit/0a70689c3",
-          "https://github.com/tamird/gvisor/actions/runs/42309240103/artifacts/13546953613",
-          "https://github.com/google/gvisor/actions/runs/42310119467/job/128209179856",
-          "https://github.com/gvisor/gvisor/pull/16875",
-          "https://github.com/tamird/gvisor/commit/0a70689c3640ab660307b0548f76087316803748",
-          "https://github.com/tamird/gvisor/commit/a158f02b7f62e87e4feb84271aeda7192cbb1a12",
-          "https://buildkite.com/gvisor/first-pass/builds/4422",
-          "https://github.com/gvisor/gvisor/pull/16875#issuecomment-7509472029",
-          "https://github.com/tamird/gvisor/commit/e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
-          "https://app.buildbuddy.io/invocation/f2c3055d-5acb-4e7a-b2ca-40f1d19283a6",
-          "https://app.buildbuddy.io/invocation/d32e3242-7586-4194-9ca9-8293d456a5eb"
+          "https://github.com/gvisor/gvisor/pull/16875/commits/35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d",
+          "https://reviewable.io/reviews/gvisor/gvisor/16875#gh-4984834800",
+          "https://reviewable.io/reviews/gvisor/gvisor/16875#gh-4984843969",
+          "https://github.com/tamird/gvisor/actions/runs/50916466445"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Approval of d428bc6719.",
+        "recheckCondition": "Terminal CI or reviewer response on the published revision.",
         "latestContributorDecision": {
           "outcome": "approved",
-          "head": "e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
-          "at": "2026-12-08T11:41:52.131Z",
-          "note": "Test-only amendment delivered and DCO passed. Follow fresh First Pass and existing reviewers.",
-          "publishedHead": "8c328048584a0fc04e1e317de5fbb10c91650b09"
+          "head": "d428bc6719ca5987256cf272c4db01b21420ccea",
+          "publishedHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d",
+          "at": "2026-12-21T23:05:51.507366+00:00",
+          "note": "Approved source and description published. The signed-off commit has the same tree."
         },
         "frontierDiagnosis": "Replaced the undefined testutil call with netip.MustParseAddr. The network test passed on Linux.",
         "frontierChecks": [
           "https://app.buildbuddy.io/invocation/6a2c7d93-47b1-459c-ac3b-7316f6c8e2ae"
         ],
         "stage": "Published and verified on GitHub",
-        "candidateHead": "d428bc6719ca5987256cf272c4db01b21420ccea"
+        "candidateHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d",
+        "providerHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d"
       },
-      "updatedAt": "2026-12-21T22:41:34.023268+00:00",
+      "updatedAt": "2026-12-21T23:05:51.507366+00:00",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
@@ -100457,17 +100452,6 @@
         ],
         "qualification": "Only the DCO old/new tree and parents are identical. Existing tests, benchmark results and reviews retain their recorded source scopes; no new approval is asserted.",
         "priorOwner": "Maintainer"
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "d428bc6719ca5987256cf272c4db01b21420ccea",
-        "baseHead": "5ecd022f3e5b61739afec601d98690a99cd2b1cf",
-        "url": "https://github.com/tamird/gvisor/commit/d428bc6719ca5987256cf272c4db01b21420ccea",
-        "title": "Implement IPv6 multicast hop and loopback options",
-        "body": "OpenJDK’s DatagramSocketMulticasting test failed when #16059 exposed a\nmulticast-capable interface. Its default DatagramSocket reads\nIPV6_MULTICAST_HOPS even when sending to an IPv4 group. Netstack\nreturned ENOPROTOOPT. In IPv4-only mode, the JDK reads IP_MULTICAST_TTL\nand IP_MULTICAST_LOOP into a one-byte buffer, which netstack also\nrejected [1] [2].\n\nKeep IPv4 and IPv6 multicast settings independent. On a dual-stack\nsocket sending to an IPv4-mapped group, Linux uses the IPv4 TTL and the\nIPv6 socket’s loopback setting [3]. Change the connected route’s\nloopback policy when the application sets the option. A send that\nalready acquired the route keeps its original policy. With host\nnetworking, forward IPV6_MULTICAST_LOOP to the host socket.\n\nShared syscall cases cover short IPv4 and IPv6 option reads, independent\nvalues, and delivery over a real multicast interface. Stock delivered a\npacket after the sender disabled loopback. Linux, corrected netstack and corrected\nhostinet delivered the following packet with IPv4 TTL 11 [4] [5]. The\noriginal Java test also completed on eth0 in both its default and\nIPv4-only modes [6]. A focused writer test sends two packets after\nchanging the option. Mutating the old route incorrectly disables\nloopback for the first packet; retaining its acquired route passes, as\ndo the full network suite and its analyzer [7].\n\n[1]: https://buildkite.com/organizations/gvisor/pipelines/pipeline/builds/52852/jobs/01a18479-3be3-4571-8423-f723c54a33b6/log\n[2]: https://github.com/tamird/gvisor/actions/runs/41131750771/artifacts/13013753296\n[3]: https://github.com/torvalds/linux/blob/7d0a66e4b/net/core/sock.c#L774-L790\n[4]: https://github.com/tamird/gvisor/actions/runs/41139775803/artifacts/13017933283\n[5]: https://github.com/tamird/gvisor/actions/runs/41143755175/artifacts/13020224398\n[6]: https://github.com/tamird/gvisor/actions/runs/41143755175/artifacts/13020616149\n[7]: https://github.com/tamird/gvisor/actions/runs/41145500718/artifacts/13021260853",
-        "summary": "Give zero-length, short and full IPv4 reads separate tests, and distinguish the default and updated values in the dual-stack test. All 13 cases passed on each of native Linux, systrap netstack, and systrap hostinet.",
-        "requestedAt": "2026-12-21T22:41:34.023268+00:00"
       }
     },
     {
@@ -158825,40 +158809,37 @@
       "title": "Build the Go branch archive without the builder image",
       "followup": {
         "owner": "root",
-        "nextAction": "Review the amended source and PR description.",
+        "nextAction": "Review the revised comment and commit message. Parsed Buildkite configuration and the two GitHub build jobs match the previous candidate.",
         "sourceHead": "359c4d876578d08c36c550752b2736d271e21bb8",
-        "candidateHead": "21283d3d70589d5fe28c6078133891d9019dabdc",
-        "observedAt": "2026-12-21T22:41:34.023268+00:00",
-        "disposition": "Explain that the generated export is compiled for Go consumers and why preserving the source checkout keeps the job cleanup hook available. The parsed Buildkite pipeline is unchanged from the previously qualified code.",
+        "candidateHead": "e2abdb4a3aa324450571abb10586b44ec98ccd07",
+        "observedAt": "2026-12-21T23:05:51.507366+00:00",
+        "disposition": "The Go workflow runs go_branch.sh and builds the generated branch on pull requests and before publishing from master. Buildkite continues to compile the export on all existing platforms and keeps its checkout available for cleanup.",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/21283d3d70589d5fe28c6078133891d9019dabdc",
-          "https://github.com/tamird/gvisor/actions/runs/50907066684",
-          "https://github.com/tamird/gvisor/commit/36968df9cd58fc1c7d46bac1941b787d7800728b",
-          "https://github.com/tamird/gvisor/commit/fd9820437b7e01d72ce78971838ad89aaf5ed604",
-          "https://reviewable.io/reviews/gvisor/gvisor/18761#gh-4981666428",
-          "https://reviewable.io/reviews/gvisor/gvisor/18761#gh-4981666435"
+          "https://github.com/tamird/gvisor/blob/e2abdb4a3aa324450571abb10586b44ec98ccd07/.github/workflows/go.yml",
+          "https://github.com/tamird/gvisor/commit/e2abdb4a3aa324450571abb10586b44ec98ccd07",
+          "https://github.com/tamird/gvisor/actions/runs/50907066684"
         ],
-        "recheckCondition": "Approval of 21283d3d70."
+        "recheckCondition": "Approval of e2abdb4a3a."
       },
-      "updatedAt": "2026-12-21T22:41:34.023268+00:00",
+      "updatedAt": "2026-12-21T23:05:51.507366+00:00",
       "refinement": {
         "before": {
           "head": "359c4d876578d08c36c550752b2736d271e21bb8"
         },
         "after": {
-          "head": "21283d3d70589d5fe28c6078133891d9019dabdc"
+          "head": "e2abdb4a3aa324450571abb10586b44ec98ccd07"
         }
       },
       "contributorReview": {
         "kind": "amendment",
         "status": "pending",
-        "head": "21283d3d70589d5fe28c6078133891d9019dabdc",
+        "head": "e2abdb4a3aa324450571abb10586b44ec98ccd07",
         "baseHead": "359c4d876578d08c36c550752b2736d271e21bb8",
-        "url": "https://github.com/tamird/gvisor/commit/21283d3d70589d5fe28c6078133891d9019dabdc",
-        "title": "Build Go exports without the builder image",
-        "body": "The generated go branch lets consumers build gVisor as a Go module.\nBuildkite checks that the exported module compiles on several\nplatforms. Starting the builder image and generating a Git commit\nadd work to checks that only need the exported files.\n\nBuild the export with the host Bazel and compile it in a temporary\ndirectory. The generated go branch has no Buildkite hooks, so keep\nthe source checkout in place to let post-command stop Bazel and\nremove its temporary directory. The GitHub jobs still create the\nbranch for validation and publication.",
-        "summary": "Explain that the generated export is compiled for Go consumers and why preserving the source checkout keeps the job cleanup hook available. The parsed Buildkite pipeline is unchanged from the previously qualified code.",
-        "requestedAt": "2026-12-21T22:41:34.023268+00:00"
+        "url": "https://github.com/tamird/gvisor/commit/e2abdb4a3aa324450571abb10586b44ec98ccd07",
+        "title": "Check exported Go sources without the builder image",
+        "body": "Consumers build the exported gVisor module from the go branch.\nBuildkite checks that the exported sources compile for Linux, macOS,\nWindows, FreeBSD, and OpenBSD. Those checks need the exported files\nand the Go toolchain. They can skip starting the builder image and\ncreating a Git commit.\n\nBuild the export with the host Bazel and compile it in a temporary\ndirectory. Keep the source checkout so Buildkite can run its\npost-command hook, which stops Bazel and removes its temporary\ndirectory.\n\nThe Go workflow runs tools/go_branch.sh on pull requests and builds\nthe generated branch. It repeats both steps on master before publishing\nthe branch.",
+        "summary": "The Go workflow runs go_branch.sh and builds the generated branch on pull requests and before publishing from master. Buildkite continues to compile the export on all existing platforms and keeps its checkout available for cleanup.",
+        "requestedAt": "2026-12-21T23:05:51.507366+00:00"
       }
     },
     {
