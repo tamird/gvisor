@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-21T21:36:18.651456+00:00",
+    "updatedAt": "2026-12-21T21:50:23.786654+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -14779,7 +14779,7 @@
       "group": "bazel",
       "status": "Amendment published",
       "head": "8f6deadfd8adc8ae3b9691390d88750fec6608e8",
-      "updatedAt": "2026-12-18T02:12:27.980874+00:00",
+      "updatedAt": "2026-12-21T21:50:23.786654+00:00",
       "summary": "Published the approved direct test transition and linked with_cfg #290 in source and PR description.",
       "number": 15370,
       "reviewDecision": null,
@@ -14935,10 +14935,10 @@
       ],
       "refinement": {
         "before": {
-          "head": "b3cf8596d76414ded469a8a0e4638423fe47032f"
+          "head": "8f6deadfd8adc8ae3b9691390d88750fec6608e8"
         },
         "after": {
-          "head": "d41dcb1744e773fe6d7f58b1ad1ee0c1e0771d55"
+          "head": "433745c5fd0ec87385f591a571cfd6d658d03734"
         }
       },
       "settledReviews": [
@@ -15026,11 +15026,14 @@
       },
       "followup": {
         "owner": "root",
-        "sourceHead": "da6c0ddc4e31b82bc13ec73c89e92ddc476be592",
-        "observedAt": "2026-12-16T00:28:23.936Z",
-        "disposition": "Resolved four addressed Ryan threads. The follow-up review confirms an internal adapter change is required and flags static non-pure architecture variants bypassing musl.",
-        "nextAction": "Follow CI and the outstanding native review requests.",
+        "sourceHead": "8f6deadfd8adc8ae3b9691390d88750fec6608e8",
+        "observedAt": "2026-12-21T21:49:45.205906+00:00",
+        "disposition": "Restore architectures at the shared tools adapter, remove the unused musl variant, and reject static cgo architecture variants.",
+        "nextAction": "Check wildcard and mixed-architecture targets. A maintainer still needs to confirm the internal adapter can accept architectures.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/433745c5fd0ec87385f591a571cfd6d658d03734",
+          "https://github.com/tamird/gvisor/actions/runs/50906939208",
+          "https://github.com/tamird/gvisor/actions/runs/50907120094",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938913736",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988674",
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988669",
@@ -15038,7 +15041,7 @@
           "https://github.com/gvisor/gvisor/pull/15370#discussion_r4938988708"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New feedback or CI outcome.",
+        "recheckCondition": "Terminal qualification and source review.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -15342,7 +15345,8 @@
           "links": [
             "https://github.com/fmeum/with_cfg.bzl/issues/290"
           ]
-        }
+        },
+        "candidateHead": "433745c5fd0ec87385f591a571cfd6d658d03734"
       }
     },
     {
@@ -100363,19 +100367,22 @@
       ],
       "refinement": {
         "before": {
-          "head": "972a7152fa77dc23d98e4cdd3f03a330e615c222"
+          "head": "5ecd022f3e5b61739afec601d98690a99cd2b1cf"
         },
         "after": {
-          "head": "0a70689c3640ab660307b0548f76087316803748"
+          "head": "84beb70d92f1914488b489a35080690b78017006"
         }
       },
       "followup": {
         "owner": "root",
         "sourceHead": "5ecd022f3e5b61739afec601d98690a99cd2b1cf",
-        "observedAt": "2026-12-15T02:55:16.777937+00:00",
-        "disposition": "Replaced the undefined testutil call with netip.MustParseAddr. The network test passed on Linux.",
-        "nextAction": "Check public CI on the published head.",
+        "observedAt": "2026-12-21T21:49:45.205906+00:00",
+        "disposition": "Enable truncated IPV6_MULTICAST_HOPS reads in hostinet, reuse skType, and exercise one-byte getsockopt in the existing syscall test.",
+        "nextAction": "Verify native Linux, netstack and hostinet before publication.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/84beb70d92f1914488b489a35080690b78017006",
+          "https://github.com/tamird/gvisor/actions/runs/50906574134",
+          "https://github.com/tamird/gvisor/actions/runs/50907448937",
           "https://github.com/gvisor/gvisor/pull/16875#issuecomment-7721682533",
           "https://github.com/google/gvisor/pull/16875",
           "https://github.com/tamird/gvisor/commit/0a70689c3",
@@ -100391,7 +100398,7 @@
           "https://app.buildbuddy.io/invocation/d32e3242-7586-4194-9ca9-8293d456a5eb"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "CI or review changes.",
+        "recheckCondition": "Terminal qualification and source review.",
         "latestContributorDecision": {
           "outcome": "approved",
           "head": "e4b5dc2cf0aa8a94548e624cb0d17fd476e2df52",
@@ -100403,9 +100410,10 @@
         "frontierChecks": [
           "https://app.buildbuddy.io/invocation/6a2c7d93-47b1-459c-ac3b-7316f6c8e2ae"
         ],
-        "stage": "Published and verified on GitHub"
+        "stage": "Published and verified on GitHub",
+        "candidateHead": "84beb70d92f1914488b489a35080690b78017006"
       },
-      "updatedAt": "2026-12-17T19:29:21.261968+00:00",
+      "updatedAt": "2026-12-21T21:50:23.786654+00:00",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
@@ -112012,10 +112020,10 @@
       "url": "https://github.com/google/gvisor/pull/17230",
       "status": "open",
       "ref": "research/packetimpact-recvbuf-read-after-ack",
-      "head": "c48c19e526c11707ce506e5679e4474683fdbf35",
-      "title": "Wait for the TCP burst before draining the socket",
+      "head": "59ad8490d41909e59078b982a87a769352d2dd53",
+      "title": "Fill the TCP receive buffer before reducing it",
       "group": "tests",
-      "updatedAt": "2026-12-21T21:36:18.651456+00:00",
+      "updatedAt": "2026-12-21T21:50:23.786654+00:00",
       "summary": "The test fills the socket and waits for a cumulative ACK before lowering the buffer below the bytes queued. An empty probe elicits an ACK after the attempted extra segment. The revised test passed twenty times per stack. Keeping the default buffer let both stacks accept the extra segment.",
       "evidence": [
         {
@@ -112060,14 +112068,28 @@
           "at": "2026-11-08T13:46:49Z",
           "outcome": "approved",
           "postedURL": "https://github.com/google/gvisor/pull/17230"
+        },
+        {
+          "kind": "amendment",
+          "status": "settled",
+          "head": "ec1aeed6e86414b5129330b43f4ec29ac9acfc6c",
+          "baseHead": "c48c19e526c11707ce506e5679e4474683fdbf35",
+          "url": "https://github.com/tamird/gvisor/commit/ec1aeed6e86414b5129330b43f4ec29ac9acfc6c",
+          "title": "Fill the TCP receive buffer before reducing it",
+          "body": "TestReduceRecvBuf can free receive buffer space while the DUT is still\nprocessing the data it sent [1]. Fill the socket and wait for its\ncumulative ACK before shrinking the buffer below the bytes queued.\nThen send one more segment inside the advertised window.\n\nAn empty probe follows the data on the same connection and elicits an\nACK even if the full receive buffer silently drops the data segment.\nCheck that the ACK did not advance and the socket yields only the\noriginal bytes.\n\n[1]: https://buildkite.com/gvisor/pipeline/builds/53913#01a1b9e5-b60c-4642-adc2-60db34945a04",
+          "summary": "Replace the reverse-window handshake with one fill, one reduction, and one ACK check. Both Linux and netstack passed 20 fresh runs. Both accepted the same extra segment with the default buffer.",
+          "requestedAt": "2026-12-21T21:36:18.651456+00:00",
+          "outcome": "posted",
+          "at": "2026-12-21T21:49:45.205906+00:00",
+          "postedURL": "https://github.com/google/gvisor/pull/17230"
         }
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "c48c19e526c11707ce506e5679e4474683fdbf35",
-        "observedAt": "2026-12-21T21:36:18.651456+00:00",
-        "disposition": "Prepared and qualified the receive-buffer test amendment after Lucas reported that the reverse-window update stalled on Linux.",
-        "nextAction": "Review the exact amendment. After approval, update the PR title and description with the source, then reply to Lucas on the existing Reviewable discussion.",
+        "sourceHead": "59ad8490d41909e59078b982a87a769352d2dd53",
+        "observedAt": "2026-12-21T21:49:45.205906+00:00",
+        "disposition": "Published the approved amendment with its matching PR description and replied to Lucas Manning in Reviewable.",
+        "nextAction": "Lucas requested for re-review. The signed published tree matches the 20-pass-per-stack qualification and both default-buffer controls.",
         "evidence": [
           "https://reviewable.io/reviews/gvisor/gvisor/17230#gh-5006675244",
           "https://github.com/tamird/gvisor/actions/runs/50904205601",
@@ -112109,7 +112131,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/1555#01a1ead9-ee6f-4b08-8842-4cbf373db997"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Approval of ec1aeed6e8. Published first-pass status remains failed on c48c19e526.",
+        "recheckCondition": "New review or exact-head CI.",
         "attentionDispositions": [
           {
             "reason": "author-public-checks",
@@ -112161,10 +112183,8 @@
             }
           }
         ],
-        "frontierDiagnosis": ":broom: Lint exited 80. :building_construction: Gazelle BUILD file check exited 80. :golang: Nogo tests exited 80",
-        "frontierChecks": [
-          "https://buildkite.com/gvisor/first-pass/builds/1555"
-        ]
+        "frontierDiagnosis": null,
+        "frontierChecks": []
       },
       "dcoAmendment": {
         "oldHead": "18e64362979d3736afd49753eb1504e029a3f2f4",
@@ -112190,24 +112210,11 @@
       },
       "refinement": {
         "before": {
-          "head": "c48c19e526c11707ce506e5679e4474683fdbf35",
-          "base": "451b92800b9cb82262dc8a735388f7cf4d17d895"
+          "head": "c48c19e526c11707ce506e5679e4474683fdbf35"
         },
         "after": {
-          "head": "ec1aeed6e86414b5129330b43f4ec29ac9acfc6c",
-          "base": "a56fcfff145ef368087ceac59a8b216b18b75271"
+          "head": "59ad8490d41909e59078b982a87a769352d2dd53"
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "head": "ec1aeed6e86414b5129330b43f4ec29ac9acfc6c",
-        "baseHead": "c48c19e526c11707ce506e5679e4474683fdbf35",
-        "url": "https://github.com/tamird/gvisor/commit/ec1aeed6e86414b5129330b43f4ec29ac9acfc6c",
-        "title": "Fill the TCP receive buffer before reducing it",
-        "body": "TestReduceRecvBuf can free receive buffer space while the DUT is still\nprocessing the data it sent [1]. Fill the socket and wait for its\ncumulative ACK before shrinking the buffer below the bytes queued.\nThen send one more segment inside the advertised window.\n\nAn empty probe follows the data on the same connection and elicits an\nACK even if the full receive buffer silently drops the data segment.\nCheck that the ACK did not advance and the socket yields only the\noriginal bytes.\n\n[1]: https://buildkite.com/gvisor/pipeline/builds/53913#01a1b9e5-b60c-4642-adc2-60db34945a04",
-        "summary": "Replace the reverse-window handshake with one fill, one reduction, and one ACK check. Both Linux and netstack passed 20 fresh runs. Both accepted the same extra segment with the default buffer.",
-        "requestedAt": "2026-12-21T21:36:18.651456+00:00"
       }
     },
     {
@@ -140823,7 +140830,7 @@
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
       "status": "Bazel source cutover qualifying on current master",
-      "updatedAt": "2026-12-21T20:59:18.444106+00:00",
+      "updatedAt": "2026-12-21T21:50:23.786654+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140832,20 +140839,21 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "BuildBuddy compiled Node 22.2.0, embedtest and the native addons on the rebased source. The archive write failed because foreign_cc expansion added a literal dollar sign to the output path. The current revision reads INSTALLDIR directly and is qualifying image assembly, cold shard loading, and both filesystem modes. The Docker helper tests and 374-entry license audit passed.",
-        "nextAction": "Finish the BuildBuddy image build and the hosted qualification of both directfs and goferfs. Surface the complete revision and PR description for review once those results are available.",
-        "recheckCondition": "The source-built image and both runtime modes report terminal outcomes.",
+        "disposition": "BuildBuddy produced the Node archive. The hosted run executed and passed all seven directfs smoke cases, including embedding and the native addons. A receipt assertion expected TAP instead of the runner’s batch logs and stopped the workflow before full-suite qualification.",
+        "nextAction": "Corrected the receipt parser and verified it against the seven passing cases. The same source is qualifying again for the full suite and both filesystem modes.",
+        "recheckCondition": "Terminal result of the corrected run.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-21T20:59:18.444106+00:00",
+        "observedAt": "2026-12-21T21:49:45.205906+00:00",
         "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/50896722932",
+          "https://github.com/tamird/gvisor/actions/runs/50906010510",
           "https://github.com/tamird/gvisor/commit/dfc939202722e80754efd345e374b9ac7b0344e9",
           "https://github.com/gvisor/gvisor/pull/18779",
           "https://app.buildbuddy.io/invocation/5d41f74b-b297-43e8-956e-dfd33f56fbc3",
-          "https://app.buildbuddy.io/invocation/c5d2a94a-c9c1-46b2-9073-e85965766d2a",
-          "https://github.com/tamird/gvisor/actions/runs/50896722932"
+          "https://app.buildbuddy.io/invocation/c5d2a94a-c9c1-46b2-9073-e85965766d2a"
         ],
         "attentionDispositions": [
           {
@@ -155540,14 +155548,17 @@
       "group": "runtime",
       "status": "open",
       "head": "1a77a516b55eb9e2c8f7057da2700e797866d37c",
-      "updatedAt": "2026-12-14T11:34:00Z",
+      "updatedAt": "2026-12-21T21:50:23.786654+00:00",
       "summary": "Approved default-readiness amendment is published at 1a77a516b. DCO passes and the PR is mergeable. Ayush received the substantive reply and a native review request; Lucas remains requested. Fresh GitHub checks and First Pass #5664 are running.",
       "followup": {
         "owner": "root",
         "sourceHead": "1a77a516b55eb9e2c8f7057da2700e797866d37c",
-        "nextAction": "Follow exact-head CI and reviewer feedback; address failures or new findings.",
-        "recheckCondition": "CI completion or reviewer feedback on 1a77a516b.",
+        "nextAction": "Verify native Linux and systrap before publication.",
+        "recheckCondition": "Terminal qualification and source review.",
         "evidence": [
+          "https://github.com/tamird/gvisor/commit/35ba83319e46a2ec184199674bac7b40d8106eaa",
+          "https://github.com/tamird/gvisor/actions/runs/50906804444",
+          "https://github.com/tamird/gvisor/actions/runs/50907448863",
           "https://github.com/gvisor/gvisor/pull/18627",
           "https://github.com/tamird/gvisor/actions/runs/49121694041",
           "https://github.com/tamird/gvisor/actions/runs/49121697263",
@@ -155565,7 +155576,18 @@
           "https://app.buildbuddy.io/invocation/28efc1e0-6ef3-4e34-a634-1333a4d50131",
           "https://app.buildbuddy.io/invocation/88670abb-0bf5-4f18-9578-36ab8a310010"
         ],
-        "mergeable": "MERGEABLE"
+        "mergeable": "MERGEABLE",
+        "candidateHead": "35ba83319e46a2ec184199674bac7b40d8106eaa",
+        "observedAt": "2026-12-21T21:49:45.205906+00:00",
+        "disposition": "Add one syscall test for poll readiness and epoll EPERM on the same descriptor before and after overlay copy-up."
+      },
+      "refinement": {
+        "before": {
+          "head": "1a77a516b55eb9e2c8f7057da2700e797866d37c"
+        },
+        "after": {
+          "head": "35ba83319e46a2ec184199674bac7b40d8106eaa"
+        }
       }
     },
     {
@@ -157948,10 +157970,27 @@
       "head": "598b22f74474932a690565738791fe9161af2727",
       "followup": {
         "owner": "root",
-        "nextAction": "First Pass passed. Await Etienne and Ryan’s requested reviews.",
-        "publicFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6101"
+        "nextAction": "Confirm the staged-binaries checker builds on the rebased source.",
+        "publicFirstPass": "https://buildkite.com/gvisor/first-pass/builds/6101",
+        "sourceHead": "598b22f74474932a690565738791fe9161af2727",
+        "candidateHead": "b85e91fb5354afcc41e06928c2ced3cd2e1300a3",
+        "observedAt": "2026-12-21T21:49:45.205906+00:00",
+        "disposition": "Use the existing Buildkite step condition and remove the shell guard. The extracted command forwarded a fixture and failed on an empty object with pipefail.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/b85e91fb5354afcc41e06928c2ced3cd2e1300a3",
+          "https://github.com/tamird/gvisor/actions/runs/50907143199"
+        ],
+        "recheckCondition": "Terminal qualification and source review."
       },
-      "updatedAt": "2026-12-16T01:49:47.060340+00:00"
+      "updatedAt": "2026-12-21T21:50:23.786654+00:00",
+      "refinement": {
+        "before": {
+          "head": "598b22f74474932a690565738791fe9161af2727"
+        },
+        "after": {
+          "head": "b85e91fb5354afcc41e06928c2ced3cd2e1300a3"
+        }
+      }
     },
     {
       "id": "pr:18703",
@@ -158708,9 +158747,26 @@
       "title": "Build the Go branch archive without the builder image",
       "followup": {
         "owner": "root",
-        "nextAction": "Check First Pass and maintainer feedback."
+        "nextAction": "Verify Bazel export on the rebased source. Actual Buildkite post-command behavior remains a publication check.",
+        "sourceHead": "359c4d876578d08c36c550752b2736d271e21bb8",
+        "candidateHead": "fd9820437b7e01d72ce78971838ad89aaf5ed604",
+        "observedAt": "2026-12-21T21:49:45.205906+00:00",
+        "disposition": "Build the exported module in a temporary directory in all six Buildkite checks so post-command still runs in the source checkout. Use one Git staging command for branch generation.",
+        "evidence": [
+          "https://github.com/tamird/gvisor/commit/fd9820437b7e01d72ce78971838ad89aaf5ed604",
+          "https://github.com/tamird/gvisor/actions/runs/50907066684"
+        ],
+        "recheckCondition": "Terminal qualification and source review."
       },
-      "updatedAt": "2026-12-17T17:38:33.964923+00:00"
+      "updatedAt": "2026-12-21T21:50:23.786654+00:00",
+      "refinement": {
+        "before": {
+          "head": "359c4d876578d08c36c550752b2736d271e21bb8"
+        },
+        "after": {
+          "head": "fd9820437b7e01d72ce78971838ad89aaf5ed604"
+        }
+      }
     },
     {
       "id": "pr:18762",
