@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "${BUILD_WORKSPACE_DIRECTORY:?}"
+source_commit=$(git cat-file -p HEAD | sed -n "s/^parent //p" | head -1)
+[[ "$source_commit" =~ ^[0-9a-f]{40}$ ]]
+printf 'Qualified gVisor source: %s\n' "$source_commit"
+mapfile -d '' -t options < <(python3 -c 'import json,os,sys; sys.stdout.buffer.write(b"".join(x.encode()+b"\0" for x in json.loads(os.environ["QUALIFICATION_BAZEL_OPTIONS_JSON"])))')
+bazel=${QUALIFICATION_BAZEL:?}
+archive_target=//images/runtimes/nodejs22.2.0:node_archive
+runtime_target=//test/runtimes:nodejs22.2.0
+"$bazel" build "${options[@]}" --remote_download_outputs=toplevel "$archive_target" //:release
+install_dir=$(mktemp -d "$RUNNER_TEMP/node-runtime-release.XXXXXXXX")
+chmod 755 "$install_dir"
+cp -aL bazel-bin/release/. "$install_dir/"
+runsc="$install_dir/runsc"
+image=gvisor.dev/images/runtimes/nodejs22.2.0:latest
+runtimes=()
+cleanup() {
+  for runtime in "${runtimes[@]}"; do
+    sudo "$runsc" uninstall --runtime="$runtime" || true
+  done
+  sudo systemctl reload docker || true
+  docker image rm "$image" >/dev/null 2>&1 || true
+  rm -rf "$install_dir"
+}
+trap cleanup EXIT
+filters=embedding/test-embedding.js,addons/hello-world/test-worker.js,js-native-api/6_object_wrap/test-object-wrap-ref.js,parallel/test-http-outgoing-end-cork.js,parallel/test-http-remove-connection-header-persists-connection.js,parallel/test-http-server-headers-timeout-keepalive.js,parallel/test-tls-autoselectfamily-servername.js
+errors=0
+for directfs in true false; do
+  runtime="runsc-node22-$directfs"
+  sudo "$runsc" install --runtime="$runtime" --clobber=false \
+    --download-sidecars=never --require-sidecars=never -- \
+    --platform=systrap --watchdog-action=panic --allow-suid \
+    --TESTONLY-test-name-env=RUNSC_TEST_NAME "--directfs=$directfs"
+  runtimes+=("$runtime")
+  sudo systemctl reload docker
+  docker info --format '{{range $name, $_ := .Runtimes}}{{println $name}}{{end}}' | grep -Fx "$runtime"
+  echo "Verifying Node runtime cases with directfs=$directfs"
+  log="$RUNNER_TEMP/node22-smoke-$directfs.log"
+  if ! "$bazel" test "${options[@]}" --strategy=TestRunner=local \
+    --test_sharding_strategy=explicit --local_test_jobs=4 --nocache_test_results --test_output=all \
+    --test_env="RUNTIME=$runtime" --test_env="RUNTIME_TESTS_FILTER=$filters" \
+    "$runtime_target" 2>&1 | tee "$log"; then
+    errors=1
+    continue
+  fi
+  python3 - "$log" "$filters" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+text = Path(sys.argv[1]).read_text()
+expected = set(sys.argv[2].split(','))
+passed = set()
+batch = None
+for line in text.splitlines():
+    if 'Running test case batch: ' in line:
+        assert batch is None, batch
+        batch = set(line.split('Running test case batch: ', 1)[1].split(','))
+    elif match := re.fullmatch(r'PASS: \(.*\) (\d+) tests passed', line):
+        assert batch is not None and len(batch) == int(match[1]), (batch, line)
+        passed.update(batch)
+        batch = None
+    elif line.startswith('===='):
+        assert batch is None, batch
+assert re.search(r'Runtime test image: sha256:[0-9a-f]{64}', text)
+assert expected == passed, (expected - passed, passed - expected)
+print(f'Verified {len(passed)} cases including embedding and native addons')
+PY
+  if ! "$bazel" test "${options[@]}" --strategy=TestRunner=local \
+    --local_test_jobs=4 --test_timeout=1800 --nocache_test_results --test_output=errors \
+    --test_env="RUNTIME=$runtime" "$runtime_target"; then
+    errors=1
+  fi
+done
+exit "$errors"
