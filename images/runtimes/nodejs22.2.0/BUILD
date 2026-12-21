@@ -57,7 +57,7 @@ configure_make(
     out_data_files = ["node_tests.tar"],
     out_headers_only = True,
     out_include_dir = "",
-    postfix_script = _PACKAGE_TESTS + ' package "$$INSTALLDIR$$/node_tests.tar" {} {} $(execpaths @node_runtime_doc_deps//:archives)'.format(_RUNTIME_DIRECTORY, _BUILD_JOBS),
+    postfix_script = _PACKAGE_TESTS + " package {} {} $(execpaths @node_runtime_doc_deps//:archives)".format(_RUNTIME_DIRECTORY, _BUILD_JOBS),
     tags = ["manual"],
     target_compatible_with = _AMD64_LINUX,
     targets = [],

@@ -51,7 +51,8 @@ def _configure(args: list[str]) -> None:
   subprocess.run([sys.executable, *args[separator + 1:]], env=os.environ | env, check=True)
 
 
-def _package(output: Path, runtime_dir: str, jobs: int, archives: list[str]) -> None:
+def _package(runtime_dir: str, jobs: int, archives: list[str]) -> None:
+  output = Path(os.environ["INSTALLDIR"]) / "node_tests.tar"
   execroot = Path(os.environ["EXT_BUILD_ROOT"])
   compiler_env: dict[str, str] = json.loads(_ENVIRONMENT.read_text(encoding="utf-8"))
   env = os.environ | compiler_env
@@ -116,7 +117,7 @@ if __name__ == "__main__":
   match sys.argv[1:]:
     case ["configure", *options]:
       _configure(options)
-    case ["package", output, runtime_dir, jobs, *archives]:
-      _package(Path(output), runtime_dir, int(jobs), archives)
+    case ["package", runtime_dir, jobs, *archives]:
+      _package(runtime_dir, int(jobs), archives)
     case _:
       sys.exit("expected configure or package arguments")
