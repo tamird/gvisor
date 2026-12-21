@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-21T19:33:14.153266+00:00",
+    "updatedAt": "2026-12-21T19:41:36.376279+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -140786,8 +140786,8 @@
       "title": "Expose the Node runtime image through Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "Node.js 26 prototype in qualification",
-      "updatedAt": "2026-12-21T19:33:14.153266+00:00",
+      "status": "Node.js 26 prototype passed runsc smoke",
+      "updatedAt": "2026-12-21T19:41:36.376279+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140796,18 +140796,18 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Resumed at Tamir's request. The Node.js 26.15.1 prototype builds AMD64 and ARM64 test images in Bazel from the official Node binary and matching test sources. A Linux smoke launched both the packaged binary and test driver. Existing Node 22 CI still provides native-addon coverage. The prototype lacks compiled fixtures and needs the production suite discovery and input audit from the earlier Node 26 upgrade.",
-        "nextAction": "Read the exact-source runsc smoke and audit the fixture inputs before replacing the Node.js 22 CI lane.",
-        "recheckCondition": "The Node.js 26 Docker/runsc smoke completes.",
+        "disposition": "The Bazel-built Node.js 26.15.1 prototype uses upstream binaries and matching test sources without patches. Both architecture archives built. The exact AMD64 Docker/runsc qualification verified all four selected HTTP/TLS cases, including the outgoing cork timeout case. The full Node 22 CI lane stays in place while the new image lacks native addon fixtures and full suite parity.",
+        "nextAction": "Reuse the earlier Node 26 upgrade's suite discovery and input audit, and qualify native fixtures against the matching Node headers before replacing the Node 22 CI lane.",
+        "recheckCondition": "A fixture build and full-suite coverage comparison are available.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-21T19:33:14.153266+00:00",
+        "observedAt": "2026-12-21T19:41:36.376279+00:00",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/8bd4b8958f83b39ec2ff76e414f2e061be0667c7",
-          "https://app.buildbuddy.io/invocation/32f7a155-2f49-43ad-b882-0e26ecabf168",
-          "https://github.com/tamird/gvisor/actions/runs/50881514806"
+          "https://github.com/tamird/gvisor/actions/runs/50881514806/job/157054058228",
+          "https://github.com/tamird/gvisor/commit/4679222fbe470d0f75f1382d71206d8a927b6bbc"
         ],
         "attentionDispositions": [
           {
@@ -140846,7 +140846,7 @@
         "frontierChecks": [
           "https://buildkite.com/gvisor/first-pass/builds/6290"
         ],
-        "stage": "Prototype qualification",
+        "stage": "Focused runsc qualification passed",
         "mailSweep": {
           "head": "8d29d9a27201cdbebc55b577818bfc1e523a6144",
           "evidence": [
@@ -140856,8 +140856,8 @@
           ]
         }
       },
-      "summary": "Resumed at Tamir's request. The Node.js 26.15.1 prototype builds AMD64 and ARM64 test images in Bazel from the official Node binary and matching test sources. A Linux smoke launched both the packaged binary and test driver. Existing Node 22 CI still provides native-addon coverage. The prototype lacks compiled fixtures and needs the production suite discovery and input audit from the earlier Node 26 upgrade.",
-      "recheckCondition": "The Node.js 26 Docker/runsc smoke completes."
+      "summary": "The Bazel-built Node.js 26.15.1 prototype uses upstream binaries and matching test sources without patches. Both architecture archives built. The exact AMD64 Docker/runsc qualification verified all four selected HTTP/TLS cases, including the outgoing cork timeout case. The full Node 22 CI lane stays in place while the new image lacks native addon fixtures and full suite parity.",
+      "recheckCondition": "A fixture build and full-suite coverage comparison are available."
     },
     {
       "id": "pr:17982",
