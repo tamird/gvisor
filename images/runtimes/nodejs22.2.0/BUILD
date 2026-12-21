@@ -69,6 +69,12 @@ layer_from_tar(
     tags = ["manual"],
 )
 
+layer_from_tar(
+    name = "profiler_tools_layer",
+    src = "@node_runtime_binutils//:flat",
+    tags = ["manual"],
+)
+
 image_layer(
     name = "runtime_tools_layer",
     srcs = {
@@ -78,6 +84,10 @@ image_layer(
     create_parent_directories = "enabled",
     file_metadata = {"/usr/bin/dumb-init": file_metadata(mode = "0755")},
     symlinks = {
+        # V8 calls the unprefixed tool names and parses GNU objdump's
+        # section file offsets to turn virtual addresses into symbol offsets.
+        "/usr/bin/nm": "/usr/bin/x86_64-linux-gnu-nm",
+        "/usr/bin/objdump": "/usr/bin/x86_64-linux-gnu-objdump",
         "/usr/bin/python3": "/opt/python/bin/python3.10",
         "/usr/bin/python3.10": "/opt/python/bin/python3.10",
     },
@@ -91,6 +101,7 @@ image_manifest(
     entrypoint = ["/usr/bin/dumb-init"],
     layers = [
         ":node_tests_layer",
+        ":profiler_tools_layer",
         ":runtime_tools_layer",
     ],
     tags = ["manual"],
