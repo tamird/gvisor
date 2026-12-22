@@ -32,6 +32,7 @@
 #include "test/util/save_util.h"
 #include "test/util/socket_util.h"
 #include "test/util/test_util.h"
+#include "test/util/timer_util.h"
 
 // Unit tests in this file will run in their own network namespace.
 
@@ -45,8 +46,8 @@ using SocketInetLoopbackIsolatedTest =
 
 // BindBeforeTimeWaitEnds binds fd to addr, and retries while addr is in use.
 // It has no time limit. A connection from time_wait_addr went into TIME_WAIT
-// before the connection that holds addr closed. It fails if addr is still in
-// use after time_wait_addr is free.
+// after the connection that holds addr closed. It fails if addr is still in use
+// after time_wait_addr is free.
 PosixError BindBeforeTimeWaitEnds(int fd, int family,
                                   const sockaddr_storage& addr,
                                   const sockaddr_storage& time_wait_addr,
@@ -242,28 +243,40 @@ TEST_P(SocketInetLoopbackIsolatedTest, TCPFinWait2Test) {
       getsockname(conn_fd.get(), AsSockAddr(&conn_bound_addr), &conn_addrlen),
       SyscallSucceeds());
 
-  // Put a reference connection in TIME_WAIT. Its address must stay in use
-  // longer than the FIN_WAIT2 timeout of conn_fd, which starts later.
-  sockaddr_storage ref_listen_addr = listener.addr;
-  sockaddr_storage ref_addr;
-  ASSERT_NO_FATAL_FAILURE(
-      SetupTimeWaitClose(&listener, &connector, false /*reuse*/,
-                         false /*accept_close*/, &ref_listen_addr, &ref_addr));
-
-  // close the connecting FD to trigger FIN_WAIT2  on the connected fd.
-  conn_fd.reset();
-
-  // Now bind and connect a new socket.
   const FileDescriptor conn_fd2 = ASSERT_NO_ERRNO_AND_VALUE(
       Socket(connector.family(), SOCK_STREAM, IPPROTO_TCP));
 
-  ASSERT_THAT(bind(conn_fd2.get(), AsSockAddr(&conn_bound_addr), conn_addrlen),
-              SyscallFailsWithErrno(EADDRINUSE));
+  // close the connecting FD to trigger FIN_WAIT2  on the connected fd.
+  MonotonicTimer since_close;
+  since_close.Start();
+  conn_fd.reset();
 
-  // Wait until the FIN_WAIT2 timer expires and frees the address.
-  ASSERT_NO_ERRNO(BindBeforeTimeWaitEnds(conn_fd2.get(), connector.family(),
-                                         conn_bound_addr, ref_addr,
-                                         conn_addrlen));
+  // The FIN_WAIT2 timeout holds the address for kTCPLingerTimeout seconds after
+  // the close. Check that the address is in use, unless a delay used most of
+  // that time.
+  const int ret =
+      bind(conn_fd2.get(), AsSockAddr(&conn_bound_addr), conn_addrlen);
+  const int bind_errno = errno;
+  if (since_close.Duration() < absl::Seconds(kTCPLingerTimeout - 1)) {
+    ASSERT_EQ(ret, -1);
+    ASSERT_EQ(bind_errno, EADDRINUSE);
+  }
+
+  if (ret != 0) {
+    // Put a reference connection in TIME_WAIT. It starts after the close of
+    // conn_fd, so its address stays in use longer than the FIN_WAIT2 timeout
+    // of conn_fd.
+    sockaddr_storage ref_listen_addr = listener.addr;
+    sockaddr_storage ref_addr;
+    ASSERT_NO_FATAL_FAILURE(SetupTimeWaitClose(
+        &listener, &connector, false /*reuse*/, false /*accept_close*/,
+        &ref_listen_addr, &ref_addr));
+
+    // Wait until the FIN_WAIT2 timer expires and frees the address.
+    ASSERT_NO_ERRNO(BindBeforeTimeWaitEnds(conn_fd2.get(), connector.family(),
+                                           conn_bound_addr, ref_addr,
+                                           conn_addrlen));
+  }
 
   // Wait until the `accepted` end closes, so that the new connection does not
   // match it.
@@ -337,16 +350,17 @@ TEST_P(SocketInetLoopbackIsolatedTest, TCPLinger2TimeoutAfterClose) {
                            &kTCPLingerTimeout, sizeof(kTCPLingerTimeout)),
                 SyscallSucceedsWithValue(0));
 
-    // Put a reference connection in TIME_WAIT. Its address must stay in use
-    // longer than the FIN_WAIT2 timeout of conn_fd, which starts later.
+    // close the connecting FD to trigger FIN_WAIT2  on the connected fd.
+    conn_fd.reset();
+
+    // Put a reference connection in TIME_WAIT. It starts after the close of
+    // conn_fd, so its address stays in use longer than the FIN_WAIT2 timeout
+    // of conn_fd.
     sockaddr_storage ref_listen_addr = listener.addr;
     sockaddr_storage ref_addr;
     ASSERT_NO_FATAL_FAILURE(SetupTimeWaitClose(
         &listener, &connector, false /*reuse*/, false /*accept_close*/,
         &ref_listen_addr, &ref_addr));
-
-    // close the connecting FD to trigger FIN_WAIT2  on the connected fd.
-    conn_fd.reset();
 
     // Wait until the FIN_WAIT2 timer expires and frees the address.
     ASSERT_NO_ERRNO(BindBeforeTimeWaitEnds(conn_fd2.get(), connector.family(),

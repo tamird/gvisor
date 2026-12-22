@@ -80,6 +80,24 @@ void NoopSignalHandler(int signo) {
                  "NoopSigHandler did not receive expected signal");
 }
 
+// Returns RLIMIT_CPU limits with the given soft limit, which the hard limit
+// must not cut short. The hard limit is the inherited one, which only a
+// privileged process can raise. Fails with EPERM if the inherited hard limit
+// would stop the process before it uses cpu_needed.
+PosixErrorOr<struct rlimit> CPUSoftLimit(absl::Duration soft,
+                                         absl::Duration cpu_needed) {
+  struct rlimit limits;
+  if (getrlimit(RLIMIT_CPU, &limits) != 0) {
+    return PosixError(errno, "getrlimit(RLIMIT_CPU)");
+  }
+  if (limits.rlim_max != RLIM_INFINITY &&
+      absl::Seconds(limits.rlim_max) <= cpu_needed) {
+    return PosixError(EPERM, "inherited hard RLIMIT_CPU is too low");
+  }
+  limits.rlim_cur = absl::ToInt64Seconds(soft);
+  return limits;
+}
+
 void UninstallingSignalHandler(int signo) {
   TEST_CHECK_MSG(SIGXCPU == signo,
                  "UninstallingSignalHandler did not receive expected signal");
@@ -93,10 +111,8 @@ void UninstallingSignalHandler(int signo) {
 TEST(TimerTest, ProcessKilledOnCPUSoftLimit) {
   constexpr absl::Duration kSoftLimit = absl::Seconds(1);
 
-  // With no hard limit, only the soft limit can stop the child.
-  struct rlimit cpu_limits;
-  cpu_limits.rlim_cur = absl::ToInt64Seconds(kSoftLimit);
-  cpu_limits.rlim_max = RLIM_INFINITY;
+  const struct rlimit cpu_limits =
+      ASSERT_NO_ERRNO_AND_VALUE(CPUSoftLimit(kSoftLimit, kSoftLimit));
 
   int pid = fork();
   MaybeSave();
@@ -141,10 +157,9 @@ TEST(TimerTest, ProcessPingedRepeatedlyAfterCPUSoftLimit) {
 
   constexpr absl::Duration kSoftLimit = absl::Seconds(1);
 
-  // With no hard limit, only the soft limit can stop the child.
-  struct rlimit cpu_limits;
-  cpu_limits.rlim_cur = absl::ToInt64Seconds(kSoftLimit);
-  cpu_limits.rlim_max = RLIM_INFINITY;
+  // The child gets SIGXCPU after kSoftLimit, and again one CPU second later.
+  const struct rlimit cpu_limits = ASSERT_NO_ERRNO_AND_VALUE(
+      CPUSoftLimit(kSoftLimit, kSoftLimit + absl::Seconds(1)));
 
   int pid = fork();
   MaybeSave();

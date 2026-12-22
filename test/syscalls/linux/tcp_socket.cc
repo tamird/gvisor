@@ -595,25 +595,18 @@ TEST_P(TcpSocketTest, PollWithFullBufferBlocks) {
 
 TEST_P(TcpSocketTest, ClosedWriteBlockingSocket) {
   FillSocketBuffers(connected_.get(), accepted_.get());
-  constexpr int timeout = 3;
-  struct timeval tv = {.tv_sec = timeout, .tv_usec = 0};
-  EXPECT_THAT(
-      setsockopt(connected_.get(), SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv)),
-      SyscallSucceeds());
 
-  struct timespec begin;
-  struct timespec end;
-  const DisableSave disable_save;  // Timing-related.
-  EXPECT_THAT(clock_gettime(CLOCK_MONOTONIC, &begin), SyscallSucceeds());
+  // A save restarts the blocked send, which then finds the FD closed.
+  const DisableSave disable_save;
 
   std::atomic<pid_t> send_tid(0);
   ScopedThread send_thread([this, &send_tid]() {
-    char send_byte;
+    char send_byte = 0;
     PublishTid(send_tid);
-    // Expect the send() to be blocked until receive timeout.
-    ASSERT_THAT(
+    // Expect the send() to be blocked until the peer reads.
+    EXPECT_THAT(
         RetryEINTR(send)(connected_.get(), &send_byte, sizeof(send_byte), 0),
-        SyscallFailsWithErrno(EAGAIN));
+        SyscallSucceedsWithValue(sizeof(send_byte)));
   });
 
   // Wait for the thread to be blocked on write.
@@ -621,33 +614,31 @@ TEST_P(TcpSocketTest, ClosedWriteBlockingSocket) {
   // Socket close does not have any effect on a blocked write.
   ASSERT_THAT(close(connected_.release()), SyscallSucceeds());
 
-  send_thread.Join();
+  // Read until EOF. This makes room for the blocked send. Once the send
+  // returns, the socket closes and sends a FIN.
+  std::vector<char> buf(kPageSize);
+  ssize_t n;
+  do {
+    ASSERT_THAT(n = RetryEINTR(read)(accepted_.get(), buf.data(), buf.size()),
+                SyscallSucceeds());
+  } while (n > 0);
 
-  EXPECT_THAT(clock_gettime(CLOCK_MONOTONIC, &end), SyscallSucceeds());
-  // Check the lower bound on the timeout.  Checking for an upper bound is
-  // fragile because Linux can overrun the timeout due to scheduling delays.
-  EXPECT_GT(ms_elapsed(begin, end), timeout * 1000 - 1);
+  send_thread.Join();
 }
 
 TEST_P(TcpSocketTest, ClosedReadBlockingSocket) {
-  constexpr int timeout = 3;
-  struct timeval tv = {.tv_sec = timeout, .tv_usec = 0};
-  EXPECT_THAT(
-      setsockopt(connected_.get(), SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv)),
-      SyscallSucceeds());
+  // A save restarts the blocked read, which then finds the FD closed.
+  const DisableSave disable_save;
 
-  struct timespec begin;
-  struct timespec end;
-  const DisableSave disable_save;  // Timing-related.
-  EXPECT_THAT(clock_gettime(CLOCK_MONOTONIC, &begin), SyscallSucceeds());
-
+  static constexpr char kByte = 'x';
   std::atomic<pid_t> read_tid(0);
   ScopedThread read_thread([this, &read_tid]() {
-    char read_byte;
+    char read_byte = 0;
     PublishTid(read_tid);
-    // Expect the read() to be blocked until receive timeout.
-    ASSERT_THAT(read(connected_.get(), &read_byte, sizeof(read_byte)),
-                SyscallFailsWithErrno(EAGAIN));
+    // Expect the read() to be blocked until the peer writes.
+    EXPECT_THAT(read(connected_.get(), &read_byte, sizeof(read_byte)),
+                SyscallSucceedsWithValue(sizeof(read_byte)));
+    EXPECT_EQ(read_byte, kByte);
   });
 
   // Wait for the thread to be blocked on read.
@@ -655,12 +646,11 @@ TEST_P(TcpSocketTest, ClosedReadBlockingSocket) {
   // Socket close does not have any effect on a blocked read.
   ASSERT_THAT(close(connected_.release()), SyscallSucceeds());
 
-  read_thread.Join();
+  // The blocked read returns this byte.
+  ASSERT_THAT(WriteFd(accepted_.get(), &kByte, sizeof(kByte)),
+              SyscallSucceedsWithValue(sizeof(kByte)));
 
-  EXPECT_THAT(clock_gettime(CLOCK_MONOTONIC, &end), SyscallSucceeds());
-  // Check the lower bound on the timeout.  Checking for an upper bound is
-  // fragile because Linux can overrun the timeout due to scheduling delays.
-  EXPECT_GT(ms_elapsed(begin, end), timeout * 1000 - 1);
+  read_thread.Join();
 }
 
 // Test that the exit of a process that holds the last reference to a socket
