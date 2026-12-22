@@ -455,3 +455,170 @@ func TestBindToDeviceDistribution(t *testing.T) {
 		}
 	}
 }
+
+// countingTransportEndpoint counts the packets that it receives.
+type countingTransportEndpoint struct {
+	packets int
+}
+
+// HandlePacket implements stack.TransportEndpoint.HandlePacket.
+func (e *countingTransportEndpoint) HandlePacket(stack.TransportEndpointID, *stack.PacketBuffer) {
+	e.packets++
+}
+
+// HandleError implements stack.TransportEndpoint.HandleError.
+func (*countingTransportEndpoint) HandleError(stack.TransportError, *stack.PacketBuffer) {}
+
+// Abort implements stack.TransportEndpoint.Abort.
+func (*countingTransportEndpoint) Abort() {}
+
+// Wait implements stack.TransportEndpoint.Wait.
+func (*countingTransportEndpoint) Wait() {}
+
+// TestDeliverPacketDuringUnregister checks that each packet reaches an
+// endpoint when a more specific endpoint is unregistered concurrently.
+func TestDeliverPacketDuringUnregister(t *testing.T) {
+	for _, test := range []struct {
+		name string
+		// wildcardNetProtos are the network protocols of the wildcard
+		// endpoint.
+		wildcardNetProtos []tcpip.NetworkProtocolNumber
+		netProto          tcpip.NetworkProtocolNumber
+		// bindToDevice is the device of the exact endpoint.
+		bindToDevice tcpip.NICID
+	}{
+		{
+			name:              "IPv4",
+			wildcardNetProtos: []tcpip.NetworkProtocolNumber{ipv4.ProtocolNumber},
+			netProto:          ipv4.ProtocolNumber,
+		},
+		{
+			name:              "IPv6",
+			wildcardNetProtos: []tcpip.NetworkProtocolNumber{ipv6.ProtocolNumber},
+			netProto:          ipv6.ProtocolNumber,
+		},
+		{
+			name:              "DualStack",
+			wildcardNetProtos: []tcpip.NetworkProtocolNumber{ipv6.ProtocolNumber, ipv4.ProtocolNumber},
+			netProto:          ipv4.ProtocolNumber,
+		},
+		{
+			name:              "BindToDevice",
+			wildcardNetProtos: []tcpip.NetworkProtocolNumber{ipv4.ProtocolNumber},
+			netProto:          ipv4.ProtocolNumber,
+			bindToDevice:      1,
+		},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			c := newDualTestContextMultiNIC(t, defaultMTU, []tcpip.NICID{1})
+
+			var wildcard countingTransportEndpoint
+			wildcardID := stack.TransportEndpointID{Local: netip.AddrPortFrom(netip.Addr{}, testDstPort)}
+			if err := c.s.RegisterTransportEndpoint(test.wildcardNetProtos, udp.ProtocolNumber, wildcardID, &wildcard, ports.Flags{}, 0); err != nil {
+				t.Fatalf("RegisterTransportEndpoint(%+v) = %s", wildcardID, err)
+			}
+
+			src, dst := testSrcAddrV4, testDstAddrV4
+			send := c.sendV4Packet
+			if test.netProto == ipv6.ProtocolNumber {
+				src, dst = testSrcAddrV6, testDstAddrV6
+				send = c.sendV6Packet
+			}
+
+			// Packets reach exact on the injecting goroutine only while it
+			// is registered. The other goroutine only registers and
+			// unregisters it.
+			var exact countingTransportEndpoint
+			exactNetProtos := []tcpip.NetworkProtocolNumber{test.netProto}
+			exactID := stack.TransportEndpointID{
+				Local:  netip.AddrPortFrom(dst, testDstPort),
+				Remote: netip.AddrPortFrom(src, testSrcPort),
+			}
+			stop := make(chan struct{})
+			done := make(chan struct{})
+			go func() {
+				defer close(done)
+				for {
+					select {
+					case <-stop:
+						return
+					default:
+					}
+					if err := c.s.RegisterTransportEndpoint(exactNetProtos, udp.ProtocolNumber, exactID, &exact, ports.Flags{}, test.bindToDevice); err != nil {
+						t.Errorf("RegisterTransportEndpoint(%+v) = %s", exactID, err)
+						return
+					}
+					c.s.UnregisterTransportEndpoint(exactNetProtos, udp.ProtocolNumber, exactID, &exact, ports.Flags{}, test.bindToDevice)
+				}
+			}()
+
+			const packets = 100000
+			payload := newPayload()
+			h := headers{srcPort: testSrcPort, dstPort: testDstPort}
+			for i := 0; i < packets; i++ {
+				send(payload, &h, 1)
+			}
+			close(stop)
+			<-done
+
+			if got := wildcard.packets + exact.packets; got != packets {
+				t.Errorf("got %d packets (%d to the wildcard endpoint, %d to the exact endpoint), want %d", got, wildcard.packets, exact.packets, packets)
+			}
+		})
+	}
+}
+
+func BenchmarkDeliverPacket(b *testing.B) {
+	for _, test := range []struct {
+		name string
+		id   stack.TransportEndpointID
+	}{
+		{
+			name: "Exact",
+			id: stack.TransportEndpointID{
+				Local:  netip.AddrPortFrom(testDstAddrV4, testDstPort),
+				Remote: netip.AddrPortFrom(testSrcAddrV4, testSrcPort),
+			},
+		},
+		{
+			name: "Wildcard",
+			id:   stack.TransportEndpointID{Local: netip.AddrPortFrom(netip.Addr{}, testDstPort)},
+		},
+	} {
+		b.Run(test.name, func(b *testing.B) {
+			s := stack.New(stack.Options{
+				NetworkProtocols:   []stack.NetworkProtocolFactory{ipv4.NewProtocol},
+				TransportProtocols: []stack.TransportProtocolFactory{udp.NewProtocol},
+			})
+			defer s.Destroy()
+			linkEP := channel.New(0, defaultMTU, "")
+			if err := s.CreateNIC(1, linkEP); err != nil {
+				b.Fatalf("CreateNIC(1, _) = %s", err)
+			}
+			protocolAddr := tcpip.ProtocolAddress{
+				Protocol:          ipv4.ProtocolNumber,
+				AddressWithPrefix: tcpip.FullPrefix(testDstAddrV4),
+			}
+			if err := s.AddProtocolAddress(1, protocolAddr, stack.AddressProperties{}); err != nil {
+				b.Fatalf("AddProtocolAddress(1, %+v, {}) = %s", protocolAddr, err)
+			}
+			c := testContext{s: s, linkEps: map[tcpip.NICID]*channel.Endpoint{1: linkEP}}
+
+			var ep countingTransportEndpoint
+			if err := s.RegisterTransportEndpoint([]tcpip.NetworkProtocolNumber{ipv4.ProtocolNumber}, udp.ProtocolNumber, test.id, &ep, ports.Flags{}, 0); err != nil {
+				b.Fatalf("RegisterTransportEndpoint(%+v) = %s", test.id, err)
+			}
+
+			payload := newPayload()
+			h := headers{srcPort: testSrcPort, dstPort: testDstPort}
+			b.ResetTimer()
+			for i := 0; i < b.N; i++ {
+				c.sendV4Packet(payload, &h, 1)
+			}
+			b.StopTimer()
+			if ep.packets != b.N {
+				b.Errorf("got %d packets, want %d", ep.packets, b.N)
+			}
+		})
+	}
+}

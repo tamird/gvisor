@@ -11291,6 +11291,77 @@ func TestCloseWithPendingDataCwndFull(t *testing.T) {
 	)
 }
 
+// TestSYNAfterResetReachesListener checks that a SYN that arrives while its
+// connection is reset reaches the listener on the same port.
+func TestSYNAfterResetReachesListener(t *testing.T) {
+	c := context.New(t, e2e.DefaultMTU)
+	defer c.Cleanup()
+
+	c.Create(-1)
+	if err := c.EP.Bind(tcpip.FullAddress{Port: context.StackPort}); err != nil {
+		t.Fatalf("Bind failed: %s", err)
+	}
+	if err := c.EP.Listen(10); err != nil {
+		t.Fatalf("Listen failed: %s", err)
+	}
+	we, ch := waiter.NewChannelEntry(waiter.ReadableEvents)
+	c.WQ.EventRegister(&we)
+	defer c.WQ.EventUnregister(&we)
+
+	// The connection processes the RST on another goroutine, while this
+	// goroutine delivers the SYN. Each iteration uses a new 4-tuple.
+	const iterations = 300
+	for i := 0; i < iterations; i++ {
+		srcPort := context.TestPort + uint16(i)
+		irs, iss := executeHandshake(t, c, srcPort, false /* synCookieInUse */)
+		ep, _, err := c.EP.Accept(nil)
+		for cmp.Equal(&tcpip.ErrWouldBlock{}, err) {
+			<-ch
+			ep, _, err = c.EP.Accept(nil)
+		}
+		if err != nil {
+			t.Fatalf("Accept failed: %s", err)
+		}
+
+		c.SendPacket(nil, &context.Headers{
+			SrcPort: srcPort,
+			DstPort: context.StackPort,
+			Flags:   header.TCPFlagRst | header.TCPFlagAck,
+			SeqNum:  irs + 1,
+			AckNum:  iss + 1,
+		})
+		newIRS := irs + 1<<20
+		c.SendPacket(nil, &context.Headers{
+			SrcPort: srcPort,
+			DstPort: context.StackPort,
+			Flags:   header.TCPFlagSyn,
+			SeqNum:  newIRS,
+			RcvWnd:  30000,
+		})
+
+		b := c.GetPacket()
+		checker.IPv4(t, b, checker.TCP(
+			checker.SrcPort(context.StackPort),
+			checker.DstPort(srcPort),
+			checker.TCPFlags(header.TCPFlagSyn|header.TCPFlagAck),
+			checker.TCPAckNum(uint32(newIRS)+1),
+		))
+		b.Release()
+
+		// Remove the new connection from the listener's SYN queue.
+		c.SendPacket(nil, &context.Headers{
+			SrcPort: srcPort,
+			DstPort: context.StackPort,
+			Flags:   header.TCPFlagRst,
+			SeqNum:  newIRS + 1,
+		})
+		ep.Close()
+		if t.Failed() {
+			t.Fatalf("iteration %d failed", i)
+		}
+	}
+}
+
 func TestMain(m *testing.M) {
 	refs.SetLeakMode(refs.LeaksPanic)
 	code := m.Run()

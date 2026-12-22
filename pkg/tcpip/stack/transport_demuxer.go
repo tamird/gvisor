@@ -156,12 +156,12 @@ func (epsByNIC *endpointsByNIC) transportEndpoints() []TransportEndpoint {
 	return eps
 }
 
-// handlePacket is called by the stack when new packets arrive to this transport
-// endpoint. It returns false if the packet could not be matched to any
-// transport endpoint, true otherwise.
-func (epsByNIC *endpointsByNIC) handlePacket(id TransportEndpointID, pkt *PacketBuffer) bool {
-	epsByNIC.mu.RLock()
-
+// handlePacketRLocked is called by the stack when new packets arrive to this
+// transport endpoint. It returns false if the packet could not be matched to
+// any transport endpoint, true otherwise. It releases epsByNIC.mu.
+//
+// +checklocksreleaseread:epsByNIC.mu
+func (epsByNIC *endpointsByNIC) handlePacketRLocked(id TransportEndpointID, pkt *PacketBuffer) bool {
 	mpep, ok := epsByNIC.endpoints[pkt.NICID]
 	if !ok {
 		if mpep, ok = epsByNIC.endpoints[0]; !ok {
@@ -190,10 +190,11 @@ func (epsByNIC *endpointsByNIC) handlePacket(id TransportEndpointID, pkt *Packet
 	return true
 }
 
-// handleError delivers an error to the transport endpoint identified by id.
-func (epsByNIC *endpointsByNIC) handleError(n *nic, id TransportEndpointID, transErr TransportError, pkt *PacketBuffer) {
-	epsByNIC.mu.RLock()
-
+// handleErrorRLocked delivers an error to the transport endpoint identified by
+// id. It releases epsByNIC.mu.
+//
+// +checklocksreleaseread:epsByNIC.mu
+func (epsByNIC *endpointsByNIC) handleErrorRLocked(n *nic, id TransportEndpointID, transErr TransportError, pkt *PacketBuffer) {
 	mpep, ok := epsByNIC.endpoints[n.ID()]
 	if !ok {
 		mpep, ok = epsByNIC.endpoints[0]
@@ -204,7 +205,7 @@ func (epsByNIC *endpointsByNIC) handleError(n *nic, id TransportEndpointID, tran
 	}
 
 	// TODO(eyalsoha): Why don't we look at id to see if this packet needs to
-	// broadcast like we are doing with handlePacket above?
+	// broadcast like we are doing with handlePacketRLocked above?
 
 	// multiPortEndpoints are guaranteed to have at least one element.
 	transEP := mpep.selectEndpoint(id, epsByNIC.seed)
@@ -569,14 +570,17 @@ func (d *transportDemuxer) deliverPacket(protocol tcpip.TransportProtocolNumber,
 			d.stack.stats.UDP.UnknownPortErrors.Increment()
 			return false
 		}
-		// handlePacket takes may modify pkt, so each endpoint needs its own
+		// handlePacketRLocked may modify pkt, so each endpoint needs its own
 		// copy except for the final one.
 		for _, ep := range destEPs[:len(destEPs)-1] {
 			clone := pkt.Clone()
-			ep.handlePacket(id, clone)
+			ep.mu.RLock()
+			ep.handlePacketRLocked(id, clone)
 			clone.DecRef()
 		}
-		destEPs[len(destEPs)-1].handlePacket(id, pkt)
+		last := destEPs[len(destEPs)-1]
+		last.mu.RLock()
+		last.handlePacketRLocked(id, pkt)
 		return true
 	}
 
@@ -593,14 +597,19 @@ func (d *transportDemuxer) deliverPacket(protocol tcpip.TransportProtocolNumber,
 
 	eps.mu.RLock()
 	ep := eps.findEndpointLocked(id)
-	eps.mu.RUnlock()
 	if ep == nil {
+		eps.mu.RUnlock()
 		if protocol == header.UDPProtocolNumber {
 			d.stack.stats.UDP.UnknownPortErrors.Increment()
 		}
 		return false
 	}
-	return ep.handlePacket(id, pkt)
+	// Lock ep before releasing eps.mu, so that an unregistration cannot remove
+	// ep's endpoints between the lookup and the delivery. Writers of ep.mu
+	// hold eps.mu, so this never waits.
+	ep.mu.RLock()
+	eps.mu.RUnlock()
+	return ep.handlePacketRLocked(id, pkt)
 }
 
 // deliverRawPacket attempts to deliver the given packet and returns whether it
@@ -647,12 +656,14 @@ func (d *transportDemuxer) deliverError(n *nic, net tcpip.NetworkProtocolNumber,
 
 	eps.mu.RLock()
 	ep := eps.findEndpointLocked(id)
-	eps.mu.RUnlock()
 	if ep == nil {
+		eps.mu.RUnlock()
 		return false
 	}
-
-	ep.handleError(n, id, transErr, pkt)
+	// See deliverPacket.
+	ep.mu.RLock()
+	eps.mu.RUnlock()
+	ep.handleErrorRLocked(n, id, transErr, pkt)
 	return true
 }
 
