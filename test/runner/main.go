@@ -20,8 +20,10 @@ import (
 	"bufio"
 	"bytes"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
+	"io/fs"
 	"net/url"
 	"os"
 	"os/exec"
@@ -366,7 +368,7 @@ func deleteSandbox(args []string, id string) error {
 // runsc logs will be saved to a path in TEST_UNDECLARED_OUTPUTS_DIR.
 //
 // Returns an error if the sandboxed application exits non-zero.
-func runRunsc(tc *gtest.TestCase, spec *specs.Spec) error {
+func runRunsc(tc *gtest.TestCase, spec *specs.Spec) (retErr error) {
 	var extraFiles []*os.File
 	var passFDArgs []string
 
@@ -533,6 +535,9 @@ func runRunsc(tc *gtest.TestCase, spec *specs.Spec) error {
 		}
 		runscLogDir = filepath.Join(tmpDir, "logs")
 		log.Infof("runsc logs: %s", runscLogDir)
+		defer func() {
+			retErr = checkRunscLogs(retErr, testLogDir, runscLogDir)
+		}()
 		// Pass a trailing slash to --debug-log flag to ensure that runscLogDir is
 		// populated with per-command log files. See specutils.DebugLogFile().
 		args = append(args, "-debug-log", runscLogDir+"/")
@@ -784,33 +789,100 @@ func runRunsc(tc *gtest.TestCase, spec *specs.Spec) error {
 			}
 		}
 	}
-	if err == nil && len(testLogDir) > 0 {
-		var warningsFound []string
-		files, err := os.ReadDir(runscLogDir)
-		if err != nil {
-			return err
-		}
-		for _, file := range files {
-			f, err := os.Open(filepath.Join(runscLogDir, file.Name()))
-			if err != nil {
-				return err
-			}
-			scanner := bufio.NewScanner(f)
-			for scanner.Scan() {
-				if line := scanner.Text(); isWarning(line) {
-					warningsFound = append(warningsFound, strings.TrimSpace(line))
-				}
-			}
-		}
-		if len(warningsFound) > 0 {
-			return fmt.Errorf("warnings found: %s", warningsFound)
-		}
-		// If the test passed, then we erase the log directory. This speeds up
-		// uploading logs in continuous integration & saves on disk space.
-		os.RemoveAll(testLogDir)
-	}
-
 	return err
+}
+
+// checkRunscLogs returns testErr joined with the errors that the runsc logs in
+// runscLogDir report: Go race detector reports and unexpected warnings. It
+// prints the race reports to stderr. If it finds no error, it deletes
+// testLogDir.
+//
+// The Sentry and the gofer write their stderr, and thus their race reports, to
+// the runsc logs. The runsc commands that the runner starts write their stderr
+// to the test log, and they exit with status 66 instead of 0 after they report
+// a race.
+func checkRunscLogs(testErr error, testLogDir, runscLogDir string) error {
+	warnings, races, err := scanRunscLogs(runscLogDir)
+	if testErr != nil && errors.Is(err, fs.ErrNotExist) {
+		// runsc failed before it created its logs.
+		err = nil
+	}
+	for _, race := range races {
+		fmt.Fprintln(os.Stderr, race)
+	}
+	if len(races) > 0 {
+		err = errors.Join(err, fmt.Errorf("%d data race(s) found in runsc logs %s", len(races), runscLogDir))
+	}
+	if err := errors.Join(testErr, err); err != nil {
+		return err
+	}
+	if len(warnings) > 0 {
+		return fmt.Errorf("warnings found: %s", warnings)
+	}
+	// If the test passed, then we erase the log directory. This speeds up
+	// uploading logs in continuous integration & saves on disk space.
+	os.RemoveAll(testLogDir)
+	return nil
+}
+
+// raceReportDelimiter is the line that the Go race detector prints before
+// and after each report.
+const raceReportDelimiter = "=================="
+
+// scanRunscLogs returns the unexpected warnings and the Go race detector
+// reports in the runsc log files in dir.
+func scanRunscLogs(dir string) (warnings []string, races []string, err error) {
+	files, err := os.ReadDir(dir)
+	if err != nil {
+		return nil, nil, err
+	}
+	for _, file := range files {
+		path := filepath.Join(dir, file.Name())
+		fileWarnings, fileRaces, err := scanRunscLog(path)
+		if err != nil {
+			return nil, nil, fmt.Errorf("scanning %s: %w", path, err)
+		}
+		warnings = append(warnings, fileWarnings...)
+		races = append(races, fileRaces...)
+	}
+	return warnings, races, nil
+}
+
+func scanRunscLog(path string) (warnings []string, races []string, err error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, nil, err
+	}
+	defer f.Close()
+	scanner := bufio.NewScanner(f)
+	// With -log-packets and -strace, a log line can be much longer than the
+	// default limit of 64 KiB.
+	scanner.Buffer(nil, 64<<20)
+	var race []string
+	addRace := func() {
+		races = append(races, path+":\n"+strings.Join(race, "\n"))
+		race = nil
+	}
+	for scanner.Scan() {
+		line := scanner.Text()
+		if race != nil {
+			race = append(race, line)
+			if line == raceReportDelimiter {
+				addRace()
+			}
+			continue
+		}
+		switch {
+		case line == "WARNING: DATA RACE":
+			race = []string{raceReportDelimiter, line}
+		case isWarning(line):
+			warnings = append(warnings, strings.TrimSpace(line))
+		}
+	}
+	if race != nil {
+		addRace()
+	}
+	return warnings, races, scanner.Err()
 }
 
 // Regex matching some performance-related warnings that are safe to ignore in tests.

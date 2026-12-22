@@ -1,7 +1,13 @@
 """Defines a rule for syscall test targets."""
 
 load("@bazel_skylib//rules:native_binary.bzl", "native_test")
-load("//tools:defs.bzl", "default_platform", "kcfi_executable", "platform_capabilities", "platforms", "save_restore_platforms", "with_test_requirements")
+load("//tools:defs.bzl", "default_platform", "kcfi_executable", "platform_capabilities", "platforms", "save_restore_platforms", "test_requirements", "with_test_requirements")
+
+# The memory, in MiB, of a test VM when the Go race detector instruments the
+# Sentry and the gofer. The race detector keeps shadow memory and history for
+# the memory that Go code uses, so a sandbox needs more memory than the default
+# VM of a small or medium test has.
+_RACE_MEMORY_MIB = 2048
 
 # Maps platform names to a GVISOR_PLATFORM_SUPPORT environment variable consumed by platform_util.cc
 _platform_support_env_vars = {
@@ -165,11 +171,23 @@ def _syscall_test(
     kcfi_test = ":" + kcfi_name
 
     # Native, ptrace and systrap tests create namespaces.
-    kwargs = with_test_requirements(
+    privileged = platform in ("native", "ptrace", "systrap")
+    default_kwargs = with_test_requirements(kwargs, requirements = requirements, privileged = privileged)
+    race_memory_mib = _RACE_MEMORY_MIB
+    if requirements and requirements.memory_mib:
+        race_memory_mib = max(race_memory_mib, requirements.memory_mib)
+    race_kwargs = with_test_requirements(
         kwargs,
-        requirements = requirements,
-        privileged = platform in ("native", "ptrace", "systrap"),
+        requirements = test_requirements(
+            cpus = requirements.cpus if requirements else None,
+            memory_mib = race_memory_mib,
+        ),
+        privileged = privileged,
     )
+    kwargs = default_kwargs | {"exec_properties": select({
+        Label("//tools:gotsan"): race_kwargs["exec_properties"],
+        "//conditions:default": default_kwargs["exec_properties"],
+    })}
 
     runner = Label("//test/runner:runner")
     launch_args = ["--syscall-test", "$(rootpath %s)" % runner, "$(rootpath %s)" % kcfi_test]

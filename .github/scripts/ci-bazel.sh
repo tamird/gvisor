@@ -16,9 +16,9 @@
 
 set -euo pipefail
 
-if [[ $# -lt 2 || ( $1 != test && $1 != nondeterminism ) ||
+if [[ $# -lt 2 || ( $1 != test && $1 != race && $1 != nondeterminism ) ||
       ( $2 != --config=remote_amd64 && $2 != --config=remote_arm64 ) ]]; then
-  echo "Usage: bash .github/scripts/ci-bazel.sh {test|nondeterminism} --config=remote_{amd64|arm64} [target ...]" >&2
+  echo "Usage: bash .github/scripts/ci-bazel.sh {test|race|nondeterminism} --config=remote_{amd64|arm64} [target ...]" >&2
   exit 2
 fi
 
@@ -267,11 +267,34 @@ if [[ $config == --config=remote_arm64 ]]; then
   runtime_failures+=(-//test/trace:trace_test)
 fi
 
+if [[ $mode == race ]]; then
+  # Tests tagged nogotsan, such as the save/restore and native variants, do
+  # not run with the race detector.
+  excluded_tags+=(-nogotsan)
+
+  if [[ $config == --config=remote_arm64 ]]; then
+    # TODO(https://github.com/gvisor/gvisor/pull/18843): Re-enable this
+    # after the SIGPROF fairness checks compare proportions of samples. Under
+    # the race detector, the main thread got 108 and 134 samples, more than
+    # the fixed limit of 80.
+    # https://app.buildbuddy.io/invocation/e50b94f7-99f8-4d52-8021-18ec182eb863
+    runtime_failures+=(-//test/syscalls:itimer_test_runsc_systrap_shared)
+  fi
+fi
+
 tag_filters=$(IFS=,; echo "${excluded_tags[*]}")
 # Run every action on the executors. An action that cannot run there fails
 # instead of running on the workflow runner, whose system differs from the
 # executors' system.
 selection=("$config" "--spawn_strategy=remote" "--build_tag_filters=$tag_filters")
+if [[ $mode == race ]]; then
+  # The race flavor of runsc also has the lockdep lock-order checker. Together
+  # they make system call tests up to 30 times slower. On ARM64, a
+  # sendfile_test variant takes up to 620 seconds, about twice the 300-second
+  # limit of a medium test. Four times the default limits keeps the slowest
+  # test at about half of its limit.
+  selection+=(--config=race --test_timeout=240,1200,3600,14400)
+fi
 
 # TODO(https://github.com/gvisor/gvisor/pull/18762): Move this option to
 # .bazelrc after tools/lint.sh runs clang-tidy as Bazel actions. With a remote

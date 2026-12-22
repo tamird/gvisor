@@ -34,6 +34,21 @@ actions:
     env:
       EXECUTOR_ARCH: arm64
 
+  # Runs the system call tests with the Go race detector in the Sentry and the
+  # gofer. A test fails when the race detector reports a data race.
+  - &linux_race_tests
+    <<: *linux_tests
+    name: Linux race tests (AMD64 executors)
+    steps:
+      - run: >-
+          bash .github/scripts/ci-bazel.sh race --config=remote_$EXECUTOR_ARCH
+          //test/syscalls/...
+
+  - <<: *linux_race_tests
+    name: Linux race tests (ARM64 executors)
+    env:
+      EXECUTOR_ARCH: arm64
+
   - name: Nondeterminism check (BuildBuddy)
     arch: amd64
     triggers:
