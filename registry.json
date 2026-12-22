@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-22T11:30:20.675332+00:00",
+    "updatedAt": "2026-12-22T11:33:57.297904+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -143366,11 +143366,23 @@
       "ref": "review/checklocks-kernfs-create",
       "head": "52f0b8bd3aabfa8f23666ae18521e797f44d260e",
       "url": "https://github.com/tamird/gvisor/commit/52f0b8bd3aabfa8f23666ae18521e797f44d260e",
-      "updatedAt": "2026-12-14T18:02:13.400320+00:00",
+      "updatedAt": "2026-12-22T11:33:57.297904+00:00",
       "title": "Check the parent directory lock in kernfs creation",
-      "status": "Published as gVisor #18643",
-      "summary": "Declare the existing parent directory mutex precondition on both kernfs creation helpers.",
+      "status": "Merged as #18643",
+      "summary": "The parent-directory lock contracts for kernfs creation are on master. The only pending kernfs Checklocks edit is the redundant RmdirAt suppression removal in #18042.",
       "evidence": [
+        {
+          "label": "Landed commit",
+          "url": "https://github.com/gvisor/gvisor/commit/2fb0a699c2f49441443ca6e226223177ecf2a27e"
+        },
+        {
+          "label": "Remaining suppression cleanup",
+          "url": "https://github.com/gvisor/gvisor/pull/18042"
+        },
+        {
+          "label": "Reply to Ayush",
+          "url": "https://reviewable.io/reviews/gvisor/gvisor/18643#-P9SWjzh4FopQWDR4hT0"
+        },
         {
           "label": "Kernfs NoGo with current analyzer",
           "url": "https://app.buildbuddy.io/invocation/33ef96b1-3295-41aa-9754-aee1de422487"
@@ -143384,8 +143396,8 @@
         "owner": "root",
         "sourceHead": "52f0b8bd3aabfa8f23666ae18521e797f44d260e",
         "observedAt": "2026-12-14T15:43:43.868892+00:00",
-        "disposition": "Independent review verified both callers’ contracts. Kernfs NoGo passed with the existing analyzer and declared LLVM. The unit suite passed with the caller-check integration; its NoGo retained only pgalloc/VFS diagnostics.",
-        "nextAction": "Follow gVisor #18643; the approved source was delivered with DCO.",
+        "disposition": "Merged as 2fb0a699c2.",
+        "nextAction": "Follow the remaining suppression removal in #18042.",
         "recheckCondition": "Tamir approves the proposal or the candidate source changes.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/52f0b8bd3aabfa8f23666ae18521e797f44d260e",
@@ -143503,7 +143515,7 @@
       "head": "3a74dd587d342ffc30779c35b91f1045ec1f0821",
       "status": "open",
       "summary": "Rebased onto master and verified mergeable. The landed cgroup refactor already removed two directives. The range comparison shows no other patch changes. DCO passed, CI is running, and Lucas and Ayush remain requested.",
-      "updatedAt": "2026-12-13T21:20:27.678Z",
+      "updatedAt": "2026-12-22T11:33:57.297904+00:00",
       "followup": {
         "owner": "root",
         "disposition": "The declared LLVM stack exposed caller findings in Gofer and its dependencies. Replied to the reviewer. The two fork experiments did not eliminate the ARM64 start-dentry diagnostic: one reused the refresh predicate, and the other retained branch facts for evaluated Boolean loads. The latter also failed the fixture target.",
@@ -143998,7 +144010,9 @@
           "https://app.buildbuddy.io/invocation/10e48fbf-0a79-465c-9c45-be868734f20c",
           "https://github.com/tamird/gvisor/commit/f48fe6115a680e83cdbb4ac4a7b6cfb2b3f596b6",
           "https://app.buildbuddy.io/invocation/bd89024e-623c-426a-87dd-cd9ce0f1cddc"
-        ]
+        ],
+        "kernfsScope": "The existing RmdirAt suppression removal is the only pending kernfs Checklocks hunk. The directory children and creation-helper contracts landed in #17047 and #18643.",
+        "kernfsReviewReply": "https://reviewable.io/reviews/gvisor/gvisor/18643#-P9SWjzh4FopQWDR4hT0"
       },
       "settledReviews": [
         {
@@ -155788,17 +155802,17 @@
       "number": 18643,
       "title": "Check parent dir lock in kernfs creation",
       "url": "https://github.com/google/gvisor/pull/18643",
-      "status": "Public CI passed; one maintainer approval",
+      "status": "merged",
       "group": "analysis",
       "head": "dbfd2685950943a8a1c860ea87dfa6cefb581981",
-      "updatedAt": "2026-12-16T22:56:43.963640+00:00",
-      "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
+      "updatedAt": "2026-12-22T11:33:57.297904+00:00",
+      "summary": "The parent-directory lock contracts for kernfs creation are on master. The only pending kernfs Checklocks edit is the redundant RmdirAt suppression removal in #18042.",
       "followup": {
         "owner": "root",
         "sourceHead": "dbfd2685950943a8a1c860ea87dfa6cefb581981",
         "observedAt": "2026-12-15T17:35:40.596Z",
-        "disposition": "Native rebase onto a02c29514. Exact patch ID and DCO verified, GitHub review decision APPROVED, original auto-merge retained and reviewer notice published.",
-        "nextAction": "First Pass 5968 and pipeline 57318 passed. Ryan’s approval remains recorded and no review threads are open. Follow the outstanding maintainer approval gate.",
+        "disposition": "Merged as 2fb0a699c2.",
+        "nextAction": "Follow the remaining suppression removal in #18042.",
         "recheckCondition": "A required check completes, the source head changes, or new reviewer feedback arrives.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/18643",
@@ -155806,8 +155820,24 @@
           "https://buildkite.com/gvisor/first-pass/builds/5832",
           "https://buildkite.com/gvisor/pipeline/builds/57237"
         ],
-        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18643#issuecomment-7743988355"
-      }
+        "passthRebaseNotice": "https://github.com/gvisor/gvisor/pull/18643#issuecomment-7743988355",
+        "mergedAt": "2026-12-22T11:30:20Z",
+        "mergeCommit": "2fb0a699c2f49441443ca6e226223177ecf2a27e"
+      },
+      "evidence": [
+        {
+          "label": "Landed commit",
+          "url": "https://github.com/gvisor/gvisor/commit/2fb0a699c2f49441443ca6e226223177ecf2a27e"
+        },
+        {
+          "label": "Remaining suppression cleanup",
+          "url": "https://github.com/gvisor/gvisor/pull/18042"
+        },
+        {
+          "label": "Reply to Ayush",
+          "url": "https://reviewable.io/reviews/gvisor/gvisor/18643#-P9SWjzh4FopQWDR4hT0"
+        }
+      ]
     },
     {
       "id": "pr:18644",
