@@ -53,7 +53,10 @@ def test_requirements(cpus = None, memory_mib = None):
             fail("%s must be a positive int, got: %r" % (name, value))
     return struct(cpus = cpus, memory_mib = memory_mib)
 
-def with_test_requirements(kwargs, requirements = None, privileged = False):
+# The pool of self-hosted executors that give actions /dev/kvm.
+_KVM_POOL = "gvisor-kvm"
+
+def with_test_requirements(kwargs, requirements = None, privileged = False, kvm = False):
     """Adds runtime requirements of a test to its rule arguments.
 
     The requirements apply only to the test action, so build actions keep the
@@ -65,6 +68,8 @@ def with_test_requirements(kwargs, requirements = None, privileged = False):
       privileged: the test runs as root on its own kernel, so that it can
         create namespaces and change system state. The kernel has IPv6
         enabled.
+      kvm: the test runs on a self-hosted executor that has /dev/kvm in
+        its OCI containers.
 
     Returns:
       A copy of kwargs that includes the requirements.
@@ -89,6 +94,17 @@ def with_test_requirements(kwargs, requirements = None, privileged = False):
         # https://github.com/buildbuddy-io/buildbuddy/blob/662525e20/enterprise/server/tasksize/tasksize.go#L658-L688
         # https://github.com/buildbuddy-io/buildbuddy/blob/662525e20/server/util/platform/platform.go#L783-L797
         props["test.EstimatedMemory"] = str(requirements.memory_mib * 1024 * 1024)
+    if privileged and kvm:
+        fail("privileged and kvm are mutually exclusive")
+    if kvm:
+        # The executors in this pool add /dev/kvm to the OCI container of
+        # each action.
+        # https://www.buildbuddy.io/docs/rbe-platforms/#action-scheduling-properties
+        props["test.Pool"] = _KVM_POOL
+
+        # The organization runs other actions on BuildBuddy's executors.
+        # https://www.buildbuddy.io/docs/rbe-platforms/#action-scheduling-properties
+        props["test.use-self-hosted-executors"] = "true"
     if privileged:
         # https://www.buildbuddy.io/docs/rbe-microvms/
         # https://www.buildbuddy.io/docs/rbe-platforms/#action-isolation-and-hermeticity-properties

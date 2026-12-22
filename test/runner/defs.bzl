@@ -164,11 +164,13 @@ def _syscall_test(
         )
     kcfi_test = ":" + kcfi_name
 
-    # Native, ptrace and systrap tests create namespaces.
+    # Native, ptrace and systrap tests create namespaces. KVM tests also need
+    # /dev/kvm.
     kwargs = with_test_requirements(
         kwargs,
         requirements = requirements,
         privileged = platform in ("native", "ptrace", "systrap"),
+        kvm = platform == "kvm",
     )
 
     runner = Label("//test/runner:runner")
