@@ -17,6 +17,7 @@ package sandbox_test
 import (
 	"context"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -29,9 +30,29 @@ import (
 	"gvisor.dev/gvisor/sandboxexec/sandbox"
 )
 
+// busyboxBin gives a sandbox BusyBox programs at /bin in place of the host's
+// binary and library directories, so that the commands in the sandbox do not
+// come from the machine that runs the test.
+var busyboxBin sandbox.Option
+
 func TestMain(m *testing.M) {
 	if path, err := testutil.FindRunsc(); err == nil {
 		os.Setenv("RUNSC_PATH", path)
+	}
+	bin, err := testutil.FindFile("test/busybox/bin")
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "failed to find BusyBox programs: %v\n", err)
+		os.Exit(1)
+	}
+	binMount := sandbox.WithMount(sandbox.Mount{
+		Type:        sandbox.MountTypeBind,
+		Source:      bin,
+		Destination: "/bin",
+		ReadOnly:    true,
+	})
+	busyboxBin = func(o *sandbox.Options) {
+		sandbox.WithoutHostBinaryMounts()(o)
+		binMount(o)
 	}
 	os.Exit(m.Run())
 }
@@ -54,7 +75,7 @@ func TestExecDmesg(t *testing.T) {
 	ctx := context.Background()
 
 	// Default network mode is NetworkModeNone which works in both root and rootless.
-	sb, err := sandbox.New(ctx)
+	sb, err := sandbox.New(ctx, busyboxBin)
 	if err != nil {
 		t.Fatalf("failed to create sandbox: %v", err)
 	}
@@ -79,6 +100,7 @@ func TestSandboxOptions(t *testing.T) {
 	id := "iwillbeasandbox"
 
 	opts := []sandbox.Option{
+		busyboxBin,
 		sandbox.WithID(id),
 		sandbox.WithRuntimeDir(runtimeDir),
 		sandbox.WithNetwork(sandbox.NetworkModeHost),
@@ -106,7 +128,7 @@ func TestNonRootNetworkingError(t *testing.T) {
 	}
 
 	ctx := context.Background()
-	_, err := sandbox.New(ctx, sandbox.WithNetwork(sandbox.NetworkModeSandbox))
+	_, err := sandbox.New(ctx, busyboxBin, sandbox.WithNetwork(sandbox.NetworkModeSandbox))
 	if err == nil {
 		t.Fatalf("sandbox.New succeeded as non-root with sandbox network mode; want error")
 	}
@@ -119,7 +141,7 @@ func TestNonRootNetworkingError(t *testing.T) {
 
 func TestInvalidNetworkMode(t *testing.T) {
 	ctx := context.Background()
-	_, err := sandbox.New(ctx, sandbox.WithNetwork("invalid-mode"))
+	_, err := sandbox.New(ctx, busyboxBin, sandbox.WithNetwork("invalid-mode"))
 	if err == nil {
 		t.Fatalf("sandbox.New succeeded with invalid network mode; want error")
 	}
@@ -140,7 +162,7 @@ func TestCustomBindMount(t *testing.T) {
 		t.Fatalf("failed to write witness file: %v", err)
 	}
 
-	sb, err := sandbox.New(ctx,
+	sb, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithNetwork(sandbox.NetworkModeNone),
 		sandbox.WithMount(sandbox.Mount{
 			Type:        sandbox.MountTypeBind,
@@ -168,7 +190,7 @@ func TestCustomBindMount(t *testing.T) {
 func TestCustomTmpfsMount(t *testing.T) {
 	ctx := context.Background()
 
-	sb, err := sandbox.New(ctx,
+	sb, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithNetwork(sandbox.NetworkModeNone),
 		sandbox.WithMount(sandbox.Mount{
 			Type:        sandbox.MountTypeTmpfs,
@@ -198,7 +220,7 @@ func TestCustomBindMountWrite(t *testing.T) {
 	ctx := context.Background()
 	tempHostDir := t.TempDir()
 
-	sb, err := sandbox.New(ctx,
+	sb, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithNetwork(sandbox.NetworkModeNone),
 		sandbox.WithMount(sandbox.Mount{
 			Type:        sandbox.MountTypeBind,
@@ -233,7 +255,7 @@ func TestCustomBindMountWrite(t *testing.T) {
 func TestSandboxEnv(t *testing.T) {
 	ctx := context.Background()
 
-	sb, err := sandbox.New(ctx,
+	sb, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithNetwork(sandbox.NetworkModeNone),
 		sandbox.WithEnv(
 			"TEST_VAR=value1",
@@ -284,7 +306,7 @@ func TestSandboxEnv(t *testing.T) {
 func TestSandboxExecUser(t *testing.T) {
 	ctx := context.Background()
 
-	sb, err := sandbox.New(ctx, sandbox.WithNetwork(sandbox.NetworkModeNone))
+	sb, err := sandbox.New(ctx, busyboxBin, sandbox.WithNetwork(sandbox.NetworkModeNone))
 	if err != nil {
 		t.Fatalf("failed to start sandbox: %v", err)
 	}
@@ -314,7 +336,7 @@ func TestSandboxExecUser(t *testing.T) {
 func TestSandboxInvalidEnvFormat(t *testing.T) {
 	ctx := context.Background()
 
-	_, err := sandbox.New(ctx,
+	_, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithNetwork(sandbox.NetworkModeNone),
 		sandbox.WithEnv("MALFORMED_INPUT_NO_EQUALS"),
 	)
@@ -340,7 +362,7 @@ func TestRootfsTarSnapshot(t *testing.T) {
 	}
 
 	runtimeDirA := filepath.Join(tempDir, "runtime-a")
-	sbA, err := sandbox.New(ctx,
+	sbA, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithRuntimeDir(runtimeDirA),
 		sandbox.WithNetwork(sandbox.NetworkModeNone),
 	)
@@ -357,7 +379,7 @@ func TestRootfsTarSnapshot(t *testing.T) {
 	}
 
 	runtimeDirB := filepath.Join(tempDir, "runtime-b")
-	sbB, err := sandbox.New(ctx,
+	sbB, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithRuntimeDir(runtimeDirB),
 		sandbox.WithNetwork(sandbox.NetworkModeNone),
 		sandbox.WithSnapshot(snapshot),
@@ -378,7 +400,7 @@ func TestNoSnapshotStorageError(t *testing.T) {
 	tempDir := t.TempDir()
 
 	runtimeDir := filepath.Join(tempDir, "runtime")
-	_, err := sandbox.New(ctx,
+	_, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithRuntimeDir(runtimeDir),
 		sandbox.WithNetwork(sandbox.NetworkModeNone),
 		sandbox.WithSnapshot(&sandbox.Snapshot{ID: "some-snapshot-id"}),
@@ -398,7 +420,7 @@ func TestNoSnapshotStorageError(t *testing.T) {
 func TestSandboxWorkingDir(t *testing.T) {
 	ctx := context.Background()
 
-	sb, err := sandbox.New(ctx,
+	sb, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithNetwork(sandbox.NetworkModeNone),
 		sandbox.WithWorkingDir("tmp/custom"),
 	)
@@ -426,7 +448,7 @@ func TestSandboxConfigFileMode(t *testing.T) {
 	// Under a restrictive umask, any file would get mode 0600.
 	defer syscall.Umask(syscall.Umask(0))
 
-	sb, err := sandbox.New(ctx, sandbox.WithEnv("SECRET=value"))
+	sb, err := sandbox.New(ctx, busyboxBin, sandbox.WithEnv("SECRET=value"))
 	if err != nil {
 		t.Fatalf("failed to start sandbox: %v", err)
 	}
@@ -477,7 +499,7 @@ func TestSandboxExistingConfigFile(t *testing.T) {
 	// state there while New reads the snapshot.
 	marker := filepath.Join(runtimeDir, "state", "other-sandbox")
 
-	sb, err := sandbox.New(ctx,
+	sb, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithRuntimeDir(runtimeDir),
 		sandbox.WithID(id),
 		sandbox.WithEnv("SECRET=value"),
@@ -513,7 +535,7 @@ func TestSandboxBadIDMappings(t *testing.T) {
 	runtimeDir := filepath.Join(t.TempDir(), "runtime")
 
 	bad := []specs.LinuxIDMapping{{ContainerID: 0, HostID: uint32(os.Geteuid()), Size: 0}}
-	sb, err := sandbox.New(ctx,
+	sb, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithStateDir(stateDir),
 		sandbox.WithRuntimeDir(runtimeDir),
 		sandbox.WithNamespaces(specs.LinuxNamespace{Type: specs.UserNamespace}),
@@ -536,7 +558,7 @@ func TestSandboxBadIDMappings(t *testing.T) {
 func TestSandboxBadWorkingDir(t *testing.T) {
 	ctx := context.Background()
 
-	_, err := sandbox.New(ctx,
+	_, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithNetwork(sandbox.NetworkModeNone),
 		sandbox.WithWorkingDir(""),
 	)
@@ -551,7 +573,7 @@ func TestSandboxBadWorkingDir(t *testing.T) {
 func TestSandboxHostname(t *testing.T) {
 	ctx := context.Background()
 
-	sb, err := sandbox.New(ctx,
+	sb, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithNetwork(sandbox.NetworkModeNone),
 		sandbox.WithHostname("custom-sandbox-host"),
 	)
@@ -570,7 +592,7 @@ func TestSandboxHostname(t *testing.T) {
 func TestSandboxCustomProcMount(t *testing.T) {
 	ctx := context.Background()
 
-	sb, err := sandbox.New(ctx,
+	sb, err := sandbox.New(ctx, busyboxBin,
 		sandbox.WithNetwork(sandbox.NetworkModeNone),
 		sandbox.WithMount(sandbox.Mount{
 			Type:        sandbox.MountTypeProc,
@@ -595,7 +617,7 @@ func TestSandboxCustomProcMount(t *testing.T) {
 func TestExecNewPIDNamespace(t *testing.T) {
 	ctx := context.Background()
 
-	sb, err := sandbox.New(ctx, sandbox.WithNetwork(sandbox.NetworkModeNone))
+	sb, err := sandbox.New(ctx, busyboxBin, sandbox.WithNetwork(sandbox.NetworkModeNone))
 	if err != nil {
 		t.Fatalf("failed to start sandbox: %v", err)
 	}
@@ -616,5 +638,36 @@ func TestExecNewPIDNamespace(t *testing.T) {
 	// The sandbox keeps running after the command exits, so Exec still works.
 	if got := strings.TrimSpace(execOutput(ctx, t, sb, argv...)); got == "1" {
 		t.Errorf("command without WithExecNewPIDNamespace ran as PID 1")
+	}
+}
+
+func TestWithoutHostBinaryMounts(t *testing.T) {
+	ctx := context.Background()
+
+	sb, err := sandbox.New(ctx, busyboxBin, sandbox.WithNetwork(sandbox.NetworkModeNone))
+	if err != nil {
+		t.Fatalf("failed to start sandbox: %v", err)
+	}
+	defer sb.Close(ctx)
+
+	execOutput(ctx, t, sb, "ls", "-d", "/bin")
+	for _, dir := range []string{"/usr", "/lib", "/lib64", "/etc/alternatives"} {
+		res, err := sb.Exec(ctx, []string{"ls", "-d", dir})
+		if err != nil {
+			t.Fatalf("failed to execute ls in sandbox: %v", err)
+		}
+		if want := "No such file or directory"; res.ExitCode == 0 || !strings.Contains(res.Stderr, want) {
+			t.Errorf("ls -d %s: exit code %d, stderr %q; want an error that contains %q", dir, res.ExitCode, res.Stderr, want)
+		}
+	}
+
+	// Only the BusyBox programs are available.
+	execOutput(ctx, t, sb, "sh", "-c", "command -v cat")
+	res, err := sb.Exec(ctx, []string{"sh", "-c", "command -v bash"})
+	if err != nil {
+		t.Fatalf("failed to execute sh in sandbox: %v", err)
+	}
+	if res.ExitCode == 0 {
+		t.Errorf("command -v bash found %q, want no bash", res.Stdout)
 	}
 }

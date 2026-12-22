@@ -300,6 +300,7 @@ class Sandbox:
       mounts: Optional[Sequence[Union[Mount, Dict[str, Any]]]] = None,
       working_dir: str = "/",
       shared_root: Optional[str] = None,
+      host_binary_mounts: bool = True,
   ):
     """Initializes and starts a new sandbox.
 
@@ -319,12 +320,16 @@ class Sandbox:
         caller's working directory. After all users finish, the caller must
         unmount every bind mount on null-netns before removing the directory.
         Concurrent starts can stack multiple mounts on that file.
+      host_binary_mounts: Whether to bind the host's binary and library
+        directories (/bin, /usr, /lib, /lib64 and /etc/alternatives) read-only
+        into the sandbox. Defaults to True.
 
     Raises:
       Error: If sandbox creation fails.
       ValueError: If shared_root is empty or an invalid network mode,
         working_dir, mount, or environment variable format is provided.
-      TypeError: If env, mounts, or network has an invalid type.
+      TypeError: If env, mounts, network, or host_binary_mounts has an invalid
+        type.
     """
     if shared_root is not None and not shared_root:
       raise ValueError("shared_root must not be empty")
@@ -350,6 +355,12 @@ class Sandbox:
     self._env = env
     self._working_dir = _normalize_working_dir(working_dir)
     self._mounts = _normalize_mounts(mounts)
+    if not isinstance(host_binary_mounts, bool):
+      raise TypeError(
+          "host_binary_mounts must be a bool, got"
+          f" {type(host_binary_mounts)}"
+      )
+    self._host_binary_mounts = host_binary_mounts
     self._runtime_dir = ""
     self._owns_runtime_dir = False
     self._id = ""
@@ -500,17 +511,18 @@ class Sandbox:
         {"destination": "/dev", "type": "tmpfs", "source": "tmpfs"},
     ]
 
-    for p in ["/bin", "/usr", "/lib", "/lib64", "/etc/alternatives"]:
-      if os.path.exists(p):
-        opts = ["rbind", "ro", "nosuid", "nodev"]
-        if p == "/etc/alternatives":
-          opts = ["rbind", "ro"]
-        mounts.append({
-            "destination": p,
-            "type": "bind",
-            "source": p,
-            "options": opts,
-        })
+    if self._host_binary_mounts:
+      for p in ["/bin", "/usr", "/lib", "/lib64", "/etc/alternatives"]:
+        if os.path.exists(p):
+          opts = ["rbind", "ro", "nosuid", "nodev"]
+          if p == "/etc/alternatives":
+            opts = ["rbind", "ro"]
+          mounts.append({
+              "destination": p,
+              "type": "bind",
+              "source": p,
+              "options": opts,
+          })
 
     for m in self._mounts:
       if m.type == MountType.BIND:

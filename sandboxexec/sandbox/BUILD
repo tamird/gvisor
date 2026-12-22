@@ -33,7 +33,10 @@ go_test(
         "sandbox_test.go",
         "storage_test.go",
     ],
-    data = ["//:release"],
+    data = [
+        "//:release",
+        "//test/busybox:bin",
+    ],
     # runsc creates namespaces and cgroups for its sandboxes.
     privileged = True,
     tags = ["nogotsan"],
