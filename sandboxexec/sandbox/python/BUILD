@@ -29,7 +29,25 @@ py_test(
         "//test/busybox:bin",
     ],
     main = "tests/sandbox_test.py",
-    # runsc creates namespaces and cgroups for its sandboxes.
+    # As an unprivileged user, the Sandbox runs rootless runsc, which creates
+    # user namespaces.
+    namespaces = True,
+    tags = ["nogotsan"],
+    deps = [
+        ":sandbox_py",
+    ],
+)
+
+py_test(
+    name = "sandbox_py_root_test",
+    srcs = ["tests/sandbox_test.py"],
+    data = [
+        "//:release",
+        "//test/busybox:bin",
+    ],
+    main = "tests/sandbox_test.py",
+    # As root, the Sandbox lets runsc put the sandboxes in cgroups and allows
+    # network="sandbox", so run the tests as root too.
     privileged = True,
     tags = ["nogotsan"],
     deps = [

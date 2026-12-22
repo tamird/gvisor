@@ -157,7 +157,7 @@ class SandboxTest(unittest.TestCase):
         sandbox_id = "test-sandbox"
 
         if net_mode == sandbox.NetworkMode.SANDBOX and os.geteuid() != 0:
-          continue
+          self.skipTest("network=sandbox needs root")
 
         with tempfile.TemporaryDirectory() as temp_dir:
           try:

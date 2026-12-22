@@ -1,4 +1,4 @@
-load("//tools:defs.bzl", "go_library", "go_test")
+load("//tools:defs.bzl", "go_library", "go_test", "go_test_run")
 
 package(
     default_applicable_licenses = ["//:license"],
@@ -37,14 +37,24 @@ go_test(
         "//:release",
         "//test/busybox:bin",
     ],
-    # runsc creates namespaces and cgroups for its sandboxes.
-    privileged = True,
+    # As an unprivileged user, sandboxexec runs rootless runsc, which creates
+    # user namespaces.
+    namespaces = True,
     tags = ["nogotsan"],
     deps = [
         ":sandbox",
         "//pkg/test/testutil",
         "@com_github_opencontainers_runtime_spec//specs-go:go_default_library",
     ],
+)
+
+go_test_run(
+    name = "sandbox_root_test",
+    # As root, sandboxexec builds the root spec and ID mappings, and runs runsc
+    # with cgroups, so run sandbox_test as root too.
+    privileged = True,
+    tags = ["nogotsan"],
+    test = ":sandbox_test",
 )
 
 # Benchmarks for the sandboxexec Go bindings.

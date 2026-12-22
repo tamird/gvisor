@@ -20,8 +20,9 @@ go_test(
         "//test/busybox:bin",
     ],
     embed = [":docprocessor"],
-    # runsc creates namespaces and cgroups for its sandboxes.
-    privileged = True,
+    # As an unprivileged user, sandboxexec runs rootless runsc, which creates
+    # user namespaces.
+    namespaces = True,
     tags = ["nogotsan"],
     deps = [
         "//pkg/test/testutil",
