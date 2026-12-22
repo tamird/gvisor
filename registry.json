@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-22T11:33:57.297904+00:00",
+    "updatedAt": "2026-12-22T19:32:36.578894+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -49094,19 +49094,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "review/declared-go-coverage",
-      "head": "a888727b61776febfb4803ba44d5a2a97a304cff",
+      "head": "929c72ac8f2ca5b490785fa77b8903ff77c40f36",
       "title": "Build runsc and Sentry coverage binaries with rules_go",
       "url": "https://github.com/google/gvisor/pull/16507",
       "group": "bazel",
-      "status": "First Pass and DCO passed; maintainer review pending",
-      "summary": "Rebased onto master using its existing with_cfg.bzl version instead of adding the older pin. All four coverage binaries linked for both target architectures on RBE with the LLVM prerequisite.",
-      "updatedAt": "2026-12-17T04:00:10.773884+00:00",
+      "status": "Coverage replacement awaiting maintainer review",
+      "summary": "The rules_go coverage path replaces the SDK-build scripts, including the platform-specific work in #17853. First Pass, DCO and AMD64 verification passed. ARM64 CI is non-blocking.",
+      "updatedAt": "2026-12-22T19:32:36.578894+00:00",
       "followup": {
         "owner": "root",
-        "sourceHead": "a888727b61776febfb4803ba44d5a2a97a304cff",
-        "observedAt": "2026-12-15T22:45:58.854201+00:00",
-        "disposition": "First Pass 5820, both architecture smoke checks, lint and DCO passed at the current head. Prior LLVM qualification linked all four coverage binaries for both ISAs. This PR removes build_cover.sh and its toolchain script.",
-        "nextAction": "Both public Buildkite checks passed and all four coverage binaries linked on the declared LLVM overlay. Etienne approved the exact public head. Ayush, Ryan, and Parth have native requests for the remaining maintainer approval.",
+        "sourceHead": "929c72ac8f2ca5b490785fa77b8903ff77c40f36",
+        "observedAt": "2026-12-22T19:32:36.578894+00:00",
+        "disposition": "The rules_go coverage path replaces the SDK-build scripts, including the platform-specific work in #17853. First Pass, DCO and AMD64 verification passed. ARM64 CI is non-blocking.",
+        "nextAction": "Follow the existing requests to Ayush, Ryan, Parth and Etienne.",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/c2799abaa",
           "https://github.com/tamird/gvisor/actions/runs/43353809603/artifacts/14004799231",
@@ -50732,9 +50732,15 @@
         "firstPassCoverageGenrule": {
           "url": "https://buildkite.com/gvisor/first-pass/builds/6297#01a281ed-088b-4783-a47e-45a841c7d67e",
           "result": "The existing unit job logs show the runsc_race_coverage shell genrule running while tests wait. This PR replaces that genrule under the same target label with a rules_go coverage build. The log is evidence of the old dependency, without a measured speedup."
-        }
+        },
+        "arm64CiDisposition": "Non-blocking per Tamir.",
+        "providerHead": "929c72ac8f2ca5b490785fa77b8903ff77c40f36"
       },
       "evidence": [
+        {
+          "label": "First Pass",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/6766"
+        },
         {
           "label": "Eight CLI ELFs built across the two CPUs; Sentry build timed out",
           "url": "https://github.com/tamird/gvisor/actions/runs/42272993483/artifacts/13537866543"
@@ -93132,13 +93138,25 @@
       "group": "runtime",
       "repo": "google/gvisor",
       "ref": "review/tcp-retain-fixed-source-port",
-      "head": "f2c83482ad7735e7289cfa650c5eac11659f73bd",
+      "head": "5339b6a4e6bb5dbc82db0fa3b4e41df8ec2ff062",
       "url": "https://github.com/google/gvisor/pull/17050",
       "title": "Keep an explicitly bound TCP source port after refusal",
-      "status": "open",
-      "updatedAt": "2026-12-08T00:20:50.961Z",
-      "summary": "Rebased onto upstream netip without changing reservation behavior or the test fixture. The source-port refusal case passed on native Linux and systrap directfs. GitHub reports the new signed-off head is mergeable.",
+      "status": "Rebased; maintainer re-review requested",
+      "updatedAt": "2026-12-22T19:32:36.578894+00:00",
+      "summary": "Applied the same approved cleanup call in the timer handler extracted by 6b168cb548. The refusal test passed on native Linux and systrap directfs. GitHub dismissed Nybi’s prior approval on push. Auto-merge remains enabled.",
       "evidence": [
+        {
+          "label": "Native refusal test",
+          "url": "https://app.buildbuddy.io/invocation/08f22f9d-7a96-4b8a-9294-f93b8636d06b"
+        },
+        {
+          "label": "Systrap directfs refusal test",
+          "url": "https://app.buildbuddy.io/invocation/8960c3e3-2950-47d7-8276-26d69fcbb538"
+        },
+        {
+          "label": "Current First Pass",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/7040"
+        },
         {
           "label": "Same source on native Linux, exact #16180 and corrected netstack; two failing fixed-port comparisons on #16180, port-zero and final-close controls passed",
           "url": "https://github.com/tamird/gvisor/actions/runs/41262155428/artifacts/13065353930"
@@ -93173,11 +93191,11 @@
         }
       ],
       "followup": {
-        "sourceHead": "f2c83482ad7735e7289cfa650c5eac11659f73bd",
+        "sourceHead": "5339b6a4e6bb5dbc82db0fa3b4e41df8ec2ff062",
         "owner": "root",
-        "nextAction": "Follow required checks and the existing reviewer requests on the exact rebased head.",
+        "nextAction": "Follow current First Pass and Nybi’s renewed review request.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
+        "observedAt": "2026-12-22T19:32:36.578894+00:00",
         "recheckCondition": "Required checks finish, feedback arrives, or the PR head changes.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17050",
@@ -93266,7 +93284,13 @@
           }
         ],
         "curatedAt": "2026-12-08T00:20:50.961Z",
-        "disposition": "Rebased onto upstream netip without changing reservation behavior or the test fixture. The source-port refusal case passed on native Linux and systrap directfs. GitHub reports the new signed-off head is mergeable."
+        "disposition": "Applied the same approved cleanup call in the timer handler extracted by 6b168cb548. The refusal test passed on native Linux and systrap directfs. GitHub dismissed Nybi’s prior approval on push. Auto-merge remains enabled.",
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/7040",
+        "frontierChecks": [
+          "https://buildkite.com/gvisor/first-pass/builds/7040"
+        ],
+        "frontierDiagnosis": "DCO passed. First Pass pending.",
+        "providerHead": "5339b6a4e6bb5dbc82db0fa3b4e41df8ec2ff062"
       },
       "dcoAmendment": {
         "oldHead": "a935bba01d9de66073036a931a8df1874045bcde",
@@ -100326,7 +100350,7 @@
       "title": "Implement IPv6 multicast hop and loopback options",
       "url": "https://github.com/google/gvisor/pull/16875",
       "group": "runtime",
-      "status": "Published revision; awaiting CI and review",
+      "status": "Approved; ARM64 CI non-blocking",
       "summary": "OpenJDK reached eth0 with the interface flags from #16059, then failed to read IPV6_MULTICAST_HOPS. Five shared syscall cases on both gVisor network modes now agree with Linux, including which packet a connected dual-stack sender loops back.",
       "evidence": [
         {
@@ -100420,7 +100444,7 @@
         "sourceHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d",
         "observedAt": "2026-12-22T00:05:21.196716+00:00",
         "disposition": "DCO, First Pass, the main Buildkite pipeline and BuildBuddy AMD64 passed. The ARM64 BuildBuddy invocation passed all selected IPv4 and IPv6 multicast targets. Its unrelated failures include ptrace and systrap timeouts, futex and Unix polling failures, and a host-network shard whose three GoogleTest cases passed but whose harness rejected a watchdog startup warning.",
-        "nextAction": "Follow the existing reviewers and track any change in the broader ARM64 check.",
+        "nextAction": "Follow the existing merge queue and respond to new substantive feedback.",
         "evidence": [
           "https://gvisor.buildbuddy.io/invocation/a04e7753-588d-4e28-beaf-07ea7ab464f8",
           "https://buildkite.com/gvisor/first-pass/builds/6824",
@@ -100446,9 +100470,10 @@
         ],
         "stage": "Published and verified on GitHub",
         "candidateHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d",
-        "providerHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d"
+        "providerHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d",
+        "arm64CiDisposition": "Non-blocking per Tamir."
       },
-      "updatedAt": "2026-12-22T00:05:21.196716+00:00",
+      "updatedAt": "2026-12-22T19:32:36.578894+00:00",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
@@ -131015,7 +131040,7 @@
       "title": "Keep Python’s test socket open for its client",
       "url": "https://github.com/google/gvisor/pull/17643",
       "group": "runtime",
-      "status": "Published citation; awaiting refreshed approval",
+      "status": "Approved; ARM64 CI non-blocking",
       "summary": "Apply the proposed CPython socket-lifetime fix to the Python 3.12.3 runtime test image. The source is already published; DCO reconciliation does not establish new runtime qualification or approval.",
       "evidence": [
         "https://github.com/gvisor/gvisor/pull/17643",
@@ -131024,7 +131049,7 @@
       "followup": {
         "sourceHead": "e0798d6183b08c50d0bd7153bb294f5c03c3418c",
         "owner": "root",
-        "nextAction": "Follow renewed review and CI on the published head.",
+        "nextAction": "Follow the existing merge queue and respond to new substantive feedback.",
         "mergeable": "MERGEABLE",
         "observedAt": "2026-12-22T00:05:21.196716+00:00",
         "recheckCondition": "New review or terminal checks on the public head.",
@@ -131069,9 +131094,10 @@
           "publishedHead": "e0798d6183b08c50d0bd7153bb294f5c03c3418c",
           "at": "2026-12-21T23:29:55.391569+00:00",
           "note": "Published the CPython citation change using 61308aca3 in the PR description and patch header. The applied patch hunks are identical. DCO passed. GitHub dismissed the prior approval on update, and manninglucas has been re-requested."
-        }
+        },
+        "arm64CiDisposition": "Non-blocking per Tamir."
       },
-      "updatedAt": "2026-12-22T00:05:21.196716+00:00",
+      "updatedAt": "2026-12-22T19:32:36.578894+00:00",
       "dcoAmendment": {
         "oldHead": "ca7ba9f41af7723e6b8a56b212714da3343dc3e7",
         "newHead": "f53efaa631df5ccfab6ad6f868205ae7de344cf7",
@@ -137714,15 +137740,15 @@
       "head": "cca395c8f555c16f22736fde3443838442418551",
       "title": "Run coverage builds on their required CPU",
       "url": "https://github.com/google/gvisor/pull/17853",
-      "status": "open",
-      "updatedAt": "2026-12-16T19:38:23.227939+00:00",
-      "summary": "Equivalent #17853 rebase cca395c8f is MERGEABLE with DCO and First Pass 4051 SUCCESS. Milan old approval was dismissed and a new native request verified alongside xinzhong. Main coverage lanes are outside First Pass; older coverage evidence stays bound to 3e39c3a0c. Factual notice is posted; no duplicate source/review action.",
+      "status": "Coverage replacement awaiting review",
+      "updatedAt": "2026-12-22T19:32:36.578894+00:00",
+      "summary": "A local rebase cleared both conflicts, but Bazel still supplied a Darwin ARM64 Go SDK to a Linux AMD64 executor. #16507 replaces the patched-SDK build for all four coverage variants.",
       "followup": {
         "owner": "root",
         "sourceHead": "cca395c8f555c16f22736fde3443838442418551",
-        "mergeable": "MERGEABLE",
-        "disposition": "Equivalent #17853 rebase cca395c8f is MERGEABLE with DCO and First Pass 4051 SUCCESS. Milan old approval was dismissed and a new native request verified alongside xinzhong. Main coverage lanes are outside First Pass; older coverage evidence stays bound to 3e39c3a0c. Factual notice is posted; no duplicate source/review action.",
-        "nextAction": "Follow #16507, which removes the patched SDK and its shell script. Recheck whether #17853 is superseded when #16507 lands.",
+        "mergeable": "CONFLICTING",
+        "disposition": "A local rebase cleared both conflicts, but Bazel still supplied a Darwin ARM64 Go SDK to a Linux AMD64 executor. #16507 replaces the patched-SDK build for all four coverage variants.",
+        "nextAction": "Keep the existing review findings open and follow #16507.",
         "recheckCondition": "New exact-head review or required main-pipeline/coverage outcome.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17853",
@@ -137925,11 +137951,20 @@
           "publication": "Exact lease verified; ordinary connector comment403 recovered through authorized same-principal gh fallback, tamird author verified",
           "qualificationScope": "Old source coverage remains exact old-head evidence; main coverage lanes not run in First Pass"
         },
-        "reviewReply": "https://github.com/gvisor/gvisor/pull/17853#issuecomment-7783294232"
+        "reviewReply": "https://github.com/gvisor/gvisor/pull/17853#issuecomment-7783294232",
+        "localRebase": "d5b92085be705186a4fa0151bb3cdfe8fff47f42"
       },
       "reviewDecision": "APPROVED",
       "recheckCondition": "Exact-head CI/review/mergeability/landing event or the existing independent blocker changes; preserve decisions/denials and avoid duplicate actions.",
       "evidence": [
+        {
+          "label": "Recorded worker and SDK findings",
+          "url": "https://github.com/gvisor/gvisor/pull/17853#issuecomment-7783294232"
+        },
+        {
+          "label": "Coverage replacement",
+          "url": "https://github.com/gvisor/gvisor/pull/16507"
+        },
         {
           "label": "Exact-head milantracy approval",
           "url": "https://github.com/gvisor/gvisor/pull/17853#pullrequestreview-6185059277"
@@ -140896,14 +140931,22 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 17971,
-      "head": "8db2b09eb923b81476c827c1bc9d00eba7e2e23e",
+      "head": "342be4cf40ee910a0d7e3e6e2a8b69c42efa5579",
       "ref": "review/node-image-bazel-20261123",
       "title": "Build the Node runtime test image with Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "Approved Node revision published; CI pending",
-      "updatedAt": "2026-12-22T03:34:42.448560+00:00",
+      "status": "Node NoGo fixes published",
+      "updatedAt": "2026-12-22T19:32:36.578894+00:00",
       "evidence": [
+        {
+          "label": "Passing targeted NoGo checks",
+          "url": "https://app.buildbuddy.io/invocation/d57270f3-5f79-4949-b83b-b1956425eb28"
+        },
+        {
+          "label": "Current First Pass",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/7038"
+        },
         {
           "label": "Published Node revision",
           "url": "https://github.com/gvisor/gvisor/pull/17971/commits/8db2b09eb923b81476c827c1bc9d00eba7e2e23e"
@@ -140923,14 +140966,14 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Tamir approved publication of the qualified Node revision. The published commit has the same parent and tree and adds the DCO trailer. Etienne already has a review request.",
-        "nextAction": "Follow current-head CI and Etienne’s review.",
+        "disposition": "Corrected two npm diagnostics and updated the Moby caller to preserve its existing Docker image path. All four previously failing NoGo targets passed on BuildBuddy. DCO passed.",
+        "nextAction": "Follow exact-head First Pass and Etienne’s existing review request.",
         "recheckCondition": "Current-head CI or maintainer feedback.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
-        "sourceHead": "8db2b09eb923b81476c827c1bc9d00eba7e2e23e",
-        "providerHead": "8db2b09eb923b81476c827c1bc9d00eba7e2e23e",
+        "sourceHead": "342be4cf40ee910a0d7e3e6e2a8b69c42efa5579",
+        "providerHead": "342be4cf40ee910a0d7e3e6e2a8b69c42efa5579",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-22T03:34:42.448560+00:00",
+        "observedAt": "2026-12-22T19:32:36.578894+00:00",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/50944511386/job/157268588425",
           "https://github.com/tamird/gvisor/compare/b4bea0ea1902607f824fc06be304b4955276bb87...89cb64934954fe3e46fc1a125668da3a4ceba908",
@@ -140966,16 +141009,16 @@
             }
           }
         ],
-        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6861",
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/7038",
         "checkescapeFailure": {
           "run": "https://buildkite.com/gvisor/first-pass/builds/6290",
           "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions",
           "result": "First Pass failed after three NoGo attempts. The final race NoGo report matches the shared Checkescape artifact byte for byte.",
           "job": "https://buildkite.com/gvisor/first-pass/builds/6290#01a281be-f603-49ea-9be7-e7c584a9eb9f"
         },
-        "frontierDiagnosis": "DCO passed. First Pass and the BuildBuddy tests are pending.",
+        "frontierDiagnosis": "Targeted NoGo checks and DCO passed. Current First Pass pending.",
         "frontierChecks": [
-          "https://buildkite.com/gvisor/first-pass/builds/6861"
+          "https://buildkite.com/gvisor/first-pass/builds/7038"
         ],
         "stage": "Published",
         "mailSweep": {
@@ -141000,7 +141043,7 @@
           "at": "2026-12-22T03:34:42.448560+00:00"
         }
       },
-      "summary": "The published tree passed all eight Node runtime shards in both directfs modes, ten focused cases in each mode, and the license-checker and Docker shard tests. CI is running on the signed-off commit.",
+      "summary": "Corrected two npm diagnostics and updated the Moby caller to preserve its existing Docker image path. All four previously failing NoGo targets passed on BuildBuddy. DCO passed.",
       "recheckCondition": "Current-head CI or maintainer feedback.",
       "refinement": {
         "before": {
@@ -146255,11 +146298,23 @@
       "title": "Pin the webhook deployment to the published image for this build",
       "url": "https://github.com/google/gvisor/pull/16963",
       "ref": "review/webhook-published-manifest",
-      "head": "e9e99b8f3b97c683637b6bcc2b0e8d7b342bcdb7",
-      "status": "Amendment ready for source review",
-      "updatedAt": "2026-12-18T15:47:48.814794+00:00",
-      "summary": "Published the approved socket and cache amendment. The signed-off source tree is identical to 98197572c5. DCO passed and Etienne is requested.",
+      "head": "67792cae1129468f88cbb6e088a960b29dcf6fea",
+      "status": "Approved; Checkescape fix in current base",
+      "updatedAt": "2026-12-22T19:32:36.578894+00:00",
+      "summary": "The patch-equivalent published head includes #18764, which supplies Bazel’s declared objdump and removes the Go tool cache race seen in First Pass 6508. Ryan’s approval and auto-merge are current.",
       "evidence": [
+        {
+          "label": "Landed Checkescape fix",
+          "url": "https://github.com/gvisor/gvisor/pull/18764"
+        },
+        {
+          "label": "Current First Pass",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/7037"
+        },
+        {
+          "label": "Current pipeline",
+          "url": "https://buildkite.com/gvisor/pipeline/builds/57752"
+        },
         {
           "label": "First Pass for e9e99b8f3b",
           "url": "https://buildkite.com/gvisor/first-pass/builds/6483"
@@ -146275,10 +146330,10 @@
       ],
       "followup": {
         "owner": "root",
-        "sourceHead": "e9e99b8f3b97c683637b6bcc2b0e8d7b342bcdb7",
+        "sourceHead": "67792cae1129468f88cbb6e088a960b29dcf6fea",
         "curatedAt": "2026-12-08T22:11:42.720750+00:00",
         "stage": "Amendment ready for review",
-        "nextAction": "Follow First Pass 6483 and Etienne's review.",
+        "nextAction": "Follow the new First Pass and main pipeline.",
         "recheckCondition": "Maintainer review, source change or PR state change.",
         "publication": {
           "head": "bdce24975e732d7fe55696f742a793a79a9779c1",
@@ -146315,8 +146370,8 @@
           "provenance": "Root native terminal handoff; no duplicate provider read.",
           "recordedAt": "2026-12-04T19:36:00.882524+00:00"
         },
-        "disposition": "Published the approved socket and cache amendment. The signed-off source tree is identical to 98197572c5. DCO passed and Etienne is requested.",
-        "observedAt": "2026-12-18T15:47:48.814794+00:00",
+        "disposition": "The patch-equivalent published head includes #18764, which supplies Bazel’s declared objdump and removes the Go tool cache race seen in First Pass 6508. Ryan’s approval and auto-merge are current.",
+        "observedAt": "2026-12-22T19:32:36.578894+00:00",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083113",
           "https://github.com/gvisor/gvisor/pull/16963#discussion_r4835083122",
@@ -146355,7 +146410,14 @@
           "build": "https://buildkite.com/gvisor/first-pass/builds/6483",
           "result": "PENDING",
           "mergeable": "MERGEABLE"
-        }
+        },
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/7037",
+        "frontierChecks": [
+          "https://buildkite.com/gvisor/first-pass/builds/7037",
+          "https://buildkite.com/gvisor/pipeline/builds/57752"
+        ],
+        "frontierDiagnosis": "Current First Pass and main pipeline pending.",
+        "providerHead": "67792cae1129468f88cbb6e088a960b29dcf6fea"
       },
       "reviewDecision": "CHANGES_REQUESTED",
       "settledReviews": [
@@ -163654,18 +163716,18 @@
               "3",
               "gVisor #18761",
               "Etienne and Ryan",
-              "The Go exporter check passed on 8350a5704d. Follow up on the requested changes and diagnose the failing ARM64 workflow.",
+              "Follow up on the requested changes. The Go exporter check passed on 8350a5704d.",
               "Removes the builder image from the export jobs."
             ],
             [
               "4",
               "gVisor #16507",
               "Ayush, Ryan, Parth and Etienne",
-              "Diagnose the failing ARM64 workflow on 929c72ac8f before following up on review.",
-              "Replaces the shell coverage build."
+              "Review 929c72ac8f. First Pass, DCO and AMD64 verification passed. ARM64 CI is non-blocking.",
+              "Replaces the shell coverage build and removes the need for #17853."
             ]
           ],
-          "note": "Status checked on December 22 at 02:00 UTC.",
+          "note": "Refreshed coverage and ARM64 CI dispositions on December 22.",
           "evidence": [
             {
               "label": "gVisor #18762",
@@ -163686,7 +163748,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-22T02:05:17.000349+00:00"
+      "updatedAt": "2026-12-22T19:32:36.578894+00:00"
     },
     {
       "id": "investigation:buildbuddy-firecracker-readv",
