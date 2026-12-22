@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-22T01:05:59.475230+00:00",
+    "updatedAt": "2026-12-22T01:52:57.561265+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -140882,29 +140882,30 @@
       "title": "Expose the Node runtime image through Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "Node peer-review revision qualifying",
-      "updatedAt": "2026-12-22T01:05:59.475230+00:00",
+      "status": "Peer-reviewed Node revision qualified",
+      "updatedAt": "2026-12-22T01:52:57.561265+00:00",
       "evidence": [
+        {
+          "label": "Qualified peer-review revision",
+          "url": "https://github.com/tamird/gvisor/actions/runs/50944511386/job/157268588425"
+        },
         {
           "label": "Changes after peer review",
           "url": "https://github.com/tamird/gvisor/compare/b4bea0ea1902607f824fc06be304b4955276bb87...89cb64934954fe3e46fc1a125668da3a4ceba908"
-        },
-        {
-          "label": "Runtime and publishing qualification",
-          "url": "https://github.com/tamird/gvisor/actions/runs/50941158042"
         }
       ],
       "followup": {
         "owner": "root",
-        "disposition": "Existing coverage needs a source build for embedtest and the native addon fixtures. Node 22.24.0 removes the HTTP/1.0 and simdjson patches. Node 26.15.1 also removes the Ada, TLS and header-timeout edits, but would change the suite and requires a separate qualification. The current license audit checks Node source and locked npm archives. It does not enumerate the added CPython 3.10.20 runtime or the Jammy 2.38-4ubuntu2.12 binutils payloads. The catalog scope for shipped image packages needs review before publication.",
-        "nextAction": "Verify the staged Docker publishing context, unit tests, and both filesystem modes on the revised source. Keep the Node amendment out of the approval queue while the scope of the image-package audit is unresolved.",
-        "recheckCondition": "Terminal result of the revised image qualification and licensing review.",
+        "disposition": "The peer-review revision passed all eight Node runtime shards in both directfs modes, the ten focused cases in each mode, and the license-checker and Docker shard tests. The Make publishing context contains the expected Docker archive. The remaining review question is the audit scope for the Python and binutils packages in the image. The existing checker enumerates Node source and the locked npm inputs. It skips the extensions supplying the image's CPython 3.10.20 interpreter and Jammy binutils 2.38-4ubuntu2.12 payloads.",
+        "nextAction": "Review how the packaged Python and binutils notices should be recorded. Keep the image cutover and its existing runtime coverage together, and review the npm audit separately from the runtime and publishing mechanics.",
+        "recheckCondition": "Review the image-package license audit scope.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "mergeable": "UNKNOWN",
-        "observedAt": "2026-12-22T01:05:59.475230+00:00",
+        "observedAt": "2026-12-22T01:52:57.561265+00:00",
         "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/50944511386/job/157268588425",
           "https://github.com/tamird/gvisor/compare/b4bea0ea1902607f824fc06be304b4955276bb87...89cb64934954fe3e46fc1a125668da3a4ceba908",
           "https://github.com/tamird/gvisor/actions/runs/50941158042",
           "https://github.com/tamird/gvisor/actions/runs/50931387290",
@@ -140949,7 +140950,7 @@
         "frontierChecks": [
           "https://buildkite.com/gvisor/first-pass/builds/6290"
         ],
-        "stage": "Peer-review fixes qualifying",
+        "stage": "Peer-review qualification complete",
         "mailSweep": {
           "head": "8d29d9a27201cdbebc55b577818bfc1e523a6144",
           "evidence": [
@@ -140960,8 +140961,8 @@
         },
         "candidateHead": "89cb64934954fe3e46fc1a125668da3a4ceba908"
       },
-      "summary": "Three independent reviews covered every vendored patch, the Bazel packaging and runtime design, and the dependency audit. The revision documents seven patches, limits the archive-lock wait, isolates npm configuration, and makes the publishing context an explicit target. A new run exercises that context as well as both runtime modes.",
-      "recheckCondition": "Runtime and publishing qualification, plus review of the audit boundary.",
+      "summary": "The peer-review revision passed all eight Node runtime shards in both directfs modes, the ten focused cases in each mode, and the license-checker and Docker shard tests. The Make publishing context contains the expected Docker archive. The remaining review question is the audit scope for the Python and binutils packages in the image.",
+      "recheckCondition": "Review the image-package license audit scope.",
       "refinement": {
         "before": {
           "head": "b4bea0ea1902607f824fc06be304b4955276bb87"
