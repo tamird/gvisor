@@ -33,7 +33,10 @@ go_test(
         "sandbox_test.go",
         "storage_test.go",
     ],
-    data = ["//:release"],
+    data = [
+        "//:release",
+        "//test/busybox:bin",
+    ],
     # runsc creates namespaces and cgroups for its sandboxes.
     privileged = True,
     tags = ["nogotsan"],
@@ -55,7 +58,13 @@ go_test(
         "-test.benchtime=30x",  # A fixed iteration count.
         "-test.v",
     ],
-    data = ["//:release"],
+    data = [
+        "//:release",
+        "//test/busybox:bin",
+    ],
+    # As an unprivileged user, sandboxexec runs rootless runsc, which creates
+    # user namespaces.
+    namespaces = True,
     tags = [
         "manual",
         "nogotsan",

@@ -24,7 +24,10 @@ exports_files(
 py_test(
     name = "sandbox_py_test",
     srcs = ["tests/sandbox_test.py"],
-    data = ["//:release"],
+    data = [
+        "//:release",
+        "//test/busybox:bin",
+    ],
     main = "tests/sandbox_test.py",
     # runsc creates namespaces and cgroups for its sandboxes.
     privileged = True,
