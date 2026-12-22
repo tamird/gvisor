@@ -99,7 +99,18 @@ config_setting(
 genrule(
     name = "version",
     outs = ["version.txt"],
-    cmd = "cat bazel-out/stable-status.txt | grep STABLE_VERSION | cut -d' ' -f2- | sed 's/^[^[:digit:]]*//g' >$@",
+    # The value of STABLE_VERSION, from its first digit. Fails if there is
+    # no STABLE_VERSION.
+    cmd = "found=0;" +
+          "while read -r key value; do" +
+          "  if [[ $$key == STABLE_VERSION ]]; then" +
+          "    found=1;" +
+          "    version=;" +
+          "    if [[ $$value =~ [[:digit:]].* ]]; then version=$${BASH_REMATCH[0]}; fi;" +
+          "    printf '%s\\n' \"$$version\";" +
+          "  fi;" +
+          "done <bazel-out/stable-status.txt >$@;" +
+          "[[ $$found == 1 ]]",
     stamp = 1,
     tags = [
         "manual",

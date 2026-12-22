@@ -32,20 +32,14 @@ genrule(
     srcs = ["secfuzz_covermeup.tmpl.go"],
     outs = ["secfuzz_covermeup.go"],
     cmd = (
-        "  while IFS= read -r line; do" +
-        "    if echo \"$$line\" | grep -q 'GENERATED_LINES_INSERTED_HERE_THIS_IS_A_LOAD_BEARING_COMMENT'; then" +
-        "      while IFS= read -r i; do" +
-        "        echo -e \"\\\\tcase $$(( $$i + 1 )):\";" +
-        "        echo -e \"\\\\t\\\\tif covered[$$i] {\";" +
-        "        echo -e \"\\\\t\\\\t\\\\tfuzzee.coverage[$$i].Store(true)\";" +
-        "        echo -e \"\\\\t\\\\t}\";" +
-        "        echo -e \"\\\\t\\\\tfallthrough\";" +
-        "      done < <(awk 'BEGIN{for (i = 4095; i >= 1; i --) print i}');" +
-        "    else" +
-        "      echo \"$$line\";" +
-        "    fi;" +
-        "  done" +
-        "  < $(execpath :secfuzz_covermeup.tmpl.go)" +
-        "  > $@"
+        "while IFS= read -r line; do" +
+        "  if [[ $$line == *GENERATED_LINES_INSERTED_HERE_THIS_IS_A_LOAD_BEARING_COMMENT* ]]; then" +
+        "    for ((i = 4095; i >= 1; i--)); do" +
+        "      printf '\\tcase %d:\\n\\t\\tif covered[%d] {\\n\\t\\t\\tfuzzee.coverage[%d].Store(true)\\n\\t\\t}\\n\\t\\tfallthrough\\n' $$((i + 1)) $$i $$i;" +
+        "    done;" +
+        "  else" +
+        "    printf '%s\\n' \"$$line\";" +
+        "  fi;" +
+        "done <$(execpath :secfuzz_covermeup.tmpl.go) >$@"
     ),
 )
