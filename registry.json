@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-22T00:56:08.478123+00:00",
+    "updatedAt": "2026-12-22T01:01:24.533326+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -140882,8 +140882,8 @@
       "title": "Expose the Node runtime image through Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "Qualified Node runtime cutover ready for review",
-      "updatedAt": "2026-12-22T00:56:08.478123+00:00",
+      "status": "Node runtime cutover under peer review",
+      "updatedAt": "2026-12-22T01:01:24.533326+00:00",
       "evidence": [
         {
           "label": "Review revision",
@@ -140897,13 +140897,13 @@
       "followup": {
         "owner": "root",
         "disposition": "BuildBuddy compiled the image from the pinned Node sources. The runtime started from image config sha256:5db597cfc05ab690ee48dca11fc24292e150298e7131a10c36a32544b0094122 in both modes. GNU tooling, PIE, embedding, native addons, WASI and both profiler cases passed. Both full suites passed. The regenerated catalog covers Node source and locked npm inputs. The current catalog does not enumerate the apt payloads or the Python interpreter selected by rules_python.",
-        "nextAction": "Review the consolidated amendment and proposed PR description. Publish to the existing PR after source approval.",
-        "recheckCondition": "Approval of b4bea0ea19.",
+        "nextAction": "Audit vendored patches, image and runtime integration, and licensing changes before proposing the next revision.",
+        "recheckCondition": "Peer review findings and a revised candidate.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "mergeable": "UNKNOWN",
-        "observedAt": "2026-12-22T00:56:08.478123+00:00",
+        "observedAt": "2026-12-22T01:01:24.533326+00:00",
         "evidence": [
           "https://github.com/tamird/gvisor/commit/b4bea0ea1902607f824fc06be304b4955276bb87",
           "https://github.com/tamird/gvisor/actions/runs/50931387290",
@@ -140952,7 +140952,7 @@
         "frontierChecks": [
           "https://buildkite.com/gvisor/first-pass/builds/6290"
         ],
-        "stage": "Qualified amendment ready for source review",
+        "stage": "Peer review and simplification",
         "mailSweep": {
           "head": "8d29d9a27201cdbebc55b577818bfc1e523a6144",
           "evidence": [
@@ -140964,7 +140964,7 @@
         "candidateHead": "b4bea0ea1902607f824fc06be304b4955276bb87"
       },
       "summary": "Build the pinned Node 22.2.0 image and its native fixtures with Bazel. The same position-independent image passed the ten focused cases and all eight full-suite shards with directfs enabled and disabled. The review commit differs from the tested source only in the runtime upgrade guide.",
-      "recheckCondition": "Approval of b4bea0ea19.",
+      "recheckCondition": "Peer review findings and a revised candidate.",
       "refinement": {
         "before": {
           "head": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc"
@@ -140972,17 +140972,6 @@
         "after": {
           "head": "b4bea0ea1902607f824fc06be304b4955276bb87"
         }
-      },
-      "contributorReview": {
-        "kind": "amendment",
-        "status": "pending",
-        "baseHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
-        "head": "b4bea0ea1902607f824fc06be304b4955276bb87",
-        "url": "https://github.com/tamird/gvisor/commit/b4bea0ea1902607f824fc06be304b4955276bb87",
-        "title": "Build the Node runtime test image with Bazel",
-        "body": "The Node runtime suite uses Node 22.2.0, its embedded executable,\nand native addons compiled from its test fixtures. Build that tree\nfrom the pinned Node source using Bazel's LLVM, Make, and Python.\nSeed npm from the documentation lockfile so addon generation can\nrun offline. Record the source and npm licenses in the catalog.\n\nPreserve the Jammy runtime and dumb-init entrypoint. Declare GNU\nbinutils because V8 parses GNU objdump section offsets when resolving\nnative symbols [1]. Build Node as a position-independent executable,\nas the Dockerfile did, so V8 can rebase those offsets. The Clang\nbuild without PIE had a low fixed base and V8 missed sampled native\nsymbols [2]. Make the JavaScript profiler fixture require a named\nJavaScript sample and keep its workload observable after optimization.\n\nRecreate the empty directory that the WASI readdir fixture counts\nand the Bazel source glob omits [3]. Adapt Node's bundled Ada,\nsimdjson, and V8 code to the declared LLVM toolchain and use\ncompiler-rt for AMD64 atomics [4] [5] [6].\n\nUse the Bazel archive in the image publisher and runtime tests.\nTest shards share the archive load and select the manifest's image\nconfig digest, so replacing a Docker tag cannot change the image\nthey run. Remove the old Dockerfile and its Make image load step.\n\n[1]: https://github.com/nodejs/node/blob/v22.2.0/deps/v8/tools/tickprocessor.mjs\n[2]: https://github.com/tamird/gvisor/actions/runs/50924393844/job/157200814355\n[3]: https://github.com/nodejs/node/blob/v22.2.0/test/wasi/c/readdir.c\n[4]: https://github.com/ada-url/ada/blob/e3d523e039fda17729c2feacefa7a53c8a43d2a4/src/unicode.cpp#L12-L20\n[5]: https://github.com/simdjson/simdjson/commit/5d35e7ca1f1727ca57d31d4ae5f3954fe96337e3\n[6]: https://github.com/hermeticbuild/hermetic-llvm/blob/v0.8.27/3rd_party/llvm-project/x.x/compiler-rt/compiler-rt.BUILD.bazel#L194-L195",
-        "summary": "Build the pinned Node 22.2.0 image and its native fixtures with Bazel. The same position-independent image passed the ten focused cases and all eight full-suite shards with directfs enabled and disabled. The review commit differs from the tested source only in the runtime upgrade guide.",
-        "requestedAt": "2026-12-22T00:56:08.478123+00:00"
       }
     },
     {
