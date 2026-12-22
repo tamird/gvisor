@@ -25,6 +25,7 @@
 #include <memory>
 
 #include "gtest/gtest.h"
+#include "absl/functional/function_ref.h"
 #include "absl/synchronization/mutex.h"
 #include "absl/time/time.h"
 #include "test/util/logging.h"
@@ -94,6 +95,16 @@ class BasePollTest : public ::testing::Test {
   // The original SIGALRM handler, to restore in destructor.
   struct sigaction original_alarm_sa_;
 };
+
+// For each of CLOCK_MONOTONIC, CLOCK_BOOTTIME and CLOCK_REALTIME, many times:
+// arms a timer fd to expire after a timeout, then calls wait(fd, timeout) with
+// the timer fd and the same timeout. wait waits for the timer fd to become
+// readable, and returns the number of ready fds, or -1 and sets errno. The
+// timeout of wait starts after the timer, so the timer expires no later than
+// the timeout, and wait must report it. The calling thread stays on one CPU:
+// on Linux, timers that are armed on different CPUs can expire out of order.
+void TimerExpiresAtTimeoutTest(
+    absl::FunctionRef<int(int fd, absl::Duration timeout)> wait);
 
 }  // namespace testing
 }  // namespace gvisor

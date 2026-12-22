@@ -103,6 +103,11 @@ func (*hostClock) Now() ktime.Time {
 	return ktime.FromNanoseconds(time.Now().UnixNano())
 }
 
+// Latest implements ktime.SampledClock.Latest.
+func (*hostClock) Latest() ktime.Time {
+	return ktime.MaxTime
+}
+
 // SupportsTimers implements ktime.Clock.Now.
 func (*hostClock) SupportsTimers() bool {
 	return true

@@ -420,6 +420,16 @@ TEST_F(PollTest, EventsFieldNotModifiedOnError) {
   EXPECT_EQ(poll_fd.events, POLLOUT);
 }
 
+// poll reports an event that happens no later than the timeout.
+TEST_F(PollTest, TimerExpiresAtTimeout) {
+  TimerExpiresAtTimeoutTest([](int fd, absl::Duration timeout) {
+    struct pollfd pfd = {.fd = fd, .events = POLLIN};
+    const int ret = poll(&pfd, 1, absl::ToInt64Milliseconds(timeout));
+    EXPECT_EQ(pfd.revents, ret == 1 ? POLLIN : 0);
+    return ret;
+  });
+}
+
 }  // namespace
 }  // namespace testing
 }  // namespace gvisor

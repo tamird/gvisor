@@ -157,6 +157,17 @@ TEST_F(PpollTest, SignalMaskAllowsSignal) {
   EXPECT_GT(absl::DurationFromTimespec(timeout), absl::Duration());
 }
 
+// ppoll reports an event that happens no later than the timeout.
+TEST_F(PpollTest, TimerExpiresAtTimeout) {
+  TimerExpiresAtTimeoutTest([](int fd, absl::Duration timeout) {
+    struct pollfd pfd = {.fd = fd, .events = POLLIN};
+    struct timespec ts = absl::ToTimespec(timeout);
+    const int ret = syscallPpoll(&pfd, 1, &ts, nullptr, 0);
+    EXPECT_EQ(pfd.revents, ret == 1 ? POLLIN : 0);
+    return ret;
+  });
+}
+
 }  // namespace
 }  // namespace testing
 }  // namespace gvisor

@@ -14,6 +14,8 @@
 
 #include <errno.h>
 #include <poll.h>
+#include <sys/epoll.h>
+#include <sys/socket.h>
 #include <sys/timerfd.h>
 #include <time.h>
 #include <unistd.h>
@@ -23,9 +25,12 @@
 
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
+#include "absl/functional/function_ref.h"
 #include "absl/strings/str_cat.h"
 #include "absl/time/clock.h"
 #include "absl/time/time.h"
+#include "test/syscalls/linux/unix_domain_socket_test_util.h"
+#include "test/util/cleanup.h"
 #include "test/util/file_descriptor.h"
 #include "test/util/posix_error.h"
 #include "test/util/save_util.h"
@@ -353,6 +358,204 @@ TEST(TimerfdClockRealtimeTest, ClockAbsoluteRealtimeCancelOnSet) {
   ASSERT_THAT(ReadFd(tfd.get(), &val, sizeof(uint64_t)),
               SyscallSucceedsWithValue(sizeof(uint64_t)));
   EXPECT_EQ(1, val);
+}
+
+// Many times: calls before(), arms tfd to expire after a delay, sleeps on
+// clock for the same delay, then calls after(). The sleep starts after the
+// timer, so the timer expires before the sleep ends.
+void TimerExpiresBeforeSleepEndsTest(int tfd, clockid_t clock,
+                                     absl::FunctionRef<void()> before,
+                                     absl::FunctionRef<void()> after) {
+  constexpr int kIterations = 1000;
+  constexpr absl::Duration kDelay = absl::Milliseconds(1);
+  const DisableSave ds;  // Timing-related.
+  // On Linux, timers that are armed on different CPUs can expire out of order.
+  const Cleanup unpin = ASSERT_NO_ERRNO_AND_VALUE(PinToCurrentCPU());
+  const struct itimerspec its = {.it_value = absl::ToTimespec(kDelay)};
+  const struct timespec delay = absl::ToTimespec(kDelay);
+  for (int i = 0; i < kIterations; i++) {
+    SCOPED_TRACE(absl::StrCat("iteration ", i));
+    ASSERT_NO_FATAL_FAILURE(before());
+    ASSERT_THAT(timerfd_settime(tfd, 0, &its, nullptr), SyscallSucceeds());
+    ASSERT_EQ(clock_nanosleep(clock, 0, &delay, nullptr), 0);
+    ASSERT_NO_FATAL_FAILURE(after());
+  }
+}
+
+class TimerfdOrderTest : public ::testing::TestWithParam<clockid_t> {};
+
+// A timer fd is readable once a later timer has expired.
+TEST_P(TimerfdOrderTest, ReadableAfterLaterTimer) {
+  auto const tfd =
+      ASSERT_NO_ERRNO_AND_VALUE(TimerfdCreate(GetParam(), TFD_NONBLOCK));
+  TimerExpiresBeforeSleepEndsTest(
+      tfd.get(), GetParam(), [] {},
+      [&] {
+        struct pollfd pfd = {.fd = tfd.get(), .events = POLLIN};
+        ASSERT_THAT(poll(&pfd, 1, 0), SyscallSucceedsWithValue(1));
+        ASSERT_EQ(pfd.revents, POLLIN);
+        uint64_t val;
+        ASSERT_THAT(ReadFd(tfd.get(), &val, sizeof(val)),
+                    SyscallSucceedsWithValue(sizeof(val)));
+        ASSERT_EQ(val, 1);
+      });
+}
+
+// A timer fd can be read once a later timer has expired.
+TEST_P(TimerfdOrderTest, ReadAfterLaterTimer) {
+  auto const tfd =
+      ASSERT_NO_ERRNO_AND_VALUE(TimerfdCreate(GetParam(), TFD_NONBLOCK));
+  TimerExpiresBeforeSleepEndsTest(
+      tfd.get(), GetParam(), [] {},
+      [&] {
+        uint64_t val;
+        ASSERT_THAT(ReadFd(tfd.get(), &val, sizeof(val)),
+                    SyscallSucceedsWithValue(sizeof(val)));
+        ASSERT_EQ(val, 1);
+      });
+}
+
+// An epoll instance with a timer fd registered with flags reports an
+// expiration.
+void EpollReportsExpirationTest(clockid_t clock, uint32_t flags) {
+  auto const tfd = ASSERT_NO_ERRNO_AND_VALUE(TimerfdCreate(clock, 0));
+  const int epfd = epoll_create1(0);
+  ASSERT_THAT(epfd, SyscallSucceeds());
+  const FileDescriptor ep(epfd);
+  struct epoll_event event = {.events = EPOLLIN | flags};
+  ASSERT_THAT(epoll_ctl(ep.get(), EPOLL_CTL_ADD, tfd.get(), &event),
+              SyscallSucceeds());
+  TimerExpiresBeforeSleepEndsTest(
+      tfd.get(), clock,
+      [&] {
+        ASSERT_THAT(epoll_ctl(ep.get(), EPOLL_CTL_MOD, tfd.get(), &event),
+                    SyscallSucceeds());
+        // Put tfd on the ready list of ep, with nothing to read.
+        const struct itimerspec its = {.it_value = {.tv_nsec = 1}};
+        ASSERT_THAT(timerfd_settime(tfd.get(), 0, &its, nullptr),
+                    SyscallSucceeds());
+        uint64_t val;
+        ASSERT_THAT(ReadFd(tfd.get(), &val, sizeof(val)),
+                    SyscallSucceedsWithValue(sizeof(val)));
+      },
+      [&] {
+        struct epoll_event result;
+        ASSERT_THAT(epoll_wait(ep.get(), &result, 1, 0),
+                    SyscallSucceedsWithValue(1));
+        ASSERT_EQ(result.events, static_cast<uint32_t>(EPOLLIN));
+        // No other event happened, so there is nothing to report.
+        ASSERT_THAT(epoll_wait(ep.get(), &result, 1, 0),
+                    SyscallSucceedsWithValue(0));
+        uint64_t val;
+        ASSERT_THAT(ReadFd(tfd.get(), &val, sizeof(val)),
+                    SyscallSucceedsWithValue(sizeof(val)));
+      });
+}
+
+// An edge-triggered epoll instance reports an expiration once.
+TEST_P(TimerfdOrderTest, EdgeTriggeredEpollReportsExpirationOnce) {
+  EpollReportsExpirationTest(GetParam(), EPOLLET);
+}
+
+// A one-shot epoll instance reports an expiration.
+TEST_P(TimerfdOrderTest, OneShotEpollReportsExpiration) {
+  EpollReportsExpirationTest(GetParam(), EPOLLONESHOT);
+}
+
+INSTANTIATE_TEST_SUITE_P(Clocks, TimerfdOrderTest,
+                         ::testing::Values(CLOCK_MONOTONIC, CLOCK_BOOTTIME),
+                         [](const ::testing::TestParamInfo<clockid_t>& info) {
+                           return info.param == CLOCK_MONOTONIC
+                                      ? "CLOCK_MONOTONIC"
+                                      : "CLOCK_BOOTTIME";
+                         });
+
+class TimerfdRealtimeOrderTest : public ::testing::TestWithParam<clockid_t> {};
+
+// A timer fd with an absolute expiration time on CLOCK_REALTIME is readable
+// once a sleep on the clock of the parameter to the same instant has ended.
+TEST_P(TimerfdRealtimeOrderTest, ReadableAfterSleep) {
+  constexpr int kIterations = 1000;
+  constexpr absl::Duration kDelay = absl::Milliseconds(1);
+  const clockid_t sleep_clock = GetParam();
+  auto const tfd =
+      ASSERT_NO_ERRNO_AND_VALUE(TimerfdCreate(CLOCK_REALTIME, TFD_NONBLOCK));
+  const DisableSave ds;  // Timing-related.
+  // See TimerExpiresBeforeSleepEndsTest.
+  const Cleanup unpin = ASSERT_NO_ERRNO_AND_VALUE(PinToCurrentCPU());
+  for (int i = 0; i < kIterations; i++) {
+    SCOPED_TRACE(absl::StrCat("iteration ", i));
+    // Read CLOCK_REALTIME first, so that the sleep ends no earlier than the
+    // timer.
+    struct timespec now;
+    ASSERT_THAT(clock_gettime(CLOCK_REALTIME, &now), SyscallSucceeds());
+    struct timespec sleep_now;
+    ASSERT_THAT(clock_gettime(sleep_clock, &sleep_now), SyscallSucceeds());
+    const struct itimerspec its = {
+        .it_value = absl::ToTimespec(absl::TimeFromTimespec(now) + kDelay)};
+    const struct timespec sleep_end =
+        absl::ToTimespec(absl::TimeFromTimespec(sleep_now) + kDelay);
+    ASSERT_THAT(timerfd_settime(tfd.get(), TFD_TIMER_ABSTIME, &its, nullptr),
+                SyscallSucceeds());
+    ASSERT_EQ(clock_nanosleep(sleep_clock, TIMER_ABSTIME, &sleep_end, nullptr),
+              0);
+    ASSERT_THAT(clock_gettime(CLOCK_REALTIME, &now), SyscallSucceeds());
+    struct pollfd pfd = {.fd = tfd.get(), .events = POLLIN};
+    int ret;
+    ASSERT_THAT(ret = poll(&pfd, 1, 0), SyscallSucceeds());
+    if (ret == 0) {
+      // CLOCK_REALTIME can go backwards, or advance slower than sleep_clock.
+      // Then the timer can be due after the sleep.
+      ASSERT_LT(absl::TimeFromTimespec(now),
+                absl::TimeFromTimespec(its.it_value));
+      continue;
+    }
+    ASSERT_EQ(pfd.revents, POLLIN);
+    uint64_t val;
+    ASSERT_THAT(ReadFd(tfd.get(), &val, sizeof(val)),
+                SyscallSucceedsWithValue(sizeof(val)));
+    ASSERT_EQ(val, 1);
+  }
+}
+
+INSTANTIATE_TEST_SUITE_P(SleepClocks, TimerfdRealtimeOrderTest,
+                         ::testing::Values(CLOCK_REALTIME, CLOCK_MONOTONIC),
+                         [](const ::testing::TestParamInfo<clockid_t>& info) {
+                           return info.param == CLOCK_REALTIME
+                                      ? "CLOCK_REALTIME"
+                                      : "CLOCK_MONOTONIC";
+                         });
+
+// A timer fd that is in no FD table during save/restore works after restore.
+TEST(TimerfdSaveRestoreTest, InFlight) {
+  int socks[2];
+  ASSERT_THAT(socketpair(AF_UNIX, SOCK_STREAM, 0, socks), SyscallSucceeds());
+  const FileDescriptor sock0(socks[0]);
+  const FileDescriptor sock1(socks[1]);
+  {
+    auto const tfd =
+        ASSERT_NO_ERRNO_AND_VALUE(TimerfdCreate(CLOCK_MONOTONIC, 0));
+    const struct itimerspec its = {.it_value =
+                                       absl::ToTimespec(absl::Hours(1))};
+    ASSERT_THAT(timerfd_settime(tfd.get(), 0, &its, nullptr),
+                SyscallSucceeds());
+    char buf[1] = {'a'};
+    ASSERT_NO_FATAL_FAILURE(SendSingleFD(sock0.get(), tfd.get(), buf, 1));
+  }
+  MaybeSave();
+  int fd;
+  char buf[1];
+  ASSERT_NO_FATAL_FAILURE(RecvSingleFD(sock1.get(), &fd, buf, 1));
+  const FileDescriptor tfd(fd);
+  struct itimerspec its;
+  ASSERT_THAT(timerfd_gettime(tfd.get(), &its), SyscallSucceeds());
+  EXPECT_GT(absl::DurationFromTimespec(its.it_value), absl::ZeroDuration());
+  its = {.it_value = absl::ToTimespec(absl::Milliseconds(1))};
+  ASSERT_THAT(timerfd_settime(tfd.get(), 0, &its, nullptr), SyscallSucceeds());
+  uint64_t val;
+  ASSERT_THAT(ReadFd(tfd.get(), &val, sizeof(val)),
+              SyscallSucceedsWithValue(sizeof(val)));
+  EXPECT_EQ(val, 1);
 }
 
 }  // namespace

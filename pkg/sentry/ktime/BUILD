@@ -1,9 +1,17 @@
+load("//pkg/sync/locking:locking.bzl", "declare_mutex")
 load("//tools:defs.bzl", "go_library", "go_test")
 load("//tools/go_generics:defs.bzl", "go_template_instance")
 
 package(
     default_applicable_licenses = ["//:license"],
     licenses = ["notice"],
+)
+
+declare_mutex(
+    name = "sampled_timer_mutex",
+    out = "sampled_timer_mutex.go",
+    package = "ktime",
+    prefix = "sampledTimer",
 )
 
 go_template_instance(
@@ -60,6 +68,7 @@ go_library(
         "context.go",
         "ktime.go",
         "sampled_timer.go",
+        "sampled_timer_mutex.go",
         "seqatomic_sampled_clock_unsafe.go",
         "synthetic_timer.go",
         "synthetic_timer_list.go",
@@ -74,6 +83,7 @@ go_library(
         "//pkg/errors/linuxerr",
         "//pkg/gohacks",
         "//pkg/sync",
+        "//pkg/sync/locking",
         "//pkg/waiter",
     ],
 )
@@ -82,7 +92,9 @@ go_test(
     name = "ktime_test",
     size = "small",
     srcs = [
+        "sampled_timer_test.go",
         "synthetic_timer_test.go",
     ],
     embed = [":ktime"],
+    deps = ["//pkg/atomicbitops"],
 )

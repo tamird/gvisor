@@ -263,7 +263,9 @@ type Listener interface {
 	// of expirations. setting is the next timer Setting.
 	//
 	// NotifyTimer cannot call any Timer methods or take any locks preceding
-	// the Timer in the lock order.
+	// the Timer in the lock order. This includes calls by the waiters that
+	// NotifyTimer notifies, such as calls to the Readiness method of a file
+	// that updates the Timer.
 	//
 	// Preconditions: exp > 0.
 	NotifyTimer(exp uint64)

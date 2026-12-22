@@ -194,6 +194,22 @@ TEST_F(PselectTest, SignalMaskAllowsSignal) {
   EXPECT_GT(absl::DurationFromTimespec(timeout), absl::Duration());
 }
 
+// pselect6 reports an event that happens no later than the timeout.
+TEST_F(PselectTest, TimerExpiresAtTimeout) {
+  TimerExpiresAtTimeoutTest([](int fd, absl::Duration timeout) {
+    fd_set read_set;
+    FD_ZERO(&read_set);
+    FD_SET(fd, &read_set);
+    struct timespec ts = absl::ToTimespec(timeout);
+    const int ret =
+        syscallPselect6(fd + 1, &read_set, nullptr, nullptr, &ts, nullptr);
+    if (ret >= 0) {
+      EXPECT_EQ(FD_ISSET(fd, &read_set) != 0, ret == 1);
+    }
+    return ret;
+  });
+}
+
 }  // namespace
 }  // namespace testing
 }  // namespace gvisor

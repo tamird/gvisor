@@ -23,6 +23,7 @@ import (
 	"gvisor.dev/gvisor/pkg/sentry/kernel/auth"
 	"gvisor.dev/gvisor/pkg/sentry/ktime"
 	"gvisor.dev/gvisor/pkg/sentry/vfs"
+	"gvisor.dev/gvisor/pkg/sync"
 	"gvisor.dev/gvisor/pkg/usermem"
 	"gvisor.dev/gvisor/pkg/waiter"
 )
@@ -49,24 +50,63 @@ type TimerFileDescription struct {
 	// call to PRead, or SetTime. val must be accessed using atomic memory
 	// operations.
 	val atomicbitops.Uint64
+
+	// set contains tfd until tfd is released. set is immutable.
+	set *Set
+
+	// timerfdEntry links tfd into set.fds. It is protected by set.mu.
+	timerfdEntry
+}
+
+// Set is a set of timer fds, including timer fds that are in no FD table.
+//
+// +stateify savable
+type Set struct {
+	mu sync.Mutex `state:"nosave"`
+
+	// +checklocks:mu
+	fds timerfdList
+}
+
+// PauseTimers pauses the timers of all timer fds in s.
+func (s *Set) PauseTimers() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for tfd := s.fds.Front(); tfd != nil; tfd = tfd.Next() {
+		tfd.timer.Pause()
+	}
+}
+
+// ResumeTimers resumes the timers of all timer fds in s.
+func (s *Set) ResumeTimers() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for tfd := s.fds.Front(); tfd != nil; tfd = tfd.Next() {
+		tfd.timer.Resume()
+	}
 }
 
 var _ vfs.FileDescriptionImpl = (*TimerFileDescription)(nil)
 var _ ktime.Listener = (*TimerFileDescription)(nil)
+var _ vfs.EventUpdater = (*TimerFileDescription)(nil)
 
-// New returns a new timer fd.
-func New(ctx context.Context, vfsObj *vfs.VirtualFilesystem, clock ktime.SampledClock, flags uint32) (*vfs.FileDescription, error) {
+// New returns a new timer fd, and adds it to set.
+func New(ctx context.Context, vfsObj *vfs.VirtualFilesystem, clock ktime.SampledClock, flags uint32, set *Set) (*vfs.FileDescription, error) {
 	vd := vfsObj.NewAnonVirtualDentry("[timerfd]")
 	defer vd.DecRef(ctx)
-	tfd := &TimerFileDescription{clock: clock}
+	tfd := &TimerFileDescription{clock: clock, set: set}
 	tfd.timer = ktime.NewSampledTimer(clock, tfd)
 	if err := tfd.vfsfd.Init(tfd, flags, auth.CredentialsFromContext(ctx), vd.Mount(), vd.Dentry(), &vfs.FileDescriptionOptions{
 		UseDentryMetadata: true,
 		DenyPRead:         true,
 		DenyPWrite:        true,
 	}); err != nil {
+		tfd.timer.Destroy()
 		return nil, err
 	}
+	set.mu.Lock()
+	set.fds.PushBack(tfd)
+	set.mu.Unlock()
 	return &tfd.vfsfd, nil
 }
 
@@ -76,6 +116,7 @@ func (tfd *TimerFileDescription) Read(ctx context.Context, dst usermem.IOSequenc
 	if dst.NumBytes() < sizeofUint64 {
 		return 0, linuxerr.EINVAL
 	}
+	tfd.timer.Update()
 	if val := tfd.val.Swap(0); val != 0 {
 		var buf [sizeofUint64]byte
 		hostarch.ByteOrder.PutUint64(buf[:], val)
@@ -109,11 +150,23 @@ func (tfd *TimerFileDescription) SetTime(c ktime.SampledClock, s ktime.Setting) 
 
 // Readiness implements waiter.Waitable.Readiness.
 func (tfd *TimerFileDescription) Readiness(mask waiter.EventMask) waiter.EventMask {
-	var ready waiter.EventMask
-	if tfd.val.Load() != 0 {
-		ready |= waiter.ReadableEvents
+	if mask&waiter.ReadableEvents == 0 {
+		return 0
 	}
-	return ready
+	if tfd.val.Load() == 0 {
+		// The goroutine of tfd.timer can run after other goroutines observe
+		// that the timer expired. Record the expirations up to now.
+		tfd.timer.Update()
+		if tfd.val.Load() == 0 {
+			return 0
+		}
+	}
+	return waiter.ReadableEvents
+}
+
+// UpdateEvents implements vfs.EventUpdater.UpdateEvents.
+func (tfd *TimerFileDescription) UpdateEvents() {
+	tfd.timer.Update()
 }
 
 // EventRegister implements waiter.Waitable.EventRegister.
@@ -132,19 +185,12 @@ func (tfd *TimerFileDescription) Epollable() bool {
 	return true
 }
 
-// PauseTimer pauses the associated Timer.
-func (tfd *TimerFileDescription) PauseTimer() {
-	tfd.timer.Pause()
-}
-
-// ResumeTimer resumes the associated Timer.
-func (tfd *TimerFileDescription) ResumeTimer() {
-	tfd.timer.Resume()
-}
-
 // Release implements vfs.FileDescriptionImpl.Release.
 func (tfd *TimerFileDescription) Release(context.Context) {
 	tfd.timer.Destroy()
+	tfd.set.mu.Lock()
+	tfd.set.fds.Remove(tfd)
+	tfd.set.mu.Unlock()
 }
 
 // NotifyTimer implements ktime.TimerListener.NotifyTimer.

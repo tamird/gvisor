@@ -98,7 +98,9 @@ type Timekeeper struct {
 	// only valid while restoring is true.
 	saveBoottime int64 `state:"nosave"`
 
-	// monotonicLowerBound is the lowerBound for monotonic time.
+	// monotonicLowerBound is the lowerBound for monotonic time. It is no
+	// earlier than any monotonic time that GetTime returned, except while
+	// restoring is true.
 	monotonicLowerBound atomicbitops.Int64 `state:"nosave"`
 
 	// restored, if non-nil, indicates that this Timekeeper was restored
@@ -679,6 +681,14 @@ func (tc *timekeeperClock) Now() ktime.Time {
 		panic(fmt.Sprintf("timekeeperClock(ClockID=%v)).Now: %v", tc.c, err))
 	}
 	return ktime.FromNanoseconds(now)
+}
+
+// Latest implements ktime.SampledClock.Latest.
+func (tc *timekeeperClock) Latest() ktime.Time {
+	if tc.c != sentrytime.Monotonic || tc.tk.restoring.Load() {
+		return ktime.MaxTime
+	}
+	return ktime.FromNanoseconds(tc.tk.monotonicLowerBound.Load())
 }
 
 // NewTimer implements ktime.Clock.NewTimer.

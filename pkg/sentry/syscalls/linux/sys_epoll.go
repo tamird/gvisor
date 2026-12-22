@@ -150,6 +150,9 @@ func waitEpoll(t *kernel.Task, epfd int32, eventsAddr hostarch.Addr, maxEvents i
 	)
 	for {
 		events := ep.ReadEvents(eventsArr[:0], maxEvents)
+		if len(events) == 0 && timeoutInNanos == 0 && ep.UpdateEvents() {
+			events = ep.ReadEvents(eventsArr[:0], maxEvents)
+		}
 		if len(events) != 0 {
 			copiedBytes, err := linux.CopyEpollEventSliceOut(t, eventsAddr, events)
 			copiedEvents := copiedBytes / sizeofEpollEvent // rounded down
@@ -181,10 +184,13 @@ func waitEpoll(t *kernel.Task, epfd int32, eventsAddr hostarch.Addr, maxEvents i
 				haveDeadline = true
 			}
 			if err := t.BlockWithDeadline(ch, haveDeadline, deadline); err != nil {
-				if linuxerr.Equals(linuxerr.ETIMEDOUT, err) {
-					err = nil
+				if !linuxerr.Equals(linuxerr.ETIMEDOUT, err) {
+					return 0, nil, err
 				}
-				return 0, nil, err
+				// Read events one more time. An event can happen at the
+				// same time as the timeout, and then BlockWithDeadline
+				// can return either.
+				timeoutInNanos = 0
 			}
 		}
 	}

@@ -168,6 +168,21 @@ TEST_F(SelectTest, SetrlimitCallNOFILE) {
               SyscallSucceeds());
 }
 
+// select reports an event that happens no later than the timeout.
+TEST_F(SelectTest, TimerExpiresAtTimeout) {
+  TimerExpiresAtTimeoutTest([](int fd, absl::Duration timeout) {
+    fd_set read_set;
+    FD_ZERO(&read_set);
+    FD_SET(fd, &read_set);
+    struct timeval tv = absl::ToTimeval(timeout);
+    const int ret = select(fd + 1, &read_set, nullptr, nullptr, &tv);
+    if (ret >= 0) {
+      EXPECT_EQ(FD_ISSET(fd, &read_set) != 0, ret == 1);
+    }
+    return ret;
+  });
+}
+
 }  // namespace
 }  // namespace testing
 }  // namespace gvisor

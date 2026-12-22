@@ -15,6 +15,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
+#include <poll.h>
 #include <pthread.h>
 #include <signal.h>
 #include <stdint.h>
@@ -24,6 +25,7 @@
 #include <sys/eventfd.h>
 #include <sys/signalfd.h>
 #include <sys/socket.h>
+#include <sys/timerfd.h>
 #include <sys/types.h>
 #include <time.h>
 #include <unistd.h>
@@ -33,7 +35,11 @@
 
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
+#include "absl/strings/str_cat.h"
 #include "absl/synchronization/mutex.h"
+#include "absl/time/time.h"
+#include "test/syscalls/linux/base_poll_test.h"
+#include "test/util/cleanup.h"
 #include "test/util/epoll_util.h"
 #include "test/util/eventfd_util.h"
 #include "test/util/file_descriptor.h"
@@ -605,6 +611,142 @@ TEST(EpollTest, CycleOfThreeDisallowed) {
               SyscallFailsWithErrno(ELOOP));
 }
 
+// Returns a new epoll instance that watches fd for EPOLLIN.
+FileDescriptor EpollForInput(int fd) {
+  FileDescriptor ep(epoll_create1(0));
+  struct epoll_event event = {.events = EPOLLIN};
+  EXPECT_THAT(epoll_ctl(ep.get(), EPOLL_CTL_ADD, fd, &event),
+              SyscallSucceeds());
+  return ep;
+}
+
+// The maximum number of epoll instances in a chain in which each one watches
+// the next one.
+constexpr int kMaxEpollChain = 5;
+
+// Watches the first epoll instance of chain `lower` with the last one of chain
+// `upper`. Returns the result of epoll_ctl.
+int JoinEpollChains(const std::vector<FileDescriptor>& upper,
+                    const std::vector<FileDescriptor>& lower) {
+  struct epoll_event event = {.events = EPOLLIN};
+  return epoll_ctl(upper.back().get(), EPOLL_CTL_ADD, lower.front().get(),
+                   &event);
+}
+
+// Returns a chain of `size` epoll instances. If `top_down` is true, adds the
+// first watch first.
+std::vector<FileDescriptor> NewEpollChain(int size, bool top_down) {
+  std::vector<FileDescriptor> chain;
+  for (int i = 0; i < size; i++) {
+    chain.emplace_back(epoll_create1(0));
+  }
+  for (int i = 0; i < size - 1; i++) {
+    const int parent = top_down ? i : size - 2 - i;
+    struct epoll_event event = {.events = EPOLLIN};
+    EXPECT_THAT(epoll_ctl(chain[parent].get(), EPOLL_CTL_ADD,
+                          chain[parent + 1].get(), &event),
+                SyscallSucceeds());
+  }
+  return chain;
+}
+
+// The length of a chain of epoll instances has a limit, for each order in which
+// the watches are added.
+TEST(EpollTest, ChainLimit) {
+  for (const bool top_down : {false, true}) {
+    for (int upper_size = 1; upper_size <= kMaxEpollChain; upper_size++) {
+      for (int lower_size = 1; lower_size <= kMaxEpollChain; lower_size++) {
+        SCOPED_TRACE(absl::StrCat("top_down ", top_down, " upper ", upper_size,
+                                  " lower ", lower_size));
+        const auto upper = NewEpollChain(upper_size, top_down);
+        const auto lower = NewEpollChain(lower_size, top_down);
+        if (upper_size + lower_size <= kMaxEpollChain) {
+          EXPECT_THAT(JoinEpollChains(upper, lower), SyscallSucceeds());
+        } else {
+          EXPECT_THAT(JoinEpollChains(upper, lower),
+                      SyscallFailsWithErrno(ELOOP));
+        }
+      }
+    }
+  }
+}
+
+// Two threads cannot together make a chain that is too long.
+TEST(EpollTest, ConcurrentChainLimit) {
+  constexpr int kIterations = 100;
+  const DisableSave ds;  // Too many iterations.
+  for (int i = 0; i < kIterations; i++) {
+    const auto top = NewEpollChain(2, /*top_down=*/true);
+    const auto middle = NewEpollChain(2, /*top_down=*/true);
+    const auto bottom = NewEpollChain(2, /*top_down=*/true);
+    int ret1, errno1;
+    ScopedThread t([&] {
+      ret1 = JoinEpollChains(top, middle);
+      errno1 = errno;
+    });
+    const int ret2 = JoinEpollChains(middle, bottom);
+    const int errno2 = errno;
+    t.Join();
+    ASSERT_EQ((ret1 == 0) + (ret2 == 0), 1);
+    ASSERT_EQ(ret1 == 0 ? errno2 : errno1, ELOOP);
+  }
+}
+
+// Returns `levels` epoll instances. Each one watches `width` duplicates of the
+// next one.
+std::vector<FileDescriptor> NewWideEpolls(int levels, int width) {
+  std::vector<FileDescriptor> epolls;
+  for (int i = 0; i < levels; i++) {
+    epolls.emplace_back(epoll_create1(0));
+  }
+  std::vector<FileDescriptor> dups;
+  for (int i = levels - 2; i >= 0; i--) {
+    for (int j = 0; j < width; j++) {
+      dups.emplace_back(dup(epolls[i + 1].get()));
+      struct epoll_event event = {.events = EPOLLIN};
+      EXPECT_THAT(
+          epoll_ctl(epolls[i].get(), EPOLL_CTL_ADD, dups.back().get(), &event),
+          SyscallSucceeds());
+    }
+  }
+  // The watches remain, because epolls keeps the file descriptions open.
+  return epolls;
+}
+
+// epoll_wait completes if there are very many paths between epoll instances.
+TEST(EpollTest, ManyPaths) {
+  const DisableSave ds;  // Too many system calls.
+  const auto epolls = NewWideEpolls(kMaxEpollChain, 50);
+  struct epoll_event event;
+  EXPECT_THAT(epoll_wait(epolls[0].get(), &event, 1, 0),
+              SyscallSucceedsWithValue(0));
+  struct pollfd pfd = {.fd = epolls[0].get(), .events = POLLIN};
+  EXPECT_THAT(poll(&pfd, 1, 0), SyscallSucceedsWithValue(0));
+}
+
+// Each watch of a nested epoll instance reports an event.
+TEST(EpollTest, ManyPathsToEvent) {
+  constexpr int kWidth = 3;
+  // Linux limits the number of paths to a file that is not an epoll instance.
+  const auto epolls = NewWideEpolls(kMaxEpollChain - 1, kWidth);
+  const FileDescriptor efd = ASSERT_NO_ERRNO_AND_VALUE(NewEventFD());
+  struct epoll_event event = {.events = EPOLLIN};
+  ASSERT_THAT(epoll_ctl(epolls.back().get(), EPOLL_CTL_ADD, efd.get(), &event),
+              SyscallSucceeds());
+  struct epoll_event events[kWidth + 1];
+  EXPECT_THAT(epoll_wait(epolls[0].get(), events, kWidth + 1, 0),
+              SyscallSucceedsWithValue(0));
+  uint64_t val = 1;
+  ASSERT_THAT(WriteFd(efd.get(), &val, sizeof(val)),
+              SyscallSucceedsWithValue(sizeof(val)));
+  EXPECT_THAT(epoll_wait(epolls[0].get(), events, kWidth + 1, 0),
+              SyscallSucceedsWithValue(kWidth));
+  ASSERT_THAT(ReadFd(efd.get(), &val, sizeof(val)),
+              SyscallSucceedsWithValue(sizeof(val)));
+  EXPECT_THAT(epoll_wait(epolls[0].get(), events, kWidth + 1, 0),
+              SyscallSucceedsWithValue(0));
+}
+
 TEST(EpollTest, CloseFile) {
   auto epollfd = ASSERT_NO_ERRNO_AND_VALUE(NewEpollFD());
   auto eventfd = ASSERT_NO_ERRNO_AND_VALUE(NewEventFD());
@@ -1034,6 +1176,90 @@ TEST(EpollTest, ExclusiveInterestReportsEPOLLIN) {
               SyscallSucceedsWithValue(1));
   EXPECT_EQ(result.events, static_cast<uint32_t>(EPOLLIN));
   EXPECT_EQ(result.data.u64, kMagicConstant);
+}
+
+// epoll_wait reports an event that happens no later than the timeout.
+TEST(EpollTest, TimerExpiresAtTimeout) {
+  TimerExpiresAtTimeoutTest([](int fd, absl::Duration timeout) {
+    const FileDescriptor ep = EpollForInput(fd);
+    struct epoll_event event = {};
+    const int ret =
+        epoll_wait(ep.get(), &event, 1, absl::ToInt64Milliseconds(timeout));
+    EXPECT_EQ(event.events, ret == 1 ? static_cast<uint32_t>(EPOLLIN) : 0);
+    return ret;
+  });
+}
+
+// epoll_pwait reports an event that happens no later than the timeout.
+TEST(EpollTest, PwaitTimerExpiresAtTimeout) {
+  TimerExpiresAtTimeoutTest([](int fd, absl::Duration timeout) {
+    const FileDescriptor ep = EpollForInput(fd);
+    struct epoll_event event = {};
+    const int ret = epoll_pwait(ep.get(), &event, 1,
+                                absl::ToInt64Milliseconds(timeout), nullptr);
+    EXPECT_EQ(event.events, ret == 1 ? static_cast<uint32_t>(EPOLLIN) : 0);
+    return ret;
+  });
+}
+
+// epoll_wait on an epoll instance that watches another epoll instance reports
+// an event of the inner one that happens no later than the timeout.
+TEST(EpollTest, NestedTimerExpiresAtTimeout) {
+  TimerExpiresAtTimeoutTest([](int fd, absl::Duration timeout) {
+    const FileDescriptor inner = EpollForInput(fd);
+    const FileDescriptor outer = EpollForInput(inner.get());
+    struct epoll_event event = {};
+    const int ret =
+        epoll_wait(outer.get(), &event, 1, absl::ToInt64Milliseconds(timeout));
+    EXPECT_EQ(event.events, ret == 1 ? static_cast<uint32_t>(EPOLLIN) : 0);
+    return ret;
+  });
+}
+
+// poll of an epoll instance reports an event that happens no later than the
+// timeout.
+TEST(EpollTest, PollTimerExpiresAtTimeout) {
+  TimerExpiresAtTimeoutTest([](int fd, absl::Duration timeout) {
+    const FileDescriptor ep = EpollForInput(fd);
+    struct pollfd pfd = {.fd = ep.get(), .events = POLLIN};
+    const int ret = poll(&pfd, 1, absl::ToInt64Milliseconds(timeout));
+    EXPECT_EQ(pfd.revents, ret == 1 ? POLLIN : 0);
+    return ret;
+  });
+}
+
+// A level-triggered epoll instance reports a timer fd that expires at the
+// timeout of epoll_wait, when the ready list of the epoll instance is empty
+// before the wait.
+TEST(EpollTest, LevelTriggeredTimerExpiresAtTimeout) {
+  constexpr int kIterations = 25;
+  constexpr absl::Duration kTimeout = absl::Milliseconds(1);
+  const int fd = timerfd_create(CLOCK_MONOTONIC, 0);
+  ASSERT_THAT(fd, SyscallSucceeds());
+  const FileDescriptor tfd(fd);
+  auto ep = ASSERT_NO_ERRNO_AND_VALUE(NewEpollFD());
+  struct epoll_event event = {.events = EPOLLIN};
+  ASSERT_THAT(epoll_ctl(ep.get(), EPOLL_CTL_ADD, tfd.get(), &event),
+              SyscallSucceeds());
+  const DisableSave ds;  // Timing-related.
+  // See TimerExpiresAtTimeoutTest.
+  const Cleanup unpin = ASSERT_NO_ERRNO_AND_VALUE(PinToCurrentCPU());
+  const struct itimerspec its = {.it_value = absl::ToTimespec(kTimeout)};
+  for (int i = 0; i < kIterations; i++) {
+    SCOPED_TRACE(absl::StrCat("iteration ", i));
+    ASSERT_THAT(timerfd_settime(tfd.get(), 0, &its, nullptr),
+                SyscallSucceeds());
+    ASSERT_THAT(
+        epoll_wait(ep.get(), &event, 1, absl::ToInt64Milliseconds(kTimeout)),
+        SyscallSucceedsWithValue(1));
+    ASSERT_EQ(event.events, static_cast<uint32_t>(EPOLLIN));
+    uint64_t val;
+    ASSERT_THAT(read(tfd.get(), &val, sizeof(val)),
+                SyscallSucceedsWithValue(sizeof(val)));
+    // Empty the ready list.
+    ASSERT_THAT(epoll_wait(ep.get(), &event, 1, 0),
+                SyscallSucceedsWithValue(0));
+  }
 }
 
 }  // namespace

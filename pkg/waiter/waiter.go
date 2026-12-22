@@ -125,7 +125,8 @@ type EventListener interface {
 	//
 	// The callback is supposed to perform minimal work, and cannot call
 	// any method on the queue itself because it will be locked while the
-	// callback is running.
+	// callback is running. The callback cannot call Readiness of a
+	// Waitable either, because Readiness can notify waiters.
 	//
 	// The mask indicates the events that occurred and that the entry is
 	// interested in.

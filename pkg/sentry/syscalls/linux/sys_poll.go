@@ -149,16 +149,18 @@ func pollBlock(t *kernel.Task, pfd []linux.PollFD, timeout time.Duration) (time.
 		var err error
 		// Wait for a notification.
 		timeout, err = t.BlockWithTimeout(ch, haveTimeout, timeout)
+		timedOut := false
 		if err != nil {
-			if linuxerr.Equals(linuxerr.ETIMEDOUT, err) {
-				err = nil
+			if !linuxerr.Equals(linuxerr.ETIMEDOUT, err) {
+				return timeout, 0, err
 			}
-			return timeout, 0, err
+			timedOut = true
 		}
 
-		// We got notified, count how many files are ready. If none,
-		// then this was a spurious notification, and we just go back
-		// to sleep with the remaining timeout.
+		// Count how many files are ready. After a timeout, this reports
+		// events that happened no later than the timeout. Otherwise, if
+		// none are ready, then this was a spurious notification, and we
+		// go back to sleep with the remaining timeout.
 		for i := range state {
 			if state[i].file == nil {
 				continue
@@ -170,6 +172,9 @@ func pollBlock(t *kernel.Task, pfd []linux.PollFD, timeout time.Duration) (time.
 				pfd[i].REvents = rl
 				n++
 			}
+		}
+		if timedOut {
+			break
 		}
 	}
 

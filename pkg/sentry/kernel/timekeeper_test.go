@@ -357,6 +357,25 @@ func TestTimekeeperRestoreClockError(t *testing.T) {
 	}
 }
 
+// TestTimekeeperLatest tests that the latest monotonic time is no earlier than
+// a time that Now returned.
+func TestTimekeeperLatest(t *testing.T) {
+	c := &mockClocks{monotonic: 1000}
+	tk, params := stateTestClocklessTimekeeper(t)
+	tk.SetClocks(c, params)
+	defer tk.Destroy()
+	clock := &timekeeperClock{tk: tk, c: sentrytime.Monotonic}
+	for _, m := range []int64{1000, 2000, 3000} {
+		c.mu.Lock()
+		c.monotonic = m
+		c.mu.Unlock()
+		now := clock.Now()
+		if latest := clock.Latest(); latest.Before(now) || latest == ktime.MaxTime {
+			t.Errorf("Latest: got %v, want a time no earlier than %v, and not MaxTime", latest, now)
+		}
+	}
+}
+
 // TestTimekeeperMonotonicRawEnabled tests that when the clock source tracks a
 // distinct CLOCK_MONOTONIC_RAW, GetTime exposes it directly (absolute, not
 // starting at zero), while CLOCK_MONOTONIC is unaffected.

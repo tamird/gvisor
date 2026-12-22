@@ -16,6 +16,7 @@ package vfs
 
 import (
 	"gvisor.dev/gvisor/pkg/abi/linux"
+	"gvisor.dev/gvisor/pkg/atomicbitops"
 	"gvisor.dev/gvisor/pkg/context"
 	"gvisor.dev/gvisor/pkg/errors/linuxerr"
 	"gvisor.dev/gvisor/pkg/sentry/kernel/auth"
@@ -26,6 +27,14 @@ import (
 // epollCycleMu serializes attempts to register EpollInstances with other
 // EpollInstances in order to check for cycles.
 var epollCycleMu sync.Mutex
+
+// maxEpollChain is the maximum number of EpollInstances in a chain in which
+// each one is registered with the previous one.
+const maxEpollChain = 5
+
+// epollUpdateSeq is the number of calls to EpollInstance.UpdateEvents that
+// updated an EpollInstance.
+var epollUpdateSeq atomicbitops.Uint64
 
 // EpollInstance represents an epoll instance, as described by epoll(7).
 //
@@ -47,6 +56,19 @@ type EpollInstance struct {
 	// interest is the set of file descriptors that are registered with the
 	// EpollInstance for monitoring.
 	interest map[epollInterestKey]*epollInterest
+
+	// updaters is the set of epollInterests in interest whose key.file.impl is
+	// an EventUpdater or an EpollInstance. updaters is protected by
+	// interestMu.
+	updaters map[*epollInterest]struct{}
+
+	// hasUpdaters is true if updaters is not empty. It is written with
+	// interestMu locked, and can be read without interestMu.
+	hasUpdaters atomicbitops.Bool
+
+	// updateSeq is the value of epollUpdateSeq of the last call to
+	// updateEvents. updateSeq is protected by interestMu.
+	updateSeq uint64 `state:"nosave"`
 
 	// readyMu protects ready, readySeq, epollInterest.ready, and
 	// epollInterest.epollInterestEntry. ready is analogous to Linux's struct
@@ -118,6 +140,24 @@ type epollInterest struct {
 	userData [2]int32
 }
 
+// EventUpdater is implemented by FileDescriptionImpls that can have events
+// that are due, but of which they did not notify their waiters yet. An example
+// is a timer fd whose timer expired before the goroutine of the timer ran.
+type EventUpdater interface {
+	// UpdateEvents notifies the waiters of the events that are due. When
+	// UpdateEvents returns, the notifications of these events are complete.
+	UpdateEvents()
+}
+
+// readiness is like epi.key.file.Readiness, but it does not update the events
+// of a registered EpollInstance.
+func (epi *epollInterest) readiness(mask waiter.EventMask) waiter.EventMask {
+	if ep, ok := epi.key.file.impl.(*EpollInstance); ok {
+		return ep.notifiedReadiness(mask)
+	}
+	return epi.key.file.Readiness(mask)
+}
+
 // NewEpollInstanceFD returns a FileDescription representing a new epoll
 // instance. A reference is taken on the returned FileDescription.
 func (vfs *VirtualFilesystem) NewEpollInstanceFD(ctx context.Context) (*FileDescription, error) {
@@ -150,10 +190,22 @@ func (ep *EpollInstance) Release(ctx context.Context) {
 		file.epollMu.Unlock()
 	}
 	ep.interest = nil
+	ep.updaters = nil
+	ep.hasUpdaters.Store(false)
 }
 
 // Readiness implements waiter.Waitable.Readiness.
 func (ep *EpollInstance) Readiness(mask waiter.EventMask) waiter.EventMask {
+	ready := ep.notifiedReadiness(mask)
+	if ready == 0 && mask&waiter.ReadableEvents != 0 && ep.UpdateEvents() {
+		ready = ep.notifiedReadiness(mask)
+	}
+	return ready
+}
+
+// notifiedReadiness is like Readiness, but it does not check for events that
+// are due and not notified yet.
+func (ep *EpollInstance) notifiedReadiness(mask waiter.EventMask) waiter.EventMask {
 	if mask&waiter.ReadableEvents == 0 {
 		return 0
 	}
@@ -203,7 +255,7 @@ func (ep *EpollInstance) Readiness(mask waiter.EventMask) waiter.EventMask {
 	for epi := ready.Front(); epi != nil; epi = next {
 		next = epi.Next()
 		wmask := waiter.EventMaskFromLinux(epi.mask)
-		if epi.key.file.Readiness(wmask)&wmask != 0 {
+		if epi.readiness(wmask)&wmask != 0 {
 			return waiter.ReadableEvents
 		}
 		// epi.key.file was readied spuriously; leave it off of ep.ready.
@@ -252,13 +304,14 @@ func (ep *EpollInstance) AddInterest(file *FileDescription, num int32, event lin
 		}
 	}
 
-	// Check for cyclic polling if necessary.
+	// Check for cyclic and too deep polling if necessary.
 	if subep != nil {
 		epollCycleMu.Lock()
 		// epollCycleMu must be locked for the rest of AddInterest to ensure
-		// that cyclic polling is not introduced after the check.
+		// that neither is introduced after the check.
 		defer epollCycleMu.Unlock()
-		if subep.mightPoll(ep) {
+		above := ep.chainAbove(make(map[*EpollInstance]int))
+		if above+subep.chainBelow(ep, make(map[*EpollInstance]int)) > maxEpollChain {
 			return linuxerr.ELOOP
 		}
 	}
@@ -284,6 +337,13 @@ func (ep *EpollInstance) AddInterest(file *FileDescription, num int32, event lin
 		userData: event.Data,
 	}
 	ep.interest[key] = epi
+	if _, ok := file.impl.(EventUpdater); ok || subep != nil {
+		if ep.updaters == nil {
+			ep.updaters = make(map[*epollInterest]struct{})
+		}
+		ep.updaters[epi] = struct{}{}
+		ep.hasUpdaters.Store(true)
+	}
 	wmask := waiter.EventMaskFromLinux(mask)
 	epi.waiter.Init(epi, wmask)
 	if err := file.EventRegister(&epi.waiter); err != nil {
@@ -309,29 +369,52 @@ func (ep *EpollInstance) AddInterest(file *FileDescription, num int32, event lin
 	return nil
 }
 
-func (ep *EpollInstance) mightPoll(ep2 *EpollInstance) bool {
-	return ep.mightPollRecursive(ep2, 4) // Linux: fs/eventpoll.c:EP_MAX_NESTS
+// chainAbove returns the number of EpollInstances in the longest chain that
+// ends with ep, in which each one is registered with the previous one. chains
+// contains the results of previous calls.
+//
+// Preconditions: epollCycleMu must be locked.
+func (ep *EpollInstance) chainAbove(chains map[*EpollInstance]int) int {
+	if n, ok := chains[ep]; ok {
+		return n
+	}
+	var parents []*EpollInstance
+	ep.vfsfd.epollMu.Lock()
+	for epi := range ep.vfsfd.epolls {
+		parents = append(parents, epi.epoll)
+	}
+	ep.vfsfd.epollMu.Unlock()
+	n := 0
+	for _, parent := range parents {
+		n = max(n, parent.chainAbove(chains))
+	}
+	chains[ep] = n + 1
+	return n + 1
 }
 
-func (ep *EpollInstance) mightPollRecursive(ep2 *EpollInstance, remainingRecursion int) bool {
+// chainBelow returns the number of EpollInstances in the longest chain that
+// starts with ep, in which each one is registered with the previous one. If a
+// chain contains target, chainBelow returns at least maxEpollChain. chains
+// contains the results of previous calls.
+//
+// Preconditions: epollCycleMu must be locked.
+func (ep *EpollInstance) chainBelow(target *EpollInstance, chains map[*EpollInstance]int) int {
+	if ep == target {
+		return maxEpollChain
+	}
+	if n, ok := chains[ep]; ok {
+		return n
+	}
 	ep.interestMu.Lock()
 	defer ep.interestMu.Unlock()
-	for key := range ep.interest {
-		nextep, ok := key.file.impl.(*EpollInstance)
-		if !ok {
-			continue
-		}
-		if nextep == ep2 {
-			return true
-		}
-		if remainingRecursion == 0 {
-			return true
-		}
-		if nextep.mightPollRecursive(ep2, remainingRecursion-1) {
-			return true
+	n := 0
+	for epi := range ep.updaters {
+		if subep, ok := epi.key.file.impl.(*EpollInstance); ok {
+			n = max(n, subep.chainBelow(target, chains))
 		}
 	}
-	return false
+	chains[ep] = n + 1
+	return n + 1
 }
 
 // ModifyInterest implements the semantics of EPOLL_CTL_MOD.
@@ -436,6 +519,10 @@ func (epi *epollInterest) NotifyEvent(waiter.EventMask) {
 // Preconditions: ep.interestMu must be locked.
 func (ep *EpollInstance) removeLocked(epi *epollInterest) {
 	delete(ep.interest, epi.key)
+	if _, ok := ep.updaters[epi]; ok {
+		delete(ep.updaters, epi)
+		ep.hasUpdaters.Store(len(ep.updaters) != 0)
+	}
 	epi.mask = 0
 	ep.readyMu.Lock()
 	if epi.ready {
@@ -443,6 +530,39 @@ func (ep *EpollInstance) removeLocked(epi *epollInterest) {
 		ep.ready.Remove(epi)
 	}
 	ep.readyMu.Unlock()
+}
+
+// UpdateEvents makes the registered files, and the files registered with nested
+// EpollInstances, notify their waiters of the events that are due. When
+// UpdateEvents returns, the notifications of these events are complete. It
+// returns false if no registered file can have such events.
+func (ep *EpollInstance) UpdateEvents() bool {
+	if !ep.hasUpdaters.Load() {
+		return false
+	}
+	ep.updateEvents(epollUpdateSeq.Add(1))
+	return true
+}
+
+// updateEvents implements UpdateEvents. seq identifies the call to
+// UpdateEvents.
+func (ep *EpollInstance) updateEvents(seq uint64) {
+	ep.interestMu.Lock()
+	defer ep.interestMu.Unlock()
+	if ep.updateSeq >= seq {
+		// This call, or one that started later, already updated ep. So each
+		// call updates ep once, even if many paths lead to ep.
+		return
+	}
+	ep.updateSeq = seq
+	for epi := range ep.updaters {
+		switch impl := epi.key.file.impl.(type) {
+		case *EpollInstance:
+			impl.updateEvents(seq)
+		case EventUpdater:
+			impl.UpdateEvents()
+		}
+	}
 }
 
 // ReadEvents appends up to maxReady events to events and returns the updated
@@ -502,7 +622,20 @@ func (ep *EpollInstance) ReadEvents(events []linux.EpollEvent, maxEvents int) []
 		// ready list.
 		ready.Remove(epi)
 		wmask := waiter.EventMaskFromLinux(epi.mask)
-		ievents := epi.key.file.Readiness(wmask) & wmask
+		if epi.mask&linux.EPOLLET != 0 {
+			if updater, ok := epi.key.file.impl.(EventUpdater); ok {
+				// epi.readiness can notify epi of the events that it
+				// returns, which makes epi ready again. Get the
+				// notifications of the events that are due now first, and
+				// discard them. An event that becomes due after this can
+				// still make epi ready again.
+				updater.UpdateEvents()
+				ep.readyMu.Lock()
+				epi.readySeq = ep.readySeq - 1
+				ep.readyMu.Unlock()
+			}
+		}
+		ievents := epi.readiness(wmask) & wmask
 		if ievents == 0 {
 			// Leave epi off the ready list.
 			notReady.PushBack(epi)

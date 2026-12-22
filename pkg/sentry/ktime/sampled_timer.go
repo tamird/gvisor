@@ -16,8 +16,10 @@ package ktime
 
 import (
 	"fmt"
+	"math"
 	"time"
 
+	"gvisor.dev/gvisor/pkg/atomicbitops"
 	"gvisor.dev/gvisor/pkg/sync"
 	"gvisor.dev/gvisor/pkg/waiter"
 )
@@ -37,12 +39,20 @@ type SampledTimer struct {
 	// listener is notified of expirations. listener is immutable.
 	listener Listener
 
-	mu sync.Mutex `state:"nosave"`
+	// mu is a lockdep mutex, because listener is notified with mu locked,
+	// and can lock the mutexes of waiters, such as an epoll ready list.
+	mu sampledTimerMutex `state:"nosave"`
 
 	// setting is the timer setting.
 	//
 	// +checklocks:mu
 	setting Setting
+
+	// next is setting.Next in nanoseconds if setting.Enabled and the
+	// SampledTimer is not paused or destroyed, and math.MaxInt64 otherwise.
+	// While listener is notified, next is math.MinInt64. next is written with
+	// mu locked, and can be read without mu.
+	next atomicbitops.Int64
 
 	// +checklocks:mu
 	pauseState timerPauseState
@@ -88,6 +98,7 @@ func NewSampledTimer(clock SampledClock, listener Listener) *SampledTimer {
 	t := &SampledTimer{
 		clock:    clock,
 		listener: listener,
+		next:     atomicbitops.FromInt64(math.MaxInt64),
 	}
 	// t is newly allocated; init finishes setup before starting its goroutine.
 	// checklocks cannot substitute this ownership for the mu requirement.
@@ -126,6 +137,7 @@ func (t *SampledTimer) Destroy() {
 	t.setting.Enabled = false
 	// Set timerDestroyed to prevent t.tick() from mutating timer state.
 	t.pauseState = timerDestroyed
+	t.storeNextLocked()
 	t.mu.Unlock()
 	t.kicker.Stop()
 	// Unregister t.entry, ensuring that the Clock will not send to t.events,
@@ -144,6 +156,7 @@ func (t *SampledTimer) Pause() {
 		return
 	}
 	t.pauseState = timerPaused
+	t.storeNextLocked()
 	// t.kicker may be nil if we were restored but never resumed.
 	if t.kicker != nil {
 		t.kicker.Stop()
@@ -160,6 +173,7 @@ func (t *SampledTimer) Resume() {
 		return
 	}
 	t.pauseState = timerUnpaused
+	t.storeNextLocked()
 
 	// Lazily initialize the SampledTimer. We can't call SampledTimer.init
 	// until SampledTimer.Resume because save/restore will restore Timers
@@ -197,10 +211,61 @@ func (t *SampledTimer) Get() (Time, Setting) {
 	s, exp := t.setting.At(now)
 	t.setting = s
 	if exp > 0 {
-		t.listener.NotifyTimer(exp)
+		t.notifyLocked(exp)
 	}
+	t.storeNextLocked()
 	t.resetKickerLocked(now)
 	return now, s
+}
+
+// Update records the expirations of t that are due and that t's goroutine has
+// not recorded yet, and notifies t's Listener of them. If a notification of an
+// expiration that is due is in progress, Update returns after it. Update has
+// no effect if t is paused or destroyed.
+//
+// Update reads the clock of t only if the next expiration is no later than the
+// clock's Latest time. So Update can miss an expiration that is due but later
+// than every time that the clock returned, even if the application read a
+// later time through the vDSO.
+//
+// +checklocksexclude:t.mu
+func (t *SampledTimer) Update() {
+	if next := t.next.Load(); next != math.MaxInt64 {
+		t.updateArmed(next)
+	}
+}
+
+// updateArmed implements Update after Update loaded next from t.next, and
+// next is not math.MaxInt64. Update and updateArmed are separate functions so
+// that Update can be inlined.
+//
+// +checklocksexclude:t.mu
+func (t *SampledTimer) updateArmed(next int64) {
+	clock := SeqAtomicLoadSampledClock(&t.clockSeq, &t.clock)
+	// Latest can be MaxTime. Read Now before t.tick, which locks t.mu and resets
+	// t.kicker even if no expiration is due.
+	if clock.Latest().Nanoseconds() >= next && clock.Now().Nanoseconds() >= next {
+		t.tick()
+	}
+}
+
+// notifyLocked notifies t's Listener of exp expirations. Update called during
+// notifyLocked returns after notifyLocked.
+//
+// +checklocks:t.mu
+func (t *SampledTimer) notifyLocked(exp uint64) {
+	// Make Update lock t.mu. The caller calls t.storeNextLocked later.
+	t.next.Store(math.MinInt64)
+	t.listener.NotifyTimer(exp)
+}
+
+// +checklocks:t.mu
+func (t *SampledTimer) storeNextLocked() {
+	if t.setting.Enabled && t.pauseState == timerUnpaused {
+		t.next.Store(t.setting.Next.Nanoseconds())
+	} else {
+		t.next.Store(math.MaxInt64)
+	}
 }
 
 // Set implements Timer.Set.
@@ -221,7 +286,7 @@ func (t *SampledTimer) Set(s Setting, f func()) (Time, Setting) {
 	}
 	oldS, oldExp := t.setting.At(now)
 	if oldExp > 0 {
-		t.listener.NotifyTimer(oldExp)
+		t.notifyLocked(oldExp)
 	}
 	if f != nil {
 		f()
@@ -229,8 +294,9 @@ func (t *SampledTimer) Set(s Setting, f func()) (Time, Setting) {
 	newS, newExp := s.At(now)
 	t.setting = newS
 	if newExp > 0 {
-		t.listener.NotifyTimer(newExp)
+		t.notifyLocked(newExp)
 	}
+	t.storeNextLocked()
 	t.resetKickerLocked(now)
 	return now, oldS
 }
@@ -249,7 +315,7 @@ func (t *SampledTimer) SetWithClock(c SampledClock, s Setting, f func()) (Time, 
 	now := t.clock.Now()
 	oldS, oldExp := t.setting.At(now)
 	if oldExp > 0 {
-		t.listener.NotifyTimer(oldExp)
+		t.notifyLocked(oldExp)
 	}
 	if f != nil {
 		f()
@@ -268,8 +334,9 @@ func (t *SampledTimer) SetWithClock(c SampledClock, s Setting, f func()) (Time, 
 	newS, newExp := s.At(newNow)
 	t.setting = newS
 	if newExp > 0 {
-		t.listener.NotifyTimer(newExp)
+		t.notifyLocked(newExp)
 	}
+	t.storeNextLocked()
 	t.resetKickerLocked(newNow)
 	return now, oldS
 }
@@ -285,6 +352,7 @@ func (t *SampledTimer) SetClock(c SampledClock, s Setting) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	t.setting = s
+	t.storeNextLocked()
 	if oldC := t.clock; oldC != c {
 		oldC.EventUnregister(&t.entry)
 		if err := c.EventRegister(&t.entry); err != nil {
@@ -331,8 +399,9 @@ func (t *SampledTimer) tick() {
 	s, exp := t.setting.At(now)
 	t.setting = s
 	if exp > 0 {
-		t.listener.NotifyTimer(exp)
+		t.notifyLocked(exp)
 	}
+	t.storeNextLocked()
 	t.resetKickerLocked(now)
 }
 
@@ -370,6 +439,11 @@ type SampledClock interface {
 	// value may result in late expirations. Implementations should usually err
 	// on the side of underestimating.
 	WallTimeUntil(t, now Time) time.Duration
+
+	// Latest returns a time that is no earlier than any time that Now
+	// returned before the call to Latest, or MaxTime if the clock does not
+	// track it. Latest is cheaper than Now.
+	Latest() Time
 
 	// Waitable methods may be used to subscribe to SampledClock events.
 	// Waiters will not be preserved by Save and must be re-established during
