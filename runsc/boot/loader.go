@@ -166,6 +166,10 @@ type loaderState int
 const (
 	// created indicates that the Loader has been created, but not started yet.
 	created loaderState = iota
+	// starting indicates that StartRoot has claimed the start of the root
+	// container, and Loader.run has not finished starting it yet. The Loader
+	// stays in this state if the start fails.
+	starting
 	// started indicates that the Loader has been started. This means that the
 	// root container is running. Subsequent containers may still be unstarted.
 	started
@@ -186,6 +190,8 @@ func (s loaderState) String() string {
 	switch s {
 	case created:
 		return "created"
+	case starting:
+		return "starting"
 	case started:
 		return "started"
 	case restoringUnstarted:
@@ -222,7 +228,7 @@ type Loader struct {
 	// should be called when a sandbox is destroyed.
 	stopProfiling func()
 
-	// startupTimertracks overall sandbox startup.
+	// startupTimer tracks overall sandbox startup.
 	// It is *not* owned by the Loader. See `Args.StartupTimer`.
 	startupTimer *timing.Timer
 
@@ -593,6 +599,12 @@ type Args struct {
 	// StartupTimer tracks overall sandbox startup.
 	// The `Loader` records midpoints on it as it goes through loader creation
 	// and sandbox startup. The `Loader` does not take ownership of it.
+	//
+	// The goroutine that calls `Loader.StartControlServer` owns it until the
+	// control server starts serving. The RPC that restores the sandbox
+	// (Restore, or the last RestoreSubcontainer) may then use it until
+	// `containerManager.onStart` sends the start signal. After that, the
+	// goroutine that returns from `Loader.WaitForStartSignal` owns it again.
 	StartupTimer *timing.Timer
 }
 
@@ -1065,8 +1077,10 @@ func New(args Args) (*Loader, error) {
 // StartControlServer starts serving control RPCs, including those that might
 // have been backlogged while the sandbox was booting.
 func (l *Loader) StartControlServer() {
-	l.ctrl.srv.StartServing()
+	// Record the midpoint before serving: once serving starts, this goroutine
+	// does not own startupTimer.
 	l.startupTimer.Reached("control server started")
+	l.ctrl.srv.StartServing()
 }
 
 // ConfigureNetwork implements inet.NetworkArgs.ConfigureNetwork.
@@ -1639,7 +1653,7 @@ func (l *Loader) run() error {
 	}
 
 	switch l.state {
-	case created:
+	case created, starting:
 		if l.root.conf.ProfileEnable {
 			pprof.Initialize()
 		}
@@ -1764,7 +1778,7 @@ func (l *Loader) run() error {
 	l.root.procArgs.StartupTimeline.End()
 	l.root.procArgs.StartupTimeline = nil
 	switch l.state {
-	case created:
+	case created, starting:
 		l.state = started
 		l.releaseStartupHeapWhenIdle()
 	case restoringUnstarted:
@@ -1788,6 +1802,8 @@ func (l *Loader) createSubcontainer(cid string, tty *fd.FD) error {
 	if _, ok := l.processes[eid]; ok {
 		return fmt.Errorf("container %q already exists", cid)
 	}
+	// An entry can only be from an earlier container with the same ID.
+	delete(l.failedToStart, cid)
 	l.processes[eid] = &execProcess{hostTTY: tty}
 	return nil
 }
@@ -2281,7 +2297,7 @@ func (l *Loader) waitContainer(cid string, waitStatus *uint32) error {
 	if tg == nil {
 		// The container has not been started.
 		switch state {
-		case created, started:
+		case created, starting, started:
 			// Note that state=started means the root container has been started,
 			// but other containers may not have started yet.
 			return fmt.Errorf("container %q not started", cid)
@@ -2320,7 +2336,7 @@ func (l *Loader) waitContainer(cid string, waitStatus *uint32) error {
 func (l *Loader) waitRestore() error {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	if l.state == created || l.state == started {
+	if l.state == created || l.state == starting || l.state == started {
 		return fmt.Errorf("sandbox is not being restored, cannot wait for restore: state=%s", l.state)
 	}
 	return l.waitRestoreLocked()
@@ -2359,7 +2375,7 @@ func (l *Loader) waitRestoreIfInProgress() error {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	// Fail fast before restore starts under l.mu to avoid racing restoringStarted.
-	if l.state == created || l.state == restoringUnstarted {
+	if l.state == created || l.state == starting || l.state == restoringUnstarted {
 		return fmt.Errorf("cannot checkpoint sandbox in state %s", l.state)
 	}
 	return l.waitRestoreLocked()
@@ -3100,12 +3116,20 @@ const unnamedContainerPrefix = "__no_name_"
 
 // +checklocks:l.mu
 func (l *Loader) registerContainerLocked(spec *specs.Spec, cid string) string {
-	containerName := specutils.ContainerName(spec)
-	if len(containerName) == 0 {
-		containerName = unnamedContainerPrefix + strconv.Itoa(l.nextUnnamed)
-	}
+	containerName := l.containerNameLocked(spec)
 	l.registerContainerNameLocked(spec, cid, containerName)
 	return containerName
+}
+
+// containerNameLocked returns the name of a container with the given spec. A
+// container without a name gets the next unnamed container name.
+//
+// +checklocks:l.mu
+func (l *Loader) containerNameLocked(spec *specs.Spec) string {
+	if containerName := specutils.ContainerName(spec); containerName != "" {
+		return containerName
+	}
+	return unnamedContainerPrefix + strconv.Itoa(l.nextUnnamed)
 }
 
 // registerContainerNameLocked registers container cid under containerName.
@@ -3129,6 +3153,20 @@ func (l *Loader) unregisterContainerLocked(cid string) {
 		delete(l.containerIDs, containerName)
 		delete(l.containerSpecs, containerName)
 	}
+}
+
+// recordFailedToRestoreLocked records that container cid failed to start,
+// unless cid belongs to a registered container: a rejected call can name the
+// CID of a container that is restored.
+//
+// +checklocks:l.mu
+func (l *Loader) recordFailedToRestoreLocked(cid string) {
+	for _, registered := range l.containerIDs {
+		if registered == cid {
+			return
+		}
+	}
+	l.failedToStart[cid] = struct{}{}
 }
 
 // unnamedContainerNumber returns the number in a name given to a container
