@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-22T19:32:36.578894+00:00",
+    "updatedAt": "2026-12-22T20:47:48.595870+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -33559,25 +33559,33 @@
       "url": "https://github.com/nodejs/node/pull/66874",
       "group": "runtime",
       "status": "closed",
-      "summary": "October 23 direct provider read: exact f6966cdc4f19 remains OPEN and MERGEABLE, with REVIEW_REQUIRED and no human reviews. The only comment is the existing first-contributor automation. The existing work-map collector now refreshes only the two registered Node.js PRs; no repository-wide discovery is enabled. The live snapshot supplies current head, state, reviews and checks. No source fix or additional outreach is indicated.\n\nPreserved delivery record:\n\nThe user-approved change is delivered as nodejs/node#66874 at f6966cdc4f193bca98a9a49b4ac268bef52aedfe. Independent review verified the mechanical refresh against the approved source, and the delivery owner verified the public head, body and base. Contributor approval and publication are complete. Current CI and maintainer review are separate from retained qualification.\n\nHistorical proposal and qualification evidence:\n\nThe one-line Node test expectation changes LazyCompile to the current JS function label. Native diagnostic532c showed the original180s failure and corrected1.189s body success. Root requested review/open-PR authorization once for exact06fd; no upstream PR has been opened. This native fixture proof does not clear the separate Node26 gVisor runtime result.\n\nThe first-contributor automation reports that a collaborator must approve Actions and start Jenkins. Its AgentScan note is a heuristic caution, not a human review or rejection; no response has been posted.",
+      "summary": "Node.js automation closed the AgentScan-labeled PR on December 16 under its inactivity policy. No maintainer review was recorded, and Node main still expects LazyCompile in this fixture. On the official Node v26.12.0 binary, the original fixture timed out after 180 seconds and the submitted correction passed in 1.19 seconds.",
       "followup": {
         "owner": "root",
-        "disposition": "Delivered; following current-head CI and maintainer review",
+        "disposition": "Closed by github-actions[bot]; no merge or maintainer review.",
         "sourceHead": "f6966cdc4f193bca98a9a49b4ac268bef52aedfe",
         "observedAt": "2026-10-23T16:48:35.250327+00:00",
-        "nextAction": "Follow this registered PR through the existing snapshot and route substantive current-head CI or maintainer feedback. No merge or duplicate contributor review is authorized.",
+        "nextAction": "A Node.js collaborator or triager must remove the AgentScan label and reopen the PR. The pinned gVisor image carries its own fixture patch.",
         "evidence": [
           "https://github.com/nodejs/node/pull/66874",
           "https://github.com/nodejs/node/pull/66874"
         ],
-        "currentStateObservedAt": "2026-11-18T02:49:56.432216+00:00",
+        "currentStateObservedAt": "2026-12-22T20:47:48.595870+00:00",
         "providerHead": "f6966cdc4f193bca98a9a49b4ac268bef52aedfe",
         "mergeable": "MERGEABLE",
-        "recheckCondition": "Current source or import head, CI, human feedback, dependency landing or contributor decision changes; re-evaluate the exact affected obligation before further delivery.",
+        "recheckCondition": "A Node.js triager responds, reopens the PR, or the upstream fixture changes.",
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00"
       },
-      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
+      "updatedAt": "2026-12-22T20:47:48.595870+00:00",
       "evidence": [
+        {
+          "label": "Automated closure and reopening process",
+          "url": "https://github.com/nodejs/node/pull/66874#issuecomment-7777264329"
+        },
+        {
+          "label": "Current upstream fixture",
+          "url": "https://github.com/nodejs/node/blob/main/test/tick-processor/test-tick-processor-unknown.js"
+        },
         {
           "label": "Verified authorized delivery",
           "url": "https://github.com/nodejs/node/pull/66874"
