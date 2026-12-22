@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-22T01:01:24.533326+00:00",
+    "updatedAt": "2026-12-22T01:05:59.475230+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -140882,38 +140882,35 @@
       "title": "Expose the Node runtime image through Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "Node runtime cutover under peer review",
-      "updatedAt": "2026-12-22T01:01:24.533326+00:00",
+      "status": "Node peer-review revision qualifying",
+      "updatedAt": "2026-12-22T01:05:59.475230+00:00",
       "evidence": [
         {
-          "label": "Review revision",
-          "url": "https://github.com/tamird/gvisor/commit/b4bea0ea1902607f824fc06be304b4955276bb87"
+          "label": "Changes after peer review",
+          "url": "https://github.com/tamird/gvisor/compare/b4bea0ea1902607f824fc06be304b4955276bb87...89cb64934954fe3e46fc1a125668da3a4ceba908"
         },
         {
-          "label": "Image build and both complete runtime suites",
-          "url": "https://github.com/tamird/gvisor/actions/runs/50931387290"
+          "label": "Runtime and publishing qualification",
+          "url": "https://github.com/tamird/gvisor/actions/runs/50941158042"
         }
       ],
       "followup": {
         "owner": "root",
-        "disposition": "BuildBuddy compiled the image from the pinned Node sources. The runtime started from image config sha256:5db597cfc05ab690ee48dca11fc24292e150298e7131a10c36a32544b0094122 in both modes. GNU tooling, PIE, embedding, native addons, WASI and both profiler cases passed. Both full suites passed. The regenerated catalog covers Node source and locked npm inputs. The current catalog does not enumerate the apt payloads or the Python interpreter selected by rules_python.",
-        "nextAction": "Audit vendored patches, image and runtime integration, and licensing changes before proposing the next revision.",
-        "recheckCondition": "Peer review findings and a revised candidate.",
+        "disposition": "Existing coverage needs a source build for embedtest and the native addon fixtures. Node 22.24.0 removes the HTTP/1.0 and simdjson patches. Node 26.15.1 also removes the Ada, TLS and header-timeout edits, but would change the suite and requires a separate qualification. The current license audit checks Node source and locked npm archives. It does not enumerate the added CPython 3.10.20 runtime or the Jammy 2.38-4ubuntu2.12 binutils payloads. The catalog scope for shipped image packages needs review before publication.",
+        "nextAction": "Verify the staged Docker publishing context, unit tests, and both filesystem modes on the revised source. Keep the Node amendment out of the approval queue while the scope of the image-package audit is unresolved.",
+        "recheckCondition": "Terminal result of the revised image qualification and licensing review.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "mergeable": "UNKNOWN",
-        "observedAt": "2026-12-22T01:01:24.533326+00:00",
+        "observedAt": "2026-12-22T01:05:59.475230+00:00",
         "evidence": [
-          "https://github.com/tamird/gvisor/commit/b4bea0ea1902607f824fc06be304b4955276bb87",
+          "https://github.com/tamird/gvisor/compare/b4bea0ea1902607f824fc06be304b4955276bb87...89cb64934954fe3e46fc1a125668da3a4ceba908",
+          "https://github.com/tamird/gvisor/actions/runs/50941158042",
           "https://github.com/tamird/gvisor/actions/runs/50931387290",
-          "https://github.com/tamird/gvisor/commit/92caf61c53c65bea2c2cdc1a7d8d05c23e92ecef",
-          "https://app.buildbuddy.io/invocation/a07a5017-148e-4e51-bb03-9163561b5cfa",
-          "https://app.buildbuddy.io/invocation/ab2dd5ba-19a8-41e7-b408-a7ca584a78b9",
-          "https://app.buildbuddy.io/invocation/b18f727f-6d52-4f56-983f-64c07b3917d7",
-          "https://github.com/tamird/gvisor/actions/runs/50912999077",
-          "https://github.com/tamird/gvisor/actions/runs/50924393844",
-          "https://github.com/tamird/gvisor/actions/runs/50930194213"
+          "https://nodejs.org/en/download/archive/v22",
+          "https://github.com/bazel-contrib/rules_python/blob/2.4.5/python/versions.bzl",
+          "https://bazel.build/reference/be/common-definitions"
         ],
         "attentionDispositions": [
           {
@@ -140952,7 +140949,7 @@
         "frontierChecks": [
           "https://buildkite.com/gvisor/first-pass/builds/6290"
         ],
-        "stage": "Peer review and simplification",
+        "stage": "Peer-review fixes qualifying",
         "mailSweep": {
           "head": "8d29d9a27201cdbebc55b577818bfc1e523a6144",
           "evidence": [
@@ -140961,16 +140958,16 @@
             "https://github.com/gvisor/gvisor/pull/17971#discussion_r4972091069"
           ]
         },
-        "candidateHead": "b4bea0ea1902607f824fc06be304b4955276bb87"
+        "candidateHead": "89cb64934954fe3e46fc1a125668da3a4ceba908"
       },
-      "summary": "Build the pinned Node 22.2.0 image and its native fixtures with Bazel. The same position-independent image passed the ten focused cases and all eight full-suite shards with directfs enabled and disabled. The review commit differs from the tested source only in the runtime upgrade guide.",
-      "recheckCondition": "Peer review findings and a revised candidate.",
+      "summary": "Three independent reviews covered every vendored patch, the Bazel packaging and runtime design, and the dependency audit. The revision documents seven patches, limits the archive-lock wait, isolates npm configuration, and makes the publishing context an explicit target. A new run exercises that context as well as both runtime modes.",
+      "recheckCondition": "Runtime and publishing qualification, plus review of the audit boundary.",
       "refinement": {
         "before": {
-          "head": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc"
+          "head": "b4bea0ea1902607f824fc06be304b4955276bb87"
         },
         "after": {
-          "head": "b4bea0ea1902607f824fc06be304b4955276bb87"
+          "head": "89cb64934954fe3e46fc1a125668da3a4ceba908"
         }
       }
     },
