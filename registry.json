@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-22T01:52:57.561265+00:00",
+    "updatedAt": "2026-12-22T02:05:17.000349+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -872,8 +872,8 @@
       "title": "Test gRPC 1.86.1 with Bazel 9 in BCR presubmit",
       "url": "https://github.com/bazelbuild/bazel-central-registry/pull/12380",
       "group": "bazel",
-      "status": "Presubmit blocked by the existing source URL",
-      "updatedAt": "2026-12-17T03:22:16.425202+00:00",
+      "status": "closed",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "The Bazel 9 matrix YAML passed validation. BCR presubmit stopped before build jobs because the registered gRPC 1.86.1 tag archive triggered its unstable URL check.",
       "followup": {
         "owner": "root",
@@ -1366,7 +1366,7 @@
       "title": "Check cgroup task removal under tasksMu",
       "url": "https://github.com/google/gvisor/pull/18286",
       "group": "analysis",
-      "status": "open",
+      "status": "merged",
       "head": "e61f8affb1430bbb2aebaa21a6d67f94fcca543f",
       "followup": {
         "owner": "root",
@@ -1376,7 +1376,7 @@
         "nextAction": "Follow First Pass and maintainer review.",
         "recheckCondition": "CI or review activity."
       },
-      "updatedAt": "2026-12-07T22:00:04.028+00:00"
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00"
     },
     {
       "id": "branch:cgroup-remove-task-lock",
@@ -1479,7 +1479,7 @@
       "title": "Check the cgroup freeze-credit update under tasksMu",
       "url": "https://github.com/google/gvisor/pull/18280",
       "group": "analysis",
-      "status": "open",
+      "status": "merged",
       "head": "439ebc839cb21ec62a5813a28d61deec485cf9ed",
       "followup": {
         "owner": "root",
@@ -1499,7 +1499,7 @@
           "https://github.com/gvisor/gvisor/pull/18280#discussion_r4840545217"
         ]
       },
-      "updatedAt": "2026-12-08T13:30:27.752Z"
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00"
     },
     {
       "id": "branch:cgroup-freeze-credit-lock-contract",
@@ -2455,9 +2455,9 @@
       "title": "Audit wheels exposed by imported pip hubs",
       "url": "https://github.com/google/gvisor/pull/15114",
       "group": "release",
-      "status": "open",
+      "status": "merged",
       "reviewDecision": "CHANGES_REQUESTED",
-      "updatedAt": "2026-12-01T19:07:12.049399+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Relkochta approved f2476ffea and the requested sentence has been removed from the description. Etienne’s internal-exceptions hold remains active.",
       "followup": {
         "owner": "root",
@@ -4712,9 +4712,9 @@
       "title": "Fix LisaFS socket and node lifetimes",
       "url": "https://github.com/google/gvisor/pull/14361",
       "group": "analysis",
-      "status": "open",
+      "status": "merged",
       "reviewDecision": null,
-      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "The old bba13 comment-only decision remains withdrawn. Exact checker fork e2b94ed8e now passes the dependent integration on d5d4d36b with three callback ignores and associated TODOs removed: one destructor and two WithChildrenMu uses. This annotation-only follow-up waits for #16868 integration; unrelated Conn identity ignore and independent performance/import holds remain.",
       "followup": {
         "disposition": "The old bba13 comment-only decision remains withdrawn. Exact checker fork e2b94ed8e now passes the dependent integration on d5d4d36b with three callback ignores and associated TODOs removed: one destructor and two WithChildrenMu uses. This annotation-only follow-up waits for #16868 integration; unrelated Conn identity ignore and independent performance/import holds remain.",
@@ -9455,9 +9455,9 @@
       "title": "Keep segmented buffers across TUN I/O",
       "url": "https://github.com/google/gvisor/pull/15449",
       "group": "runtime",
-      "status": "open",
+      "status": "merged",
       "summary": "Amendment published and verified at 72c7b6aae.",
-      "updatedAt": "2026-12-08T14:56:12.760050+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "head": "a78af8fa3c443b0242685dd17935912c6f7ddb4a",
       "number": 15449,
       "evidence": [
@@ -15592,11 +15592,11 @@
       "number": 18298,
       "title": "Use netip for packetimpact addresses",
       "url": "https://github.com/google/gvisor/pull/18298",
-      "status": "open",
+      "status": "merged",
       "group": "tests",
       "head": "458a40593ac95ac21660137af89d3aca283ec995",
       "ref": "delivery/packetimpact-netip-current",
-      "updatedAt": "2026-12-08T11:41:52.131Z",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "The complete amendment uses the same field comparison for matching and diagnostics. The mapped-address and TTL regression passed.",
       "followup": {
         "owner": "root",
@@ -33544,7 +33544,7 @@
       "title": "test: update tick processor's function label",
       "url": "https://github.com/nodejs/node/pull/66874",
       "group": "runtime",
-      "status": "open",
+      "status": "closed",
       "summary": "October 23 direct provider read: exact f6966cdc4f19 remains OPEN and MERGEABLE, with REVIEW_REQUIRED and no human reviews. The only comment is the existing first-contributor automation. The existing work-map collector now refreshes only the two registered Node.js PRs; no repository-wide discovery is enabled. The live snapshot supplies current head, state, reviews and checks. No source fix or additional outreach is indicated.\n\nPreserved delivery record:\n\nThe user-approved change is delivered as nodejs/node#66874 at f6966cdc4f193bca98a9a49b4ac268bef52aedfe. Independent review verified the mechanical refresh against the approved source, and the delivery owner verified the public head, body and base. Contributor approval and publication are complete. Current CI and maintainer review are separate from retained qualification.\n\nHistorical proposal and qualification evidence:\n\nThe one-line Node test expectation changes LazyCompile to the current JS function label. Native diagnostic532c showed the original180s failure and corrected1.189s body success. Root requested review/open-PR authorization once for exact06fd; no upstream PR has been opened. This native fixture proof does not clear the separate Node26 gVisor runtime result.\n\nThe first-contributor automation reports that a collaborator must approve Actions and start Jenkins. Its AgentScan note is a heuristic caution, not a human review or rejection; no response has been posted.",
       "followup": {
         "owner": "root",
@@ -33562,7 +33562,7 @@
         "recheckCondition": "Current source or import head, CI, human feedback, dependency landing or contributor decision changes; re-evaluate the exact affected obligation before further delivery.",
         "ownershipReconciledAt": "2026-11-18T02:57:42.449215+00:00"
       },
-      "updatedAt": "2026-10-23T17:32:07.387668+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "evidence": [
         {
           "label": "Verified authorized delivery",
@@ -39115,7 +39115,7 @@
       "title": "Update Protobuf and gRPC together",
       "url": "https://github.com/google/gvisor/pull/16254",
       "group": "bazel",
-      "status": "Etienne approved; race NoGo blocked by cached objdump failure",
+      "status": "merged",
       "summary": "Published the approved gRPC 1.86.1 and Protobuf 37.0 upgrade against the registered BCR releases. The current head is mergeable and DCO passed. The license verifier accepted 228 dependencies.",
       "followup": {
         "owner": "root",
@@ -39276,7 +39276,7 @@
           "https://buildkite.com/gvisor/first-pass/builds/6300"
         ]
       },
-      "updatedAt": "2026-12-17T19:19:35.887835+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "refinement": {
         "before": {
           "head": "6c330bf066b45334570a16b293a135fc167951b2",
@@ -39483,9 +39483,9 @@
       "ref": "proposal/nvidia-parser-resources-master",
       "title": "Package Clang headers with the NVIDIA parser",
       "url": "https://github.com/google/gvisor/pull/17112",
-      "status": "open",
+      "status": "merged",
       "summary": "DCO, First Pass and the full Buildkite pipeline passed on the equivalent rebase. The rebase picked up the landed NVIDIA driver prerequisite.",
-      "updatedAt": "2026-12-08T03:53:53.815Z",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "evidence": [
         {
           "label": "Master configures the existing LLVM source",
@@ -48598,8 +48598,8 @@
       "title": "Run cgroup tests on remote workers",
       "url": "https://github.com/google/gvisor/pull/16496",
       "group": "runtime",
-      "status": "Closed; cleanup published in #16893",
-      "updatedAt": "2026-11-03T02:30:53.096288+00:00",
+      "status": "closed",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "The source PR closed through Copybara #16835. Its capabilitytest package note is in #16893.",
       "followup": {
         "owner": "Source PR owner",
@@ -54889,8 +54889,8 @@
           "url": "https://app.buildbuddy.io/invocation/ac6766ce-ae1d-4007-aca1-5c4a148fd244"
         }
       ],
-      "updatedAt": "2026-12-16T04:54:01.857403+00:00",
-      "status": "CI green; one exact-head approval",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
+      "status": "merged",
       "summary": "Tamir confirmed the rebase to Etienne.\n\nEtienne requested a rebase. The updated head 05cb2e390 applies to deb6b3ea1.\n\nBazel expands a small loader file instead of copying the generator and editing Go sources with shell tools. All eight loader actions matched their expected files; the AMD64 usage test compared both generated filters against freshly compiled BPF. The separate action that runs the generator is unchanged.\n\nIn matched optimized builds, all nine executables per architecture were byte-identical. The original loader for one filter invoked grep 366 times. Across each release build the number of observed grep invocations fell from 1,964 to four on AMD64 and from 2,012 to four on ARM64.\n\nAll 14 pairs of generator outputs matched across AMD64 and ARM64 when comparing #17317 alone with #17317 plus this change. The two empty fastbuild stubs still use the host marker. This comparison covered generator output only. The full Go export was not run.",
       "refinement": {
         "before": {
@@ -55438,8 +55438,8 @@
           "url": "https://github.com/tamird/gvisor/commit/fb7bb85ae"
         }
       ],
-      "updatedAt": "2026-12-15T23:58:12.130881+00:00",
-      "status": "open",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
+      "status": "merged",
       "summary": "Public checks are green and GitHub reports mergeable. Ayush joined the existing Fabricio and Konstantin review requests.",
       "refinement": {
         "before": {
@@ -55697,8 +55697,8 @@
           "url": "https://buildkite.com/gvisor/first-pass/builds/4589"
         }
       ],
-      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
-      "status": "Rebased with approvals preserved; CI pending",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
+      "status": "merged",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "refinement": {
         "before": {
@@ -57264,8 +57264,8 @@
       "title": "Saturate the RACK reordering window multiplier",
       "url": "https://github.com/google/gvisor/pull/16605",
       "group": "runtime",
-      "status": "Open; reviewer feedback applied",
-      "updatedAt": "2026-12-07T21:11:24.203+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Authorized equivalent rebase and DCO delivered as 25736ed4f8. First Pass3931 and main56468 actually admitted downstream jobs; terminal CI remains pending. Foreign export #17301 and the old source/footer are preserved.",
       "evidence": [
         {
@@ -67941,9 +67941,9 @@
       "head": "4611aaccd71e4f75f6d7acfff842e72f02b58b84",
       "title": "Honor packet information on truncated TUN reads",
       "url": "https://github.com/google/gvisor/pull/16764",
-      "status": "Open; CI and reviews pending",
+      "status": "merged",
       "summary": "Approved TUN packet-info amendment published with DCO. Rebase notice posted; Lucas added to native requests. Required checks are running.",
-      "updatedAt": "2026-12-14T11:29:51.034295Z",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "evidence": [
         {
           "label": "Linux UAPI declares native-order flags and network-order protocol",
@@ -72721,9 +72721,9 @@
       "title": "Link pthread and dl only with the Linux C++ runtimes",
       "url": "https://github.com/hermeticbuild/hermetic-llvm/pull/909",
       "group": "bazel",
-      "status": "open",
+      "status": "closed",
       "summary": "The supplier PR is open. All 46 checks passed on 89c57ee69. Stock could not link a freestanding executable because it requested libpthread.a and libdl.a. The existing runtime opt-out now drops those two libraries and keeps the libc search path. The hosted C++ test still passes, and the GNU and musl bootstrap links still include both libraries.",
-      "updatedAt": "2026-11-12T03:03:09+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "refinement": {
         "before": {
           "head": "3db00c1cf3d2b880429f5571311006e123d3e7d6"
@@ -85298,8 +85298,8 @@
       "title": "Report poll errors on unattached FUSE devices",
       "url": "https://github.com/google/gvisor/pull/16818",
       "group": "runtime",
-      "status": "Published; public CI and review pending",
-      "updatedAt": "2026-12-15T18:58:09.087705+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Published the FUSE test review fixes and replied to Ryan.",
       "evidence": [
         {
@@ -85702,8 +85702,8 @@
       "title": "pkg/state: reuse scratch storage for queued direct values",
       "url": "https://github.com/google/gvisor/pull/16822",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-08T20:48:32.673673+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "A queue that holds its own copy of a pointer lets the shared decoder reuse one scratch cell. On a 50,000-file checkpoint this cut total allocations 32.3% and allocated bytes 0.28%. Eight paired guest restores showed no detectable latency change.",
       "evidence": [
         {
@@ -88926,8 +88926,8 @@
       "title": "Check the robust-futex list pointer's lock",
       "url": "https://github.com/google/gvisor/pull/16928",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-04T22:53:17.810009+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Exact 02c5773ca6 is APPROVED/MERGEABLE with both Do checks, DCO and main 56391 SUCCESS; First Pass 3837 is the sole CI failure. Native structured metadata confirms 26 daily-quota exit80 jobs, plus a dependent close gate with no exit code; upload and one AMD syscall job passed. Empty public logs do not erase the positive quota evidence. Equivalent recovery already delivered; no repeat rebase, retry or outreach.",
       "evidence": [
         {
@@ -90353,8 +90353,8 @@
       "head": "60155b97d1b2d3d14f1a97f87d06dbb0b081b281",
       "title": "Start the Bazel builder only for images that need it",
       "url": "https://github.com/google/gvisor/pull/16951",
-      "status": "Buildkite green; one approval",
-      "updatedAt": "2026-12-16T03:00:37.610635+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Exact-head First Pass, main pipeline and public GitHub checks passed. Konstantin approved; Ayush and Ryan are requested. GitHub reports mergeable and the maintainer-approval status is pending.",
       "evidence": [
         {
@@ -98369,8 +98369,8 @@
       "title": "Clear semaphore waiters and reject counts after removal",
       "url": "https://github.com/google/gvisor/pull/17127",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-08T20:20:12.542004+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Published the approved waiter-count amendment. Replied to Ayush and verified his re-request.",
       "evidence": [
         {
@@ -99546,8 +99546,8 @@
       "title": "fdbased: start packet processors when a receiver attaches",
       "url": "https://github.com/google/gvisor/pull/17131",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-13T22:53:36.630Z",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Rebased and verified mergeable. The affected AMD64 race and NoGo checks passed, and the existing reviewer requests remain active.",
       "evidence": [
         {
@@ -102083,7 +102083,7 @@
       "ref": "research/unix-listener-readiness-current",
       "head": "3778b05088bdabee43fdaeaab51a2d0c704c862f",
       "summary": "Published the datagram SO_ACCEPTCONN assertion without a redundant initializer. DCO passed, and Ryan was notified and re-requested.",
-      "updatedAt": "2026-12-08T22:41:09.454711+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "evidence": [
         {
           "label": "Ryan’s doc-comment request and the published fix",
@@ -102181,7 +102181,7 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 17170,
-      "status": "open",
+      "status": "merged",
       "url": "https://github.com/google/gvisor/pull/17170",
       "dcoCoordination": {
         "owner": "root",
@@ -110919,12 +110919,12 @@
       "repo": "google/gvisor",
       "number": 17228,
       "url": "https://github.com/google/gvisor/pull/17228",
-      "status": "open",
+      "status": "merged",
       "ref": "research/tcp-persist-state-lock",
       "head": "e6050f62cb1efce253dda1d93c7802dd268b33e9",
       "title": "Check locking for TCP zero-window probes",
       "group": "analysis",
-      "updatedAt": "2026-12-08T05:36:19.472Z",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "CI passes. GitHub shows two approvals and the maintainer gate counts one. Lucas’s request is verified alongside the existing requests.",
       "evidence": [
         {
@@ -111873,12 +111873,12 @@
       "repo": "google/gvisor",
       "number": 17229,
       "url": "https://github.com/google/gvisor/pull/17229",
-      "status": "open",
+      "status": "merged",
       "ref": "research/tcp-timewait-reuse-negotiated-timestamps",
       "head": "fbc577fbbefcefe721929185f87d211384434939",
       "title": "Require timestamps to reuse a TCP TIME_WAIT port",
       "group": "runtime",
-      "updatedAt": "2026-12-17T19:19:35.887835+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "With one ephemeral port and no negotiated timestamps, Linux kept the old connection’s port in TIME_WAIT. Stock gVisor let the next connection reuse it. The fix checks whether the old handshake negotiated timestamps. All 25 timestamp-enabled takeover rounds also passed, normally and under the race detector.",
       "evidence": [
         {
@@ -112244,12 +112244,12 @@
       "repo": "google/gvisor",
       "number": 17231,
       "url": "https://github.com/google/gvisor/pull/17231",
-      "status": "open",
+      "status": "merged",
       "ref": "research/state-inline-absorbed-child",
       "head": "0625ac6d9ebf84c45743f244403941eafeeaa88a",
       "title": "Store a single absorbed graph child inline",
       "group": "runtime",
-      "updatedAt": "2026-11-17T19:04:55.832924+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "On a kernel with 50,000 tmpfs files, allocations per graph Encode fell from 100,938 to 769. Two independent 16-pair trials of the complete checkpoint found different timing effects: 177.6 to 179.1 ms (p=.696) and 270.6 to 262.2 ms (p=.011). Each trial restored and verified all 34 checkpoints, including the warmups.",
       "evidence": [
         {
@@ -114117,9 +114117,9 @@
       "head": "ca569e38ba94771c9de20d8fd7b8666c6215d452",
       "title": "Guard POSIX timer teardown and checkpoint walks",
       "url": "https://github.com/google/gvisor/pull/17239",
-      "status": "Amended and awaiting review",
+      "status": "merged",
       "group": "runtime",
-      "updatedAt": "2026-12-15T18:58:09.087705+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Published the approved source. DCO passed and native GitHub review requests were verified.",
       "evidence": [
         {
@@ -115491,9 +115491,9 @@
       "head": "693cb4def2a600e7e88ff050a8e3bc2861dc8e81",
       "title": "Abort FUSE requests under the connection mutex",
       "url": "https://github.com/google/gvisor/pull/17241",
-      "status": "open",
+      "status": "merged",
       "group": "runtime",
-      "updatedAt": "2026-11-17T19:04:55.832924+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Both FUSE transports already update background request limits under connection.mu. Holding that mutex through Abort closes the interval in which a host reply can claim a pending request after disconnect. All 33 runtime cases and both architecture lock analyses passed. Removing the nosave mutex changes the graph checkpoint layout fingerprint.",
       "evidence": [
         {
@@ -117227,8 +117227,8 @@
       "title": "Honor MSG_MORE on TCP writes",
       "url": "https://github.com/google/gvisor/pull/17264",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-11-27T12:43:45.159584+00:00",
+      "status": "closed",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "The approved COMMENTED review requesting exact benchmark revisions and explanation of27%/40% MSG_MORE slowdowns is posted. Earlier restore/short-write source findings remain resolved; no whole-PR approval. The execution clarification is complete.",
       "evidence": [
         {
@@ -118597,8 +118597,8 @@
       "title": "Run dependency checks without Bash",
       "url": "https://github.com/google/gvisor/pull/17284",
       "group": "bazel",
-      "status": "open",
-      "updatedAt": "2026-12-15T18:58:09.087705+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "First Pass and main passed. Ryan approved; Etienne and Ayush have native review requests.",
       "evidence": [
         {
@@ -118722,8 +118722,8 @@
       "title": "Consume TCP timer wakeups before handling expiry",
       "url": "https://github.com/google/gvisor/pull/17286",
       "group": "runtime",
-      "status": "Approved amendment published; First Pass passed",
-      "updatedAt": "2026-12-17T03:33:31.018874+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Approved timer-wakeup amendment is live and GitHub reports mergeable. TCP, delayed ACK, ACK timing and RACK passed on the amendment.",
       "evidence": [
         {
@@ -119686,8 +119686,8 @@
       "url": "https://github.com/google/gvisor/pull/17295",
       "group": "runtime",
       "head": "0f2974cd7ec3f1db8e3f79bc353d175a38152370",
-      "status": "open",
-      "updatedAt": "2026-12-07T00:48:56.366Z",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Published the approved poll amendment with DCO on 0f2974cd7. The pinned AMD64 systrap A/A passed. The matched A/B covered 24 pairs of all ten cases. Benchstat reported PollAllEvents/2 −2.8% and no significant difference in the other nine.",
       "evidence": [
         {
@@ -120128,8 +120128,8 @@
       "url": "https://github.com/google/gvisor/pull/17297",
       "group": "runtime",
       "head": "878fc4656c38a0f8dda8b7171b130ce15fc4a04a",
-      "status": "open",
-      "updatedAt": "2026-12-08T20:47:05.610069+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "When the output pipe closed inside an array, PrintGraph returned nil for both text and HTML. The revision returns each nested write error directly and retains the existing panic handling for the shared decoder and reflection. The same fixture passed 5 of 6 cases on stock and all 6 on the revision.",
       "evidence": [
         {
@@ -121982,8 +121982,8 @@
       "title": "Check loopback's assigned IPv4 addresses before bringing it up",
       "url": "https://github.com/google/gvisor/pull/17370",
       "group": "tests",
-      "status": "open",
-      "updatedAt": "2026-12-07T21:11:24.203+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "On a fresh Linux namespace, bind accepted both 127.0.0.1 and the unassigned 192.0.2.77 while lo was down and had no addresses. The test now checks the addresses actually assigned to lo before bringing it up. Both native cases passed. Assigning a loopback address in advance made the test fail on the unexpected AF_INET entry. Both systrap cases passed on the same source tree.",
       "evidence": [
         {
@@ -125664,8 +125664,8 @@
       "title": "test: preserve tick processor flags on retry",
       "url": "https://github.com/nodejs/node/pull/67411",
       "group": "ci-flakes",
-      "status": "open",
-      "updatedAt": "2026-12-04T23:01:50.712202+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Exact a9d228c85 Node #67411 remains on failed attempt 1. The exact failed-job rerun was manually approved, but GitHub denied it: Must have admin rights to Repository. No new attempt was created; the execution-approval question is settled. Existing LLVM/APT DNS setup failure evidence remains; follow ordinary upstream CI without access expansion or outreach.",
       "followup": {
         "owner": "root",
@@ -126745,9 +126745,9 @@
       "repo": "google/gvisor",
       "number": 17480,
       "type": "pr",
-      "status": "Rebased with approvals preserved; CI pending",
+      "status": "merged",
       "url": "https://github.com/google/gvisor/pull/17480",
-      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "dcoAmendment": {
         "oldHead": "1033f2ccec2f41b936b4b4ba565c801cbbedb6bd",
         "newHead": "c4098b8d0fdcf02ea31202c40f54a4c774c794fc",
@@ -127247,10 +127247,14 @@
       "title": "Time FD-table expansion inside the test helper",
       "url": "https://github.com/google/gvisor/pull/17486",
       "group": "tests",
-      "status": "Approved amendment published; checks pending",
-      "updatedAt": "2026-12-17T19:19:35.887835+00:00",
+      "status": "Changes requested on startup speedup coverage",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "The test measures the three dup3 calls in the child after checking the inherited descriptor-table capacity. It compares direct and prewarmed medians when the direct child still needs to expand its table.",
       "evidence": [
+        {
+          "label": "Etienne’s review of the speedup test",
+          "url": "https://github.com/gvisor/gvisor/pull/17486#issuecomment-7931718679"
+        },
         {
           "label": "Published prewarmer test correction",
           "url": "https://github.com/google/gvisor/pull/17486"
@@ -127267,10 +127271,10 @@
       "followup": {
         "sourceHead": "423702af845ba598a24956a8af55e7fa94351ebe",
         "owner": "root",
-        "nextAction": "Follow the exact-head First Pass result and maintainer re-review.",
+        "nextAction": "Measure startup and spawn noise on BuildBuddy, then decide how the test can detect the speedup and skip on workers with unreliable timings.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-11-17T19:05:00.391405+00:00",
-        "recheckCondition": "Current-head check completion or new review.",
+        "observedAt": "2026-12-22T01:59:49.934271+00:00",
+        "recheckCondition": "BuildBuddy timing evidence or follow-up from Etienne.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/17486",
           "https://github.com/tamird/gvisor/commit/997f8b37e43ec66fb94ae2d4394168d1685dac8c",
@@ -127286,8 +127290,8 @@
         "reviewerReplies": [
           "https://github.com/gvisor/gvisor/pull/17486#discussion_r4956318111"
         ],
-        "stage": "Amendment delivered",
-        "disposition": "First Pass 6297 remains active. The container shard initially failed TestMultiContainerGoferKilled and passed on retry.",
+        "stage": "Changes requested",
+        "disposition": "Etienne asks to retain a measurement of prewarmer startup speedup. Current-head checks are failing.",
         "publication": {
           "head": "423702af845ba598a24956a8af55e7fa94351ebe",
           "approvedHead": "b5079b0e7e",
@@ -127304,7 +127308,8 @@
         "frontierDiagnosis": ":test_tube: Unit tests (cgroupv2) exited -1",
         "frontierChecks": [
           "https://buildkite.com/gvisor/first-pass/builds/6297"
-        ]
+        ],
+        "providerHead": "976ee701b5a597b39843e8c445146d367e217020"
       },
       "dcoAmendment": {
         "oldHead": "997f8b37e43ec66fb94ae2d4394168d1685dac8c",
@@ -127772,9 +127777,9 @@
       "title": "Expose the Go repository map to Bazel actions",
       "url": "https://github.com/bazel-contrib/bazel-gazelle/pull/2514",
       "group": "bazel",
-      "status": "Closed; proposed Gazelle issue on hold",
+      "status": "closed",
       "summary": "Gazelle closed #2514. The proposed follow-up issue is on hold. The draft assumes gVisor will adopt the proposed repository rule that enumerates Gazelle’s inputs. That rule is still under review.",
-      "updatedAt": "2026-11-13T14:59:55+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "evidence": [
         {
           "label": "Jay declined the public map and requested a separate issue",
@@ -129820,8 +129825,8 @@
       "title": "test/runtimes: backport Node’s HTTP/1.0 close test",
       "url": "https://github.com/google/gvisor/pull/17547",
       "group": "tests",
-      "status": "open",
-      "updatedAt": "2026-12-05T01:15:23.987028+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "followup": {
         "sourceHead": "9bfb734649be824d8ab88d20ae7e4ae2594527dc",
         "owner": "root",
@@ -137215,7 +137220,7 @@
       "title": "Honor Docker image exec cancellation",
       "url": "https://github.com/google/gvisor/pull/17836",
       "group": "ci-flakes",
-      "status": "open",
+      "status": "merged",
       "summary": "Native GitHub reviewDecision is APPROVED. Two Etienne reviews represent one unique maintainer; required status says Maintainer approvals: 1, needs 2. Both Buildkite contexts and DCO are green. Existing reviewer requests are preserved. This cancellation/reporting mitigation is not a demonstrated fix for the bridge workload cause.",
       "followup": {
         "owner": "root",
@@ -137278,7 +137283,7 @@
         "providerHead": "29ff39685e49bee9d4144d6301162e359e2ec6c8"
       },
       "recheckCondition": "Actual maintainer response, integration/source event or changed source-bound CI.",
-      "updatedAt": "2026-11-27T14:54:23.907715+00:00"
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00"
     },
     {
       "id": "pr:17838",
@@ -138577,7 +138582,7 @@
       "ref": "review/legacy-state-benchmarks-20261122",
       "title": "Benchmark legacy state and UDP queues",
       "url": "https://github.com/google/gvisor/pull/17871",
-      "status": "open",
+      "status": "merged",
       "summary": "First Pass fails on two deprecated tcpip.AddrFrom4 calls in the benchmark. The complete amendment uses netip.AddrFrom4 with the same address values. UDP tests, the exact failing NoGo target, and independent source review passed.",
       "evidence": [
         {
@@ -138645,7 +138650,7 @@
           "postedURL": "https://github.com/google/gvisor/pull/17871#discussion_r4670405475"
         }
       ],
-      "updatedAt": "2026-12-08T11:41:52.131Z"
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00"
     },
     {
       "id": "pr:16660",
@@ -138761,8 +138766,8 @@
       "title": "Benchmark generated arrays and slice fallbacks",
       "url": "https://github.com/google/gvisor/pull/17873",
       "group": "analysis",
-      "status": "open",
-      "updatedAt": "2026-12-08T10:52:07.581Z",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Published 25eb0800a after both AMD64 Bazel targets passed and all nine benchmarks completed ten iterations. Both of relkochta’s inline comments received replies and his review was requested again.",
       "followup": {
         "owner": "root",
@@ -139080,8 +139085,8 @@
       "title": "Backport Node's local TLS fallback test",
       "url": "https://github.com/google/gvisor/pull/17885",
       "group": "runtime",
-      "status": "Rebased with approvals preserved; CI pending",
-      "updatedAt": "2026-12-15T17:36:54.282318+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "GitHub rebased the identical patch onto the merged passt repair. Approval and existing auto-merge are preserved.",
       "followup": {
         "owner": "root",
@@ -140610,8 +140615,8 @@
       "title": "Fail when clang-tidy cannot analyze a source",
       "url": "https://github.com/google/gvisor/pull/17963",
       "group": "analysis",
-      "status": "Checks pass; second maintainer review requested",
-      "updatedAt": "2026-12-16T05:28:37.943040+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "evidence": [
         {
           "label": "Published source",
@@ -140883,7 +140888,7 @@
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
       "status": "Peer-reviewed Node revision qualified",
-      "updatedAt": "2026-12-22T01:52:57.561265+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "evidence": [
         {
           "label": "Qualified peer-review revision",
@@ -140970,6 +140975,15 @@
         "after": {
           "head": "89cb64934954fe3e46fc1a125668da3a4ceba908"
         }
+      },
+      "contributorReview": {
+        "kind": "information",
+        "status": "pending",
+        "requestedAt": "2026-12-22T02:05:17.000349+00:00",
+        "title": "Decide how to record licenses for the Node test image",
+        "summary": "The peer-reviewed revision passed all eight runtime shards in both directfs modes. The license checker covers Node source and npm but skips the packaged CPython and GNU binutils.",
+        "body": "Should this PR add the packaged CPython and GNU binutils notices to the license catalog, or record them separately under the existing image policy?",
+        "url": "https://github.com/tamird/gvisor/compare/b4bea0ea1902607f824fc06be304b4955276bb87...89cb64934954fe3e46fc1a125668da3a4ceba908"
       }
     },
     {
@@ -144341,9 +144355,9 @@
       "title": "Backport Node's header-timeout test fix",
       "url": "https://github.com/google/gvisor/pull/18048",
       "head": "73901451d6f242d554b9c37409f27ce6430c30b6",
-      "status": "Rebased and mergeable",
+      "status": "merged",
       "summary": "Resolved the Dockerfile conflict with the landed TLS backport. The header-timeout patch and its application commands are unchanged. GitHub confirms mergeability and existing auto-merge.",
-      "updatedAt": "2026-12-15T19:55:38.769806+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "followup": {
         "owner": "root",
         "sourceHead": "73901451d6f242d554b9c37409f27ce6430c30b6",
@@ -146331,9 +146345,9 @@
       "title": "test/syscalls: build test binaries with KCFI",
       "url": "https://github.com/google/gvisor/pull/18218",
       "group": "runtime",
-      "status": "open",
+      "status": "merged",
       "head": "7bc32fdcbc97a20da25c4f0b5fbc1bda70206e9c",
-      "updatedAt": "2026-12-16T11:39:08.447308+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Exact #18218 remains39e9c9ff67 and CHANGES_REQUESTED. Allocator #15368 is merged, and required declarations are present on master1354d36585. Milan replied done only to the merge request. Await the author source revision removing the duplicated allocator change and addressing the remaining review; no concern is resolved merely from that acknowledgement.",
       "followup": {
         "owner": "root",
@@ -151733,8 +151747,8 @@
       "title": "filecache: skip vanished startup scan entries",
       "url": "https://github.com/buildbuddy-io/buildbuddy/pull/14429",
       "group": "analysis",
-      "status": "open",
-      "updatedAt": "2026-12-05T13:50:27.145932+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "The file cache fix remains open. GitHub denied Tamir’s native request to assign bduffany with RequestReviewsByLogin. No assignment was created.",
       "evidence": [
         {
@@ -151901,8 +151915,8 @@
       "title": "Recover Bazel test output omitted by CI",
       "url": "https://github.com/google/gvisor/pull/18236",
       "group": "analysis",
-      "status": "open",
-      "updatedAt": "2026-12-15T01:35:00.488672+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Published the approved bounded-read fix. DCO passed, Ayush’s follow-up thread is resolved after a reply, and GitHub shows his review requested.",
       "evidence": [
         {
@@ -152009,8 +152023,8 @@
       "title": "Infer the FUSE helper syscall result types",
       "url": "https://github.com/google/gvisor/pull/18237",
       "group": "analysis",
-      "status": "open",
-      "updatedAt": "2026-12-05T13:31:54.904673+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Approved source delivered as google/gvisor#18237 at exact d4cb02c7d6. Native head/title/author/base/readiness verified; sign-off-only metadata preserves tree,parent,author. Follow native CI/review; prior qualification limits remain source-bound. Exact native AMD64/ARM64 Do and DCO passed; First Pass was pending at owner read.",
       "evidence": [
         {
@@ -154149,8 +154163,8 @@
       "head": "d577da049afc589594894a3ddfcf20d921fb22f9",
       "title": "Update x/tools and Staticcheck for Go analysis",
       "url": "https://github.com/google/gvisor/pull/18259",
-      "status": "open",
-      "updatedAt": "2026-12-07T23:56:31.457Z",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "First Pass 4334 and DCO passed on d577da049. GitHub reports mergeable with reviewers requested.",
       "links": [
         {
@@ -155239,8 +155253,8 @@
       "title": "Replace the remaining uses of net.IP with netip",
       "url": "https://github.com/google/gvisor/pull/18343",
       "group": "tests",
-      "status": "Published consistent CIDR fixtures",
-      "updatedAt": "2026-12-18T16:21:56.923978+00:00",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Published the signed-off, source-identical CIDR amendment. Test fixtures use MustParsePrefix for fixed CIDRs and PrefixFrom for separate typed address and length inputs or deliberately invalid prefixes. DCO passed. First Pass 6485 was pending at delivery.",
       "followup": {
         "owner": "root",
@@ -155406,8 +155420,8 @@
       "head": "0ec43951fa7da0c528ccbad1175b6febb14ba41d",
       "title": "Run the device cgroup probe in a child process",
       "url": "https://github.com/google/gvisor/pull/18270",
-      "status": "open",
-      "updatedAt": "2026-12-09T11:09:08.005Z",
+      "status": "merged",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Approved amendment published at 0ec43951fa with DCO; addressed reviewer feedback or notified reviewers of the rebase.",
       "evidence": [
         {
@@ -155763,10 +155777,10 @@
       "number": 18644,
       "title": "Declare existing Checklocks lock handoffs",
       "url": "https://github.com/google/gvisor/pull/18644",
-      "status": "Ryan approved; second review requested",
+      "status": "merged",
       "group": "analysis",
       "head": "8038593f10e3c25c75ebefb2b002aa19e4c94562",
-      "updatedAt": "2026-12-15T19:46:43.563734+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "summary": "Published the approved source. DCO passed and native GitHub review requests were verified.",
       "followup": {
         "owner": "root",
@@ -157326,7 +157340,7 @@
       "number": 18682,
       "url": "https://github.com/google/gvisor/pull/18682",
       "group": "bazel",
-      "status": "First Pass and continuous CI passed; one approval",
+      "status": "merged",
       "title": "Bound memory in the readv truncation test",
       "head": "faa8ba08a049c43c3cf48badee97474d8ed66e20",
       "summary": "Reuse the shared GenerateIovecs helper in the existing bounded-memory test.",
@@ -157349,7 +157363,7 @@
           "disposition": "The four ARM64 save/resume readv targets passed uncached with the exact bounded allocation patch from #18682. TruncatedAtMax passed in all four variants. No control-socket or EOF error recurred in this run."
         }
       },
-      "updatedAt": "2026-12-16T04:15:42.096542+00:00",
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
       "settledReviews": [
         {
           "kind": "amendment",
@@ -158657,7 +158671,7 @@
       "number": 18730,
       "url": "https://github.com/google/gvisor/pull/18730",
       "group": "bazel",
-      "status": "Required checks passed; awaiting maintainer review",
+      "status": "closed",
       "head": "0d4e26d508e0a7211a1d62d90df11a8f226a4c19",
       "title": "Add a shared Bazel remote profile",
       "summary": "Group the remote cache, logging and profiling flags under one profile.",
@@ -158682,7 +158696,7 @@
           "head": "0d4e26d508e0a7211a1d62d90df11a8f226a4c19"
         }
       },
-      "updatedAt": "2026-12-17T04:02:53.488810+00:00"
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00"
     },
     {
       "id": "branch:bigquery-1.74-license-policy",
@@ -158820,13 +158834,13 @@
       "number": 18749,
       "url": "https://github.com/google/gvisor/pull/18749",
       "group": "bazel",
-      "status": "First Pass passed; review requested",
+      "status": "merged",
       "head": "846ab0cd46a9ddbd06f83575a591764a6536b1af",
       "title": "Remove the obsolete Buildifier repository warning suppression",
       "followup": {
         "nextAction": "First Pass, lint, and DCO passed. Follow native review requests to fvoznika, ayushr2, and relkochta. Ryan flagged this obsolete suppression in #18702."
       },
-      "updatedAt": "2026-12-17T03:56:42.616841+00:00"
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00"
     },
     {
       "id": "pr:18760",
@@ -159034,7 +159048,7 @@
       "number": 18773,
       "url": "https://github.com/google/gvisor/pull/18773",
       "group": "bazel",
-      "status": "open",
+      "status": "merged",
       "title": "ioctl_sniffer: hide preload runtime symbols",
       "head": "b3a4e679c4c2f074f393ac6062907c03701a1850",
       "summary": "The revised cited description matches the commit. The exact-head amendment uses execpath for the export map after Buildifier rejected location. Ayush has a verified native review request; full CI and GPU startup remain pending.",
@@ -159050,7 +159064,7 @@
           "https://github.com/gvisor/gvisor/pull/18648#issuecomment-7839402566"
         ]
       },
-      "updatedAt": "2026-12-18T11:52:03.219174+00:00"
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00"
     },
     {
       "id": "pr:18779",
@@ -159059,7 +159073,7 @@
       "number": 18779,
       "url": "https://github.com/google/gvisor/pull/18779",
       "group": "rbe",
-      "status": "open",
+      "status": "merged",
       "title": "Run the Linux test graph on BuildBuddy",
       "head": "c8ae695f82dc21f20304b80e9b944a3daea9b123",
       "summary": "The 100-run stress check on 82bd8c28d6 passed all 1,200 Unix socket shard executions. Both targets remain enabled. The full ARM64 retry passed 1,528 of 1,532 targets. The published revision excludes only the four newly failing ARM64 targets (pipe, semaphore, loopback, and timers) from test execution. Exact-head DCO passed and BuildBuddy tests are pending.",
@@ -159083,7 +159097,7 @@
         "nextAction": "Follow exact-head CI and outstanding reviewer feedback.",
         "recheckCondition": "BuildBuddy completes or a reviewer replies."
       },
-      "updatedAt": "2026-12-18T22:59:18.185535+00:00"
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00"
     }
   ],
   "edges": [
@@ -163524,10 +163538,6 @@
       "findings": [],
       "evidence": [
         {
-          "label": "gVisor #18730",
-          "url": "https://github.com/gvisor/gvisor/pull/18730"
-        },
-        {
           "label": "gVisor #18762",
           "url": "https://github.com/gvisor/gvisor/pull/18762"
         },
@@ -163548,57 +163558,46 @@
       "comparisons": [
         {
           "title": "Who can unblock the build migration",
-          "description": "Start at the top. Reviewers listed here already have a native request or a linked request comment.",
+          "description": "Maintainer follow-ups in priority order, with current blockers.",
           "columns": [
             "Priority",
             "Pull request",
-            "Who to ask",
-            "Ask",
+            "Reviewers",
+            "Next action",
             "What it unlocks"
           ],
           "rows": [
             [
               "1",
-              "gVisor #18730",
-              "Ryan, Etienne or Milan",
-              "Review the shared remote Bazel config. Checks passed.",
-              "Common remote configuration for developers and CI."
+              "gVisor #18729",
+              "Ayush; approved by Ryan",
+              "Ayush has a review request. Follow pending checks on c39f473379.",
+              "Moves nftables syscall tests to remote execution."
             ],
             [
               "2",
               "gVisor #18762",
               "Ryan",
-              "Review the Bazel clang-tidy actions. Checks passed.",
+              "Checks passed on fb7e94a9a6. Clear the conflict before following up on review.",
               "Moves C++ lint into the remote graph."
             ],
             [
               "3",
               "gVisor #18761",
-              "Etienne or Ryan",
-              "Review the native Go exporter. Checks passed.",
+              "Etienne and Ryan",
+              "The Go exporter check passed on 8350a5704d. Follow up on the requested changes and diagnose the failing ARM64 workflow.",
               "Removes the builder image from the export jobs."
             ],
             [
               "4",
               "gVisor #16507",
-              "Ayush, Ryan or Parth",
-              "Review the Bazel coverage producer. CI is pending.",
+              "Ayush, Ryan, Parth and Etienne",
+              "Diagnose the failing ARM64 workflow on 929c72ac8f before following up on review.",
               "Replaces the shell coverage build."
-            ],
-            [
-              "5",
-              "gVisor #18729",
-              "Ayush",
-              "Review nftables worker placement. CI is pending.",
-              "Moves the local syscall tests to remote execution."
             ]
           ],
-          "note": "This is a curated queue. GitHub has the current review and merge state.",
+          "note": "Status checked on December 22 at 02:00 UTC.",
           "evidence": [
-            {
-              "label": "gVisor #18730",
-              "url": "https://github.com/gvisor/gvisor/pull/18730"
-            },
             {
               "label": "gVisor #18762",
               "url": "https://github.com/gvisor/gvisor/pull/18762"
@@ -163618,7 +163617,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-17T04:02:54.713916+00:00"
+      "updatedAt": "2026-12-22T02:05:17.000349+00:00"
     },
     {
       "id": "investigation:buildbuddy-firecracker-readv",
