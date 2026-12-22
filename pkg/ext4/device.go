@@ -20,6 +20,7 @@ import (
 	"sync/atomic"
 
 	"golang.org/x/sys/unix"
+	"gvisor.dev/gvisor/pkg/fsutil"
 )
 
 // BlockDevice abstracts the underlying block storage for an ext4 filesystem
@@ -88,14 +89,7 @@ type punchHoleOp struct {
 }
 
 func (p *punchHoleOp) control(fd uintptr) {
-	for {
-		err := unix.Fallocate(int(fd), unix.FALLOC_FL_PUNCH_HOLE|unix.FALLOC_FL_KEEP_SIZE, p.off, p.length)
-		if err == unix.EINTR {
-			continue
-		}
-		p.err = err
-		return
-	}
+	p.err = fsutil.Fallocate(int(fd), unix.FALLOC_FL_PUNCH_HOLE|unix.FALLOC_FL_KEEP_SIZE, p.off, p.length)
 }
 
 // PunchHole deallocates host backing storage for [off, off+length) while

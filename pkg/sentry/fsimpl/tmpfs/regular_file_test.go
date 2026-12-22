@@ -626,6 +626,101 @@ func TestAllocateGrowSealedPreservesPages(t *testing.T) {
 	}
 }
 
+// interruptedContext is a context.Context with a pending interrupt.
+type interruptedContext struct {
+	context.Context
+}
+
+// Interrupted implements context.Context.Interrupted.
+func (interruptedContext) Interrupted() bool {
+	return true
+}
+
+// killedContext is a context.Context with a pending fatal signal.
+type killedContext struct {
+	interruptedContext
+}
+
+// Killed implements context.Context.Killed.
+func (killedContext) Killed() bool {
+	return true
+}
+
+// fatalSignalContext is a context.Context with a pending fatal signal other
+// than SIGKILL.
+type fatalSignalContext struct {
+	interruptedContext
+}
+
+// FatalSignalPending returns true.
+func (fatalSignalContext) FatalSignalPending() bool {
+	return true
+}
+
+// TestAllocateKilled tests that a pending fatal signal stops fallocate.
+func TestAllocateKilled(t *testing.T) {
+	for _, test := range []struct {
+		name string
+		ctx  func(context.Context) context.Context
+	}{
+		{
+			name: "SIGKILL",
+			ctx: func(ctx context.Context) context.Context {
+				return killedContext{interruptedContext{ctx}}
+			},
+		},
+		{
+			name: "OtherFatalSignal",
+			ctx: func(ctx context.Context) context.Context {
+				return fatalSignalContext{interruptedContext{ctx}}
+			},
+		},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			ctx := contexttest.Context(t)
+			fd, cleanup, err := newFileFD(ctx, 0644)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer cleanup()
+
+			if err := fd.Allocate(test.ctx(ctx), 0, 0, 16); err != linuxerr.EINTR {
+				t.Fatalf("Allocate with pending fatal signal: got %v, want EINTR", err)
+			}
+			stat, err := fd.Stat(ctx, vfs.StatOptions{Mask: linux.STATX_SIZE | linux.STATX_BLOCKS})
+			if err != nil {
+				t.Fatalf("fd.Stat: %v", err)
+			}
+			if stat.Size != 0 || stat.Blocks != 0 {
+				t.Errorf("stat = (size=%d, blocks=%d), want (0, 0)", stat.Size, stat.Blocks)
+			}
+		})
+	}
+}
+
+// TestAllocateInterrupted tests that a pending interrupt that is not a fatal
+// signal does not stop fallocate.
+func TestAllocateInterrupted(t *testing.T) {
+	ctx := contexttest.Context(t)
+	fd, cleanup, err := newFileFD(ctx, 0644)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cleanup()
+
+	const length = 16
+	if err := fd.Allocate(interruptedContext{ctx}, 0, 0, length); err != nil {
+		t.Fatalf("Allocate with pending interrupt: %v", err)
+	}
+	stat, err := fd.Stat(ctx, vfs.StatOptions{Mask: linux.STATX_SIZE})
+	if err != nil {
+		t.Fatalf("fd.Stat: %v", err)
+	}
+	if stat.Size != length {
+		t.Errorf("stat.Size = %d, want %d", stat.Size, length)
+	}
+}
+
 // BenchmarkDiskBackedWrite measures overwrites of populated pages of a file in
 // a disk-backed MemoryFile. The writes are smaller than hostWriteThreshold, so
 // they are copied through the internal mappings of the MemoryFile.

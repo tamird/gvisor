@@ -53,6 +53,33 @@ func DirentNames(dirfd int) ([]string, error) {
 	return names, err
 }
 
+// fallocateAttempts is the maximum number of times that Fallocate calls
+// fallocate(2). A signal rarely arrives at a thread that is already in a
+// syscall, so a few attempts are usually enough. But some signals, such as
+// the per-thread SIGPROF of Go CPU profiling, can interrupt every call to a
+// slow fallocate(2). After fallocateAttempts calls, Fallocate returns EINTR to
+// the caller.
+const fallocateAttempts = 8
+
+// Fallocate calls fallocate(2). If it fails with EINTR, Fallocate tries again,
+// up to fallocateAttempts times in total.
+//
+// Host fallocate(2) can fail with EINTR when a signal arrives during the call.
+// The Go runtime sends signals to its own threads, for example to preempt a
+// goroutine. A signal that is sent just before the thread enters
+// fallocate(2) arrives during the call. The number of attempts is limited
+// because some filesystems undo the allocation when they return EINTR, so
+// frequent signals could otherwise prevent progress.
+func Fallocate(fd int, mode uint32, off, length int64) error {
+	var err error
+	for range fallocateAttempts {
+		if err = unix.Fallocate(fd, mode, off, length); err != unix.EINTR {
+			break
+		}
+	}
+	return err
+}
+
 // RenameAt is a convenience wrapper to make the renameat syscall.
 //
 // RenameAt is equivalent to RenameAt2 with a zero flags argument.

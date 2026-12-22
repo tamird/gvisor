@@ -511,6 +511,24 @@ func (fd *regularFileFD) Release(context.Context) {
 	// noop
 }
 
+// fatalSignalPender is implemented by contexts (such as kernel.Task) that can
+// report pending signals whose delivery will terminate them.
+type fatalSignalPender interface {
+	FatalSignalPending() bool
+}
+
+// fatalSignalPending returns true if ctx has a pending signal whose delivery
+// will terminate it. It also pets the watchdog.
+func fatalSignalPending(ctx context.Context) bool {
+	if ctx.Killed() {
+		return true
+	}
+	if t, ok := ctx.(fatalSignalPender); ok {
+		return t.FatalSignalPending()
+	}
+	return false
+}
+
 // Allocate implements vfs.FileDescriptionImpl.Allocate.
 func (fd *regularFileFD) Allocate(ctx context.Context, mode, offset, length uint64) error {
 	f := fd.inode().impl.(*regularFile)
@@ -528,10 +546,13 @@ func (fd *regularFileFD) Allocate(ctx context.Context, mode, offset, length uint
 	// 1. Size limit may permit really large fallocate, which can take a long
 	//    time to execute on the host. This can cause watchdog to timeout and
 	//    crash the system. Watchdog needs petting.
-	// 2. Linux allocates folios iteratively while checking for interrupts. In
-	//    gVisor, we need to manually check for interrupts between chunks.
+	// 2. A fatal signal must be able to stop a large fallocate. Check for one
+	//    before each chunk.
 	const chunkSize = 4 << 30 // 4 GiB
 	for curPgStart := hostarch.PageRoundDown(offset); curPgStart < pgEnd; {
+		if fatalSignalPending(ctx) {
+			return linuxerr.EINTR
+		}
 		curPgEnd := pgEnd
 		newSize := end
 		if curPgEnd-curPgStart > chunkSize {
@@ -542,12 +563,6 @@ func (fd *regularFileFD) Allocate(ctx context.Context, mode, offset, length uint
 		if err := f.allocateLocked(ctx, mode, newSize, end, required, memCgID); err != nil {
 			return err
 		}
-		// This loop can take a long time to process, so periodically check for
-		// interrupts. This also pets the watchdog.
-		if ctx.Interrupted() {
-			return linuxerr.EINTR
-		}
-		// Advance curPgStart.
 		curPgStart = curPgEnd
 	}
 	f.inode.touchCMtimeLocked()

@@ -175,7 +175,9 @@ type Task struct {
 	// realSignalMask is the previous value of signalMask, which has temporarily
 	// been replaced by Task.sigtimedwait. Otherwise, realSignalMask is 0.
 	//
-	// realSignalMask is exclusive to the task goroutine.
+	// realSignalMask is owned by the task goroutine. Writing realSignalMask
+	// also requires locking the signal mutex, so reading it requires locking
+	// the signal mutex or running on the task goroutine.
 	realSignalMask linux.SignalSet
 
 	// If haveSavedSignalMask is true, savedSignalMask is the signal mask that

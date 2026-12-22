@@ -15,8 +15,11 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/falloc.h>
+#include <pthread.h>
+#include <sched.h>
 #include <signal.h>
 #include <sys/eventfd.h>
+#include <sys/mman.h>
 #include <sys/resource.h>
 #include <sys/signalfd.h>
 #include <sys/socket.h>
@@ -26,10 +29,14 @@
 #include <time.h>
 #include <unistd.h>
 
+#include <atomic>
+#include <cstddef>
 #include <ctime>
+#include <string>
 
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
+#include "absl/strings/str_cat.h"
 #include "absl/time/clock.h"
 #include "absl/time/time.h"
 #include "test/syscalls/linux/file_base.h"
@@ -37,10 +44,14 @@
 #include "test/util/eventfd_util.h"
 #include "test/util/file_descriptor.h"
 #include "test/util/fs_util.h"
+#include "test/util/logging.h"
+#include "test/util/multiprocess_util.h"
 #include "test/util/posix_error.h"
+#include "test/util/signal_util.h"
 #include "test/util/socket_util.h"
 #include "test/util/temp_path.h"
 #include "test/util/test_util.h"
+#include "test/util/thread_util.h"
 
 namespace gvisor {
 namespace testing {
@@ -261,6 +272,141 @@ TEST_F(AllocateTest, FallocateOtherFDs) {
   EXPECT_THAT(fallocate(pipefds[1], 0, 0, 10), SyscallFailsWithErrno(ESPIPE));
   close(pipefds[0]);
   close(pipefds[1]);
+}
+
+// Non-fatal signals do not interrupt fallocate(2) on tmpfs.
+TEST(FallocateSignalTest, TmpfsNotInterruptedByNonFatalSignal) {
+  if (!IsRunningOnGvisor()) {
+    // Linux returns EINTR for any pending signal before 6.11.
+    auto const version = ASSERT_NO_ERRNO_AND_VALUE(GetKernelVersion());
+    SKIP_IF(version.major < 6 || (version.major == 6 && version.minor < 11));
+  }
+
+  int memfd;
+  ASSERT_THAT(memfd = memfd_create("fallocate", MFD_CLOEXEC),
+              SyscallSucceeds());
+  FileDescriptor const fd(memfd);
+
+  struct sigaction sa = {};
+  sa.sa_handler = +[](int) {};
+  auto const cleanup_sa =
+      ASSERT_NO_ERRNO_AND_VALUE(ScopedSigaction(SIGUSR1, sa));
+  auto const cleanup_mask =
+      ASSERT_NO_ERRNO_AND_VALUE(ScopedSignalMask(SIG_UNBLOCK, SIGUSR1));
+
+  // Send signals to this thread continuously while it calls fallocate(2).
+  pid_t const tgid = getpid();
+  pid_t const tid = gettid();
+  std::atomic<bool> done(false);
+  ScopedThread signaler([&] {
+    while (!done.load()) {
+      TEST_PCHECK(tgkill(tgid, tid, SIGUSR1) == 0);
+    }
+  });
+  auto const cleanup_signaler = Cleanup([&] {
+    done.store(true);
+    signaler.Join();
+  });
+
+  constexpr off_t kLength = 8 << 20;
+  constexpr int kIterations = 100;
+  for (int i = 0; i < kIterations; i++) {
+    // Do not retry on EINTR: that is the failure that this test checks for.
+    ASSERT_THAT(syscall(__NR_fallocate, fd.get(), 0, 0, kLength),
+                SyscallSucceeds())
+        << "iteration " << i;
+    ASSERT_THAT(ftruncate(fd.get(), 0), SyscallSucceeds());
+  }
+}
+
+// Returns true if the thread with the given TID is in state "S" in
+// /proc/self/task/[tid]/stat.
+bool ThreadIsSleeping(pid_t tid) {
+  auto const contents =
+      GetContents(absl::StrCat("/proc/self/task/", tid, "/stat"));
+  if (!contents.ok()) {
+    return false;
+  }
+  std::string const& stat = contents.ValueOrDie();
+  size_t const paren = stat.rfind(')');
+  return paren != std::string::npos && paren + 2 < stat.size() &&
+         stat[paren + 2] == 'S';
+}
+
+// A process-directed signal whose default action terminates the process does
+// not interrupt fallocate(2) on tmpfs if another thread waits for it in
+// sigtimedwait(2): that thread dequeues the signal, so the process does not
+// terminate.
+TEST(FallocateSignalTest, TmpfsNotInterruptedBySignalForSigtimedwait) {
+  if (!IsRunningOnGvisor()) {
+    // Linux returns EINTR for any pending signal before 6.11.
+    auto const version = ASSERT_NO_ERRNO_AND_VALUE(GetKernelVersion());
+    SKIP_IF(version.major < 6 || (version.major == 6 && version.minor < 11));
+  }
+
+  // The signal must not reach the test process if the child terminates.
+  auto const ret = ASSERT_NO_ERRNO_AND_VALUE(InForkedProcess([] {
+    int memfd;
+    TEST_PCHECK((memfd = memfd_create("fallocate", MFD_CLOEXEC)) >= 0);
+    FileDescriptor const fd(memfd);
+
+    struct sigaction sa = {};
+    sa.sa_handler = SIG_DFL;
+    TEST_PCHECK(sigaction(SIGTERM, &sa, nullptr) == 0);
+
+    // The main thread is the thread group leader, which kill(2) targets. It
+    // blocks SIGTERM, and unblocks it only in sigtimedwait(2). The other
+    // threads inherit this signal mask; the allocators then unblock SIGTERM.
+    sigset_t set;
+    sigemptyset(&set);
+    sigaddset(&set, SIGTERM);
+    TEST_CHECK(pthread_sigmask(SIG_BLOCK, &set, nullptr) == 0);
+
+    pid_t const pid = getpid();
+    pid_t const waiter = gettid();
+    constexpr int kSignals = 1000;
+    std::atomic<int> consumed(0);
+    std::atomic<bool> done(false);
+    std::atomic<int> eintr(0);
+
+    auto allocate = [&] {
+      TEST_CHECK(pthread_sigmask(SIG_UNBLOCK, &set, nullptr) == 0);
+      while (!done.load()) {
+        // Do not retry on EINTR: that is the failure that this test checks
+        // for.
+        if (syscall(__NR_fallocate, fd.get(), 0, 0, 4096) != 0) {
+          TEST_PCHECK(errno == EINTR);
+          eintr.fetch_add(1);
+        }
+      }
+    };
+    ScopedThread allocator1(allocate);
+    ScopedThread allocator2(allocate);
+
+    // Send each signal only while the main thread waits for it in
+    // sigtimedwait(2). Otherwise, Linux delivers the signal to an allocator,
+    // which terminates the process.
+    ScopedThread sender([&] {
+      for (int i = 0; i < kSignals; i++) {
+        while (consumed.load() != i || !ThreadIsSleeping(waiter)) {
+          sched_yield();
+        }
+        TEST_PCHECK(kill(pid, SIGTERM) == 0);
+      }
+    });
+
+    for (int i = 0; i < kSignals; i++) {
+      siginfo_t info;
+      TEST_PCHECK(sigtimedwait(&set, &info, nullptr) == SIGTERM);
+      consumed.store(i + 1);
+    }
+    sender.Join();
+    done.store(true);
+    allocator1.Join();
+    allocator2.Join();
+    TEST_CHECK_MSG(eintr.load() == 0, "fallocate failed with EINTR");
+  }));
+  EXPECT_EQ(ret, 0) << "status " << ret;
 }
 
 }  // namespace

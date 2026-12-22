@@ -16,6 +16,7 @@
 #include <errno.h>
 #include <linux/capability.h>
 #include <signal.h>
+#include <sys/mman.h>
 #include <sys/ptrace.h>
 #include <sys/syscall.h>
 #include <sys/types.h>
@@ -26,6 +27,7 @@
 
 #include <cerrno>
 #include <csignal>
+#include <cstddef>
 #include <cstdint>
 
 #include "gmock/gmock.h"
@@ -166,6 +168,36 @@ TEST(KillTest, CanKillRemoteProcess) {
 
 TEST(KillTest, CanKillOwnProcess) {
   EXPECT_THAT(kill(getpid(), 0), SyscallSucceeds());
+}
+
+// A signal whose default action terminates the process does so even if it
+// arrives while the process faults on new pages.
+TEST(KillTest, DefaultTerminateDuringPageFaults) {
+  constexpr size_t kMapSize = 16 << 20;
+  constexpr int kIterations = 100;
+  for (int i = 0; i < kIterations; i++) {
+    pid_t const pid = fork();
+    if (pid == 0) {
+      TEST_PCHECK(signal(SIGTERM, SIG_DFL) != SIG_ERR);
+      while (true) {
+        void* const addr = mmap(nullptr, kMapSize, PROT_READ | PROT_WRITE,
+                                MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+        TEST_PCHECK(addr != MAP_FAILED);
+        for (size_t off = 0; off < kMapSize; off += kPageSize) {
+          static_cast<volatile char*>(addr)[off] = 1;
+        }
+        TEST_PCHECK(munmap(addr, kMapSize) == 0);
+      }
+    }
+    ASSERT_THAT(pid, SyscallSucceeds());
+    absl::SleepFor(absl::Milliseconds(5 + i % 10));
+    ASSERT_THAT(kill(pid, SIGTERM), SyscallSucceeds());
+    int status;
+    ASSERT_THAT(RetryEINTR(waitpid)(pid, &status, 0),
+                SyscallSucceedsWithValue(pid));
+    EXPECT_TRUE(WIFSIGNALED(status) && WTERMSIG(status) == SIGTERM)
+        << "iteration " << i << ": status " << status;
+  }
 }
 
 // Verify that you can kill a process even using a tid from a thread other than

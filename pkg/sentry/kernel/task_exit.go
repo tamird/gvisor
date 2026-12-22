@@ -112,8 +112,8 @@ func (t *Task) Killed() bool {
 	return false
 }
 
-// killed returns true if t has a SIGKILL pending. killed is analogous to
-// Linux's fatal_signal_pending().
+// killed returns true if t has a SIGKILL pending. Unlike FatalSignalPending,
+// it ignores other signals whose delivery will terminate t's thread group.
 //
 // Preconditions: The caller must be running on the task goroutine.
 func (t *Task) killed() bool {
@@ -131,6 +131,11 @@ func (t *Task) killedLocked() bool {
 // signal is sent, so FatalSignalPending is analogous to Linux's
 // fatal_signal_pending().
 //
+// A signal that is pending for the thread group is not fatal while another
+// task in the thread group waits for it in sigtimedwait(2) and blocks it
+// outside of sigtimedwait(2): that task dequeues the signal instead. Linux
+// does not convert such a signal into SIGKILL either.
+//
 // Preconditions: The caller must be running on the task goroutine.
 func (t *Task) FatalSignalPending() bool {
 	if t.killed() {
@@ -147,9 +152,28 @@ func (t *Task) FatalSignalPending() bool {
 	}
 	t.tg.signalHandlers.mu.Lock()
 	defer t.tg.signalHandlers.mu.Unlock()
-	pending := (linux.SignalSet(t.pendingSignals.pendingSet.RacyLoad()) | linux.SignalSet(t.tg.pendingSignals.pendingSet.RacyLoad())) &^ mask
+	pending := linux.SignalSet(t.pendingSignals.pendingSet.RacyLoad()) &^ mask
+	groupPending := linux.SignalSet(t.tg.pendingSignals.pendingSet.RacyLoad()) &^ mask
 	for sig := linux.Signal(1); sig <= linux.SignalMaximum; sig++ {
-		if pending&linux.SignalSetOf(sig) != 0 && computeAction(sig, t.tg.signalHandlers.actions[sig]) == SignalActionTerm {
+		sigset := linux.SignalSetOf(sig)
+		if (pending|groupPending)&sigset == 0 || computeAction(sig, t.tg.signalHandlers.actions[sig]) != SignalActionTerm {
+			continue
+		}
+		if pending&sigset != 0 || !t.tg.sigtimedwaitingLocked(sig) {
+			return true
+		}
+	}
+	return false
+}
+
+// sigtimedwaitingLocked returns true if a task in tg waits for sig in
+// sigtimedwait(2), and blocks sig outside of sigtimedwait(2).
+//
+// +checklocks:tg.signalHandlers.mu
+func (tg *ThreadGroup) sigtimedwaitingLocked(sig linux.Signal) bool {
+	sigset := linux.SignalSetOf(sig)
+	for t := tg.tasks.Front(); t != nil; t = t.Next() {
+		if t.realSignalMask&sigset != 0 && linux.SignalSet(t.signalMask.RacyLoad())&sigset == 0 {
 			return true
 		}
 	}

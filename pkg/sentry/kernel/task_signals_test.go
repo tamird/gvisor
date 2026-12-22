@@ -369,6 +369,26 @@ func TestDumpGoroutinesSignal(t *testing.T) {
 	}
 }
 
+// siblingWaitState is the state of a sibling task in TestFatalSignalPending.
+type siblingWaitState int
+
+const (
+	// siblingNone means that there is no sibling task.
+	siblingNone siblingWaitState = iota
+	// siblingWaiting means that the sibling waits for the signal in
+	// sigtimedwait(2), and blocks it outside of sigtimedwait(2).
+	siblingWaiting
+	// siblingWaitingUnblocked means that the sibling waits for the signal in
+	// sigtimedwait(2), and does not block it outside of sigtimedwait(2).
+	siblingWaitingUnblocked
+	// siblingWaitingOther means that the sibling waits for other signals in
+	// sigtimedwait(2), and blocks the signal.
+	siblingWaitingOther
+	// siblingBlocking means that the sibling blocks the signal, and is not in
+	// sigtimedwait(2).
+	siblingBlocking
+)
+
 // TestFatalSignalPending tests that FatalSignalPending reports the pending
 // signals that Linux's complete_signal() converts into SIGKILL.
 func TestFatalSignalPending(t *testing.T) {
@@ -380,7 +400,10 @@ func TestFatalSignalPending(t *testing.T) {
 		handler uintptr
 		blocked bool
 		traced  bool
-		want    bool
+		// waiter is the state of a sibling task that may wait for sig in
+		// sigtimedwait(2).
+		waiter siblingWaitState
+		want   bool
 	}{
 		{name: "none", want: false},
 		{name: "SIGKILL", sig: linux.SIGKILL, want: true},
@@ -391,6 +414,11 @@ func TestFatalSignalPending(t *testing.T) {
 		{name: "ignored SIGTERM", sig: linux.SIGTERM, handler: linux.SIG_IGN, want: false},
 		{name: "blocked SIGTERM", sig: linux.SIGTERM, blocked: true, want: false},
 		{name: "traced SIGTERM", sig: linux.SIGTERM, traced: true, want: false},
+		{name: "shared SIGTERM with sibling in sigtimedwait", sig: linux.SIGTERM, shared: true, waiter: siblingWaiting, want: false},
+		{name: "shared SIGTERM with sibling in sigtimedwait without blocking", sig: linux.SIGTERM, shared: true, waiter: siblingWaitingUnblocked, want: true},
+		{name: "shared SIGTERM with sibling in sigtimedwait for other signals", sig: linux.SIGTERM, shared: true, waiter: siblingWaitingOther, want: true},
+		{name: "shared SIGTERM with sibling blocking it", sig: linux.SIGTERM, shared: true, waiter: siblingBlocking, want: true},
+		{name: "SIGTERM with sibling in sigtimedwait", sig: linux.SIGTERM, waiter: siblingWaiting, want: true},
 		// Linux doesn't convert signals that dump core into SIGKILL, since the
 		// core dump happens on delivery.
 		{name: "unhandled SIGQUIT", sig: linux.SIGQUIT, want: false},
@@ -416,6 +444,25 @@ func TestFatalSignalPending(t *testing.T) {
 			}
 			if tc.traced {
 				task.ptraceTracer.Store(&Task{})
+			}
+			tg.tasks.PushBack(task)
+			if tc.waiter != siblingNone {
+				sibling := &Task{}
+				sibling.tg = tg
+				sigset := linux.SignalSetOf(tc.sig)
+				switch tc.waiter {
+				case siblingWaiting:
+					sibling.realSignalMask = sigset
+				case siblingWaitingUnblocked:
+					// realSignalMask is 0, as on entry to
+					// sigtimedwait(2) with an empty signal mask.
+				case siblingWaitingOther:
+					sibling.realSignalMask = sigset
+					sibling.signalMask.Store(uint64(sigset))
+				case siblingBlocking:
+					sibling.signalMask.Store(uint64(sigset))
+				}
+				tg.tasks.PushBack(sibling)
 			}
 			if got := task.FatalSignalPending(); got != tc.want {
 				t.Errorf("FatalSignalPending() = %t, want %t", got, tc.want)
