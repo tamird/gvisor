@@ -1,0 +1,28 @@
+Run the actions of build_test with Bash only.
+
+The genrule of build_test runs touch, and its test script runs env.
+Neither is an input of the action. Make the output with a Bash
+redirection, and run the script with /bin/bash.
+TODO: Remove this patch when bazel_skylib makes the output without touch.
+
+diff --git a/rules/build_test.bzl b/rules/build_test.bzl
+--- a/rules/build_test.bzl
++++ b/rules/build_test.bzl
+@@ -19,7 +19,7 @@
+ def _empty_test_impl(ctx):
+     is_windows = ctx.target_platform_has_constraint(ctx.attr._windows_constraint[platform_common.ConstraintValueInfo])
+     extension = ".bat" if is_windows else ".sh"
+-    content = "exit 0" if is_windows else "#!/usr/bin/env bash\nexit 0"
++    content = "exit 0" if is_windows else "#!/bin/bash\nexit 0"
+     executable = ctx.actions.declare_file(ctx.label.name + extension)
+     ctx.actions.write(
+         output = executable,
+@@ -112,7 +112,7 @@
+             outs = [full_name + ".out"],
+             testonly = 1,
+             visibility = ["//visibility:private"],
+-            cmd = "touch $@",
++            cmd = ": >$@",
+             cmd_bat = "type nul > $@",
+             tags = genrule_tags,
+             **genrule_args
