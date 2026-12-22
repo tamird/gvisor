@@ -62,6 +62,20 @@ def find_sidecars() -> str:
   return ""
 
 
+def new_sandbox(mounts=(), **kwargs) -> sandbox.Sandbox:
+  """Creates a sandbox that has BusyBox programs at /bin.
+
+  The sandbox gets none of the host's binary and library directories, so that
+  the commands in it do not come from the machine that runs the test.
+  """
+  busybox = os.path.join(os.environ["TEST_SRCDIR"], "_main/test/busybox/bin")
+  return sandbox.Sandbox(
+      mounts=[sandbox.Mount.bind(busybox, "/bin", readonly=True), *mounts],
+      host_binary_mounts=False,
+      **kwargs,
+  )
+
+
 def setUpModule():
   try:
     os.environ["RUNSC_PATH"] = find_runsc()
@@ -78,24 +92,24 @@ class SandboxTest(unittest.TestCase):
   def test_exec_dmesg(self):
     # Create the background sandbox (default network="none" works for
     # non-root and root).
-    with sandbox.Sandbox() as sb:
+    with new_sandbox() as sb:
       # Execute dmesg in the gVisor sandbox.
       stdout, _ = sb.exec("dmesg")
       self.assertIn("Starting gVisor", stdout)
 
   def test_exec_timeout(self):
-    with sandbox.Sandbox() as sb:
+    with new_sandbox() as sb:
       with self.assertRaises(sandbox.Error) as ctx:
         sb.exec("sleep", "10", timeout=1)
       self.assertIn("exec timed out", str(ctx.exception))
 
   def test_exec_with_args(self):
-    with sandbox.Sandbox() as sb:
+    with new_sandbox() as sb:
       stdout, _ = sb.exec("echo", "hello", "sandbox")
       self.assertEqual(stdout.strip(), "hello sandbox")
 
   def test_exec_invalid_command_or_args(self):
-    with sandbox.Sandbox() as sb:
+    with new_sandbox() as sb:
       with self.assertRaises(sandbox.Error) as ctx:
         sb.exec("nonexistent_command_xyz123")
       self.assertIn("exec failed", str(ctx.exception))
@@ -107,7 +121,7 @@ class SandboxTest(unittest.TestCase):
   def test_sandbox_options(self):
     with tempfile.TemporaryDirectory() as runtime_dir:
       sandbox_id = "iwillbeasandbox"
-      with sandbox.Sandbox(
+      with new_sandbox(
           runtime_dir=runtime_dir,
           sandbox_id=sandbox_id,
           network=sandbox.NetworkMode.HOST,
@@ -147,7 +161,7 @@ class SandboxTest(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as temp_dir:
           try:
-            sb = sandbox.Sandbox(
+            sb = new_sandbox(
                 runtime_dir=temp_dir,
                 sandbox_id=sandbox_id,
                 network=net_mode,
@@ -187,7 +201,7 @@ class SandboxTest(unittest.TestCase):
 
   def test_init_env_list_and_dict(self):
     with tempfile.TemporaryDirectory() as temp_dir:
-      sb = sandbox.Sandbox(
+      sb = new_sandbox(
           runtime_dir=temp_dir,
           env=["FOO=bar", "BAZ=123"],
       )
@@ -200,7 +214,7 @@ class SandboxTest(unittest.TestCase):
       )
       sb.close()
 
-      sb_dict = sandbox.Sandbox(
+      sb_dict = new_sandbox(
           runtime_dir=temp_dir,
           env={"FOO": "bar", "BAZ": "123"},
       )
@@ -215,7 +229,7 @@ class SandboxTest(unittest.TestCase):
 
   def test_init_env_overrides_path(self):
     with tempfile.TemporaryDirectory() as temp_dir:
-      sb = sandbox.Sandbox(
+      sb = new_sandbox(
           runtime_dir=temp_dir,
           env={"PATH": "/bin:/usr/bin:/custom/path"},
       )
@@ -268,7 +282,7 @@ class SandboxTest(unittest.TestCase):
 
   def test_runtime_dir_ownership_and_cleanup(self):
     # Auto-created runtime directory should be deleted on close.
-    sb = sandbox.Sandbox()
+    sb = new_sandbox()
     auto_runtime_dir = sb._runtime_dir
     self.assertTrue(os.path.exists(auto_runtime_dir))
     sb.close()
@@ -276,12 +290,12 @@ class SandboxTest(unittest.TestCase):
 
     # Custom runtime directory should not be deleted on close.
     with tempfile.TemporaryDirectory() as custom_dir:
-      sb = sandbox.Sandbox(runtime_dir=custom_dir)
+      sb = new_sandbox(runtime_dir=custom_dir)
       sb.close()
       self.assertTrue(os.path.exists(custom_dir))
 
   def test_close_idempotent(self):
-    sb = sandbox.Sandbox()
+    sb = new_sandbox()
     sb.close()
     # Repeating close() should be a safe no-op.
     sb.close()
@@ -421,7 +435,7 @@ class SandboxTest(unittest.TestCase):
 
   def test_network_mode_none_real_sandbox(self):
     """Verifies starting a real sandbox with network='none' without mocks."""
-    with sandbox.Sandbox(network="none") as sb:
+    with new_sandbox(network="none") as sb:
       stdout, _ = sb.exec("echo", "hello network none")
       self.assertEqual(stdout.strip(), "hello network none")
       config_path = os.path.join(sb.bundle_dir, "config.json")
@@ -433,7 +447,7 @@ class SandboxTest(unittest.TestCase):
 
   def test_network_mode_host_real_sandbox(self):
     """Verifies starting a real sandbox with network='host' without mocks."""
-    with sandbox.Sandbox(network="host") as sb:
+    with new_sandbox(network="host") as sb:
       stdout, _ = sb.exec("echo", "hello network host")
       self.assertEqual(stdout.strip(), "hello network host")
       config_path = os.path.join(sb.bundle_dir, "config.json")
@@ -463,7 +477,7 @@ class SandboxTest(unittest.TestCase):
       with open(witness_file, "w") as f:
         f.write("hello-mount")
 
-      with sandbox.Sandbox(
+      with new_sandbox(
           mounts=[
               sandbox.Mount.bind(
                   source=temp_host_dir,
@@ -481,7 +495,7 @@ class SandboxTest(unittest.TestCase):
 
   def test_custom_bind_mount_readwrite(self):
     with tempfile.TemporaryDirectory() as temp_host_dir:
-      with sandbox.Sandbox(
+      with new_sandbox(
           mounts=[
               sandbox.Mount.bind(
                   source=temp_host_dir,
@@ -502,7 +516,7 @@ class SandboxTest(unittest.TestCase):
         self.assertEqual(f.read().strip(), "hello-write")
 
   def test_custom_tmpfs_mount(self):
-    with sandbox.Sandbox(
+    with new_sandbox(
         mounts=[sandbox.Mount.tmpfs("/mnt/scratch")],
     ) as sb:
       sb.exec("sh", "-c", "echo hello-tmpfs > /mnt/scratch/tmp.txt")
@@ -510,7 +524,7 @@ class SandboxTest(unittest.TestCase):
       self.assertEqual(stdout.strip(), "hello-tmpfs")
 
   def test_custom_proc_mount(self):
-    with sandbox.Sandbox(
+    with new_sandbox(
         mounts=[sandbox.Mount.proc("/custom_proc")],
     ) as sb:
       stdout, _ = sb.exec("cat", "/custom_proc/self/status")
@@ -522,7 +536,7 @@ class SandboxTest(unittest.TestCase):
       with open(witness_file, "w") as f:
         f.write("hello-dict-mount")
 
-      with sandbox.Sandbox(
+      with new_sandbox(
           mounts=[
               {
                   "source": temp_host_dir,
@@ -582,7 +596,7 @@ class SandboxTest(unittest.TestCase):
     )
 
   def test_container_default_working_dir(self):
-    with sandbox.Sandbox() as sb:
+    with new_sandbox() as sb:
       stdout, _ = sb.exec("pwd")
       self.assertEqual(stdout.strip(), "/")
 
@@ -591,7 +605,7 @@ class SandboxTest(unittest.TestCase):
         spec = json.load(f)
       self.assertEqual(spec["process"]["cwd"], "/")
 
-    with sandbox.Sandbox(working_dir=None) as sb:
+    with new_sandbox(working_dir=None) as sb:
       stdout, _ = sb.exec("pwd")
       self.assertEqual(stdout.strip(), "/")
 
@@ -601,7 +615,7 @@ class SandboxTest(unittest.TestCase):
       self.assertEqual(spec["process"]["cwd"], "/")
 
   def test_container_working_dir(self):
-    with sandbox.Sandbox(
+    with new_sandbox(
         working_dir="/tmp",
     ) as sb:
       stdout, _ = sb.exec("pwd")
@@ -613,7 +627,7 @@ class SandboxTest(unittest.TestCase):
       self.assertEqual(spec["process"]["cwd"], "/tmp")
 
   def test_container_working_dir_relative(self):
-    with sandbox.Sandbox(
+    with new_sandbox(
         working_dir="tmp/custom",
     ) as sb:
       stdout, _ = sb.exec("pwd")
@@ -638,7 +652,7 @@ class SandboxTest(unittest.TestCase):
     self.assertIn("working_dir must be a str", str(ctx.exception))
 
   def test_exec_cwd_override(self):
-    with sandbox.Sandbox(
+    with new_sandbox(
         working_dir="/",
     ) as sb:
       stdout, _ = sb.exec("pwd")
@@ -651,7 +665,7 @@ class SandboxTest(unittest.TestCase):
       self.assertEqual(stdout_rel.strip(), "/bin")
 
   def test_exec_bad_cwd(self):
-    with sandbox.Sandbox() as sb:
+    with new_sandbox() as sb:
       with self.assertRaises(ValueError) as ctx:
         sb.exec("pwd", cwd="")
       self.assertIn("cwd cannot be empty", str(ctx.exception))
@@ -659,6 +673,55 @@ class SandboxTest(unittest.TestCase):
       with self.assertRaises(TypeError) as ctx:
         sb.exec("pwd", cwd=123)
       self.assertIn("cwd must be a str", str(ctx.exception))
+
+  def test_without_host_binary_mounts(self):
+    with new_sandbox() as sb:
+      sb.exec("ls", "-d", "/bin")
+      for d in ["/usr", "/lib", "/lib64", "/etc/alternatives"]:
+        with self.assertRaises(sandbox.Error) as ctx:
+          sb.exec("ls", "-d", d)
+        self.assertIn("No such file or directory", str(ctx.exception))
+
+      # Only the BusyBox programs are available.
+      sb.exec("sh", "-c", "command -v cat")
+      with self.assertRaises(sandbox.Error):
+        sb.exec("sh", "-c", "command -v bash")
+
+  @mock.patch("subprocess.run")
+  def test_host_binary_mounts_spec(self, mock_run):
+    mock_run.return_value = mock.Mock(returncode=0)
+    host_dirs = ["/bin", "/usr", "/lib", "/lib64", "/etc/alternatives"]
+    for host_binary_mounts in [True, False]:
+      with self.subTest(host_binary_mounts=host_binary_mounts):
+        sb = sandbox.Sandbox(host_binary_mounts=host_binary_mounts)
+        try:
+          with open(os.path.join(sb.bundle_dir, "config.json"), "r") as f:
+            spec = json.load(f)
+        finally:
+          sb.close()
+        mounts = {m["destination"]: m for m in spec["mounts"]}
+        for d in host_dirs:
+          # Only the directories that exist on the host are mounted.
+          want = host_binary_mounts and os.path.exists(d)
+          self.assertEqual(d in mounts, want, d)
+          if want:
+            want_opts = ["rbind", "ro", "nosuid", "nodev"]
+            if d == "/etc/alternatives":
+              want_opts = ["rbind", "ro"]
+            self.assertEqual(
+                mounts[d],
+                {
+                    "destination": d,
+                    "type": "bind",
+                    "source": d,
+                    "options": want_opts,
+                },
+            )
+
+  def test_host_binary_mounts_type_error(self):
+    with self.assertRaises(TypeError) as ctx:
+      sandbox.Sandbox(host_binary_mounts="no")
+    self.assertIn("host_binary_mounts must be a bool", str(ctx.exception))
 
   def test_mount_factory_methods(self):
     b = sandbox.Mount.bind("/host", "/dest", readonly=True)
