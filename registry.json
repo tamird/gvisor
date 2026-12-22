@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-22T02:17:27.294205+00:00",
+    "updatedAt": "2026-12-22T03:34:42.448560+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -140882,14 +140882,22 @@
       "type": "pr",
       "repo": "google/gvisor",
       "number": 17971,
-      "head": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
+      "head": "8db2b09eb923b81476c827c1bc9d00eba7e2e23e",
       "ref": "review/node-image-bazel-20261123",
-      "title": "Expose the Node runtime image through Bazel",
+      "title": "Build the Node runtime test image with Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "Peer-reviewed Node revision qualified",
-      "updatedAt": "2026-12-22T02:05:17.000349+00:00",
+      "status": "Approved Node revision published; CI pending",
+      "updatedAt": "2026-12-22T03:34:42.448560+00:00",
       "evidence": [
+        {
+          "label": "Published Node revision",
+          "url": "https://github.com/gvisor/gvisor/pull/17971/commits/8db2b09eb923b81476c827c1bc9d00eba7e2e23e"
+        },
+        {
+          "label": "First Pass on the published revision",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/6861"
+        },
         {
           "label": "Qualified peer-review revision",
           "url": "https://github.com/tamird/gvisor/actions/runs/50944511386/job/157268588425"
@@ -140901,14 +140909,14 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "The peer-review revision passed all eight Node runtime shards in both directfs modes, the ten focused cases in each mode, and the license-checker and Docker shard tests. The Make publishing context contains the expected Docker archive. The remaining review question is the audit scope for the Python and binutils packages in the image. The existing checker enumerates Node source and the locked npm inputs. It skips the extensions supplying the image's CPython 3.10.20 interpreter and Jammy binutils 2.38-4ubuntu2.12 payloads.",
-        "nextAction": "Review how the packaged Python and binutils notices should be recorded. Keep the image cutover and its existing runtime coverage together, and review the npm audit separately from the runtime and publishing mechanics.",
-        "recheckCondition": "Review the image-package license audit scope.",
+        "disposition": "Tamir approved publication of the qualified Node revision. The published commit has the same parent and tree and adds the DCO trailer. Etienne already has a review request.",
+        "nextAction": "Follow current-head CI and Etienne’s review.",
+        "recheckCondition": "Current-head CI or maintainer feedback.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
-        "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
-        "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
-        "mergeable": "UNKNOWN",
-        "observedAt": "2026-12-22T01:52:57.561265+00:00",
+        "sourceHead": "8db2b09eb923b81476c827c1bc9d00eba7e2e23e",
+        "providerHead": "8db2b09eb923b81476c827c1bc9d00eba7e2e23e",
+        "mergeable": "MERGEABLE",
+        "observedAt": "2026-12-22T03:34:42.448560+00:00",
         "evidence": [
           "https://github.com/tamird/gvisor/actions/runs/50944511386/job/157268588425",
           "https://github.com/tamird/gvisor/compare/b4bea0ea1902607f824fc06be304b4955276bb87...89cb64934954fe3e46fc1a125668da3a4ceba908",
@@ -140944,18 +140952,18 @@
             }
           }
         ],
-        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6290",
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6861",
         "checkescapeFailure": {
           "run": "https://buildkite.com/gvisor/first-pass/builds/6290",
           "fix": "https://tamird.github.io/gvisor/#branch%3Anogo-sandbox-actions",
           "result": "First Pass failed after three NoGo attempts. The final race NoGo report matches the shared Checkescape artifact byte for byte.",
           "job": "https://buildkite.com/gvisor/first-pass/builds/6290#01a281be-f603-49ea-9be7-e7c584a9eb9f"
         },
-        "frontierDiagnosis": "//runsc/cmd/sentry:gvisor_sentry-race_nogo                               FAILED in 0.1s",
+        "frontierDiagnosis": "DCO passed. First Pass and the BuildBuddy tests are pending.",
         "frontierChecks": [
-          "https://buildkite.com/gvisor/first-pass/builds/6290"
+          "https://buildkite.com/gvisor/first-pass/builds/6861"
         ],
-        "stage": "Peer-review qualification complete",
+        "stage": "Published",
         "mailSweep": {
           "head": "8d29d9a27201cdbebc55b577818bfc1e523a6144",
           "evidence": [
@@ -140964,10 +140972,22 @@
             "https://github.com/gvisor/gvisor/pull/17971#discussion_r4972091069"
           ]
         },
-        "candidateHead": "89cb64934954fe3e46fc1a125668da3a4ceba908"
+        "candidateHead": "89cb64934954fe3e46fc1a125668da3a4ceba908",
+        "licenseCoverage": "The new catalog covers pinned Node source and locked npm packages. The separate CPython and GNU binutils notices remain outside this checker expansion.",
+        "publication": {
+          "head": "8db2b09eb923b81476c827c1bc9d00eba7e2e23e",
+          "approvedHead": "89cb64934954fe3e46fc1a125668da3a4ceba908",
+          "identicalTree": true,
+          "identicalParent": true,
+          "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6861",
+          "reviewers": [
+            "EtiennePerot"
+          ],
+          "at": "2026-12-22T03:34:42.448560+00:00"
+        }
       },
-      "summary": "The peer-review revision passed all eight Node runtime shards in both directfs modes, the ten focused cases in each mode, and the license-checker and Docker shard tests. The Make publishing context contains the expected Docker archive. The remaining review question is the audit scope for the Python and binutils packages in the image.",
-      "recheckCondition": "Review the image-package license audit scope.",
+      "summary": "The published tree passed all eight Node runtime shards in both directfs modes, ten focused cases in each mode, and the license-checker and Docker shard tests. CI is running on the signed-off commit.",
+      "recheckCondition": "Current-head CI or maintainer feedback.",
       "refinement": {
         "before": {
           "head": "b4bea0ea1902607f824fc06be304b4955276bb87"
@@ -140976,15 +140996,20 @@
           "head": "89cb64934954fe3e46fc1a125668da3a4ceba908"
         }
       },
-      "contributorReview": {
-        "kind": "information",
-        "status": "pending",
-        "requestedAt": "2026-12-22T02:05:17.000349+00:00",
-        "title": "Decide how to record licenses for the Node test image",
-        "summary": "The peer-reviewed revision passed all eight runtime shards in both directfs modes. The license checker covers Node source and npm but skips the packaged CPython and GNU binutils.",
-        "body": "Should this PR add the packaged CPython and GNU binutils notices to the license catalog, or record them separately under the existing image policy?",
-        "url": "https://github.com/tamird/gvisor/compare/b4bea0ea1902607f824fc06be304b4955276bb87...89cb64934954fe3e46fc1a125668da3a4ceba908"
-      }
+      "settledReviews": [
+        {
+          "kind": "information",
+          "status": "settled",
+          "requestedAt": "2026-12-22T02:05:17.000349+00:00",
+          "title": "Decide how to record licenses for the Node test image",
+          "summary": "The peer-reviewed revision passed all eight runtime shards in both directfs modes. The license checker covers Node source and npm but skips the packaged CPython and GNU binutils.",
+          "body": "Should this PR add the packaged CPython and GNU binutils notices to the license catalog, or record them separately under the existing image policy?",
+          "url": "https://github.com/tamird/gvisor/compare/b4bea0ea1902607f824fc06be304b4955276bb87...89cb64934954fe3e46fc1a125668da3a4ceba908",
+          "outcome": "answered",
+          "at": "2026-12-22T03:34:42.448560+00:00",
+          "answer": "Tamir approved publication of the qualified Node revision. The published commit has the same parent and tree and adds the DCO trailer."
+        }
+      ]
     },
     {
       "id": "pr:17982",
