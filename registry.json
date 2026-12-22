@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-21T23:29:55.391569+00:00",
+    "updatedAt": "2026-12-22T00:05:21.196716+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -100404,10 +100404,11 @@
       "followup": {
         "owner": "root",
         "sourceHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d",
-        "observedAt": "2026-12-21T23:29:55.391569+00:00",
-        "disposition": "Published the approved tree and replied to both review threads. DCO, First Pass 6824 and BuildBuddy AMD64 passed on the published head. NYBidari has a renewed request.",
-        "nextAction": "Follow BuildBuddy ARM64, the main Buildkite pipeline and the reviewers.",
+        "observedAt": "2026-12-22T00:05:21.196716+00:00",
+        "disposition": "DCO, First Pass, the main Buildkite pipeline and BuildBuddy AMD64 passed. The ARM64 BuildBuddy invocation passed all selected IPv4 and IPv6 multicast targets. Its unrelated failures include ptrace and systrap timeouts, futex and Unix polling failures, and a host-network shard whose three GoogleTest cases passed but whose harness rejected a watchdog startup warning.",
+        "nextAction": "Follow the existing reviewers and track any change in the broader ARM64 check.",
         "evidence": [
+          "https://gvisor.buildbuddy.io/invocation/a04e7753-588d-4e28-beaf-07ea7ab464f8",
           "https://buildkite.com/gvisor/first-pass/builds/6824",
           "https://buildkite.com/gvisor/pipeline/builds/57707",
           "https://gvisor.buildbuddy.io/invocation/adab4ad5-cdbe-455f-abc9-9540f851a2f6",
@@ -100433,7 +100434,7 @@
         "candidateHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d",
         "providerHead": "35c885bb36c0eded3d72cd5d3c8c11d3db0e9d7d"
       },
-      "updatedAt": "2026-12-21T23:29:55.391569+00:00",
+      "updatedAt": "2026-12-22T00:05:21.196716+00:00",
       "dcoAmendment": {
         "oldHead": "0a70689c3640ab660307b0548f76087316803748",
         "newHead": "a158f02b7f62e87e4feb84271aeda7192cbb1a12",
@@ -131006,9 +131007,10 @@
         "owner": "root",
         "nextAction": "Follow renewed review and CI on the published head.",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-21T23:29:55.391569+00:00",
+        "observedAt": "2026-12-22T00:05:21.196716+00:00",
         "recheckCondition": "New review or terminal checks on the public head.",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/6829",
           "https://github.com/python/cpython/commit/61308aca3",
           "https://github.com/gvisor/gvisor/pull/17643/commits/e0798d6183b08c50d0bd7153bb294f5c03c3418c"
         ],
@@ -131041,7 +131043,7 @@
         ],
         "providerHead": "e0798d6183b08c50d0bd7153bb294f5c03c3418c",
         "candidateHead": "e0798d6183b08c50d0bd7153bb294f5c03c3418c",
-        "disposition": "Published the CPython citation change using 61308aca3 in the PR description and patch header. The applied patch hunks are identical. DCO passed. GitHub dismissed the prior approval on update, and manninglucas has been re-requested.",
+        "disposition": "The public description and patch header cite CPython commit 61308aca3. The patch hunks are identical. DCO, First Pass and BuildBuddy AMD64 passed. GitHub dismissed the prior approval on the head change, and manninglucas has been re-requested.",
         "latestContributorDecision": {
           "outcome": "approved",
           "head": "adb32d37b5d0439039a1bc865e90b35d33b08ab9",
@@ -131050,7 +131052,7 @@
           "note": "Published the CPython citation change using 61308aca3 in the PR description and patch header. The applied patch hunks are identical. DCO passed. GitHub dismissed the prior approval on update, and manninglucas has been re-requested."
         }
       },
-      "updatedAt": "2026-12-21T23:29:55.391569+00:00",
+      "updatedAt": "2026-12-22T00:05:21.196716+00:00",
       "dcoAmendment": {
         "oldHead": "ca7ba9f41af7723e6b8a56b212714da3343dc3e7",
         "newHead": "f53efaa631df5ccfab6ad6f868205ae7de344cf7",
@@ -140880,8 +140882,8 @@
       "title": "Expose the Node runtime image through Bazel",
       "url": "https://github.com/google/gvisor/pull/17971",
       "group": "runtime",
-      "status": "Position-independent Node image qualifying",
-      "updatedAt": "2026-12-21T23:29:55.391569+00:00",
+      "status": "Node linker correction qualifying",
+      "updatedAt": "2026-12-22T00:05:21.196716+00:00",
       "evidence": [
         {
           "label": "Published image-output source",
@@ -140890,15 +140892,18 @@
       ],
       "followup": {
         "owner": "root",
-        "disposition": "The prior full suite had two failed profiler shards on each directfs setting. The profile control confirmed a sample belonged to MakeContext after accounting for the Node image's 0x200000 base, but V8 did not report that symbol. A larger GNU nm buffer did not repair the address mapping. The revised image adjusts the executable's link and keeps the two profiler tests and WASI coverage.",
-        "nextAction": "Verify executable type, focused profiler and WASI cases, and full suites in both directfs modes.",
-        "recheckCondition": "Terminal results from the position-independent build.",
+        "disposition": "The latest ELF control confirmed the GYP-only override still produced a fixed-address executable. rules_foreign_cc adds rule linkopts after toolchain flags, so the current correction uses that interface. Clang keeps its shared link mode for native addons.",
+        "nextAction": "Verify the main ELF is PIE, then check both profiler cases and the full suite in both directfs modes.",
+        "recheckCondition": "Terminal result from the corrected linker qualification.",
         "curatedAt": "2026-11-25T16:21:48.259782+00:00",
         "sourceHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "providerHead": "e4452d1a9c8542d7ba9cb413c12d7ed2106993dc",
         "mergeable": "MERGEABLE",
-        "observedAt": "2026-12-21T23:29:55.391569+00:00",
+        "observedAt": "2026-12-22T00:05:21.196716+00:00",
         "evidence": [
+          "https://github.com/tamird/gvisor/actions/runs/50931387290",
+          "https://github.com/tamird/gvisor/actions/runs/50930194213/job/157220317582",
+          "https://github.com/tamird/gvisor/commit/92caf61c53c65bea2c2cdc1a7d8d05c23e92ecef",
           "https://github.com/tamird/gvisor/actions/runs/50925367810",
           "https://github.com/tamird/gvisor/actions/runs/50924393844",
           "https://github.com/tamird/gvisor/actions/runs/50922770621",
@@ -140953,10 +140958,10 @@
             "https://github.com/gvisor/gvisor/pull/17971#discussion_r4972091069"
           ]
         },
-        "candidateHead": "b4d016c15562cca386edc6d298a95ada5c68ef09"
+        "candidateHead": "92caf61c53c65bea2c2cdc1a7d8d05c23e92ecef"
       },
-      "summary": "The full AMD64 Node suite reproduced two profiler timeouts in both directfs modes. A named JavaScript sample fixture passed three times per runtime on native Linux and both systrap modes. The C++ profile comparison traced the missing symbol to V8 omitting the base of the fixed-address Node executable. The revised Node build uses position-independent code and links the main executable as PIE, as in the legacy Jammy image.",
-      "recheckCondition": "The rebuilt image and both full runtime suites finish."
+      "summary": "Both directfs modes passed the JavaScript profiler and WASI fixture checks. The C++ test still timed out because GYP's -pie was followed by the GNU toolchain's -no-pie. The next revision appends the explicit PIE flag after the toolchain defaults. The first build verified that the other focused cases pass.",
+      "recheckCondition": "Terminal ELF, profiler and full-suite results for the explicit linker override."
     },
     {
       "id": "pr:17982",
@@ -158846,12 +158851,12 @@
         "nextAction": "Follow First Pass, BuildBuddy ARM64 and the existing reviews.",
         "sourceHead": "8350a5704dda889534b4c17eb817008127b221f7",
         "candidateHead": "8350a5704dda889534b4c17eb817008127b221f7",
-        "observedAt": "2026-12-21T23:29:55.391569+00:00",
-        "disposition": "The GitHub Go PR job ran tools/go_branch.sh and built the generated branch successfully on the published head. DCO and BuildBuddy AMD64 passed. Ryan and Etienne have review requests.",
+        "observedAt": "2026-12-22T00:05:21.196716+00:00",
+        "disposition": "The GitHub Go PR job generated and built the branch on the published head. DCO, First Pass and BuildBuddy AMD64 passed. Ryan and Etienne have review requests.",
         "evidence": [
+          "https://buildkite.com/gvisor/first-pass/builds/6822",
           "https://github.com/gvisor/gvisor/actions/runs/50922417199/job/157194171009",
           "https://github.com/gvisor/gvisor/pull/18761/commits/8350a5704dda889534b4c17eb817008127b221f7",
-          "https://buildkite.com/gvisor/first-pass/builds/6822",
           "https://reviewable.io/reviews/gvisor/gvisor/18761#gh-4981666428",
           "https://reviewable.io/reviews/gvisor/gvisor/18761#gh-4981666435"
         ],
@@ -158865,7 +158870,7 @@
           "note": "Published the approved tree and synchronized the PR description. The GitHub Go job still runs go_branch.sh on pull requests and master. Replied to both review threads and re-requested Ryan. DCO passed."
         }
       },
-      "updatedAt": "2026-12-21T23:29:55.391569+00:00",
+      "updatedAt": "2026-12-22T00:05:21.196716+00:00",
       "refinement": {
         "before": {
           "head": "359c4d876578d08c36c550752b2736d271e21bb8"
