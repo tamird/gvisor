@@ -226,7 +226,7 @@ func TestWaitSurvivesLockedThreadExit(t *testing.T) {
 	script := filepath.Join(dir, "fake-runsc")
 	const wantStatus = 7
 	scriptBody := fmt.Sprintf(`#!/bin/sh
-touch %q/$$
+: >%q/$$
 while [ ! -e %q ]; do sleep 0.01; done
 printf '{"exitStatus":%d}'
 `, startedDir, doneFile, wantStatus)
