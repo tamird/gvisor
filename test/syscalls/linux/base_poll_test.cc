@@ -15,55 +15,98 @@
 #include "test/syscalls/linux/base_poll_test.h"
 
 #include <signal.h>
-#include <sys/syscall.h>
-#include <sys/types.h>
-#include <syscall.h>
 #include <unistd.h>
 
+#include <atomic>
+#include <functional>
 #include <memory>
+#include <utility>
 
 #include "gtest/gtest.h"
-#include "absl/memory/memory.h"
 #include "absl/time/clock.h"
 #include "absl/time/time.h"
 #include "test/util/logging.h"
-#include "test/util/test_util.h"
+#include "test/util/posix_error.h"
+#include "test/util/proc_util.h"
+#include "test/util/signal_util.h"
 #include "test/util/thread_util.h"
 
 namespace gvisor {
 namespace testing {
 
-static volatile int timer_fired = 0;
-static void SigAlarmHandler(int, siginfo_t*, void*) { timer_fired = 1; }
+namespace {
+
+std::atomic<int> signals_handled = 0;
+
+void SigAlarmHandler(int, siginfo_t*, void*) { signals_handled.fetch_add(1); }
+
+// How long SignalBlockedThenWake waits between the signal and wake.
+constexpr absl::Duration kBlockedSignalCheck = absl::Milliseconds(100);
+
+}  // namespace
 
 BasePollTest::BasePollTest() {
+  signals_handled.store(0);
   // Register our SIGALRM handler, but save the original so we can restore in
   // the destructor.
+  //
+  // poll, ppoll, select and pselect fail with EINTR even with SA_RESTART.
+  // SA_RESTART keeps a signal that comes after the call from failing other
+  // system calls of the test.
   struct sigaction sa = {};
   sa.sa_sigaction = SigAlarmHandler;
+  sa.sa_flags = SA_SIGINFO | SA_RESTART;
   sigfillset(&sa.sa_mask);
   TEST_PCHECK(sigaction(SIGALRM, &sa, &original_alarm_sa_) == 0);
 }
 
 BasePollTest::~BasePollTest() {
-  ClearTimer();
   TEST_PCHECK(sigaction(SIGALRM, &original_alarm_sa_, nullptr) == 0);
 }
 
-void BasePollTest::SetTimer(absl::Duration duration) {
-  pid_t tgid = getpid();
-  pid_t tid = gettid();
-  ClearTimer();
+bool BasePollTest::SignalHandled() const { return signals_handled.load() > 0; }
 
-  // Create a new timer thread.
-  timer_ = std::make_unique<TimerThread>(absl::Now() + duration, tgid, tid);
+AsleepSignaler::AsleepSignaler()
+    : thread_([this, tgid = getpid(), tid = gettid()] { Run(tgid, tid); }) {}
+
+AsleepSignaler::~AsleepSignaler() { done_.store(true); }
+
+void AsleepSignaler::Run(pid_t tgid, pid_t tid) {
+  while (true) {
+    // Once done_ is set, the thread sleeps in the join, so this returns.
+    if (const PosixError err = WaitUntilInterruptibleSleep(tgid, tid);
+        !err.ok()) {
+      ADD_FAILURE() << err;
+      return;
+    }
+    if (done_.load()) {
+      return;
+    }
+    const int handled = signals_handled.load();
+    TEST_PCHECK(tgkill(tgid, tid, SIGALRM) == 0);
+    while (signals_handled.load() == handled) {
+      if (done_.load()) {
+        return;
+      }
+      absl::SleepFor(absl::Milliseconds(1));
+    }
+  }
 }
 
-bool BasePollTest::TimerFired() const { return timer_fired; }
-
-void BasePollTest::ClearTimer() {
-  timer_.reset();
-  timer_fired = 0;
+std::unique_ptr<ScopedThread> SignalBlockedThenWake(
+    std::function<void()> wake) {
+  const pid_t tgid = getpid();
+  const pid_t tid = gettid();
+  return std::make_unique<ScopedThread>([tgid, tid, wake = std::move(wake)] {
+    if (const PosixError err = WaitUntilInterruptibleSleep(tgid, tid);
+        !err.ok()) {
+      ADD_FAILURE() << err;
+      return;
+    }
+    TEST_PCHECK(tgkill(tgid, tid, SIGALRM) == 0);
+    absl::SleepFor(kBlockedSignalCheck);
+    wake();
+  });
 }
 
 }  // namespace testing

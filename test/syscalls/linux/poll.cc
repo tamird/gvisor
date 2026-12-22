@@ -20,6 +20,7 @@
 #include <unistd.h>
 
 #include <algorithm>
+#include <atomic>
 #include <cerrno>
 #include <cstdint>
 #include <cstring>
@@ -28,14 +29,12 @@
 
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
-#include "absl/synchronization/notification.h"
-#include "absl/time/clock.h"
-#include "absl/time/time.h"
 #include "test/syscalls/linux/base_poll_test.h"
 #include "test/util/eventfd_util.h"
 #include "test/util/file_descriptor.h"
 #include "test/util/logging.h"
 #include "test/util/posix_error.h"
+#include "test/util/proc_util.h"
 #include "test/util/test_util.h"
 #include "test/util/thread_util.h"
 
@@ -66,13 +65,11 @@ TEST_F(PollTest, ZeroTimeout) {
   EXPECT_THAT(poll(nullptr, 0, 0), SyscallSucceeds());
 }
 
-// If random S/R interrupts the poll, SIGALRM may be delivered before poll
-// restarts, causing the poll to hang forever.
 TEST_F(PollTest, NegativeTimeout) {
-  // Negative timeout mean wait forever so set a timer.
-  SetTimer(absl::Milliseconds(100));
+  // A negative timeout means wait forever, so send a signal.
+  const AsleepSignaler signaler;
   EXPECT_THAT(poll(nullptr, 0, -1), SyscallFailsWithErrno(EINTR));
-  EXPECT_TRUE(TimerFired());
+  EXPECT_TRUE(SignalHandled());
 }
 #pragma GCC diagnostic pop
 
@@ -115,9 +112,9 @@ void BlockingReadableTest(int16_t mask) {
   FileDescriptor fd1(fds[1]);
 
   // Start a blocking poll on the read fd.
-  absl::Notification notify;
-  ScopedThread t([&fd0, &notify, &mask]() {
-    notify.Notify();
+  std::atomic<pid_t> poller_tid = 0;
+  ScopedThread t([&fd0, &poller_tid, &mask]() {
+    poller_tid.store(gettid());
 
     // Poll on the reader fd with readable event.
     struct pollfd poll_fd = {fd0.get(), mask, 0};
@@ -127,8 +124,8 @@ void BlockingReadableTest(int16_t mask) {
     EXPECT_EQ(poll_fd.revents & mask, mask);
   });
 
-  notify.WaitForNotification();
-  absl::SleepFor(absl::Seconds(1));
+  // Write once the poller sleeps in poll.
+  ASSERT_NO_ERRNO(WaitUntilInterruptibleSleep(getpid(), poller_tid));
 
   // Write some data to the pipe.
   char s[] = "foo\n";
@@ -217,9 +214,9 @@ TEST_F(PollTest, BlockingEventPOLLHUP) {
   FileDescriptor fd1(fds[1]);
 
   // Start a blocking poll on the read fd.
-  absl::Notification notify;
-  ScopedThread t([&fd0, &notify]() {
-    notify.Notify();
+  std::atomic<pid_t> poller_tid = 0;
+  ScopedThread t([&fd0, &poller_tid]() {
+    poller_tid.store(gettid());
 
     // Poll on the reader fd with POLLIN event.
     struct pollfd poll_fd = {fd0.get(), POLLIN, 0};
@@ -232,10 +229,8 @@ TEST_F(PollTest, BlockingEventPOLLHUP) {
     EXPECT_EQ(poll_fd.revents & POLLIN, 0);
   });
 
-  notify.WaitForNotification();
-  absl::SleepFor(absl::Seconds(1));
-
-  // Write some data and close the writer fd.
+  // Close the writer fd once the poller sleeps in poll.
+  ASSERT_NO_ERRNO(WaitUntilInterruptibleSleep(getpid(), poller_tid));
   fd1.reset();
 }
 
@@ -305,7 +300,6 @@ TEST_F(PollTest, PollLevelTriggered) {
               SyscallSucceedsWithValue(2));  // 2 bytes should be written.
 
   // Poll(2) should immediately return as there is data available to read.
-  constexpr int kInfiniteTimeout = -1;
   struct pollfd poll_fd = {fd1.get(), POLLIN, 0};
   ASSERT_THAT(RetryEINTR(poll)(&poll_fd, /*nfds=*/1, kInfiniteTimeout),
               SyscallSucceedsWithValue(1));  // 1 fd should be ready to read.

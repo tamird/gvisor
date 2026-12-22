@@ -16,84 +16,65 @@
 #define GVISOR_TEST_SYSCALLS_BASE_POLL_TEST_H_
 
 #include <signal.h>
-#include <sys/syscall.h>
-#include <sys/types.h>
-#include <syscall.h>
-#include <time.h>
-#include <unistd.h>
 
+#include <atomic>
+#include <functional>
 #include <memory>
 
 #include "gtest/gtest.h"
-#include "absl/synchronization/mutex.h"
-#include "absl/time/time.h"
-#include "test/util/logging.h"
-#include "test/util/signal_util.h"
 #include "test/util/thread_util.h"
 
 namespace gvisor {
 namespace testing {
 
-// TimerThread is a cancelable timer.
-class TimerThread {
- public:
-  TimerThread(absl::Time deadline, pid_t tgid, pid_t tid)
-      : thread_([=] {
-          mu_.lock();
-          mu_.AwaitWithDeadline(absl::Condition(&cancel_), deadline);
-          if (!cancel_) {
-            TEST_PCHECK(tgkill(tgid, tid, SIGALRM) == 0);
-          }
-          mu_.unlock();
-        }) {}
-
-  ~TimerThread() { Cancel(); }
-
-  void Cancel() {
-    absl::MutexLock ml(mu_);
-    cancel_ = true;
-  }
-
- private:
-  mutable absl::Mutex mu_;
-  bool cancel_ ABSL_GUARDED_BY(mu_) = false;
-
-  // Must be last to ensure that the destructor for the thread is run before
-  // any other member of the object is destroyed.
-  ScopedThread thread_;
-};
-
 // Base test fixture for poll, select, ppoll, and pselect tests.
 //
-// This fixture makes use of SIGALRM. The handler is saved in SetUp() and
-// restored in TearDown().
+// This fixture handles SIGALRM. The handler is saved in the constructor and
+// restored in the destructor.
 class BasePollTest : public ::testing::Test {
  protected:
   BasePollTest();
   ~BasePollTest() override;
 
-  // Sets a timer that will send a signal to the calling thread after
-  // `duration`.
-  void SetTimer(absl::Duration duration);
-
-  // Returns true if the timer has fired.
-  bool TimerFired() const;
-
-  // Stops the pending timer (if any) and clear the "fired" state.
-  void ClearTimer();
+  // Returns true if SIGALRM was handled.
+  bool SignalHandled() const;
 
  private:
-  // Thread that implements the timer. If the timer is stopped, timer_ is null.
-  //
-  // We have to use a thread for this purpose because tests using this fixture
-  // expect to be interrupted by the timer signal, but itimers/alarm(2) send
-  // thread-group-directed signals, which may be handled by any thread in the
-  // test process.
-  std::unique_ptr<TimerThread> timer_;
-
   // The original SIGALRM handler, to restore in destructor.
   struct sigaction original_alarm_sa_;
 };
+
+// AsleepSignaler sends SIGALRM to the thread that creates it each time that
+// thread is in an interruptible sleep, until it is destroyed. After each
+// signal, it waits until the signal is handled. So if the thread sleeps
+// elsewhere before the call under test, for example in a libc lock, the call
+// still gets a signal.
+class AsleepSignaler {
+ public:
+  AsleepSignaler();
+  ~AsleepSignaler();
+
+  AsleepSignaler(const AsleepSignaler&) = delete;
+  AsleepSignaler& operator=(const AsleepSignaler&) = delete;
+
+ private:
+  void Run(pid_t tgid, pid_t tid);
+
+  std::atomic<bool> done_ = false;
+
+  // Declared after done_, so that the thread starts after done_ is
+  // initialized.
+  ScopedThread thread_;
+};
+
+// Returns a thread that waits until the calling thread is in an interruptible
+// sleep, sends SIGALRM to it, waits a short time, and then calls wake. The
+// call under test must block SIGALRM, and only wake may make it return.
+//
+// A call that wrongly returns for the signal returns before wake, with EINTR,
+// if it returns within the short time. A delay can only make such a bug less
+// likely to be detected; it cannot fail a correct call.
+std::unique_ptr<ScopedThread> SignalBlockedThenWake(std::function<void()> wake);
 
 }  // namespace testing
 }  // namespace gvisor
