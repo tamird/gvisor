@@ -21,6 +21,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 
 	specs "github.com/opencontainers/runtime-spec/specs-go"
@@ -40,6 +41,45 @@ const ProcFDBindMount = "/proc/fs"
 
 // vfioPathDir is the directory containing VFIO device nodes.
 const vfioPathDir = "/dev/vfio"
+
+// StagedMountsDir is the directory, in the root of the gofer after
+// pivot_root(2), that holds the staged mounts.
+//
+// A mount of a directory is staged if its destination does not exist. The
+// gofer does not create the destination, because the host can own the container
+// root. It mounts the source at stagedMountPath instead, and the Sentry creates
+// the mount point. The gofer still creates missing destinations of files.
+//
+// Staged mounts are directly in the root directory, so that their paths are not
+// longer than their destinations: host socket paths have a short length limit.
+const StagedMountsDir = "/"
+
+// stagedMountPath returns the path of the staged mount point, in stageDir, of
+// the mount at index i of the spec.
+func stagedMountPath(stageDir string, i int) string {
+	return filepath.Join(stageDir, strconv.Itoa(i))
+}
+
+// stagedMount is a mount that is staged at path instead of at dst, its
+// destination in the container root.
+type stagedMount struct {
+	dst, path string
+}
+
+type stagedMounts []stagedMount
+
+// locate returns the actual path of p, a path in the container root. They
+// differ if p is in a staged mount. If p is in several staged mounts, the
+// deepest one applies, because the Sentry mounts parents before children.
+func (s stagedMounts) locate(p string) string {
+	actual, depth := p, 0
+	for _, m := range s {
+		if rel, ok := strings.CutPrefix(p, m.dst); ok && (rel == "" || rel[0] == '/') && len(m.dst) >= depth {
+			actual, depth = m.path+rel, len(m.dst)
+		}
+	}
+	return actual
+}
 
 // MountOpener is used in two cases:
 //
@@ -113,13 +153,16 @@ func WriteMounts(mountsFD int, mounts []specutils.ResolvedMount) error {
 //     to configure the toolkit if requested and finish opening filestores.
 //  3. With createContainer hooks, install the OCI mounts at spec.Root.Path,
 //     run the hooks, then copy the tree to /proc/fs/root. Otherwise, copy any
-//     GPU-prepared root to /proc/fs/root before installing the OCI mounts there.
+//     GPU-prepared root to /proc/fs/root before installing the OCI mounts there,
+//     except that directory mounts whose destination does not exist go to
+//     /proc/fs/<index> (see StagedMountsDir).
 //  4. We remount the tmpfs at /proc/fs as read-only, then pivot_root(2) into
 //     it. Now host procfs is accessible via /proc/ and container rootfs is
 //     accessible via /root.
 //  5. We re-exec the gofer binary and drop extra capabilities.
 //  6. We unmount the /proc bind mount.
-//  7. We chroot(2) into /root (note that the gofer runs with CAP_SYS_CHROOT).
+//  7. We change the working directory to /root. The gofer serves the
+//     container root at /root and staged mounts at /<index>.
 //
 // This function does steps 1-4.
 //
@@ -153,8 +196,8 @@ func SetupRootFS(spec *specs.Spec, conf *config.Config, mountConfs []specutils.G
 
 	if !conf.TestOnlyAllowRunAsCurrentUserWithoutChroot {
 		// runsc can't be re-executed without /proc, so we create a tmpfs mount,
-		// mount ./proc and ./root there, then move this mount to the root and after
-		// setCapsAndCallSelf, runsc will chroot into /root.
+		// mount ./proc and ./root there, then move this mount to the root. After
+		// setCapsAndCallSelf, runsc serves the container root at /root.
 		//
 		// We need a directory to construct a new root and we know that
 		// runsc can't start without /proc, so we can use it for this.
@@ -223,7 +266,7 @@ func SetupRootFS(spec *specs.Spec, conf *config.Config, mountConfs []specutils.G
 		}
 	}
 
-	setupOCIMounts := func(root string) error {
+	setupOCIMounts := func(root, stageDir string) error {
 		if rootfsConf.ShouldUseLisafs() {
 			flags := uint32(unix.MS_SLAVE | unix.MS_REC)
 			if spec.Linux != nil && spec.Linux.RootfsPropagation != "" {
@@ -233,7 +276,7 @@ func SetupRootFS(spec *specs.Spec, conf *config.Config, mountConfs []specutils.G
 				return fmt.Errorf("setting rootfs propagation on %q: %w", root, err)
 			}
 		}
-		if err := SetupMounts(conf, spec.Mounts, root, procPath, mountConfs, mountOpener); err != nil {
+		if err := SetupMounts(conf, spec.Mounts, root, stageDir, procPath, mountConfs, mountOpener); err != nil {
 			return fmt.Errorf("setting up mounts: %w", err)
 		}
 		if devIoFD >= 0 {
@@ -242,7 +285,8 @@ func SetupRootFS(spec *specs.Spec, conf *config.Config, mountConfs []specutils.G
 		return nil
 	}
 	if runCreateHooks {
-		if err := setupOCIMounts(root); err != nil {
+		// Hooks expect each mount at its destination in spec.Root.Path.
+		if err := setupOCIMounts(root, ""); err != nil {
 			return err
 		}
 		state := specs.State{
@@ -268,7 +312,11 @@ func SetupRootFS(spec *specs.Spec, conf *config.Config, mountConfs []specutils.G
 	if !runCreateHooks {
 		// A recursive bind omits unbindable children. Install OCI mounts on
 		// the final root whenever hooks do not need to see those mounts.
-		if err := setupOCIMounts(goferRootFs); err != nil {
+		stageDir := ""
+		if !conf.TestOnlyAllowRunAsCurrentUserWithoutChroot {
+			stageDir = "/proc/fs"
+		}
+		if err := setupOCIMounts(goferRootFs, stageDir); err != nil {
 			return err
 		}
 	}
@@ -422,24 +470,33 @@ func safeSetupAndMoveMount(srcFileFD int, src, dst, procPath string) error {
 // location inside root. It resolves relative paths and symlinks, and creates
 // directories as needed.
 //
+// If stageDir is not empty, SetupMounts stages the directory mounts whose
+// destination does not exist (see StagedMountsDir). If the destination of a
+// later mount exists in a staged mount, the later mount goes there. Thus the
+// host applies its flags, and it hides what it covers, also for a process that
+// reaches it through the staged mount.
+//
 // mountConfs is in the order that [specutils.MountConfs] takes it.
 // mountOpener is called when the gofer process cannot directly access a mount
 // source. It may be nil if all mounts are directly accessible.
-func SetupMounts(conf *config.Config, mounts []specs.Mount, root, procPath string, mountConfs []specutils.GoferMountConf, mountOpener MountOpener) (retErr error) {
+func SetupMounts(conf *config.Config, mounts []specs.Mount, root, stageDir, procPath string, mountConfs []specutils.GoferMountConf, mountOpener MountOpener) (retErr error) {
 	confs, err := specutils.MountConfs(mounts, mountConfs)
 	if err != nil {
 		return err
 	}
+	var staged stagedMounts
 	for i, m := range mounts {
 		mountConf := confs[i]
 		if mountConf == nil || !mountConf.ShouldUseLisafs() {
 			continue
 		}
 
-		dst, err := ResolveSymlinks(root, m.Destination)
+		dst, dstFI, err := resolveSymlinks(root, m.Destination, staged)
 		if err != nil {
 			return fmt.Errorf("resolving symlinks to %q: %v", m.Destination, err)
 		}
+		rootDst := dst
+		dst = staged.locate(dst)
 
 		flags := specutils.OptionsToFlags(m.Options) | unix.MS_BIND
 		if mountConf.ShouldUseOverlayfs() {
@@ -467,6 +524,23 @@ func SetupMounts(conf *config.Config, mounts []specs.Mount, root, procPath strin
 				return fmt.Errorf("opening %s: %w", m.Source, err)
 			}
 			src = fmt.Sprintf("%s/self/fd/%d", procPath, srcFile.Fd())
+		}
+
+		if stageDir != "" && dstFI == nil && rootDst != root {
+			srcFI, err := os.Stat(src)
+			if err != nil {
+				if srcFile != nil {
+					srcFile.Close()
+				}
+				return fmt.Errorf("stat(%q) failed: %v", src, err)
+			}
+			// A file mount point needs a file in its parent directory,
+			// which the Sentry cannot create in a read-only root.
+			if srcFI.IsDir() {
+				dst = stagedMountPath(stageDir, i)
+				staged = append(staged, stagedMount{dst: rootDst, path: dst})
+				log.Infof("Destination %q does not exist, staging the mount at %q", m.Destination, dst)
+			}
 		}
 
 		if isIDMapped {
@@ -647,19 +721,22 @@ func SetupDev(spec *specs.Spec, conf *config.Config, root, procPath string) erro
 // Note: mount points must already be in place for resolution to work.
 // Otherwise, it may follow symlinks to locations that would be overwritten
 // with another mount point and return the wrong location. In short, make sure
-// SetupMounts() has been called before.
-func ResolveMounts(conf *config.Config, mounts []specs.Mount, root string, mountConfs []specutils.GoferMountConf) ([]specutils.ResolvedMount, error) {
+// SetupMounts() has been called before, with the same staging directory.
+// stageDir names that directory as the gofer sees it now, which can differ
+// from the path that SetupMounts got before pivot_root(2).
+func ResolveMounts(conf *config.Config, mounts []specs.Mount, root, stageDir string, mountConfs []specutils.GoferMountConf) ([]specutils.ResolvedMount, error) {
 	confs, err := specutils.MountConfs(mounts, mountConfs)
 	if err != nil {
 		return nil, err
 	}
 	resolved := make([]specutils.ResolvedMount, 0, len(mounts))
+	var staged stagedMounts
 	for i, m := range mounts {
 		if mc := confs[i]; mc == nil || !mc.ShouldUseLisafs() {
 			resolved = append(resolved, specutils.ResolvedMount{Spec: m})
 			continue
 		}
-		dst, fi, err := resolveSymlinks(root, m.Destination)
+		dst, fi, err := resolveSymlinks(root, m.Destination, staged)
 		if err != nil {
 			return nil, fmt.Errorf("resolving symlinks to %q: %v", m.Destination, err)
 		}
@@ -668,7 +745,23 @@ func ResolveMounts(conf *config.Config, mounts []specs.Mount, root string, mount
 			panic(fmt.Sprintf("%q could not be made relative to %q: %v", dst, root, err))
 		}
 
-		opts, err := AdjustMountOptions(conf, filepath.Join(root, relDst), m.Options)
+		if stageDir != "" {
+			p := stagedMountPath(stageDir, i)
+			switch stagedFI, err := os.Lstat(p); {
+			case err == nil:
+				staged = append(staged, stagedMount{dst: dst, path: p})
+				fi = stagedFI
+			case !os.IsNotExist(err):
+				return nil, err
+			}
+		}
+		target := staged.locate(dst)
+		var stagedPath string
+		if target != dst {
+			stagedPath = target
+		}
+
+		opts, err := AdjustMountOptions(conf, target, m.Options)
 		if err != nil {
 			return nil, err
 		}
@@ -677,8 +770,9 @@ func ResolveMounts(conf *config.Config, mounts []specs.Mount, root string, mount
 		cpy.Destination = filepath.Join("/", relDst)
 		cpy.Options = opts
 		resolved = append(resolved, specutils.ResolvedMount{
-			Spec:   cpy,
-			NonDir: fi != nil && !fi.IsDir(),
+			Spec:       cpy,
+			NonDir:     fi != nil && !fi.IsDir(),
+			StagedPath: stagedPath,
 		})
 	}
 	return resolved, nil

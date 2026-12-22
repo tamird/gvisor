@@ -201,7 +201,7 @@ func TestResolveMountsNonDir(t *testing.T) {
 	wantDst := []string{"/dir", "/file", "/tmp", "/erofs", "/file", "/dir", "/fifo"}
 	for _, withoutChroot := range []bool{false, true} {
 		conf := &config.Config{TestOnlyAllowRunAsCurrentUserWithoutChroot: withoutChroot}
-		resolved, err := ResolveMounts(conf, mounts, root, mountConfs)
+		resolved, err := ResolveMounts(conf, mounts, root, "" /* stageDir */, mountConfs)
 		if err != nil {
 			t.Fatalf("ResolveMounts(withoutChroot=%t) failed: %v", withoutChroot, err)
 		}
@@ -215,6 +215,108 @@ func TestResolveMountsNonDir(t *testing.T) {
 			if m.Spec.Destination != wantDst[i] {
 				t.Errorf("ResolveMounts(withoutChroot=%t): mount %d at %q has destination %q, want %q", withoutChroot, i, mounts[i].Destination, m.Spec.Destination, wantDst[i])
 			}
+		}
+	}
+}
+
+func TestSetupMountsStaged(t *testing.T) {
+	dir, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatalf("filepath.EvalSymlinks(t.TempDir()) failed: %v", err)
+	}
+	root := filepath.Join(dir, "root")
+	stageDir := filepath.Join(dir, "stage")
+	srcDir := filepath.Join(dir, "srcdir")
+	srcFile := filepath.Join(dir, "srcfile")
+	outside := filepath.Join(dir, "outside")
+	inner := filepath.Join(srcDir, "inner")
+	innerSrc := filepath.Join(dir, "innersrc")
+	for _, d := range []string{root, filepath.Join(root, "exists"), srcDir, inner, innerSrc, outside} {
+		if err := os.Mkdir(d, 0755); err != nil {
+			t.Fatalf("os.Mkdir(%q) failed: %v", d, err)
+		}
+	}
+	if err := os.WriteFile(filepath.Join(srcDir, "marker"), nil, 0644); err != nil {
+		t.Fatalf("os.WriteFile failed: %v", err)
+	}
+	if err := os.WriteFile(srcFile, nil, 0644); err != nil {
+		t.Fatalf("os.WriteFile failed: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(innerSrc, "innermarker"), nil, 0644); err != nil {
+		t.Fatalf("os.WriteFile failed: %v", err)
+	}
+	// A symlink in a staged mount resolves in root and in the staged mounts.
+	if err := os.Symlink("/missing/nested/inner", filepath.Join(srcDir, "innerlink")); err != nil {
+		t.Fatalf("os.Symlink failed: %v", err)
+	}
+	// An absolute symlink resolves in root, never to the host's outside.
+	if err := os.Symlink(outside, filepath.Join(root, "link")); err != nil {
+		t.Fatalf("os.Symlink failed: %v", err)
+	}
+
+	mounts := []specs.Mount{
+		{Type: "bind", Source: srcDir, Destination: "/missing/nested"},
+		{Type: "bind", Source: srcDir, Destination: "/exists"},
+		{Type: "bind", Source: srcDir, Destination: "/link/dir"},
+		{Type: "bind", Source: srcFile, Destination: "/file"},
+		// These are in staged mounts.
+		{Type: "bind", Source: innerSrc, Destination: "/missing/nested/inner"},
+		{Type: "bind", Source: innerSrc, Destination: "/missing/nested/absent"},
+		{Type: "bind", Source: srcFile, Destination: "/missing/nested/innerlink/innerfile"},
+		{Type: "bind", Source: srcFile, Destination: "/missing/nested/absent/newfile"},
+	}
+	mountConfs := []specutils.GoferMountConf{{Lower: specutils.Lisafs, Upper: specutils.NoOverlay}}
+	for range mounts {
+		mountConfs = append(mountConfs, specutils.GoferMountConf{Lower: specutils.Lisafs, Upper: specutils.NoOverlay})
+	}
+	conf := &config.Config{}
+	t.Cleanup(func() {
+		for _, p := range []string{filepath.Join(root, "exists"), filepath.Join(root, "file"), stagedMountPath(stageDir, 0), stagedMountPath(stageDir, 2), stagedMountPath(stageDir, 5)} {
+			unix.Unmount(p, unix.MNT_DETACH)
+		}
+	})
+	if err := SetupMounts(conf, mounts, root, stageDir, "", mountConfs, nil); err != nil {
+		if errors.Is(err, os.ErrPermission) {
+			testutil.SkipWithoutNamespaces(t, "cannot mount: %v", err)
+		}
+		t.Fatalf("SetupMounts() failed: %v", err)
+	}
+
+	// Directory mounts with missing destinations are staged; nothing is
+	// created in root or through its symlinks.
+	for _, i := range []int{0, 2} {
+		if _, err := os.Stat(filepath.Join(stagedMountPath(stageDir, i), "marker")); err != nil {
+			t.Errorf("mount %d is not staged: %v", i, err)
+		}
+	}
+	for _, p := range []string{filepath.Join(root, "missing"), filepath.Join(outside, "dir"), filepath.Join(srcDir, "absent"), stagedMountPath(stageDir, 1), stagedMountPath(stageDir, 3), stagedMountPath(stageDir, 4), stagedMountPath(stageDir, 6), stagedMountPath(stageDir, 7)} {
+		if _, err := os.Lstat(p); !errors.Is(err, os.ErrNotExist) {
+			t.Errorf("os.Lstat(%q) err = %v, want %v", p, err, os.ErrNotExist)
+		}
+	}
+	// Existing destinations and file mounts are mounted in root.
+	if _, err := os.Stat(filepath.Join(root, "exists", "marker")); err != nil {
+		t.Errorf("mount 1 is not at its destination: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(root, "file")); err != nil {
+		t.Errorf("mount 3 is not at its destination: %v", err)
+	}
+	// Mounts in a staged mount hide what they cover there.
+	nested := filepath.Join(stagedMountPath(stageDir, 0), "inner")
+	if _, err := os.Stat(filepath.Join(nested, "innermarker")); err != nil {
+		t.Errorf("mount 4 is not in the staged mount: %v", err)
+	}
+
+	resolved, err := ResolveMounts(conf, mounts, root, stageDir, mountConfs)
+	if err != nil {
+		t.Fatalf("ResolveMounts() failed: %v", err)
+	}
+	wantStaged := []string{stagedMountPath(stageDir, 0), "", stagedMountPath(stageDir, 2), "", nested, stagedMountPath(stageDir, 5), filepath.Join(nested, "innerfile"), filepath.Join(stagedMountPath(stageDir, 5), "newfile")}
+	wantDst := []string{"/missing/nested", "/exists", outside + "/dir", "/file", "/missing/nested/inner", "/missing/nested/absent", "/missing/nested/inner/innerfile", "/missing/nested/absent/newfile"}
+	wantNonDir := []bool{false, false, false, true, false, false, true, true}
+	for i, m := range resolved {
+		if m.StagedPath != wantStaged[i] || m.Spec.Destination != wantDst[i] || m.NonDir != wantNonDir[i] {
+			t.Errorf("ResolveMounts()[%d] = {StagedPath: %q, Destination: %q, NonDir: %t}, want {%q, %q, %t}", i, m.StagedPath, m.Spec.Destination, m.NonDir, wantStaged[i], wantDst[i], wantNonDir[i])
 		}
 	}
 }
