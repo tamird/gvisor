@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-22T03:34:42.448560+00:00",
+    "updatedAt": "2026-12-22T11:30:20.675332+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -969,19 +969,19 @@
       "type": "pr",
       "repo": "google/gvisor",
       "ref": "delivery/lisafs-communicator-ownership",
-      "head": "46f8edfaf84b53d3e921ab3dc0d6f25647ca4906",
+      "head": "1c66cee94fa1257aac46da45e52d2c01729f9a4b",
       "title": "Keep LISAFS communicator ownership local to each RPC",
       "url": "https://github.com/google/gvisor/pull/18318",
       "group": "analysis",
-      "status": "First Pass passed; review requested",
-      "updatedAt": "2026-12-16T06:16:46.610151+00:00",
-      "summary": "First Pass 6130 passed on the unchanged rebase. Ayush and Shayon are already requested.",
+      "status": "Comment restored; CI pending",
+      "updatedAt": "2026-12-22T11:30:20.675332+00:00",
+      "summary": "Restored the rationale for preferring a channel: marshal the RPC payload directly into shared memory and avoid socket I/O for the message data.",
       "followup": {
         "owner": "root",
-        "sourceHead": "46f8edfaf84b53d3e921ab3dc0d6f25647ca4906",
-        "observedAt": "2026-12-09T10:24:16.891Z",
-        "disposition": "First Pass passed after the rebase recovered CI from the prior quota rejection.",
-        "nextAction": "Follow exact-head review.",
+        "sourceHead": "1c66cee94fa1257aac46da45e52d2c01729f9a4b",
+        "observedAt": "2026-12-22T11:30:20.675332+00:00",
+        "disposition": "Published the comment-only amendment requested by Ayush.",
+        "nextAction": "Follow the current-head CI and existing review request.",
         "recheckCondition": "Native review, CI or merge state changes.",
         "evidence": [
           "https://app.buildbuddy.io/invocation/82bfdf29-f591-456d-9caf-16a5a3d5efe3",
@@ -1003,7 +1003,13 @@
           "head": "46f8edfaf84b53d3e921ab3dc0d6f25647ca4906",
           "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6130",
           "state": "SUCCESS"
-        }
+        },
+        "providerHead": "1c66cee94fa1257aac46da45e52d2c01729f9a4b",
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/6903",
+        "frontierChecks": [
+          "https://buildkite.com/gvisor/first-pass/builds/6903"
+        ],
+        "frontierDiagnosis": "DCO passed. First Pass is pending."
       },
       "settledReviews": [
         {
@@ -1025,6 +1031,14 @@
       ],
       "number": 18318,
       "evidence": [
+        {
+          "label": "Ayush’s comment",
+          "url": "https://github.com/gvisor/gvisor/pull/18318#discussion_r5015785562"
+        },
+        {
+          "label": "First Pass on the updated PR",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/6903"
+        },
         {
           "label": "Published fork source",
           "url": "https://github.com/tamird/gvisor/commit/5b718964d"
