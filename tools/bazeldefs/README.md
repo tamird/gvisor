@@ -51,6 +51,27 @@ namespaces request Firecracker microVMs and IPv6 on their test actions:
 -   `privileged = True`: the test runs as root. For example, syscall tests
     request this through `with_test_requirements`.
 
+Request the narrowest requirement that the test needs, and write the reason
+in a comment next to the request. The reason says what the test does that
+needs the requirement:
+
+1.  No requirement, if the test neither creates namespaces nor needs root.
+2.  `namespaces = True`, if the test creates namespaces but does not need root
+    in the initial user namespace. For example, the test runs rootless
+    `runsc`, or uses `specutils.MaybeRunAsRoot` or `testutil.RunTestsAsRoot`.
+    "runsc creates namespaces" is not a reason for `privileged`: rootless
+    `runsc` creates them too.
+3.  `privileged = True`, if the test needs root in the initial user
+    namespace. For example, the test creates device nodes, creates cgroups, or
+    tests behavior that `runsc` has only when it runs as root.
+
+Before you request `privileged`, run the test with `namespaces = True` on
+AMD64 and ARM64, and write in the reason what fails without root. If only
+some test cases need root, keep the test at `namespaces` and run those cases
+as root with `go_test_run`. See `cmd_test` in `//runsc/cmd/BUILD` for an
+example. For other languages, declare a second test with
+`privileged = True`.
+
 These tests get `GVISOR_TEST_REQUIRE_NAMESPACES=1`, and privileged tests also
 get `GVISOR_TEST_REQUIRE_ROOT=1`. A test can read these variables to fail
 instead of skipping when it does not get the feature, for example through

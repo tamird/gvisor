@@ -32,6 +32,8 @@ go_test(
     name = "bwrap_test",
     srcs = ["bwrap_test.go"],
     embed = [":bwrap"],
+    # TestSandboxOptionsAsRoot runs tests as root in a new user namespace
+    # (testutil.RunTestsAsRoot).
     namespaces = True,
     deps = [
         "//pkg/test/testutil",

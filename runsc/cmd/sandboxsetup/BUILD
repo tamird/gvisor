@@ -50,6 +50,7 @@ go_test(
         "gofer_mount_test.go",
     ],
     embed = [":sandboxsetup"],
+    # The tests re-execute into a new user namespace to mount file systems.
     namespaces = True,
     deps = [
         "//pkg/cpuid",

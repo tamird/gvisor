@@ -22,6 +22,7 @@ go_test(
         "//test/fuse_host/workload",
     ],
     embed = [":fusehost"],
+    # The test runs rootless runsc in new user and mount namespaces.
     namespaces = True,
     deps = [
         "//pkg/test/testutil",

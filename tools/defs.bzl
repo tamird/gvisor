@@ -436,17 +436,19 @@ def go_test_run(name, test, privileged = False, **kwargs):
         **kwargs,
     )
 
-def py_test(name, privileged = False, **kwargs):
+def py_test(name, namespaces = False, privileged = False, **kwargs):
     """Wraps the standard py_test.
 
     Args:
       name: the rule name.
+      namespaces: the test creates namespaces as an unprivileged user. See
+        with_test_requirements.
       privileged: the test runs as root on its own kernel. See
         with_test_requirements.
       **kwargs: standard py_test arguments.
     """
-    if privileged:
-        kwargs = with_test_requirements(kwargs, privileged = True)
+    if namespaces or privileged:
+        kwargs = with_test_requirements(kwargs, namespaces = namespaces, privileged = privileged)
     _py_test(
         name = name,
         **kwargs,

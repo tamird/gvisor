@@ -59,6 +59,9 @@ def with_test_requirements(kwargs, requirements = None, namespaces = False, priv
     The requirements apply only to the test action, so build actions keep the
     platform defaults. Execution properties already in kwargs take precedence.
 
+    Request the narrowest of namespaces and privileged that the test needs,
+    and write the reason next to the request; see README.md.
+
     Args:
       kwargs: the test rule arguments. This function does not change them.
       requirements: the result of test_requirements, or None.

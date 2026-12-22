@@ -129,6 +129,8 @@ go_test(
         "//runsc",  # keep
     ],
     embed = [":cmd"],
+    # runsc's rootless path, which these tests run, re-executes into a new
+    # user namespace.
     namespaces = True,
     deps = [
         "//pkg/abi/linux",
@@ -170,24 +172,25 @@ go_test(
     ],
 )
 
-# Docker and containerd run runsc as root, so check the Sentry's posture as
-# root in the initial user namespace too. cmd_test checks it in a user
-# namespace. The no_directfs cases run only here: they run the Sentry as UID
-# 65534, which a user namespace made by an unprivileged user does not map.
 go_test_run(
     name = "cmd_bootposture_root_test",
     size = "medium",
     args = ["-test.run=^TestBootPosture$$"],
+    # Docker and containerd run runsc as root, so check the Sentry's posture
+    # as root in the initial user namespace too. cmd_test checks it in a user
+    # namespace. The no_directfs cases run only here: they run the Sentry as
+    # UID 65534, which a user namespace made by an unprivileged user does not
+    # map.
     privileged = True,
     test = ":cmd_test",
 )
 
-# TestFindAllTPUs creates device nodes with mknod, which needs root in the
-# initial user namespace.
 go_test_run(
     name = "cmd_tpu_root_test",
     size = "small",
     args = ["-test.run=^TestFindAllTPUs$$"],
+    # TestFindAllTPUs creates device nodes with mknod, which needs root in the
+    # initial user namespace.
     privileged = True,
     test = ":cmd_test",
 )
