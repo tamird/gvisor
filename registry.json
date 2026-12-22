@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-22T21:15:51.544906+00:00",
+    "updatedAt": "2026-12-22T22:39:08.828260+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -150066,20 +150066,20 @@
       "repo": "google/gvisor",
       "number": 18230,
       "ref": "review/vfio-pci-readiness-on-gofer",
-      "head": "0ebf4b1f813ea18ecedf4dbe93f786597a5bc022",
+      "head": "5e162ceb72c505852450225d2e54962c3d431e6b",
       "title": "Match Linux polling on VFIO PCI device files.",
       "url": "https://github.com/google/gvisor/pull/18230",
       "group": "runtime",
-      "status": "Rebased onto #18229; re-review requested",
-      "updatedAt": "2026-12-22T21:15:51.544906+00:00",
-      "summary": "The PCI readiness test uses the landed shared fixture. A single Bazel target runs both Go test files. The VFIO unit tests passed and the C++ fixture built on AMD64.",
+      "status": "C++ lint fix published; CI pending",
+      "updatedAt": "2026-12-22T22:39:08.828260+00:00",
+      "summary": "Restored the direct errno.h include for EPERM in the VFIO readiness test. The rebased Go tests passed and the C++ fixture compiled before this include-only amendment.",
       "followup": {
         "owner": "root",
-        "sourceHead": "0ebf4b1f813ea18ecedf4dbe93f786597a5bc022",
+        "sourceHead": "5e162ceb72c505852450225d2e54962c3d431e6b",
         "curatedAt": "2026-12-05T08:47:12.777078+00:00",
         "stage": "Published",
-        "disposition": "GitHub dismissed Tranton’s prior approval on rebase. A renewed native request is recorded. DCO passed. First Pass is pending.",
-        "nextAction": "Follow exact-head CI and the existing maintainer review. Hardware behavior still depends on the existing VFIO or TPU test route.",
+        "disposition": "Published the direct errno.h include. DCO passed. Current C++ lint is pending.",
+        "nextAction": "Follow the current First Pass and existing maintainer review.",
         "recheckCondition": "Current-head CI, review, or an authorized VFIO or TPU qualification result.",
         "publication": {
           "url": "https://github.com/gvisor/gvisor/pull/18230",
@@ -150565,15 +150565,23 @@
             }
           }
         ],
-        "providerHead": "0ebf4b1f813ea18ecedf4dbe93f786597a5bc022",
-        "observedAt": "2026-12-22T21:15:51.544906+00:00",
+        "providerHead": "5e162ceb72c505852450225d2e54962c3d431e6b",
+        "observedAt": "2026-12-22T22:39:08.828260+00:00",
         "mergeable": "MERGEABLE",
-        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/7057",
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/7069",
         "frontierChecks": [
-          "https://buildkite.com/gvisor/first-pass/builds/7057"
+          "https://buildkite.com/gvisor/first-pass/builds/7069"
         ]
       },
       "evidence": [
+        {
+          "label": "Ayush’s include-cleaner finding",
+          "url": "https://github.com/gvisor/gvisor/pull/18230#discussion_r5024778332"
+        },
+        {
+          "label": "Current First Pass",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/7069"
+        },
         {
           "label": "AMD64 unit tests and syscall fixture build",
           "url": "https://app.buildbuddy.io/invocation/6fcc6cde-3da3-49dd-9ebf-dd8d5edc5c82"
