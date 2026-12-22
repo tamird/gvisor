@@ -19,7 +19,10 @@ go_binary(
     srcs = ["main.go"],
     features = ["fully_static_link"],
     static_gomaxprocs = 2,
-    tags = ["staging"],
+    tags = [
+        "hermetic",
+        "staging",
+    ],
     visibility = [
         "//visibility:public",
     ],

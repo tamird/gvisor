@@ -22,7 +22,10 @@ go_binary(
     noasan = True,
     pure = True,
     static_gomaxprocs = 2,
-    tags = ["staging"],
+    tags = [
+        "hermetic",
+        "staging",
+    ],
     # Do NOT add new visibility entries here.
     # Users should depend on the gVisor release fileset,
     # not on this target directly.

@@ -34,6 +34,50 @@ actions:
     env:
       EXECUTOR_ARCH: arm64
 
+  # The build actions of targets tagged "hermetic" must run on executors whose
+  # image has no programs or libraries (see hermetic_<arch> in .bazelrc).
+  # Naming each target fails the build if one is incompatible with the
+  # platform, instead of skipping it. hermeticcheck fails if a spawn of the
+  # build ran elsewhere. The log has a spawn for each action, also when a
+  # result is in the remote cache, only if Bazel skips no action: so a new
+  # Bazel server runs the build, without a local action cache. The canary
+  # needs a shell, so it must fail to build: this shows that the executors
+  # use the hermetic image, whatever the log or the cache says.
+  - &hermetic_build
+    name: Hermetic build (AMD64 executors)
+    arch: amd64
+    triggers: *triggers
+    platform_properties:
+      recycle-runner: false
+    env:
+      EXECUTOR_ARCH: amd64
+    steps:
+      - run: |
+          bazel query 'attr(tags, "\bhermetic\b", //...)' >hermetic_targets.txt &&
+          test -s hermetic_targets.txt &&
+          bazel shutdown &&
+          bazel build --config=hermetic_$EXECUTOR_ARCH --nouse_action_cache \
+            --execution_log_compact_file=hermetic_execution_log.binpb.zst \
+            --target_pattern_file=hermetic_targets.txt
+      # The check runs on this runner, which is AMD64 for both architectures.
+      - run: >-
+          bazel run --config=remote_amd64 //tools/hermeticcheck --
+          -log=hermetic_execution_log.binpb.zst
+      - run: |
+          if bazel build --config=hermetic_$EXECUTOR_ARCH --noremote_accept_cached \
+              //tools/hermeticcheck:canary >canary.log 2>&1; then
+            cat canary.log
+            echo "//tools/hermeticcheck:canary built on the hermetic image" >&2
+            exit 1
+          fi
+          cat canary.log
+          grep -F "Executing genrule //tools/hermeticcheck:canary failed" canary.log
+
+  - <<: *hermetic_build
+    name: Hermetic build (ARM64 executors)
+    env:
+      EXECUTOR_ARCH: arm64
+
   - name: Nondeterminism check (BuildBuddy)
     arch: amd64
     triggers:

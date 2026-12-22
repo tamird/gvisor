@@ -36,6 +36,10 @@ go_reset_target(
 
 nogo_objdump(
     name = "objdump",
+    # The action runs Bash, so it cannot run on the hermetic image.
+    # TODO(https://github.com/bazel-contrib/rules_go/pull/4772): Use the
+    # objdump of the Go SDK, and remove this.
+    exec_compatible_with = ["//tools/bazeldefs:has_host_tools"],
 )
 
 # As above.

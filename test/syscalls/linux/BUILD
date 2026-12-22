@@ -2871,6 +2871,7 @@ cc_binary(
     srcs = ["read.cc"],
     linkstatic = 1,
     malloc = "//test/util:errno_safe_allocator",
+    tags = ["hermetic"],
     deps = select_gtest() + [
         "//test/util:cleanup",
         "//test/util:file_descriptor",

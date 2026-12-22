@@ -23,6 +23,7 @@ go_binary(
     # LINT.IfChange
     static_gomaxprocs = 8,
     # LINT.ThenChange(../../sandbox/sandbox.go)
+    tags = ["hermetic"],
     visibility = ["//visibility:public"],
     x_defs = {"gvisor.dev/gvisor/runsc/version.version": "{STABLE_VERSION}"},
     deps = [

@@ -44,6 +44,9 @@ def _go_proto_or_grpc_library(go_library_func, name, **kwargs):
         if d == com_google_protobuf + ":timestamp_proto":
             deps.append(org_golang_google_protobuf + "types/known/timestamppb")
             continue
+        if d == com_google_protobuf + ":duration_proto":
+            deps.append(org_golang_google_protobuf + "types/known/durationpb")
+            continue
         if d == com_google_protobuf + ":any_proto":
             deps.append(org_golang_google_protobuf + "types/known/anypb")
             continue

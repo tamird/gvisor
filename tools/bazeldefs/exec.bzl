@@ -10,9 +10,16 @@ https://www.buildbuddy.io/docs/rbe-platforms/#execution-properties
 # A multi-architecture Ubuntu image, so that executors of all architectures
 # have the same userspace.
 # https://www.buildbuddy.io/docs/rbe-platforms/#runner-container-support
-_CONTAINER_IMAGE = "docker://docker.io/library/ubuntu@sha256:b8b6ee6aa931ecd9d0d952abc34dc0e5f7c6a30c6bb71b079fe399fde0329c02"
+CONTAINER_IMAGE = "docker://docker.io/library/ubuntu@sha256:b8b6ee6aa931ecd9d0d952abc34dc0e5f7c6a30c6bb71b079fe399fde0329c02"
 
-def remote_linux_platform(name, arch, parent, **kwargs):
+# An image with no programs or libraries: no shell, no coreutils and no C
+# library. An action that runs on it can use only its declared inputs.
+HERMETIC_CONTAINER_IMAGE = "docker://gcr.io/distroless/static-debian12@sha256:d75cdd72874d4790092fcb1b058493ecf6bb5bf2b2b897045b00ff01d91843f2"
+
+# The isolation of remote actions; tests can run in Firecracker VMs instead.
+WORKLOAD_ISOLATION_TYPE = "oci"
+
+def remote_linux_platform(name, arch, parent, hermetic = False, **kwargs):
     """Defines a Linux remote execution platform.
 
     Actions run in OCI containers. A test can request a different isolation
@@ -22,6 +29,8 @@ def remote_linux_platform(name, arch, parent, **kwargs):
       name: the platform name.
       arch: the executor architecture: "amd64" or "arm64".
       parent: the platform that supplies the constraint values.
+      hermetic: run actions in an image that has no programs or libraries.
+        Only build actions can run there: Bazel runs each test with Bash.
       **kwargs: additional platform arguments.
     """
     native.platform(
@@ -30,10 +39,16 @@ def remote_linux_platform(name, arch, parent, **kwargs):
             # https://www.buildbuddy.io/docs/rbe-platforms/#action-scheduling-properties
             "Arch": arch,
             "OSFamily": "linux",
-            "container-image": _CONTAINER_IMAGE,
+            "container-image": HERMETIC_CONTAINER_IMAGE if hermetic else CONTAINER_IMAGE,
             # https://www.buildbuddy.io/docs/rbe-platforms/#action-isolation-and-hermeticity-properties
-            "workload-isolation-type": "oci",
+            "workload-isolation-type": WORKLOAD_ISOLATION_TYPE,
         },
+        # Tools built for a hermetic platform link musl statically, since
+        # its image has no C library.
+        constraint_values = [
+            Label(":no_host_tools"),
+            Label("@llvm//constraints/libc:musl"),
+        ] if hermetic else [],
         parents = [parent],
         **kwargs,
     )

@@ -132,6 +132,29 @@ common:remote_arm64 --config=remote
 common:remote_arm64 --extra_execution_platforms=//tools/bazeldefs:rbe_linux_arm64
 test:remote_arm64 --platforms=//tools/bazeldefs:rbe_linux_arm64
 
+# hermetic_<arch> runs build actions on executors whose image has no programs
+# or libraries, so that an action that runs a program or loads a library of
+# the image fails. Repository rules and module extensions still run on the
+# machine that runs Bazel. The actions of the rules that the has_host_tools
+# patches in MODULE.bazel mark, and of //tools/nogo:objdump, run on the usual
+# image. Every action must run remotely. CI builds the targets tagged
+# "hermetic" with these configs, and tools/hermeticcheck checks in the
+# execution log that each spawn ran on the hermetic image; only the spawns
+# that its -allow flags name may run on the usual image (see buildbuddy.yaml). Use these configs only with "bazel build":
+# Bazel runs each test with Bash.
+# hermetic_arm64 also has the hermetic AMD64 platform, for the actions that run
+# ARM64 programs with QEMU: the QEMU toolchain runs only on AMD64.
+common:hermetic_amd64 --config=remote
+common:hermetic_amd64 --spawn_strategy=remote
+common:hermetic_amd64 --noremote_upload_local_results
+common:hermetic_amd64 --extra_execution_platforms=//tools/bazeldefs:rbe_linux_amd64_hermetic,//tools/bazeldefs:rbe_linux_amd64
+common:hermetic_amd64 --platforms=//tools/bazeldefs:linux_amd64
+common:hermetic_arm64 --config=remote
+common:hermetic_arm64 --spawn_strategy=remote
+common:hermetic_arm64 --noremote_upload_local_results
+common:hermetic_arm64 --extra_execution_platforms=//tools/bazeldefs:rbe_linux_arm64_hermetic,//tools/bazeldefs:rbe_linux_arm64,//tools/bazeldefs:rbe_linux_amd64_hermetic
+common:hermetic_arm64 --platforms=//tools/bazeldefs:linux_arm64
+
 # Use prebuilt protoc to speed up builds.
 common --@com_google_protobuf//bazel/toolchains:prefer_prebuilt_protoc
 common --incompatible_enable_proto_toolchain_resolution=true

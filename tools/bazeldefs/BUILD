@@ -20,6 +20,38 @@ package(
     ]
 ]
 
+# Whether an execution platform has programs and libraries of its own, such
+# as Bash and the C library, for actions that run them. Only the hermetic
+# platforms below do not. See hermetic_<arch> in .bazelrc.
+constraint_setting(
+    name = "host_tools",
+    default_constraint_value = ":has_host_tools",
+)
+
+constraint_value(
+    name = "has_host_tools",
+    constraint_setting = ":host_tools",
+    visibility = ["//visibility:public"],
+)
+
+constraint_value(
+    name = "no_host_tools",
+    constraint_setting = ":host_tools",
+)
+
+[
+    remote_linux_platform(
+        name = "rbe_linux_%s_hermetic" % arch,
+        arch = arch,
+        hermetic = True,
+        parent = ":linux_" + arch,
+    )
+    for arch in [
+        "amd64",
+        "arm64",
+    ]
+]
+
 bzl_library(
     name = "exec_bzl",
     srcs = ["exec.bzl"],

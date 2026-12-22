@@ -55,7 +55,10 @@ single_version_override(
 single_version_override(
     module_name = "protobuf",
     patch_strip = 1,
-    patches = ["//tools:protobuf-upb-stage1.patch"],
+    patches = [
+        "//tools:protobuf-upb-stage1.patch",
+        "//tools:protobuf-authenticity-host-tools.patch",
+    ],
     version = "37.0",
 )
 
@@ -65,6 +68,7 @@ single_version_override(
     patches = [
         "//tools:rules_cgo.patch",
         "//tools:rules_go_export.patch",
+        "//tools:rules_go-tool-binary-host-tools.patch",
     ],
     version = "0.66.0",
 )
