@@ -33,7 +33,6 @@ import (
 	"gvisor.dev/gvisor/pkg/sentry/usage"
 	"gvisor.dev/gvisor/pkg/sentry/vfs"
 	"gvisor.dev/gvisor/pkg/sync"
-	"gvisor.dev/gvisor/pkg/waiter"
 )
 
 // TaskOrigin indicates how the task was initially created.
@@ -193,13 +192,6 @@ type Task struct {
 	//
 	// signalStack is exclusive to the task goroutine.
 	signalStack linux.SignalStack
-
-	// signalQueue is a set of registered waiters for signal-related events.
-	//
-	// signalQueue is protected by the signalMutex. Note that the task does
-	// not implement all queue methods, specifically the readiness checks.
-	// The task only broadcast a notification on signal delivery.
-	signalQueue waiter.Queue
 
 	// If groupStopPending is true, the task should participate in a group
 	// stop in the interrupt path.

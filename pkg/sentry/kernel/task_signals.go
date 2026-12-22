@@ -608,6 +608,9 @@ func (t *Task) sendSignalTimerLocked(info *linux.SignalInfo, group bool, forced 
 		return nil
 	}
 
+	// Wake signalfd waiters for any task in the thread group.
+	t.tg.signalQueue.Notify(waiter.EventMask(linux.MakeSignalSet(sig)))
+
 	// Find a receiver to notify. Note that the task we choose to notify, if
 	// any, may not be the task that actually dequeues and handles the signal;
 	// e.g. a racing signal mask change may cause the notified task to become
@@ -716,9 +719,6 @@ func (tg *ThreadGroup) wakeFrozenTasksForFatalSignalLocked(sig linux.Signal) {
 //
 // +checklocks:t.tg.signalHandlers.mu
 func (t *Task) canReceiveSignalLocked(sig linux.Signal) bool {
-	// Notify that the signal is queued.
-	t.signalQueue.Notify(waiter.EventMask(linux.MakeSignalSet(sig)))
-
 	//	- Do not choose tasks that are blocking the signal.
 	if linux.SignalSetOf(sig)&linux.SignalSet(t.signalMask.RacyLoad()) != 0 {
 		return false
@@ -1440,14 +1440,17 @@ func (*runInterruptAfterSignalDeliveryStop) execute(t *Task) taskRunState {
 	return t.deliverSignal(info, act)
 }
 
-// SignalRegister registers a waiter for pending signals.
+// SignalRegister registers a waiter for signals that a signalfd can wait for
+// (all except SIGKILL and SIGSTOP) that become pending for t's thread group or
+// any task in it. The waiter must check t.PendingSignals,
+// because it is also notified of signals that are pending for other tasks.
 //
 // TODO(b/171089913): Fix signalfd semantics.
 // SignalRegister may be called from any goroutine.
 func (t *Task) SignalRegister(e *waiter.Entry) {
 	// The caller may race with an execve by t.tg. See Sigtimedwait.
 	sh := t.tg.signalLock()
-	t.signalQueue.EventRegister(e)
+	t.tg.signalQueue.EventRegister(e)
 	sh.mu.Unlock()
 }
 
@@ -1458,7 +1461,7 @@ func (t *Task) SignalRegister(e *waiter.Entry) {
 func (t *Task) SignalUnregister(e *waiter.Entry) {
 	// The caller may race with an execve by t.tg. See Sigtimedwait.
 	sh := t.tg.signalLock()
-	t.signalQueue.EventUnregister(e)
+	t.tg.signalQueue.EventUnregister(e)
 	sh.mu.Unlock()
 }
 

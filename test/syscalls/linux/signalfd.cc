@@ -405,6 +405,42 @@ TEST(Signalfd, RtQueueDeliversPayload) {
   EXPECT_EQ(ssi.ssi_int, second.sival_int);
 }
 
+// A signal sent to the thread group wakes an epoll waiter on a signalfd after
+// the thread that created the signalfd exits.
+TEST(Signalfd, EpollGroupSignalAfterCreatorExit) {
+  sigset_t mask;
+  sigemptyset(&mask);
+  sigaddset(&mask, kSigno);
+  FileDescriptor fd;
+  pid_t tid;
+  ScopedThread t([&] {
+    tid = gettid();
+    fd = ASSERT_NO_ERRNO_AND_VALUE(NewSignalFD(&mask, SFD_NONBLOCK));
+  });
+  t.Join();
+  ASSERT_GE(fd.get(), 0);
+  // Wait until the creator has left the thread group.
+  const std::string task_path = absl::StrCat("/proc/self/task/", tid);
+  while (access(task_path.c_str(), F_OK) == 0) {
+    sched_yield();
+  }
+  ASSERT_EQ(errno, ENOENT);
+
+  FileDescriptor epfd = ASSERT_NO_ERRNO_AND_VALUE(NewEpollFD());
+  ASSERT_NO_ERRNO(RegisterEpollFD(epfd.get(), fd.get(), EPOLLIN, 0));
+  ASSERT_THAT(kill(getpid(), kSigno), SyscallSucceeds());
+
+  struct epoll_event ev;
+  ASSERT_THAT(RetryEINTR(epoll_wait)(epfd.get(), &ev, 1, -1),
+              SyscallSucceedsWithValue(1));
+  EXPECT_EQ(ev.events, EPOLLIN);
+
+  struct signalfd_siginfo rbuf;
+  ASSERT_THAT(read(fd.get(), &rbuf, sizeof(rbuf)),
+              SyscallSucceedsWithValue(sizeof(rbuf)));
+  EXPECT_EQ(rbuf.ssi_signo, kSigno);
+}
+
 // Sends fd over the connected Unix domain socket sock. Returns true on success.
 //
 // Async-signal-safe.
