@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-22T02:05:17.000349+00:00",
+    "updatedAt": "2026-12-22T02:17:27.294205+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -142,12 +142,12 @@
         57
       ],
       "latestSevenScheduleRuns": "All SUCCESS",
-      "latestVisibleSchedule": "2026-12-04T19:28:45Z",
-      "previousVisibleSchedule": "2026-12-04T10:47:02Z",
-      "earlierVisibleSchedule": "2026-12-03T21:27:39Z",
-      "guard": "No newer/active native run visible at 21:39 guard; single snapshot fallback 47430733426",
-      "interpretation": "Intermittent observed delivery; exact provider reason unknown; no new scheduler.",
-      "provenance": "Root verified native workflow history; no duplicate collection."
+      "latestVisibleSchedule": "2026-12-21T23:17:46Z",
+      "previousVisibleSchedule": "2026-12-21T16:50:45Z",
+      "earlierVisibleSchedule": "2026-12-21T07:07:45Z",
+      "guard": "Snapshot-only fallback 50949412365 completed December 22 at 02:01 UTC.",
+      "interpretation": "The December 15–21 history shows a median 5-hour-9-minute gap at run creation. A separate started run lost three publication races. GitHub does not expose why individual cron slots are missing.",
+      "provenance": "GitHub Actions workflow run inventory for workflow 378998679 and the failed job log for run 49920337129."
     }
   },
   "groups": [
@@ -175091,8 +175091,8 @@
       "title": "Scheduled tracker refresh reliability",
       "status": "active",
       "owner": "root",
-      "updatedAt": "2026-12-09T10:24:16.891Z",
-      "summary": "Scheduled freshness has intermittent gaps. The 21:29 UTC guard failure remains with the existing root owner; a manual tracker write is not proof of unattended recovery.",
+      "updatedAt": "2026-12-22T02:17:27.294205+00:00",
+      "summary": "GitHub Actions created 29 scheduled refresh runs from December 15 through 21. The median gap was 5 hours 9 minutes and the longest was 19 hours 40 minutes. Of the 29 runs, 28 passed and one exhausted publication retries after concurrent site updates.",
       "findings": [
         {
           "text": "At the 11 October schedule audit, the default-branch workflow was configured for minutes 18 and 48 of each UTC hour. The latest scheduled run observed by that audit was created at 01:01:30 UTC on 11 October and completed the 01:03:14 snapshot in status-only commit 560dd0edb. That newer automated snapshot was preserved before the curated update. Five earlier scheduled runs succeeded on 10 October, created at 01:18, 07:45, 13:59, 18:39 and 22:00 UTC. Successful execution is established, but the observed multi-hour gaps before event creation do not demonstrate regular 30-minute cadence. Their cause remains unexplained.",
@@ -175333,9 +175333,38 @@
               "url": "https://github.com/tamird/gvisor/actions/runs/44193164299"
             }
           ]
+        },
+        {
+          "text": "The active workflow on master declares six off-hour cron slots per hour. The Actions API records 29 scheduled runs between December 15 07:58 UTC and December 21 23:17 UTC. Consecutive starts ranged from 2 hours 46 minutes to 19 hours 40 minutes apart. One started job lost three publication races. The longest gap separates two successful runs, with no refresh job in between. Re-registering the cron at different minute offsets was already tried in October.",
+          "evidence": [
+            {
+              "label": "Scheduled run inventory",
+              "url": "https://github.com/tamird/gvisor/actions/workflows/work-map.yml?query=event%3Aschedule"
+            },
+            {
+              "label": "Successful run before the longest gap",
+              "url": "https://github.com/tamird/gvisor/actions/runs/49492860171"
+            },
+            {
+              "label": "Successful run after the longest gap",
+              "url": "https://github.com/tamird/gvisor/actions/runs/49711648545"
+            },
+            {
+              "label": "Separate failure after run creation",
+              "url": "https://github.com/tamird/gvisor/actions/runs/49920337129"
+            },
+            {
+              "label": "Previous cron re-registration",
+              "url": "https://github.com/tamird/gvisor/commit/b988804ed43fae15c21cc3f09e018377fcc1e524"
+            },
+            {
+              "label": "GitHub schedule behavior",
+              "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule"
+            }
+          ]
         }
       ],
-      "nextStep": "At an assigned freshness check, inspect the actual newer or live native collector first. If needed, use one authorized snapshot-only fallback, own its direct returned handle through terminal public proof, then release. A registry edit does not refresh API observations, and a future timestamp does not arm an observer. Do not finish an already-completed historical proof or create another scheduler.",
+      "nextStep": "Check for a newer native run at the next freshness guard. If the public snapshot is stale and no refresh is active, dispatch the existing workflow with snapshot_only=true. Reliable unattended refresh remains open. GitHub exposes runs only after creation, so diagnosing missing cron events further requires its scheduler records. An independent trigger would need permission to dispatch the snapshot-only workflow.",
       "evidence": [
         {
           "label": "Live published snapshot: checkedAt is the observation clock",
@@ -175350,7 +175379,7 @@
       "recheckCondition": "Native unattended collector delivery and published readback, an owner-assigned freshness check, or demonstrated collector defect.",
       "lifecycleCoordination": {
         "owner": "root",
-        "nextAction": "At an assigned freshness check, inspect the actual newer or live native collector first. If needed, use one authorized snapshot-only fallback, own its direct returned handle through terminal public proof, then release. A registry edit does not refresh API observations, and a future timestamp does not arm an observer. Do not finish an already-completed historical proof or create another scheduler.",
+        "nextAction": "Check for a newer native run at the next freshness guard. If the public snapshot is stale and no refresh is active, dispatch the existing workflow with snapshot_only=true. Reliable unattended refresh remains open. GitHub exposes runs only after creation, so diagnosing missing cron events further requires its scheduler records. An independent trigger would need permission to dispatch the snapshot-only workflow.",
         "recheckCondition": "Actual independent native delivery, an owner-assigned freshness check, or a material collector defect; read the live observation timestamp rather than copying a run into this row."
       },
       "followup": {
@@ -175632,9 +175661,9 @@
         "renderedTimestamp": "GitHub snapshot in the freshness header",
         "collectorRunInventory": "https://github.com/tamird/gvisor/actions/workflows/work-map.yml",
         "collectorFieldLimit": "The snapshot has no collector-run field; verify the actual workflow run inventory instead of inventing one.",
-        "scheduledCadence": "Unproven; native event gaps have no established cause.",
+        "scheduledCadence": "Intermittent run creation confirmed in the Actions API. GitHub does not expose a disposition for the missing cron slots.",
         "history": "Dated receipts, missed deadlines and source repairs are retained in healthHistory and findings.",
-        "nextAction": "At an assigned freshness check, inspect the actual newer or live native collector first. If needed, use one authorized snapshot-only fallback, own its direct returned handle through terminal public proof, then release. A registry edit does not refresh API observations, and a future timestamp does not arm an observer. Do not finish an already-completed historical proof or create another scheduler.",
+        "nextAction": "Check for a newer native run at the next freshness guard. If the public snapshot is stale and no refresh is active, dispatch the existing workflow with snapshot_only=true. Reliable unattended refresh remains open. GitHub exposes runs only after creation, so diagnosing missing cron events further requires its scheduler records. An independent trigger would need permission to dispatch the snapshot-only workflow.",
         "recheckCondition": "Actual independent native delivery, an owner-assigned freshness check, or a material collector defect; read the live observation timestamp rather than copying a run into this row."
       }
     },
