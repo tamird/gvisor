@@ -40,6 +40,7 @@ import (
 	"gvisor.dev/gvisor/pkg/tcpip/link/sniffer"
 	"gvisor.dev/gvisor/pkg/tcpip/network/ipv4"
 	"gvisor.dev/gvisor/pkg/tcpip/network/ipv6"
+	"gvisor.dev/gvisor/pkg/tcpip/ports"
 	"gvisor.dev/gvisor/pkg/tcpip/seqnum"
 	"gvisor.dev/gvisor/pkg/tcpip/stack"
 	"gvisor.dev/gvisor/pkg/tcpip/transport/tcp"
@@ -11360,6 +11361,58 @@ func TestSYNAfterResetReachesListener(t *testing.T) {
 			t.Fatalf("iteration %d failed", i)
 		}
 	}
+}
+
+// otherDeviceEndpoint is a TransportEndpoint that fails the test when it gets
+// a packet or an error.
+type otherDeviceEndpoint struct {
+	t *testing.T
+}
+
+// HandlePacket implements stack.TransportEndpoint.HandlePacket.
+func (e *otherDeviceEndpoint) HandlePacket(stack.TransportEndpointID, *stack.PacketBuffer) {
+	e.t.Errorf("endpoint bound to another device got a packet")
+}
+
+// HandleError implements stack.TransportEndpoint.HandleError.
+func (e *otherDeviceEndpoint) HandleError(stack.TransportError, *stack.PacketBuffer) {
+	e.t.Errorf("endpoint bound to another device got an error")
+}
+
+// Abort implements stack.TransportEndpoint.Abort.
+func (*otherDeviceEndpoint) Abort() {}
+
+// Wait implements stack.TransportEndpoint.Wait.
+func (*otherDeviceEndpoint) Wait() {}
+
+// TestSYNSkipsEndpointBoundToOtherDevice checks that a SYN reaches the listener
+// when the endpoint that matches its 4-tuple is bound to another device.
+func TestSYNSkipsEndpointBoundToOtherDevice(t *testing.T) {
+	c := context.New(t, e2e.DefaultMTU)
+	defer c.Cleanup()
+
+	c.Create(-1)
+	if err := c.EP.Bind(tcpip.FullAddress{Port: context.StackPort}); err != nil {
+		t.Fatalf("Bind failed: %s", err)
+	}
+	if err := c.EP.Listen(10); err != nil {
+		t.Fatalf("Listen failed: %s", err)
+	}
+
+	// The packets arrive on NIC 1.
+	const otherNIC = 2
+	netProtos := []tcpip.NetworkProtocolNumber{ipv4.ProtocolNumber}
+	id := stack.TransportEndpointID{
+		Local:  netip.AddrPortFrom(context.StackAddr, context.StackPort),
+		Remote: netip.AddrPortFrom(context.TestAddr, context.TestPort),
+	}
+	ep := otherDeviceEndpoint{t: t}
+	if err := c.Stack().RegisterTransportEndpoint(netProtos, tcp.ProtocolNumber, id, &ep, ports.Flags{}, otherNIC); err != nil {
+		t.Fatalf("RegisterTransportEndpoint(%+v) = %s", id, err)
+	}
+	defer c.Stack().UnregisterTransportEndpoint(netProtos, tcp.ProtocolNumber, id, &ep, ports.Flags{}, otherNIC)
+
+	executeHandshake(t, c, context.TestPort, false /* synCookieInUse */)
 }
 
 func TestMain(m *testing.M) {

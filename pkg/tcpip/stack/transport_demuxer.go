@@ -70,45 +70,27 @@ func (eps *transportEndpoints) transportEndpoints() []TransportEndpoint {
 	return es
 }
 
-// iterEndpointsLocked yields all endpointsByNIC in eps that match id, in
-// descending order of match quality. If a call to yield returns false,
-// iterEndpointsLocked stops iteration and returns immediately.
-//
-// +checklocksread:eps.mu
-func (eps *transportEndpoints) iterEndpointsLocked(id TransportEndpointID, yield func(*endpointsByNIC) bool) {
-	// Try to find a match with the id as provided.
-	if ep, ok := eps.endpoints[id]; ok {
-		if !yield(ep) {
-			return
-		}
-	}
+// numMatchIDs is the number of IDs that matchID returns for an ID.
+const numMatchIDs = 4
 
-	// Try to find a match with the id minus the local address.
-	nid := id
-
-	nid.Local = netip.AddrPortFrom(netip.Addr{}, nid.Local.Port())
-	if ep, ok := eps.endpoints[nid]; ok {
-		if !yield(ep) {
-			return
-		}
+// matchID returns the i-th ID that matches id, in descending order of match
+// quality.
+func matchID(id TransportEndpointID, i int) TransportEndpointID {
+	switch i {
+	case 0:
+		// The id as provided.
+	case 1:
+		// The id minus the local address.
+		id.Local = netip.AddrPortFrom(netip.Addr{}, id.Local.Port())
+	case 2:
+		// The id minus the remote part.
+		id.Remote = netip.AddrPort{}
+	default:
+		// Only the local port.
+		id.Local = netip.AddrPortFrom(netip.Addr{}, id.Local.Port())
+		id.Remote = netip.AddrPort{}
 	}
-
-	// Try to find a match with the id minus the remote part.
-	nid.Local = id.Local
-	nid.Remote = netip.AddrPort{}
-	if ep, ok := eps.endpoints[nid]; ok {
-		if !yield(ep) {
-			return
-		}
-	}
-
-	// Try to find a match with only the local port.
-	nid.Local = netip.AddrPortFrom(netip.Addr{}, nid.Local.Port())
-	if ep, ok := eps.endpoints[nid]; ok {
-		if !yield(ep) {
-			return
-		}
-	}
+	return id
 }
 
 // findAllEndpointsLocked returns all endpointsByNIC in eps that match id, in
@@ -117,23 +99,12 @@ func (eps *transportEndpoints) iterEndpointsLocked(id TransportEndpointID, yield
 // +checklocksread:eps.mu
 func (eps *transportEndpoints) findAllEndpointsLocked(id TransportEndpointID) []*endpointsByNIC {
 	var matchedEPs []*endpointsByNIC
-	eps.iterEndpointsLocked(id, func(ep *endpointsByNIC) bool {
-		matchedEPs = append(matchedEPs, ep)
-		return true
-	})
+	for i := 0; i < numMatchIDs; i++ {
+		if ep, ok := eps.endpoints[matchID(id, i)]; ok {
+			matchedEPs = append(matchedEPs, ep)
+		}
+	}
 	return matchedEPs
-}
-
-// findEndpointLocked returns the endpoint that most closely matches the given id.
-//
-// +checklocksread:eps.mu
-func (eps *transportEndpoints) findEndpointLocked(id TransportEndpointID) *endpointsByNIC {
-	var matchedEP *endpointsByNIC
-	eps.iterEndpointsLocked(id, func(ep *endpointsByNIC) bool {
-		matchedEP = ep
-		return false
-	})
-	return matchedEP
 }
 
 // +stateify savable
@@ -156,56 +127,49 @@ func (epsByNIC *endpointsByNIC) transportEndpoints() []TransportEndpoint {
 	return eps
 }
 
-// handlePacketRLocked is called by the stack when new packets arrive to this
-// transport endpoint. It returns false if the packet could not be matched to
-// any transport endpoint, true otherwise. It releases epsByNIC.mu.
+// endpointForNICLocked returns the endpoints in epsByNIC that are bound to
+// nicID, or else the endpoints that are not bound to a device. It returns nil
+// if there are neither.
+//
+// +checklocksread:epsByNIC.mu
+func (epsByNIC *endpointsByNIC) endpointForNICLocked(nicID tcpip.NICID) *multiPortEndpoint {
+	if mpep, ok := epsByNIC.endpoints[nicID]; ok {
+		return mpep
+	}
+	return epsByNIC.endpoints[0]
+}
+
+// deliverRLocked delivers pkt to mpep, which is in epsByNIC. It releases
+// epsByNIC.mu.
 //
 // +checklocksreleaseread:epsByNIC.mu
-func (epsByNIC *endpointsByNIC) handlePacketRLocked(id TransportEndpointID, pkt *PacketBuffer) bool {
-	mpep, ok := epsByNIC.endpoints[pkt.NICID]
-	if !ok {
-		if mpep, ok = epsByNIC.endpoints[0]; !ok {
-			epsByNIC.mu.RUnlock() // Don't use defer for performance reasons.
-			return false
-		}
-	}
-
+func (epsByNIC *endpointsByNIC) deliverRLocked(mpep *multiPortEndpoint, id TransportEndpointID, pkt *PacketBuffer) {
 	// If this is a broadcast or multicast datagram, deliver the datagram to all
 	// endpoints bound to the right device.
 	if isInboundMulticastOrBroadcast(pkt, id.Local.Addr()) {
 		mpep.handlePacketAll(id, pkt)
 		epsByNIC.mu.RUnlock() // Don't use defer for performance reasons.
-		return true
+		return
 	}
 	// multiPortEndpoints are guaranteed to have at least one element.
 	transEP := mpep.selectEndpoint(id, epsByNIC.seed)
 	if queuedProtocol, mustQueue := mpep.demux.queuedProtocols[protocolIDs{mpep.netProto, mpep.transProto}]; mustQueue {
 		queuedProtocol.QueuePacket(transEP, id, pkt)
 		epsByNIC.mu.RUnlock()
-		return true
+		return
 	}
 	epsByNIC.mu.RUnlock()
 
 	transEP.HandlePacket(id, pkt)
-	return true
 }
 
-// handleErrorRLocked delivers an error to the transport endpoint identified by
-// id. It releases epsByNIC.mu.
+// handleErrorRLocked delivers an error to the transport endpoint in mpep,
+// which is in epsByNIC, identified by id. It releases epsByNIC.mu.
 //
 // +checklocksreleaseread:epsByNIC.mu
-func (epsByNIC *endpointsByNIC) handleErrorRLocked(n *nic, id TransportEndpointID, transErr TransportError, pkt *PacketBuffer) {
-	mpep, ok := epsByNIC.endpoints[n.ID()]
-	if !ok {
-		mpep, ok = epsByNIC.endpoints[0]
-	}
-	if !ok {
-		epsByNIC.mu.RUnlock()
-		return
-	}
-
+func (epsByNIC *endpointsByNIC) handleErrorRLocked(mpep *multiPortEndpoint, id TransportEndpointID, transErr TransportError, pkt *PacketBuffer) {
 	// TODO(eyalsoha): Why don't we look at id to see if this packet needs to
-	// broadcast like we are doing with handlePacketRLocked above?
+	// broadcast like we are doing with deliverRLocked above?
 
 	// multiPortEndpoints are guaranteed to have at least one element.
 	transEP := mpep.selectEndpoint(id, epsByNIC.seed)
@@ -570,17 +534,23 @@ func (d *transportDemuxer) deliverPacket(protocol tcpip.TransportProtocolNumber,
 			d.stack.stats.UDP.UnknownPortErrors.Increment()
 			return false
 		}
-		// handlePacketRLocked may modify pkt, so each endpoint needs its own
-		// copy except for the final one.
-		for _, ep := range destEPs[:len(destEPs)-1] {
-			clone := pkt.Clone()
+		// Delivery may modify the packet, so each endpoint needs its own copy
+		// except for the final one.
+		for i, ep := range destEPs {
+			p := pkt
+			if i != len(destEPs)-1 {
+				p = pkt.Clone()
+			}
 			ep.mu.RLock()
-			ep.handlePacketRLocked(id, clone)
-			clone.DecRef()
+			if mpep := ep.endpointForNICLocked(pkt.NICID); mpep != nil {
+				ep.deliverRLocked(mpep, id, p)
+			} else {
+				ep.mu.RUnlock()
+			}
+			if p != pkt {
+				p.DecRef()
+			}
 		}
-		last := destEPs[len(destEPs)-1]
-		last.mu.RLock()
-		last.handlePacketRLocked(id, pkt)
 		return true
 	}
 
@@ -595,21 +565,29 @@ func (d *transportDemuxer) deliverPacket(protocol tcpip.TransportProtocolNumber,
 		return true
 	}
 
+	// Deliver to the most specific match that has an endpoint for the NIC.
 	eps.mu.RLock()
-	ep := eps.findEndpointLocked(id)
-	if ep == nil {
-		eps.mu.RUnlock()
-		if protocol == header.UDPProtocolNumber {
-			d.stack.stats.UDP.UnknownPortErrors.Increment()
+	for i := 0; i < numMatchIDs; i++ {
+		ep, ok := eps.endpoints[matchID(id, i)]
+		if !ok {
+			continue
 		}
-		return false
+		// Lock ep before releasing eps.mu, so that an unregistration cannot
+		// remove ep's endpoints between the lookup and the delivery. Writers
+		// of ep.mu hold eps.mu, so this never waits.
+		ep.mu.RLock()
+		if mpep := ep.endpointForNICLocked(pkt.NICID); mpep != nil {
+			eps.mu.RUnlock()
+			ep.deliverRLocked(mpep, id, pkt)
+			return true
+		}
+		ep.mu.RUnlock()
 	}
-	// Lock ep before releasing eps.mu, so that an unregistration cannot remove
-	// ep's endpoints between the lookup and the delivery. Writers of ep.mu
-	// hold eps.mu, so this never waits.
-	ep.mu.RLock()
 	eps.mu.RUnlock()
-	return ep.handlePacketRLocked(id, pkt)
+	if protocol == header.UDPProtocolNumber {
+		d.stack.stats.UDP.UnknownPortErrors.Increment()
+	}
+	return false
 }
 
 // deliverRawPacket attempts to deliver the given packet and returns whether it
@@ -654,17 +632,28 @@ func (d *transportDemuxer) deliverError(n *nic, net tcpip.NetworkProtocolNumber,
 		return false
 	}
 
-	eps.mu.RLock()
-	ep := eps.findEndpointLocked(id)
-	if ep == nil {
-		eps.mu.RUnlock()
-		return false
-	}
 	// See deliverPacket.
-	ep.mu.RLock()
+	eps.mu.RLock()
+	for i := 0; i < numMatchIDs; i++ {
+		ep, ok := eps.endpoints[matchID(id, i)]
+		if !ok {
+			continue
+		}
+		ep.mu.RLock()
+		if mpep := ep.endpointForNICLocked(n.ID()); mpep != nil {
+			eps.mu.RUnlock()
+			ep.handleErrorRLocked(mpep, id, transErr, pkt)
+			return true
+		}
+		ep.mu.RUnlock()
+		// A TCP error is about one connection, so it does not go to a less
+		// specific endpoint, such as a listener.
+		if trans == header.TCPProtocolNumber {
+			break
+		}
+	}
 	eps.mu.RUnlock()
-	ep.handleErrorRLocked(n, id, transErr, pkt)
-	return true
+	return false
 }
 
 // findTransportEndpoint find a single endpoint that most closely matches the provided id.
@@ -675,26 +664,22 @@ func (d *transportDemuxer) findTransportEndpoint(netProto tcpip.NetworkProtocolN
 	}
 
 	eps.mu.RLock()
-	epsByNIC := eps.findEndpointLocked(id)
-	if epsByNIC == nil {
-		eps.mu.RUnlock()
-		return nil
-	}
-
-	epsByNIC.mu.RLock()
-	eps.mu.RUnlock()
-
-	mpep, ok := epsByNIC.endpoints[nicID]
-	if !ok {
-		if mpep, ok = epsByNIC.endpoints[0]; !ok {
-			epsByNIC.mu.RUnlock() // Don't use defer for performance reasons.
-			return nil
+	for i := 0; i < numMatchIDs; i++ {
+		epsByNIC, ok := eps.endpoints[matchID(id, i)]
+		if !ok {
+			continue
 		}
+		epsByNIC.mu.RLock()
+		if mpep := epsByNIC.endpointForNICLocked(nicID); mpep != nil {
+			eps.mu.RUnlock()
+			ep := mpep.selectEndpoint(id, epsByNIC.seed)
+			epsByNIC.mu.RUnlock()
+			return ep
+		}
+		epsByNIC.mu.RUnlock()
 	}
-
-	ep := mpep.selectEndpoint(id, epsByNIC.seed)
-	epsByNIC.mu.RUnlock()
-	return ep
+	eps.mu.RUnlock()
+	return nil
 }
 
 // registerRawEndpoint registers the given endpoint with the dispatcher such

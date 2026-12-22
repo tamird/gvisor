@@ -15,6 +15,7 @@
 package stack_test
 
 import (
+	"encoding/binary"
 	"io"
 	"math"
 	"math/rand"
@@ -31,6 +32,7 @@ import (
 	"gvisor.dev/gvisor/pkg/tcpip/network/ipv6"
 	"gvisor.dev/gvisor/pkg/tcpip/ports"
 	"gvisor.dev/gvisor/pkg/tcpip/stack"
+	"gvisor.dev/gvisor/pkg/tcpip/transport/tcp"
 	"gvisor.dev/gvisor/pkg/tcpip/transport/udp"
 	"gvisor.dev/gvisor/pkg/waiter"
 )
@@ -459,6 +461,7 @@ func TestBindToDeviceDistribution(t *testing.T) {
 // countingTransportEndpoint counts the packets that it receives.
 type countingTransportEndpoint struct {
 	packets int
+	errors  int
 }
 
 // HandlePacket implements stack.TransportEndpoint.HandlePacket.
@@ -467,7 +470,9 @@ func (e *countingTransportEndpoint) HandlePacket(stack.TransportEndpointID, *sta
 }
 
 // HandleError implements stack.TransportEndpoint.HandleError.
-func (*countingTransportEndpoint) HandleError(stack.TransportError, *stack.PacketBuffer) {}
+func (e *countingTransportEndpoint) HandleError(stack.TransportError, *stack.PacketBuffer) {
+	e.errors++
+}
 
 // Abort implements stack.TransportEndpoint.Abort.
 func (*countingTransportEndpoint) Abort() {}
@@ -563,6 +568,250 @@ func TestDeliverPacketDuringUnregister(t *testing.T) {
 
 			if got := wildcard.packets + exact.packets; got != packets {
 				t.Errorf("got %d packets (%d to the wildcard endpoint, %d to the exact endpoint), want %d", got, wildcard.packets, exact.packets, packets)
+			}
+		})
+	}
+}
+
+// demuxRegistration is an endpoint for TestDeliverNICFallback to register.
+type demuxRegistration struct {
+	netProtos    []tcpip.NetworkProtocolNumber
+	id           stack.TransportEndpointID
+	flags        ports.Flags
+	bindToDevice tcpip.NICID
+}
+
+// TestDeliverNICFallback checks which endpoint gets a packet when some of the
+// endpoints that match it are bound to another device.
+func TestDeliverNICFallback(t *testing.T) {
+	v4 := []tcpip.NetworkProtocolNumber{ipv4.ProtocolNumber}
+	v6 := []tcpip.NetworkProtocolNumber{ipv6.ProtocolNumber}
+	dual := []tcpip.NetworkProtocolNumber{ipv6.ProtocolNumber, ipv4.ProtocolNumber}
+	exactV4 := stack.TransportEndpointID{
+		Local:  netip.AddrPortFrom(testDstAddrV4, testDstPort),
+		Remote: netip.AddrPortFrom(testSrcAddrV4, testSrcPort),
+	}
+	exactV6 := stack.TransportEndpointID{
+		Local:  netip.AddrPortFrom(testDstAddrV6, testDstPort),
+		Remote: netip.AddrPortFrom(testSrcAddrV6, testSrcPort),
+	}
+	localV4 := stack.TransportEndpointID{Local: netip.AddrPortFrom(testDstAddrV4, testDstPort)}
+	wildcard := stack.TransportEndpointID{Local: netip.AddrPortFrom(netip.Addr{}, testDstPort)}
+
+	for _, test := range []struct {
+		name     string
+		netProto tcpip.NetworkProtocolNumber
+		regs     []demuxRegistration
+		nicID    tcpip.NICID
+		// want is the index in regs of the endpoint that gets the packet,
+		// or -1 if no endpoint gets it.
+		want int
+	}{
+		{
+			name:     "ExactOnOtherNIC",
+			netProto: ipv4.ProtocolNumber,
+			regs:     []demuxRegistration{{netProtos: v4, id: exactV4, bindToDevice: 2}, {netProtos: v4, id: wildcard}},
+			nicID:    1,
+			want:     1,
+		},
+		{
+			name:     "ExactOnPacketNIC",
+			netProto: ipv4.ProtocolNumber,
+			regs:     []demuxRegistration{{netProtos: v4, id: exactV4, bindToDevice: 2}, {netProtos: v4, id: wildcard}},
+			nicID:    2,
+			want:     0,
+		},
+		{
+			name:     "IPv6ExactOnOtherNIC",
+			netProto: ipv6.ProtocolNumber,
+			regs:     []demuxRegistration{{netProtos: v6, id: exactV6, bindToDevice: 2}, {netProtos: v6, id: wildcard}},
+			nicID:    1,
+			want:     1,
+		},
+		{
+			name:     "DualStackWildcard",
+			netProto: ipv4.ProtocolNumber,
+			regs:     []demuxRegistration{{netProtos: v4, id: exactV4, bindToDevice: 2}, {netProtos: dual, id: wildcard}},
+			nicID:    1,
+			want:     1,
+		},
+		{
+			name:     "UnboundBestMatchWins",
+			netProto: ipv4.ProtocolNumber,
+			regs:     []demuxRegistration{{netProtos: v4, id: exactV4}, {netProtos: v4, id: wildcard, bindToDevice: 1}},
+			nicID:    1,
+			want:     0,
+		},
+		{
+			name:     "AllOnOtherNIC",
+			netProto: ipv4.ProtocolNumber,
+			regs:     []demuxRegistration{{netProtos: v4, id: exactV4, bindToDevice: 2}, {netProtos: v4, id: wildcard, bindToDevice: 2}},
+			nicID:    1,
+			want:     -1,
+		},
+		{
+			name:     "ReusePortGroupOnOtherNIC",
+			netProto: ipv4.ProtocolNumber,
+			regs: []demuxRegistration{
+				{netProtos: v4, id: localV4, flags: ports.Flags{LoadBalanced: true}, bindToDevice: 2},
+				{netProtos: v4, id: localV4, flags: ports.Flags{LoadBalanced: true}, bindToDevice: 2},
+				{netProtos: v4, id: wildcard},
+			},
+			nicID: 1,
+			want:  2,
+		},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			c := newDualTestContextMultiNIC(t, defaultMTU, []tcpip.NICID{1, 2})
+			eps := make([]countingTransportEndpoint, len(test.regs))
+			for i, reg := range test.regs {
+				if err := c.s.RegisterTransportEndpoint(reg.netProtos, udp.ProtocolNumber, reg.id, &eps[i], reg.flags, reg.bindToDevice); err != nil {
+					t.Fatalf("RegisterTransportEndpoint(%+v) = %s", reg, err)
+				}
+			}
+
+			id := exactV4
+			if test.netProto == ipv6.ProtocolNumber {
+				id = exactV6
+			}
+			var want stack.TransportEndpoint
+			if test.want >= 0 {
+				want = &eps[test.want]
+			}
+			if got := c.s.FindTransportEndpoint(test.netProto, udp.ProtocolNumber, id, test.nicID); got != want {
+				t.Errorf("FindTransportEndpoint(%d, _, %+v, %d) = %p, want %p", test.netProto, id, test.nicID, got, want)
+			}
+
+			unknownPortErrors := c.s.Stats().UDP.UnknownPortErrors.Value()
+			h := headers{srcPort: testSrcPort, dstPort: testDstPort}
+			if test.netProto == ipv6.ProtocolNumber {
+				c.sendV6Packet(newPayload(), &h, test.nicID)
+			} else {
+				c.sendV4Packet(newPayload(), &h, test.nicID)
+			}
+			for i := range eps {
+				wantPackets := 0
+				if i == test.want {
+					wantPackets = 1
+				}
+				if eps[i].packets != wantPackets {
+					t.Errorf("endpoint %d got %d packets, want %d", i, eps[i].packets, wantPackets)
+				}
+			}
+			wantUnknownPortErrors := unknownPortErrors
+			if test.want < 0 {
+				wantUnknownPortErrors++
+			}
+			if got := c.s.Stats().UDP.UnknownPortErrors.Value(); got != wantUnknownPortErrors {
+				t.Errorf("got UnknownPortErrors = %d, want %d", got, wantUnknownPortErrors)
+			}
+		})
+	}
+}
+
+// sendV4PortUnreachable injects into linkEP an ICMPv4 port unreachable error
+// for a trans packet that was sent from testDstAddrV4:testDstPort to
+// testSrcAddrV4:testSrcPort.
+func sendV4PortUnreachable(linkEP *channel.Endpoint, trans tcpip.TransportProtocolNumber) {
+	const transportBytes = 8
+	buf := make([]byte, header.IPv4MinimumSize+header.ICMPv4MinimumSize+header.IPv4MinimumSize+transportBytes)
+
+	ip := header.IPv4(buf)
+	ip.Encode(&header.IPv4Fields{
+		TotalLength: uint16(len(buf)),
+		TTL:         65,
+		Protocol:    uint8(header.ICMPv4ProtocolNumber),
+		SrcAddr:     testSrcAddrV4,
+		DstAddr:     testDstAddrV4,
+	})
+	ip.SetChecksum(^ip.CalculateChecksum())
+
+	icmp := header.ICMPv4(buf[header.IPv4MinimumSize:])
+	icmp.SetType(header.ICMPv4DstUnreachable)
+	icmp.SetCode(header.ICMPv4PortUnreachable)
+
+	inner := header.IPv4(icmp[header.ICMPv4MinimumSize:])
+	inner.Encode(&header.IPv4Fields{
+		TotalLength: uint16(header.IPv4MinimumSize + transportBytes),
+		TTL:         65,
+		Protocol:    uint8(trans),
+		SrcAddr:     testDstAddrV4,
+		DstAddr:     testSrcAddrV4,
+	})
+	inner.SetChecksum(^inner.CalculateChecksum())
+	// Both TCP and UDP start with the source and destination ports.
+	transHdr := inner[header.IPv4MinimumSize:]
+	binary.BigEndian.PutUint16(transHdr, testDstPort)
+	binary.BigEndian.PutUint16(transHdr[2:], testSrcPort)
+
+	icmp.SetChecksum(0)
+	icmp.SetChecksum(^checksum.Checksum(icmp, 0))
+
+	pkt := stack.NewPacketBuffer(stack.PacketBufferOptions{
+		Payload: buffer.MakeWithData(buf),
+	})
+	linkEP.InjectInbound(ipv4.ProtocolNumber, pkt)
+	pkt.DecRef()
+}
+
+// TestDeliverErrorNICFallback checks which endpoint gets an ICMP error when
+// the endpoint that matches it best is bound to another device.
+func TestDeliverErrorNICFallback(t *testing.T) {
+	exact := stack.TransportEndpointID{
+		Local:  netip.AddrPortFrom(testDstAddrV4, testDstPort),
+		Remote: netip.AddrPortFrom(testSrcAddrV4, testSrcPort),
+	}
+	wildcard := stack.TransportEndpointID{Local: netip.AddrPortFrom(netip.Addr{}, testDstPort)}
+
+	for _, test := range []struct {
+		name  string
+		trans tcpip.TransportProtocolNumber
+		nicID tcpip.NICID
+		// wantWildcard and wantExact are the number of errors that the
+		// wildcard and the exact endpoint get.
+		wantWildcard int
+		wantExact    int
+	}{
+		{name: "UDPOnOtherNIC", trans: udp.ProtocolNumber, nicID: 1, wantWildcard: 1},
+		{name: "UDPOnExactNIC", trans: udp.ProtocolNumber, nicID: 2, wantExact: 1},
+		// A TCP error is never delivered to a less specific endpoint, such as
+		// a listener.
+		{name: "TCPOnOtherNIC", trans: tcp.ProtocolNumber, nicID: 1},
+		{name: "TCPOnExactNIC", trans: tcp.ProtocolNumber, nicID: 2, wantExact: 1},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			s := stack.New(stack.Options{
+				NetworkProtocols:   []stack.NetworkProtocolFactory{ipv4.NewProtocol},
+				TransportProtocols: []stack.TransportProtocolFactory{udp.NewProtocol, tcp.NewProtocol},
+			})
+			defer s.Destroy()
+			linkEPs := make(map[tcpip.NICID]*channel.Endpoint)
+			for _, nicID := range []tcpip.NICID{1, 2} {
+				linkEPs[nicID] = channel.New(1, defaultMTU, "")
+				if err := s.CreateNIC(nicID, linkEPs[nicID]); err != nil {
+					t.Fatalf("CreateNIC(%d, _) = %s", nicID, err)
+				}
+				protocolAddr := tcpip.ProtocolAddress{
+					Protocol:          ipv4.ProtocolNumber,
+					AddressWithPrefix: tcpip.FullPrefix(testDstAddrV4),
+				}
+				if err := s.AddProtocolAddress(nicID, protocolAddr, stack.AddressProperties{}); err != nil {
+					t.Fatalf("AddProtocolAddress(%d, %+v, {}) = %s", nicID, protocolAddr, err)
+				}
+			}
+
+			netProtos := []tcpip.NetworkProtocolNumber{ipv4.ProtocolNumber}
+			var wildcardEP, exactEP countingTransportEndpoint
+			if err := s.RegisterTransportEndpoint(netProtos, test.trans, wildcard, &wildcardEP, ports.Flags{}, 0); err != nil {
+				t.Fatalf("RegisterTransportEndpoint(%+v) = %s", wildcard, err)
+			}
+			if err := s.RegisterTransportEndpoint(netProtos, test.trans, exact, &exactEP, ports.Flags{}, 2); err != nil {
+				t.Fatalf("RegisterTransportEndpoint(%+v) = %s", exact, err)
+			}
+
+			sendV4PortUnreachable(linkEPs[test.nicID], test.trans)
+			if wildcardEP.errors != test.wantWildcard || exactEP.errors != test.wantExact {
+				t.Errorf("got %d errors to the wildcard endpoint and %d to the exact endpoint, want %d and %d", wildcardEP.errors, exactEP.errors, test.wantWildcard, test.wantExact)
 			}
 		})
 	}
