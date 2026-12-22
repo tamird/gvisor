@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-22T20:47:48.595870+00:00",
+    "updatedAt": "2026-12-22T21:15:51.544906+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -65397,8 +65397,8 @@
       "head": "2e315d86ccda0af86019ca5e259f0d3b93ad15c2",
       "title": "Match Linux poll and epoll on VFIO PCI descriptors",
       "url": "https://github.com/tamird/gvisor/commit/2e315d86ccda0af86019ca5e259f0d3b93ad15c2",
-      "status": "Delivered as #18230",
-      "updatedAt": "2026-12-16T20:39:08.296899+00:00",
+      "status": "Published on #18230",
+      "updatedAt": "2026-12-22T21:15:51.544906+00:00",
       "summary": "Approved source delivered as #18230 at signed/DCO 2e315d86cc, one commit on master with exact approved tree/parent. Initial native MERGEABLE/REVIEW_REQUIRED, DCO SUCCESS; GHA/First Pass pending or running. Native PR owns future lifecycle; prior qualification and hardware/compiler limits retain their exact source scope.",
       "evidence": [
         {
@@ -65484,7 +65484,7 @@
         "sourceHead": "2e315d86ccda0af86019ca5e259f0d3b93ad15c2",
         "observedAt": "2026-10-30T15:31:32.617147+00:00",
         "disposition": "Approved source delivered as #18230 at signed/DCO 2e315d86cc, one commit on master with exact approved tree/parent. Initial native MERGEABLE/REVIEW_REQUIRED, DCO SUCCESS; GHA/First Pass pending or running. Native PR owns future lifecycle; prior qualification and hardware/compiler limits retain their exact source scope.",
-        "nextAction": "Track the exact source and hardware qualification on #18230. Preserve branch evidence and historical dependency links.",
+        "nextAction": "Follow the rebased #18230 head 0ebf4b1f81.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743",
           "https://github.com/tamird/gvisor/commit/1801418f9",
@@ -67372,10 +67372,14 @@
       "head": "6476c37da78b8d9ce3656ef147c2ffe249735644",
       "title": "Check the full eventfd counter when VFIO configures an interrupt",
       "url": "https://github.com/tamird/gvisor/commit/6476c37da78b8d9ce3656ef147c2ffe249735644",
-      "status": "Delivered as #18229",
-      "summary": "Approved source delivered as #18229 at signed/DCO 6476c37da7, one commit on master with exact approved tree/parent. Initial native MERGEABLE/REVIEW_REQUIRED, DCO SUCCESS; GHA/First Pass pending or running. Native PR owns future lifecycle; prior qualification and hardware/compiler limits retain their exact source scope.",
-      "updatedAt": "2026-12-16T20:39:08.296899+00:00",
+      "status": "Merged as #18229",
+      "summary": "The VFIO eventfd interrupt test landed. #18230 now uses its shared device fixture.",
+      "updatedAt": "2026-12-22T21:15:51.544906+00:00",
       "evidence": [
+        {
+          "label": "Landed commit",
+          "url": "https://github.com/gvisor/gvisor/commit/fdc2d6360f6de0297a512af4a619e12951b433e9"
+        },
         {
           "label": "Pure test change against its integrated parent",
           "url": "https://github.com/tamird/gvisor/compare/105c69335...41d324e51"
@@ -67420,8 +67424,8 @@
         "owner": "root",
         "sourceHead": "6476c37da78b8d9ce3656ef147c2ffe249735644",
         "observedAt": "2026-11-05T02:52:45.192796+00:00",
-        "disposition": "Approved source delivered as #18229 at signed/DCO 6476c37da7, one commit on master with exact approved tree/parent. Initial native MERGEABLE/REVIEW_REQUIRED, DCO SUCCESS; GHA/First Pass pending or running. Native PR owns future lifecycle; prior qualification and hardware/compiler limits retain their exact source scope.",
-        "nextAction": "Track the exact source and hardware qualification on #18229. Preserve branch evidence and historical dependency links.",
+        "disposition": "Merged as fdc2d6360f.",
+        "nextAction": "Follow #18230 for VFIO PCI polling.",
         "evidence": [
           "https://github.com/google/gvisor/pull/16743",
           "https://github.com/google/gvisor/pull/16627",
@@ -67950,7 +67954,9 @@
             "kind": "status",
             "purpose": "validation"
           }
-        }
+        },
+        "mergeCommit": "fdc2d6360f6de0297a512af4a619e12951b433e9",
+        "mergedAt": "2026-12-22T21:10:42Z"
       },
       "links": [
         {
@@ -149568,16 +149574,16 @@
       "title": "Test eventfd counts through VFIO interrupt setup",
       "url": "https://github.com/google/gvisor/pull/18229",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-16T13:56:31.493280+00:00",
-      "summary": "Exact #18229 6476c37da7 has13successful checks, including both Do/DCO/FirstPass, and only Go build/push skipped. Native MERGEABLE/REVIEW_REQUIRED; existing reviewer requests remain. Approved opening is delivered; historical hardware/current strict/default-lint scopes stay separate.",
+      "status": "merged",
+      "updatedAt": "2026-12-22T21:15:51.544906+00:00",
+      "summary": "The VFIO eventfd interrupt test landed. #18230 now uses its shared device fixture.",
       "followup": {
         "owner": "root",
         "sourceHead": "6476c37da78b8d9ce3656ef147c2ffe249735644",
         "curatedAt": "2026-12-05T04:16:33.804352+00:00",
         "stage": "Published; collected native checks passed; review pending",
-        "disposition": "Exact #18229 6476c37da7 has13successful checks, including both Do/DCO/FirstPass, and only Go build/push skipped. Native MERGEABLE/REVIEW_REQUIRED; existing reviewer requests remain. Approved opening is delivered; historical hardware/current strict/default-lint scopes stay separate.",
-        "nextAction": "The reviewer has the earlier AMD64 VFIO hardware comparison, including the failing gVisor baseline. Current-head hardware evidence requires a provisioned VFIO worker. Keep this request with the existing PR review.",
+        "disposition": "Merged as fdc2d6360f.",
+        "nextAction": "Follow #18230 for VFIO PCI polling.",
         "recheckCondition": "Substantive reviewer/source change or actual new native failure.",
         "publication": {
           "url": "https://github.com/gvisor/gvisor/pull/18229",
@@ -150043,8 +150049,16 @@
             "kind": "status",
             "purpose": "validation"
           }
+        },
+        "mergeCommit": "fdc2d6360f6de0297a512af4a619e12951b433e9",
+        "mergedAt": "2026-12-22T21:10:42Z"
+      },
+      "evidence": [
+        {
+          "label": "Landed commit",
+          "url": "https://github.com/gvisor/gvisor/commit/fdc2d6360f6de0297a512af4a619e12951b433e9"
         }
-      }
+      ]
     },
     {
       "id": "pr:18230",
@@ -150052,21 +150066,21 @@
       "repo": "google/gvisor",
       "number": 18230,
       "ref": "review/vfio-pci-readiness-on-gofer",
-      "head": "2e315d86ccda0af86019ca5e259f0d3b93ad15c2",
+      "head": "0ebf4b1f813ea18ecedf4dbe93f786597a5bc022",
       "title": "Match Linux polling on VFIO PCI device files.",
       "url": "https://github.com/google/gvisor/pull/18230",
       "group": "runtime",
-      "status": "open",
-      "updatedAt": "2026-12-05T08:47:12.777078+00:00",
-      "summary": "Exact #18230 2e315d86cc has Milan CHANGES_REQUESTED for a TPU pass-through workflow. The existing clarification asking which workflow is posted. Public tpu-vllm-tests route is known, but no workflow/worker is verified; root awaits reviewer route. Existing code/DCO approval and historical hardware/current strict-check evidence remain distinct.",
+      "status": "Rebased onto #18229; re-review requested",
+      "updatedAt": "2026-12-22T21:15:51.544906+00:00",
+      "summary": "The PCI readiness test uses the landed shared fixture. A single Bazel target runs both Go test files. The VFIO unit tests passed and the C++ fixture built on AMD64.",
       "followup": {
         "owner": "root",
-        "sourceHead": "2e315d86ccda0af86019ca5e259f0d3b93ad15c2",
+        "sourceHead": "0ebf4b1f813ea18ecedf4dbe93f786597a5bc022",
         "curatedAt": "2026-12-05T08:47:12.777078+00:00",
-        "stage": "Published; collected native checks passed; review pending",
-        "disposition": "Exact #18230 2e315d86cc has Milan CHANGES_REQUESTED for a TPU pass-through workflow. The existing clarification asking which workflow is posted. Public tpu-vllm-tests route is known, but no workflow/worker is verified; root awaits reviewer route. Existing code/DCO approval and historical hardware/current strict-check evidence remain distinct.",
-        "nextAction": "Await reviewer-supplied existing workflow route, then root qualifies exact head under the existing authorization. No provisioning/access expansion or extra outreach.",
-        "recheckCondition": "Reviewer supplies an existing TPU workflow/worker route or substantive source/review update.",
+        "stage": "Published",
+        "disposition": "GitHub dismissed Tranton’s prior approval on rebase. A renewed native request is recorded. DCO passed. First Pass is pending.",
+        "nextAction": "Follow exact-head CI and the existing maintainer review. Hardware behavior still depends on the existing VFIO or TPU test route.",
+        "recheckCondition": "Current-head CI, review, or an authorized VFIO or TPU qualification result.",
         "publication": {
           "url": "https://github.com/gvisor/gvisor/pull/18230",
           "head": "2e315d86ccda0af86019ca5e259f0d3b93ad15c2",
@@ -150550,9 +150564,24 @@
               "purpose": "validation"
             }
           }
+        ],
+        "providerHead": "0ebf4b1f813ea18ecedf4dbe93f786597a5bc022",
+        "observedAt": "2026-12-22T21:15:51.544906+00:00",
+        "mergeable": "MERGEABLE",
+        "firstPass": "https://buildkite.com/gvisor/first-pass/builds/7057",
+        "frontierChecks": [
+          "https://buildkite.com/gvisor/first-pass/builds/7057"
         ]
       },
       "evidence": [
+        {
+          "label": "AMD64 unit tests and syscall fixture build",
+          "url": "https://app.buildbuddy.io/invocation/6fcc6cde-3da3-49dd-9ebf-dd8d5edc5c82"
+        },
+        {
+          "label": "Current First Pass",
+          "url": "https://buildkite.com/gvisor/first-pass/builds/7057"
+        },
         {
           "label": "Exact TPU workflow review request",
           "url": "https://github.com/gvisor/gvisor/pull/18230#pullrequestreview-6201663383"
