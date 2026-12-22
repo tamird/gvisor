@@ -2071,7 +2071,18 @@ func (l *Loader) startGoferMonitor(info *containerInfo) {
 		log.Warningf("could not find a suitable gofer FD to monitor")
 		return
 	}
-	go l.monitorGofer(info.cid, goferFD)
+	// goferFD is handed to the gofer client, which closes it when the
+	// connection fails, so the number can later refer to another file. Monitor
+	// a duplicate that only the monitor closes.
+	monitorFD, err := unix.Dup(goferFD)
+	if err != nil {
+		log.Warningf("could not duplicate gofer FD %d to monitor: %v", goferFD, err)
+		return
+	}
+	go func() {
+		defer unix.Close(monitorFD)
+		l.monitorGofer(info.cid, monitorFD)
+	}()
 }
 
 // monitorGofer waits for goferFD to disconnect and kills cid's processes if

@@ -2960,6 +2960,62 @@ func TestGoferMonitorKillsRunningContainer(t *testing.T) {
 	}
 }
 
+// TestGoferMonitorSurvivesFDReuse checks that the gofer monitor still kills
+// the container when the gofer FD number refers to another file after the
+// gofer client closes it.
+func TestGoferMonitorSurvivesFDReuse(t *testing.T) {
+	spec := testSpec()
+	spec.Process.Args = []string{"/bin/sleep", "60"}
+	l, cleanup, err := createLoader(testConfig(), spec)
+	if err != nil {
+		t.Fatalf("createLoader: %v", err)
+	}
+	defer l.Destroy()
+	defer cleanup()
+
+	var wg sync.WaitGroup
+	wg.Add(1)
+	go func() {
+		<-l.ctrl.manager.startResultChan
+		wg.Done()
+	}()
+	if err := l.Run(); err != nil {
+		t.Fatalf("l.Run: %v", err)
+	}
+	wg.Wait()
+
+	fds, err := unix.Socketpair(unix.AF_UNIX, unix.SOCK_STREAM|unix.SOCK_CLOEXEC, 0)
+	if err != nil {
+		t.Fatalf("Socketpair: %v", err)
+	}
+	goferFD := fd.New(fds[0])
+	l.startGoferMonitor(&containerInfo{
+		cid:             "foo",
+		goferFDs:        []*fd.FD{goferFD},
+		goferMountConfs: []specutils.GoferMountConf{{Lower: specutils.Lisafs, Upper: specutils.NoOverlay}},
+	})
+
+	// Act as the gofer client: close the gofer FD, and let the number refer
+	// to a regular file, which never reports POLLHUP.
+	file, err := os.CreateTemp(t.TempDir(), "reuse")
+	if err != nil {
+		t.Fatalf("CreateTemp: %v", err)
+	}
+	defer file.Close()
+	if err := unix.Dup3(int(file.Fd()), goferFD.Release(), unix.O_CLOEXEC); err != nil {
+		t.Fatalf("Dup3: %v", err)
+	}
+	defer unix.Close(fds[0])
+
+	// Disconnect the gofer.
+	if err := unix.Close(fds[1]); err != nil {
+		t.Fatalf("Close peer: %v", err)
+	}
+	if status := l.WaitExit(); !status.Signaled() || status.TerminationSignal() != linux.SIGKILL {
+		t.Fatalf("WaitExit() = %s, want SIGKILL", status)
+	}
+}
+
 func TestSignalAllProcessesDoesNotPauseKernel(t *testing.T) {
 	spec := testSpec()
 	spec.Process.Args = []string{"/bin/sleep", "60"}
