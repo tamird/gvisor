@@ -19,6 +19,6 @@ go_test(
     embed = [":docprocessor"],
     # runsc creates namespaces and cgroups for its sandboxes.
     privileged = True,
-    tags = ["nogotsan"],
+    race_detector = False,
     deps = ["//pkg/test/testutil"],
 )

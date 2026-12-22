@@ -391,7 +391,21 @@ def go_library(name, srcs, deps = [], imports = [], stateify = True, force_add_s
                 **kwargs,
             )
 
-def go_test(name, nogo = True, privileged = False, **kwargs):
+def without_race(tags):
+    """Returns the tags of a test that must not run with the Go race detector.
+
+    The "nogotsan" tag makes test filters exclude the test, e.g. those of the
+    lockdep syscall test configuration and internal TSAN runs.
+
+    Args:
+      tags: the tags of the test.
+
+    Returns:
+      A new list of tags.
+    """
+    return tags + ["nogotsan"]
+
+def go_test(name, nogo = True, privileged = False, race_detector = True, tags = [], **kwargs):
     """Wraps the standard go_test.
 
     Args:
@@ -399,12 +413,18 @@ def go_test(name, nogo = True, privileged = False, **kwargs):
       nogo: enable nogo analysis.
       privileged: the test runs as root on its own kernel. See
         with_test_requirements.
+      race_detector: the test can run with the Go race detector. If False,
+        no configuration that builds Go code with the race detector, such as
+        internal TSAN runs, runs the test. See without_race. rules_go names
+        its own string attribute "race".
+      tags: the test tags.
       **kwargs: standard go_test arguments.
     """
     if privileged:
         kwargs = with_test_requirements(kwargs, privileged = True)
     _go_test(
         name = name,
+        tags = tags if race_detector else without_race(tags),
         **kwargs,
     )
     if nogo:
@@ -416,19 +436,23 @@ def go_test(name, nogo = True, privileged = False, **kwargs):
             tags = ["nogo"],
         )
 
-def py_test(name, privileged = False, **kwargs):
+def py_test(name, privileged = False, race_detector = True, tags = [], **kwargs):
     """Wraps the standard py_test.
 
     Args:
       name: the rule name.
       privileged: the test runs as root on its own kernel. See
         with_test_requirements.
+      race_detector: the test can run with the Go race detector. See
+        go_test.
+      tags: the test tags.
       **kwargs: standard py_test arguments.
     """
     if privileged:
         kwargs = with_test_requirements(kwargs, privileged = True)
     _py_test(
         name = name,
+        tags = tags if race_detector else without_race(tags),
         **kwargs,
     )
 

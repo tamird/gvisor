@@ -13,7 +13,6 @@ go_binary(
         "xml.go",
     ],
     data = [
-        "//:release",
         "//test/runner/fuse",
         "//test/runner/setup_container",
     ],

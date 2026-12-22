@@ -73,7 +73,7 @@ go_test(
     srcs = ["vdso_test.go"],
     embed = [":time"],
     pure = True,
-    tags = ["nogotsan"],
+    race_detector = False,
     deps = [
         "//pkg/abi/linux",
         "@org_golang_x_sys//unix:go_default_library",

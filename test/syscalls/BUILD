@@ -619,6 +619,8 @@ syscall_test(
     add_hostinet = True,
     # Host-network sockets also need descriptors in the sentry.
     args = ["--host-nofile=131072"],
+    # Takes too long with the race detector.
+    race_detector = False,
     # ICMPPortExhaustion opens ICMP sockets until connect fails, up to 65,536.
     # Netstack takes ICMP identifiers from its ephemeral port range, so the
     # netstack variants hold 49,536 sockets open, and the sentry uses about
@@ -629,8 +631,6 @@ syscall_test(
     # headroom, because the executor does not give a test VM more memory after
     # it runs out (see tools/bazeldefs/exec.bzl).
     requirements = test_requirements(memory_mib = 1024),
-    # Takes too long under gotsan to run.
-    tags = ["nogotsan"],
     test = "//test/syscalls/linux:ping_socket_test",
 )
 
@@ -991,9 +991,9 @@ syscall_test(
     size = "large",
     add_hostinet = True,
     limit_ephemeral_ports = True,
+    # Takes too long with the race detector. Creates a lot of TCP sockets.
+    race_detector = False,
     shard_count = most_shards,
-    # Takes too long for TSAN. Creates a lot of TCP sockets.
-    tags = ["nogotsan"],
     test = "//test/syscalls/linux:socket_inet_loopback_nogotsan_test",
 )
 
@@ -1075,9 +1075,9 @@ syscall_test(
 syscall_test(
     size = "medium",
     add_hostinet = True,
+    # Takes too long with the race detector.
+    race_detector = False,
     shard_count = more_shards,
-    # Takes too long under gotsan to run.
-    tags = ["nogotsan"],
     test = "//test/syscalls/linux:socket_ipv4_udp_unbound_loopback_nogotsan_test",
 )
 

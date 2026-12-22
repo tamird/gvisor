@@ -308,13 +308,12 @@ $(_image_context_targets):
 	$(MAKE) --no-print-directory -f "$(_image_makefile)" _IMAGE_CONTEXT_PREPARED=1 ARCH="$(ARCH)" "$@"
 .PHONY: $(_image_context_targets)
 
-_cuda_context_options = $(_image_context_options) --@io_bazel_rules_go//go/config:race=false
 _cuda_context_targets := $(foreach op,$(_image_context_operations),$(addprefix $(op)-,$(CUDA_CONTEXT_IMAGES)))
 $(_cuda_context_targets):
 	@set -eu; image_context_dir=$$(mktemp -d); trap 'rm -rf "$$image_context_dir"' EXIT; \
 	$(MAKE) --no-print-directory -C "$(dir $(_image_root_makefile))" -f "$(_image_root_makefile)" copy \
 	  TARGETS=//images:source_contexts DESTINATION="$$image_context_dir/contexts.tar" \
-	  OPTIONS="$(OPTIONS) $(_cuda_context_options)" && \
+	  OPTIONS="$(OPTIONS) $(_image_context_options)" && \
 	tar --extract --file "$$image_context_dir/contexts.tar" --directory "$$image_context_dir" --same-permissions --no-same-owner && \
 	cd "$$image_context_dir" && \
 	$(MAKE) --no-print-directory -f "$(_image_makefile)" _IMAGE_CONTEXT_PREPARED=1 ARCH="$(ARCH)" "$@"

@@ -4,7 +4,7 @@ load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@rules_license//rules:license.bzl", "license")
 load("//tools:defs.bzl", "build_test", "gazelle", "go_export", "go_path")
 load("//tools:gazelle.bzl", "GAZELLE_PACKAGES")
-load("//tools:release.bzl", "RELEASE_RUNSC", "RELEASE_SIDECARS", "release_files")
+load("//tools:release.bzl", "RUNSC", "release_files", "sidecars")
 load("//tools/nogo:defs.bzl", "nogo_config")
 load("//tools/yamltest:defs.bzl", "yaml_test")
 load("//website:defs.bzl", "doc")
@@ -47,8 +47,20 @@ release_files(
     bins = [
         "//shim:containerd-shim-runsc-v1",
     ],
-    runsc = RELEASE_RUNSC,
-    sidecars = RELEASE_SIDECARS,
+    runsc = RUNSC["default"],
+    sidecars = sidecars("default"),
+    visibility = ["//visibility:public"],
+)
+
+# The race flavor of the release binaries: runsc and the Sentry with the Go
+# race detector and lockdep.
+release_files(
+    name = "release-race",
+    bins = [
+        "//shim:containerd-shim-runsc-v1",
+    ],
+    runsc = RUNSC["race"],
+    sidecars = sidecars("race"),
     visibility = ["//visibility:public"],
 )
 

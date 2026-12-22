@@ -63,19 +63,6 @@ def sidecars(flavor):
 # to find under the `gvisor-bin/` directory next to its own binary.
 SIDECARS = sidecars("default")
 
-# RELEASE_RUNSC and RELEASE_SIDECARS are the runsc binary and the sidecars of
-# the flavor matching the build configuration: race under --config=race,
-# default otherwise.
-RELEASE_RUNSC = select({
-    "//tools:gotsan": RUNSC["race"],
-    "//conditions:default": RUNSC["default"],
-})
-
-RELEASE_SIDECARS = select({
-    "//tools:gotsan": sidecars("race"),
-    "//conditions:default": sidecars("default"),
-})
-
 def _single_file(target):
     files = target[DefaultInfo].files.to_list()
     if len(files) != 1:

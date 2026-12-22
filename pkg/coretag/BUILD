@@ -26,7 +26,7 @@ go_test(
     ],
     embed = [":coretag"],
     pure = True,
-    tags = ["nogotsan"],
+    race_detector = False,
     deps = [
         "@org_golang_x_sys//unix:go_default_library",
     ],

@@ -137,9 +137,9 @@ go_test(
     # FIXME(gvisor.dev/issue/3374): Not working with all build systems.
     nogo = False,
     pure = True,
+    race_detector = False,
     tags = [
         "manual",
-        "nogotsan",
         "requires-kvm",
     ],
     deps = [
@@ -189,8 +189,8 @@ go_test(
     embed = [":kvm"],
     nogo = False,
     pure = True,
+    race_detector = False,
     rundir = ".",
-    tags = ["nogotsan"],
 )
 
 # setVCPUCounts is pure arithmetic and needs no KVM.
@@ -200,7 +200,7 @@ go_test(
     embed = [":kvm"],
     nogo = False,
     pure = True,
-    tags = ["nogotsan"],
+    race_detector = False,
 )
 
 go_test(
@@ -216,8 +216,8 @@ go_test(
     embed = [":kvm"],
     # FIXME(gvisor.dev/issue/3374): Not working with all build systems.
     nogo = False,
+    race_detector = False,
     tags = [
-        "nogotsan",
         "requires-kvm",
     ],
     deps = [

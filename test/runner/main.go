@@ -20,6 +20,7 @@ import (
 	"bufio"
 	"bytes"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"net/url"
@@ -28,6 +29,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"sync/atomic"
 	"syscall"
@@ -81,6 +83,7 @@ var (
 	nftables         = flag.Bool("nftables", false, "enables nftables")
 	kvmUseCPUNums    = flag.Bool("kvm-use-cpu-nums", false, "use cpu numbers in kvm platform")
 	inSandboxCgroup  = flag.String("in-sandbox-cgroup", "v1", "cgroup setup to use inside the sandbox (v1 or v2)")
+	release          = flag.String("release", "", "runfiles path of a release layout whose runsc and sidecars to use; overrides --runsc and the RUNTIME and GVISOR_SIDECAR_BINARIES_DIR environment variables")
 )
 
 const (
@@ -340,33 +343,12 @@ func printOne(dir string, file string, html bool, postfix string) {
 	}
 }
 
-func prepareSave(args []string, undeclaredOutputsDir string, index int) ([]string, string, error) {
-	// Create the state file directory.
-	dir, err := os.MkdirTemp(undeclaredOutputsDir, fmt.Sprintf("state.%v.", index))
-	if err != nil {
-		return args, "", fmt.Errorf("failed to create state file directory: %v", err)
-	}
-	// Pass the directory path of the state file to the sandbox.
-	args = append(args, "-TESTONLY-autosave-image-path", dir)
-	return args, dir, nil
-}
-
-func deleteSandbox(args []string, id string) error {
-	deleteArgs := append(args, "delete", "-force=true", id)
-	log.Infof("Executing: %v", append([]string{specutils.ExePath}, deleteArgs...))
-	deleteCmd := runscCommand(deleteArgs...)
-	if err := deleteCmd.Run(); err != nil {
-		return fmt.Errorf("delete error: %v", err)
-	}
-	return nil
-}
-
 // runRunsc runs spec in runsc in a standard test configuration.
 //
 // runsc logs will be saved to a path in TEST_UNDECLARED_OUTPUTS_DIR.
 //
 // Returns an error if the sandboxed application exits non-zero.
-func runRunsc(tc *gtest.TestCase, spec *specs.Spec) error {
+func runRunsc(tc *gtest.TestCase, spec *specs.Spec) (err error) {
 	var extraFiles []*os.File
 	var passFDArgs []string
 
@@ -512,62 +494,157 @@ func runRunsc(tc *gtest.TestCase, spec *specs.Spec) error {
 	if *inSandboxCgroup != "" {
 		args = append(args, "-in-sandbox-cgroup="+*inSandboxCgroup)
 	}
-
-	testLogDir := ""
-	runscLogDir := ""
-	runscCoverageDir := ""
-	undeclaredOutputsDir := ""
-	var currentSaveDir string
-	var saveArgs []string
-	var ok bool
-	undeclaredOutputsDir, ok = unix.Getenv("TEST_UNDECLARED_OUTPUTS_DIR")
-	if ok {
-		// Create log directory dedicated for this test.
-		testLogDir = filepath.Join(undeclaredOutputsDir, strings.ReplaceAll(name, "/", "_"))
-		if err := os.MkdirAll(testLogDir, 0755); err != nil {
-			return fmt.Errorf("could not create test dir: %v", err)
-		}
-		tmpDir, err := os.MkdirTemp(testLogDir, "runsc")
-		if err != nil {
-			return fmt.Errorf("could not create temp dir: %v", err)
-		}
-		runscLogDir = filepath.Join(tmpDir, "logs")
-		log.Infof("runsc logs: %s", runscLogDir)
-		// Pass a trailing slash to --debug-log flag to ensure that runscLogDir is
-		// populated with per-command log files. See specutils.DebugLogFile().
-		args = append(args, "-debug-log", runscLogDir+"/")
-		runscCoverageDir = filepath.Join(tmpDir, "coverage")
-		args = append(args, "-coverage-report", runscCoverageDir+"/")
-
-		// Default -log sends messages to stderr which makes reading the test log
-		// difficult. Instead, drop them when debug log is enabled given it's a
-		// better place for these messages.
-		args = append(args, "-log=/dev/null")
-
-		if *nftables {
-			args = append(args, "-TESTONLY-nftables=true")
-		}
-
-		// Create the state file.
-		if *save || *saveResume {
-			saveArgs = args
-			args, currentSaveDir, err = prepareSave(args, undeclaredOutputsDir, 0)
-			if err != nil {
-				return fmt.Errorf("prepareSave error: %v", err)
-			}
-			if *saveResume {
-				args = append(args, "-TESTONLY-autosave-resume=true")
-			}
-		}
-	} else if *save || *saveResume {
-		// TEST_UNDECLARED_OUTPUTS_DIR directory should be present with S/R to create
-		// the state file.
-		return fmt.Errorf("TEST_UNDECLARED_OUTPUTS_DIR is not set with S/R enabled")
+	if *nftables {
+		args = append(args, "-TESTONLY-nftables=true")
 	}
 
-	// Current process doesn't have CAP_SYS_ADMIN, create user namespace and run
-	// as root inside that namespace to get it.
-	sysProcAttr := &unix.SysProcAttr{
+	outputs, err := newTestOutputs(name)
+	if err != nil {
+		return err
+	}
+	log.Infof("runsc logs: %s", outputs.runscLogDir)
+	s := &sandbox{
+		id: id,
+		args: append(args,
+			// A trailing slash makes runsc write a log file for each command
+			// in runscLogDir. See specutils.OpenDebugLogFile.
+			"-debug-log", outputs.runscLogDir+"/",
+			"-coverage-report", outputs.runscCoverageDir+"/",
+			// The default -log sends messages to stderr, which makes the test
+			// log difficult to read. The debug log keeps these messages.
+			"-log=/dev/null",
+		),
+		bundleDir:  bundleDir,
+		extraFiles: extraFiles,
+		passFDArgs: passFDArgs,
+		outputs:    outputs,
+	}
+
+	// runsc writes its logs from here on.
+	defer func() {
+		err = errors.Join(err, checkRunscLogs(outputs.runscLogDir))
+		if err == nil {
+			// If the test passed, then we erase the log directory. This speeds up
+			// uploading logs in continuous integration & saves on disk space.
+			os.RemoveAll(outputs.testDir)
+		}
+	}()
+
+	signalled, stop := s.handleSIGTERM(name)
+	defer stop()
+
+	switch {
+	case *save:
+		return s.runSaveRestore(signalled)
+	case *saveResume:
+		return s.runSaveResume()
+	case *waitForPid != 0:
+		return s.runAfterWait()
+	default:
+		return s.run()
+	}
+}
+
+// testOutputs are the directories in TEST_UNDECLARED_OUTPUTS_DIR where a test
+// case keeps its outputs.
+type testOutputs struct {
+	// root is TEST_UNDECLARED_OUTPUTS_DIR.
+	root string
+	// testDir is the directory of the test case in root.
+	testDir string
+	// runscLogDir is the directory of the runsc debug logs, in testDir.
+	runscLogDir string
+	// runscCoverageDir is the directory of the runsc coverage reports, in
+	// testDir.
+	runscCoverageDir string
+}
+
+// newTestOutputs creates the output directories of the test case with the
+// given name.
+func newTestOutputs(name string) (testOutputs, error) {
+	root, ok := os.LookupEnv("TEST_UNDECLARED_OUTPUTS_DIR")
+	if !ok {
+		return testOutputs{}, errors.New("TEST_UNDECLARED_OUTPUTS_DIR is not set")
+	}
+	if root == "" {
+		return testOutputs{}, errors.New("TEST_UNDECLARED_OUTPUTS_DIR is empty")
+	}
+	testDir := filepath.Join(root, strings.ReplaceAll(name, "/", "_"))
+	if err := os.MkdirAll(testDir, 0755); err != nil {
+		return testOutputs{}, fmt.Errorf("could not create test dir: %w", err)
+	}
+	runscDir, err := os.MkdirTemp(testDir, "runsc")
+	if err != nil {
+		return testOutputs{}, fmt.Errorf("could not create temp dir: %w", err)
+	}
+	runscLogDir := filepath.Join(runscDir, "logs")
+	if err := os.Mkdir(runscLogDir, 0755); err != nil {
+		return testOutputs{}, fmt.Errorf("could not create log dir: %w", err)
+	}
+	return testOutputs{
+		root:             root,
+		testDir:          testDir,
+		runscLogDir:      runscLogDir,
+		runscCoverageDir: filepath.Join(runscDir, "coverage"),
+	}, nil
+}
+
+// newSaveDir creates a directory for the checkpoint with the given index.
+func (o testOutputs) newSaveDir(index int) (string, error) {
+	dir, err := os.MkdirTemp(o.root, fmt.Sprintf("state.%v.", index))
+	if err != nil {
+		return "", fmt.Errorf("failed to create state file directory: %w", err)
+	}
+	return dir, nil
+}
+
+// sandbox runs one test case in runsc.
+type sandbox struct {
+	// id is the container ID.
+	id string
+	// args are the runsc flags of every command.
+	args []string
+	// bundleDir is the OCI bundle of the container.
+	bundleDir string
+	// extraFiles are the host descriptors that passFDArgs pass to the
+	// sandbox.
+	extraFiles []*os.File
+	// passFDArgs are the --pass-fd flags of the commands that create the
+	// sandbox.
+	passFDArgs []string
+	// outputs are the output directories of the test case.
+	outputs testOutputs
+}
+
+// command returns a runsc command with the flags of the sandbox, then args.
+// The command writes to the stdout and stderr of the runner.
+func (s *sandbox) command(args ...string) *exec.Cmd {
+	args = append(slices.Clip(s.args), args...)
+	log.Infof("Executing: %v", append([]string{specutils.ExePath}, args...))
+	cmd := runscCommand(args...)
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	return cmd
+}
+
+// startCommand returns a runsc command that creates or starts the sandbox.
+// The command runs as root in a new user namespace, and gets the descriptors
+// that passFDArgs name.
+func (s *sandbox) startCommand(args ...string) *exec.Cmd {
+	cmd := s.command(args...)
+	cmd.ExtraFiles = s.extraFiles
+	runAsRoot(cmd)
+	if *container || *network == "host" {
+		cmd.SysProcAttr.Cloneflags |= unix.CLONE_NEWNET
+		wrapInSetupContainer(cmd)
+	}
+	return cmd
+}
+
+// runAsRoot makes cmd run as root in a new user and mount namespace, where it
+// has CAP_SYS_ADMIN, which the runner does not have.
+func runAsRoot(cmd *exec.Cmd) {
+	cmd.SysProcAttr = &unix.SysProcAttr{
 		Cloneflags: unix.CLONE_NEWUSER | unix.CLONE_NEWNS,
 		// Set current user/group as root inside the namespace.
 		UidMappings: []syscall.SysProcIDMap{
@@ -582,32 +659,134 @@ func runRunsc(tc *gtest.TestCase, spec *specs.Spec) error {
 			Gid: 0,
 		},
 	}
+}
 
-	var cmdArgs []string
-	if *waitForPid != 0 {
-		createArgs := append(args, "create")
-		createArgs = append(createArgs, passFDArgs...)
-		createArgs = append(createArgs, "-pid-file", filepath.Join(testLogDir, "pid"), "--bundle", bundleDir, id)
-		defer os.Remove(filepath.Join(testLogDir, "pid"))
-		log.Infof("Executing: %v", append([]string{specutils.ExePath}, createArgs...))
-		createCmd := runscCommand(createArgs...)
-		createCmd.ExtraFiles = extraFiles
-		createCmd.SysProcAttr = sysProcAttr
-		if *limitPorts {
-			createCmd.SysProcAttr.Cloneflags |= unix.CLONE_NEWNET
-			wrapInSetupContainer(createCmd)
+// run runs the test in a new sandbox. flags are more runsc flags.
+func (s *sandbox) run(flags ...string) error {
+	return s.startCommand(slices.Concat(flags, []string{"run"}, s.passFDArgs, []string{"--bundle", s.bundleDir, s.id})...).Run()
+}
+
+// restore restores the sandbox from the checkpoint in imagePath. flags are
+// more runsc flags.
+func (s *sandbox) restore(imagePath string, flags ...string) error {
+	return s.startCommand(slices.Concat(flags, []string{"restore"}, s.passFDArgs, []string{"--image-path", imagePath, "--bundle", s.bundleDir, s.id})...).Run()
+}
+
+// handleSIGTERM makes the runner print the stacks of the sandbox and send
+// SIGTERM to it when the runner gets SIGTERM, for example at the test timeout.
+// signalled reports whether the runner got SIGTERM. stop stops the handling.
+func (s *sandbox) handleSIGTERM(name string) (signalled *atomic.Bool, stop func()) {
+	signalled = new(atomic.Bool)
+	sig := make(chan os.Signal, 1)
+	signal.Notify(sig, unix.SIGTERM)
+	go func() {
+		got, ok := <-sig
+		if !ok {
+			return
 		}
-		createCmd.Stdout = os.Stdout
-		createCmd.Stderr = os.Stderr
-		if err := createCmd.Run(); err != nil {
-			return fmt.Errorf("could not create sandbox: %v", err)
+		signalled.Store(true)
+		log.Warningf("%s: Got signal: %v", name, got)
+		done := make(chan struct{})
+		go func() {
+			defer close(done)
+			s.command("debug", "--stacks", s.id).Run()
+		}()
+		select {
+		case <-time.After(3 * time.Second):
+			log.Infof("runsc debug --stacks is timeouted")
+		case <-done:
 		}
 
-		sandboxPidBytes, err := os.ReadFile(filepath.Join(testLogDir, "pid"))
+		log.Warningf("Send SIGTERM to the sandbox process")
+		s.command("debug", fmt.Sprintf("--signal=%d", unix.SIGTERM), s.id).Run()
+	}()
+	return signalled, func() {
+		signal.Stop(sig)
+		close(sig)
+	}
+}
+
+// runSaveRestore runs the test in a sandbox that saves a checkpoint and exits.
+// Then it restores the sandbox from each checkpoint until a checkpoint is
+// empty, which means that the test exited.
+func (s *sandbox) runSaveRestore(signalled *atomic.Bool) error {
+	saveDir, err := s.outputs.newSaveDir(0)
+	if err != nil {
+		return err
+	}
+	if err := s.run("-TESTONLY-autosave-image-path", saveDir); err != nil {
+		return fmt.Errorf("run error: %w", err)
+	}
+	for i := 1; ; i++ {
+		if signalled.Load() {
+			return errors.New("timeout")
+		}
+		restoreDir := saveDir
+		isEmpty, err := deleteIfEmptyCheckpointDir(restoreDir)
 		if err != nil {
-			return fmt.Errorf("could not read pid file: %v", err)
+			return err
 		}
-		msg := `
+		if isEmpty {
+			return nil
+		}
+
+		// Delete the existing sandbox.
+		if err := s.command("delete", "-force=true", s.id).Run(); err != nil {
+			printCheckpointDir(restoreDir)
+			os.RemoveAll(restoreDir)
+			return fmt.Errorf("delete error: %w", err)
+		}
+
+		// Restore into a new sandbox.
+		saveDir, err = s.outputs.newSaveDir(i)
+		if err != nil {
+			printCheckpointDir(restoreDir)
+			os.RemoveAll(restoreDir)
+			return err
+		}
+		if err := s.restore(restoreDir, "-TESTONLY-autosave-image-path", saveDir); err != nil {
+			printCheckpointDir(restoreDir)
+			os.RemoveAll(restoreDir)
+			os.RemoveAll(saveDir)
+			return fmt.Errorf("after restore error: %w", err)
+		}
+		// Delete the checkpoint that the sandbox restored from.
+		os.RemoveAll(restoreDir)
+	}
+}
+
+// runSaveResume runs the test in a sandbox that saves checkpoints and
+// continues to run after each save.
+func (s *sandbox) runSaveResume() error {
+	// runsc writes nothing to the checkpoint directory in this mode, but
+	// autosave needs one.
+	saveDir, err := s.outputs.newSaveDir(0)
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(saveDir)
+	if err := s.run("-TESTONLY-autosave-image-path", saveDir, "-TESTONLY-autosave-resume=true"); err != nil {
+		return fmt.Errorf("save resume error: %w", err)
+	}
+	return nil
+}
+
+// runAfterWait creates the sandbox, then waits for --wait-for-pid or SIGUSR1
+// so that a debugger can attach to the sandbox. Then it starts the test and
+// waits for it to exit.
+func (s *sandbox) runAfterWait() error {
+	pidFile := filepath.Join(s.outputs.testDir, "pid")
+	defer os.Remove(pidFile)
+	create := s.startCommand(slices.Concat([]string{"create"}, s.passFDArgs, []string{"-pid-file", pidFile, "--bundle", s.bundleDir, s.id})...)
+	if err := create.Run(); err != nil {
+		return fmt.Errorf("could not create sandbox: %w", err)
+	}
+
+	sandboxPidBytes, err := os.ReadFile(pidFile)
+	if err != nil {
+		return fmt.Errorf("could not read pid file: %w", err)
+	}
+	msg := `
 
 		Sandbox is running. You can now attach to it from a debugger of your choice.
 		For example, with Delve you can call: $ dlv attach %s.
@@ -617,200 +796,127 @@ func runRunsc(tc *gtest.TestCase, spec *specs.Spec) error {
 		If you're running a test using Make/docker, you'll have to obtain the runsc and test PIDs manually.
 		To attach run: $ dlv attach $(ps aux | grep -m 1 -e 'runsc-sandbox' | awk '{print $2}')
 		To signal the test process run: $ kill -SIGUSR1 $(ps aux | grep -m 1 -e 'bash.*test/syscalls' | awk '{print $2}')`
-		log.Infof(msg, sandboxPidBytes, *waitForPid, os.Getpid())
+	log.Infof(msg, sandboxPidBytes, *waitForPid, os.Getpid())
 
-		sigCh := make(chan os.Signal, 1)
-		signal.Notify(sigCh, unix.SIGUSR1)
-		select {
-		case <-sigCh:
-		case <-time.After(*waitForPid):
-		}
-		signal.Reset(unix.SIGUSR1)
-
-		cmdArgs = append(args, "start", id)
-	} else {
-		cmdArgs = append(args, "run")
-		cmdArgs = append(cmdArgs, passFDArgs...)
-		cmdArgs = append(cmdArgs, "--bundle", bundleDir, id)
+	sigCh := make(chan os.Signal, 1)
+	signal.Notify(sigCh, unix.SIGUSR1)
+	select {
+	case <-sigCh:
+	case <-time.After(*waitForPid):
 	}
-	log.Infof("Executing: %v", append([]string{specutils.ExePath}, cmdArgs...))
-	cmd := runscCommand(cmdArgs...)
-	if *waitForPid == 0 {
-		cmd.ExtraFiles = extraFiles
-	}
-	cmd.SysProcAttr = sysProcAttr
-	if *container || *network == "host" || (cmd.SysProcAttr.Cloneflags&unix.CLONE_NEWNET != 0) {
-		cmd.SysProcAttr.Cloneflags |= unix.CLONE_NEWNET
-		wrapInSetupContainer(cmd)
-	}
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
-	sig := make(chan os.Signal, 1)
-	defer close(sig)
-	signalled := atomic.Bool{}
-	signal.Notify(sig, unix.SIGTERM)
-	defer signal.Stop(sig)
-	go func() {
-		s, ok := <-sig
-		if !ok {
-			return
-		}
-		signalled.Store(true)
-		log.Warningf("%s: Got signal: %v", name, s)
-		done := make(chan bool, 1)
-		dArgs := append([]string{}, args...)
-		dArgs = append(dArgs, "debug", "--stacks", id)
-		log.Infof("Executing: %v", append([]string{specutils.ExePath}, dArgs...))
-		go func(dArgs []string) {
-			debug := runscCommand(dArgs...)
-			debug.Stdout = os.Stdout
-			debug.Stderr = os.Stderr
-			debug.Run()
-			done <- true
-		}(dArgs)
+	signal.Reset(unix.SIGUSR1)
 
-		timeout := time.After(3 * time.Second)
-		select {
-		case <-timeout:
-			log.Infof("runsc debug --stacks is timeouted")
-		case <-done:
-		}
-
-		log.Warningf("Send SIGTERM to the sandbox process")
-		dArgs = append(args, "debug",
-			fmt.Sprintf("--signal=%d", unix.SIGTERM),
-			id)
-		log.Infof("Executing: %v", append([]string{specutils.ExePath}, dArgs...))
-		signal := runscCommand(dArgs...)
-		signal.Stdout = os.Stdout
-		signal.Stderr = os.Stderr
-		signal.Run()
-	}()
-
-	if *save {
-		err = cmd.Run()
-		if err != nil {
-			return fmt.Errorf("run error: %v", err)
-		}
-
-		// Restore the sandbox with the previous state file.
-		for i := 1; ; i++ {
-			if signalled.Load() {
-				return fmt.Errorf("timeout")
-			}
-			currentRestoreDir := currentSaveDir
-			// Check if the latest state file is valid. If the file
-			// is empty, delete it and exit the loop.
-			isEmpty, err := deleteIfEmptyCheckpointDir(currentRestoreDir)
-			if err != nil {
-				return err
-			}
-			if isEmpty {
-				break
-			}
-
-			// Delete the existing sandbox.
-			if err := deleteSandbox(saveArgs, id); err != nil {
-				printCheckpointDir(currentRestoreDir)
-				os.RemoveAll(currentRestoreDir)
-				return fmt.Errorf("deleteSandbox error %v", err)
-			}
-
-			// Restore into new sandbox.
-			restoreArgs := saveArgs
-			restoreArgs, currentSaveDir, err = prepareSave(restoreArgs, undeclaredOutputsDir, i)
-			if err != nil {
-				printCheckpointDir(currentRestoreDir)
-				os.RemoveAll(currentRestoreDir)
-				return fmt.Errorf("prepareSave error: %v", err)
-			}
-			restoreArgs = append(restoreArgs, "restore")
-			restoreArgs = append(restoreArgs, passFDArgs...)
-			restoreArgs = append(restoreArgs, "--image-path", currentRestoreDir, "--bundle", bundleDir, id)
-			log.Infof("Executing: %v", append([]string{specutils.ExePath}, restoreArgs...))
-			restoreCmd := runscCommand(restoreArgs...)
-			restoreCmd.ExtraFiles = extraFiles
-			restoreCmd.SysProcAttr = sysProcAttr
-			if *container || *network == "host" || (restoreCmd.SysProcAttr.Cloneflags&unix.CLONE_NEWNET != 0) {
-				restoreCmd.SysProcAttr.Cloneflags |= unix.CLONE_NEWNET
-				wrapInSetupContainer(restoreCmd)
-			}
-			restoreCmd.Stdout = os.Stdout
-			restoreCmd.Stderr = os.Stderr
-			if err := restoreCmd.Run(); err != nil {
-				printCheckpointDir(currentRestoreDir)
-				os.RemoveAll(currentRestoreDir)
-				os.RemoveAll(currentSaveDir)
-				return fmt.Errorf("after restore error: %v", err)
-			}
-			// After the restore is successful, we can delete the checkpoint we restored from.
-			os.RemoveAll(currentRestoreDir)
-		}
-	} else if *saveResume {
-		err = cmd.Run()
-		if currentSaveDir != "" {
-			// As of writing, save/resume tests don't actually write anything to
-			// currentSaveDir, so unconditionally delete it. It is still needed to
-			// enable autosave.
-			os.RemoveAll(currentSaveDir)
-		}
-		if err != nil {
-			return fmt.Errorf("save resume error: %v", err)
-		}
-	} else {
-		err = cmd.Run()
-		if *waitForPid != 0 {
-			if err != nil {
-				return fmt.Errorf("could not start container: %v", err)
-			}
-			waitArgs := append(args, "wait", id)
-			log.Infof("Executing: %v", append([]string{specutils.ExePath}, waitArgs...))
-			waitCmd := runscCommand(waitArgs...)
-			waitCmd.SysProcAttr = sysProcAttr
-			waitCmd.Stderr = os.Stderr
-
-			buf := bytes.NewBuffer(nil)
-			waitCmd.Stdout = buf
-			err = waitCmd.Run()
-			wres := struct {
-				ID         string `json:"id"`
-				ExitStatus int    `json:"exitStatus"`
-			}{}
-			if err := json.NewDecoder(buf).Decode(&wres); err != nil {
-				return fmt.Errorf("could not decode wait result: %v", err)
-			}
-			if wres.ExitStatus != 0 {
-				return fmt.Errorf("test failed with status: %d", wres.ExitStatus)
-			}
-		}
-	}
-	if err == nil && len(testLogDir) > 0 {
-		var warningsFound []string
-		files, err := os.ReadDir(runscLogDir)
-		if err != nil {
-			return err
-		}
-		for _, file := range files {
-			f, err := os.Open(filepath.Join(runscLogDir, file.Name()))
-			if err != nil {
-				return err
-			}
-			scanner := bufio.NewScanner(f)
-			for scanner.Scan() {
-				if line := scanner.Text(); isWarning(line) {
-					warningsFound = append(warningsFound, strings.TrimSpace(line))
-				}
-			}
-		}
-		if len(warningsFound) > 0 {
-			return fmt.Errorf("warnings found: %s", warningsFound)
-		}
-		// If the test passed, then we erase the log directory. This speeds up
-		// uploading logs in continuous integration & saves on disk space.
-		os.RemoveAll(testLogDir)
+	start := s.startCommand("start", s.id)
+	// The create command passed the descriptors to the sandbox.
+	start.ExtraFiles = nil
+	if err := start.Run(); err != nil {
+		return fmt.Errorf("could not start container: %w", err)
 	}
 
+	wait := s.command("wait", s.id)
+	runAsRoot(wait)
+	var stdout bytes.Buffer
+	wait.Stdout = &stdout
+	err = wait.Run()
+	var wres struct {
+		ID         string `json:"id"`
+		ExitStatus int    `json:"exitStatus"`
+	}
+	if err := json.NewDecoder(&stdout).Decode(&wres); err != nil {
+		return fmt.Errorf("could not decode wait result: %w", err)
+	}
+	if wres.ExitStatus != 0 {
+		return fmt.Errorf("test failed with status: %d", wres.ExitStatus)
+	}
 	return err
+}
+
+// checkRunscLogs returns the errors that the runsc logs in dir report: Go race
+// detector reports and unexpected warnings. It prints the race reports to
+// stderr.
+//
+// The Sentry and the gofer write their stderr, and thus their race reports, to
+// the runsc logs. The runsc commands that the runner starts write their stderr
+// to the test log, and they exit with status 66 instead of 0 after they report
+// a race.
+func checkRunscLogs(dir string) error {
+	warnings, races, err := scanRunscLogs(dir)
+	if err != nil {
+		return err
+	}
+	for _, race := range races {
+		fmt.Fprintln(os.Stderr, race)
+	}
+	var errs []error
+	if len(races) > 0 {
+		errs = append(errs, fmt.Errorf("%d data race(s) found in runsc logs %s", len(races), dir))
+	}
+	if len(warnings) > 0 {
+		errs = append(errs, fmt.Errorf("warnings found: %s", warnings))
+	}
+	return errors.Join(errs...)
+}
+
+// raceReportDelimiter is the line that the Go race detector prints before
+// and after each report.
+const raceReportDelimiter = "=================="
+
+// scanRunscLogs returns the unexpected warnings and the Go race detector
+// reports in the runsc log files in dir.
+func scanRunscLogs(dir string) (warnings []string, races []string, err error) {
+	files, err := os.ReadDir(dir)
+	if err != nil {
+		return nil, nil, err
+	}
+	for _, file := range files {
+		path := filepath.Join(dir, file.Name())
+		fileWarnings, fileRaces, err := scanRunscLog(path)
+		if err != nil {
+			return nil, nil, fmt.Errorf("scanning %s: %w", path, err)
+		}
+		warnings = append(warnings, fileWarnings...)
+		races = append(races, fileRaces...)
+	}
+	return warnings, races, nil
+}
+
+func scanRunscLog(path string) (warnings []string, races []string, err error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, nil, err
+	}
+	defer func() {
+		err = errors.Join(err, f.Close())
+	}()
+	scanner := bufio.NewScanner(f)
+	// With -log-packets and -strace, a log line can be much longer than the
+	// default limit of 64 KiB.
+	scanner.Buffer(nil, 64<<20)
+	var race []string
+	addRace := func() {
+		races = append(races, path+":\n"+strings.Join(race, "\n"))
+		race = nil
+	}
+	for scanner.Scan() {
+		line := scanner.Text()
+		if race != nil {
+			race = append(race, line)
+			if line == raceReportDelimiter {
+				addRace()
+			}
+			continue
+		}
+		switch {
+		case line == "WARNING: DATA RACE":
+			race = []string{raceReportDelimiter, line}
+		case isWarning(line):
+			warnings = append(warnings, strings.TrimSpace(line))
+		}
+	}
+	if race != nil {
+		addRace()
+	}
+	return warnings, races, scanner.Err()
 }
 
 // Regex matching some performance-related warnings that are safe to ignore in tests.
@@ -1240,6 +1346,22 @@ func main() {
 		log.Infof("Host RLIMIT_NOFILE: soft=%d hard=%d", limit.Cur, limit.Max)
 	}
 
+	if *release != "" {
+		runsc, err := testutil.FindFile(filepath.Join(*release, "runsc"))
+		if err != nil {
+			fatalf("finding runsc in release %q: %v", *release, err)
+		}
+		sidecars, err := testutil.FindFile(filepath.Join(*release, "gvisor-bin"))
+		if err != nil {
+			fatalf("finding sidecars in release %q: %v", *release, err)
+		}
+		if err := flag.Set("runsc", runsc); err != nil {
+			fatalf("setting --runsc: %v", err)
+		}
+		if err := os.Setenv("GVISOR_SIDECAR_BINARIES_DIR", sidecars); err != nil {
+			fatalf("setting GVISOR_SIDECAR_BINARIES_DIR: %v", err)
+		}
+	}
 	if *platform != "native" {
 		if err := testutil.ConfigureExePath(); err != nil {
 			panic(err.Error())

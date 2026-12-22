@@ -1,7 +1,31 @@
 """Defines a rule for syscall test targets."""
 
 load("@bazel_skylib//rules:native_binary.bzl", "native_test")
-load("//tools:defs.bzl", "default_platform", "kcfi_executable", "platform_capabilities", "platforms", "save_restore_platforms", "with_test_requirements")
+load("//tools:defs.bzl", "default_platform", "kcfi_executable", "platform_capabilities", "platforms", "save_restore_platforms", "test_requirements", "with_test_requirements", "without_race")
+
+# The memory, in MiB, of a race variant's test VM. The race detector keeps
+# shadow memory and history for the memory that Go code uses, so a sandbox
+# needs more memory than the default VM of a small or medium test has.
+_RACE_MEMORY_MIB = 2048
+
+# The default timeout of each test size.
+_SIZE_TIMEOUTS = {
+    "small": "short",
+    "medium": "moderate",
+    "large": "long",
+    "enormous": "eternal",
+}
+
+# The timeout of a race variant for each timeout of its test: the next longer
+# timeout, or eternal. The race flavor of runsc also has the lockdep checker,
+# which makes system call tests slower still. On ARM64, a sendfile_test
+# variant takes up to 620 seconds, about twice the 300-second moderate timeout.
+_RACE_TIMEOUTS = {
+    "short": "moderate",
+    "moderate": "long",
+    "long": "eternal",
+    "eternal": "eternal",
+}
 
 # Maps platform names to a GVISOR_PLATFORM_SUPPORT environment variable consumed by platform_util.cc
 _platform_support_env_vars = {
@@ -40,6 +64,9 @@ def _syscall_test(
         requires_atime = False,
         add_host_random = False,
         requirements = None,
+        race_detector = True,
+        size = "medium",
+        timeout = None,
         args = [],
         **kwargs):
     limit_ephemeral_ports = limit_ephemeral_ports and (network == "host" or platform == "native")
@@ -96,9 +123,10 @@ def _syscall_test(
     tags.append("requires-net:ipv4")
     tags.append("block-network")
 
-    # gotsan makes sense only if tests are running in gVisor.
-    if platform == "native":
-        tags.append("nogotsan")
+    # The race detector instruments runsc, so only tests that run in gVisor
+    # can run with it. Tests that restore a sandbox are too slow with it: on
+    # ARM64, mmap_test takes 44 of the 60 minutes of the eternal timeout.
+    race_variant = race_detector and platform != "native" and not save
 
     if container == None:
         # Containerize in the following cases:
@@ -164,28 +192,55 @@ def _syscall_test(
         )
     kcfi_test = ":" + kcfi_name
 
-    # Native, ptrace and systrap tests create namespaces.
-    kwargs = with_test_requirements(
-        kwargs,
-        requirements = requirements,
-        privileged = platform in ("native", "ptrace", "systrap"),
-    )
-
+    # setup_container takes the runner and the test binary, then the runner's
+    # arguments.
     runner = Label("//test/runner:runner")
+    setup_container = Label("//test/runner/setup_container")
     launch_args = ["--syscall-test", "$(rootpath %s)" % runner, "$(rootpath %s)" % kcfi_test]
 
     # Native always uses a host directory; FUSE variants use guest tmpfs.
     if requires_atime and (platform == "native" or not use_tmpfs):
         launch_args.append("--require-atime")
+    launch_args += runner_args + args
 
+    # Native, ptrace and systrap tests create namespaces.
+    privileged = platform in ("native", "ptrace", "systrap")
+    requirements = requirements or test_requirements()
     native_test(
         name = name,
-        src = Label("//test/runner/setup_container"),
+        src = setup_container,
         out = name,
-        args = launch_args + runner_args + args,
-        data = [runner, kcfi_test],
-        tags = tags,
-        **kwargs,
+        args = launch_args,
+        data = [runner, kcfi_test, Label("//:release")],
+        tags = tags if race_variant else without_race(tags),
+        size = size,
+        timeout = timeout,
+        **with_test_requirements(kwargs, requirements = requirements, privileged = privileged),
+    )
+
+    if not race_variant:
+        return
+
+    # The race variant runs runsc built with the Go race detector, from
+    # //:release-race. With --release, the runner uses it in place of RUNTIME
+    # and GVISOR_SIDECAR_BINARIES_DIR, so that the variant cannot run another
+    # runsc.
+    race_release = Label("//:release-race")
+    race_requirements = test_requirements(
+        cpus = requirements.cpus,
+        memory_mib = max(_RACE_MEMORY_MIB, requirements.memory_mib or 0),
+    )
+    native_test(
+        name = name + "_race",
+        src = setup_container,
+        out = name + "_race",
+        # The runfiles path of race_release.
+        args = launch_args + ["--release=release-race"],
+        data = [runner, kcfi_test, race_release],
+        tags = tags + ["race"],
+        size = size,
+        timeout = _RACE_TIMEOUTS[timeout or _SIZE_TIMEOUTS[size]],
+        **with_test_requirements(kwargs, requirements = race_requirements, privileged = privileged),
     )
 
 def all_platforms():
@@ -220,6 +275,12 @@ def syscall_test_variants(
         nftables = False,
         kvm_use_cpu_nums = False,
         in_sandbox_cgroup = "v1",
+        race_detector = True,
+        limit_ephemeral_ports = False,
+        requires_atime = False,
+        add_host_random = False,
+        requirements = None,
+        args = [],
         **kwargs):
     """Generates syscall tests for all variants.
 
@@ -249,9 +310,17 @@ def syscall_test_variants(
       nftables: if nftables is true, enable nftables.
       kvm_use_cpu_nums: use cpu numbers in kvm platform.
       in_sandbox_cgroup: cgroup version to use inside the sandbox.
-      **kwargs: Additional test arguments; requires_atime enables host atime updates.
-        add_host_random binds the host random device at /dev/random.
-        requirements is the result of test_requirements.
+      race_detector: add a `_race` variant of each test that runs in gVisor
+        and does not restore. It runs runsc built with the Go race detector.
+        If False, the tests must not run with the race detector. See
+        without_race.
+      limit_ephemeral_ports: limit the ephemeral port range in the test's
+        network namespace.
+      requires_atime: the test needs host atime updates.
+      add_host_random: bind the host random device at /dev/random.
+      requirements: the result of test_requirements.
+      args: more runner arguments.
+      **kwargs: more test rule arguments.
     """
     for platform, platform_tags in all_platforms():
         # Add directfs to the default platform variant.
@@ -279,6 +348,12 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
+            race_detector = race_detector,
+            limit_ephemeral_ports = limit_ephemeral_ports,
+            requires_atime = requires_atime,
+            add_host_random = add_host_random,
+            requirements = requirements,
+            args = args,
             **kwargs,
         )
 
@@ -305,6 +380,12 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
+            race_detector = race_detector,
+            limit_ephemeral_ports = limit_ephemeral_ports,
+            requires_atime = requires_atime,
+            add_host_random = add_host_random,
+            requirements = requirements,
+            args = args,
             **kwargs,
         )
 
@@ -333,6 +414,12 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
+            race_detector = race_detector,
+            limit_ephemeral_ports = limit_ephemeral_ports,
+            requires_atime = requires_atime,
+            add_host_random = add_host_random,
+            requirements = requirements,
+            args = args,
             **kwargs,
         )
     if not use_tmpfs:
@@ -359,6 +446,12 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
+            race_detector = race_detector,
+            limit_ephemeral_ports = limit_ephemeral_ports,
+            requires_atime = requires_atime,
+            add_host_random = add_host_random,
+            requirements = requirements,
+            args = args,
             **kwargs,
         )
     if add_fusefs:
@@ -383,6 +476,12 @@ def syscall_test_variants(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
+            race_detector = race_detector,
+            limit_ephemeral_ports = limit_ephemeral_ports,
+            requires_atime = requires_atime,
+            add_host_random = add_host_random,
+            requirements = requirements,
+            args = args,
             **kwargs,
         )
 
@@ -406,11 +505,18 @@ def syscall_test(
         tags = None,
         save = None,
         size = "medium",
+        timeout = None,
         overlay = False,
         nftables = False,
         perf = False,
         kvm_use_cpu_nums = False,
         in_sandbox_cgroup = "v1",
+        race_detector = True,
+        limit_ephemeral_ports = False,
+        requires_atime = False,
+        add_host_random = False,
+        requirements = None,
+        args = [],
         **kwargs):
     """syscall_test is a macro that will create targets for all platforms.
 
@@ -434,14 +540,23 @@ def syscall_test(
       leak_check: enables leak check.
       save: enables save/restore and save/resume test variants.
       size: test size.
+      timeout: timeout of the tests that do not save.
       overlay: add overlayfs test variants.
       nftables: if nftables is true, enable nftables.
       perf: test is a benchmark.
       kvm_use_cpu_nums: use cpu numbers in kvm platform.
       in_sandbox_cgroup: cgroup version to use inside the sandbox.
-      **kwargs: Additional test arguments; requires_atime enables host atime updates.
-        add_host_random binds the host random device at /dev/random.
-        requirements is the result of test_requirements.
+      race_detector: add a `_race` variant of each test that runs in gVisor
+        and does not restore. It runs runsc built with the Go race detector.
+        If False, or if perf is True, the tests must not run with the race
+        detector. See without_race.
+      limit_ephemeral_ports: limit the ephemeral port range in the test's
+        network namespace.
+      requires_atime: the test needs host atime updates.
+      add_host_random: bind the host random device at /dev/random.
+      requirements: the result of test_requirements.
+      args: more runner arguments.
+      **kwargs: more test rule arguments.
     """
     if not tags:
         tags = []
@@ -455,6 +570,9 @@ def syscall_test(
         save = not perf and not add_host_tty
     if perf:
         tags.append("perf")
+
+        # The race detector distorts benchmark results.
+        race_detector = False
 
     if allow_native:
         _syscall_test(
@@ -470,8 +588,15 @@ def syscall_test(
             debug = debug,
             container = container,
             one_sandbox = one_sandbox,
+            timeout = timeout,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
+            race_detector = race_detector,
+            limit_ephemeral_ports = limit_ephemeral_ports,
+            requires_atime = requires_atime,
+            add_host_random = add_host_random,
+            requirements = requirements,
+            args = args,
             **kwargs,
         )
 
@@ -496,10 +621,17 @@ def syscall_test(
         False,  # save, generate all tests without save variant.
         False,  # save_resume, generate all tests without save_resume variant.
         size,
+        timeout,
         overlay = overlay,
         nftables = nftables,
         kvm_use_cpu_nums = kvm_use_cpu_nums,
         in_sandbox_cgroup = in_sandbox_cgroup,
+        race_detector = race_detector,
+        limit_ephemeral_ports = limit_ephemeral_ports,
+        requires_atime = requires_atime,
+        add_host_random = add_host_random,
+        requirements = requirements,
+        args = args,
         **kwargs,
     )
 
@@ -509,8 +641,6 @@ def syscall_test(
         # estimate when the test itself needs more memory.
         save_size = "enormous" if size == "enormous" else "large"
 
-        # Disable go sanitizers for save tests.
-        tags.append("nogotsan")
         syscall_test_variants(
             test,
             use_tmpfs,
@@ -536,6 +666,12 @@ def syscall_test(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
+            race_detector = race_detector,
+            limit_ephemeral_ports = limit_ephemeral_ports,
+            requires_atime = requires_atime,
+            add_host_random = add_host_random,
+            requirements = requirements,
+            args = args,
             **kwargs,
         )
 
@@ -565,5 +701,11 @@ def syscall_test(
             nftables = nftables,
             kvm_use_cpu_nums = kvm_use_cpu_nums,
             in_sandbox_cgroup = in_sandbox_cgroup,
+            race_detector = race_detector,
+            limit_ephemeral_ports = limit_ephemeral_ports,
+            requires_atime = requires_atime,
+            add_host_random = add_host_random,
+            requirements = requirements,
+            args = args,
             **kwargs,
         )

@@ -250,7 +250,7 @@ smoke-tests: $(RUNTIME_BIN) ## Runs a simple smoke test after building runsc.
 	@$(RUNTIME_BIN) --alsologtostderr --network none --debug --TESTONLY-unsafe-nonroot=true --rootless do true
 .PHONY: smoke-tests
 
-smoke-race-tests: RUNSC_TARGET = $(RACE_FLAGS) //runsc:runsc-race
+smoke-race-tests: RUNSC_TARGET = //runsc:runsc-race
 smoke-race-tests: $(RUNTIME_BIN) ## Runs a smoke test after build building runsc in race configuration.
 	@$(RUNTIME_BIN) --alsologtostderr --network none --debug --TESTONLY-unsafe-nonroot=true --rootless do true
 .PHONY: smoke-race-tests
@@ -297,10 +297,12 @@ HOST_KERNEL ?= $(shell uname -r)
 #   make syscall-tests TARGETS="//test/syscalls:signalfd_test_runsc_systrap_shared //test/syscalls:link_test_runsc_systrap_shared"
 # To run a single syscall test with the lockdep lock-order checker:
 #   make syscall-tests TARGETS=//test/syscalls:signalfd_test_runsc_systrap_shared BAZEL_OPTIONS=--config=lockdep OPTIONS=--nocache_test_results
-# To run a single syscall test with the Go race detector in runsc and the Sentry:
-#   make syscall-tests TARGETS=//test/syscalls:signalfd_test_runsc_systrap_shared BAZEL_OPTIONS=--config=race OPTIONS=--nocache_test_results
+# To run a single syscall test with the Go race detector in runsc and the Sentry,
+# run its race variant. It always runs runsc from //:release-race, whatever
+# RUNSC_TARGET, RUNTIME_BIN or STAGED_BINARIES select:
+#   make syscall-tests TARGETS=//test/syscalls:signalfd_test_runsc_systrap_shared_race OPTIONS=--nocache_test_results
 # To also stop the Sentry at the first race it finds:
-#   make syscall-tests TARGETS=//test/syscalls:signalfd_test_runsc_systrap_shared BAZEL_OPTIONS=--config=race OPTIONS="--nocache_test_results --test_env=GORACE=halt_on_error=1"
+#   make syscall-tests TARGETS=//test/syscalls:signalfd_test_runsc_systrap_shared_race OPTIONS="--nocache_test_results --test_env=GORACE=halt_on_error=1"
 # To find the boot log of a run (e.g. to read a sentry panic). TEST= is a
 # substring of the test name, so a prefix like "signalfd" matches
 # signalfd_test_runsc_systrap_shared:
@@ -309,7 +311,8 @@ HOST_KERNEL ?= $(shell uname -r)
 # (sudo make syscall-tests strips privileges, so use the sudo rule; ARGS are
 # gtest flags):
 #   make sudo TARGETS=//test/syscalls/linux:chown_test ARGS='--gtest_filter=*Root*'
-# The runner finds the matching runsc and Sentry in its Bazel runfiles.
+# The runner finds the matching runsc and Sentry in the test's runfiles:
+# //:release, or //:release-race for race variants.
 # Stage a runtime when the caller selects other binaries or an install path.
 ifneq (,$(strip $(STAGED_BINARIES) $(EXTRA_SIDECAR_TARGETS) $(filter-out //runsc,$(RUNSC_TARGET)) \
                 $(filter-out file,$(origin RUNTIME_BIN) $(origin RUNTIME_DIR))))
@@ -317,9 +320,10 @@ syscall-tests: $(RUNTIME_BIN)
 syscall-tests: syscall_runtime_flags = --test_env=RUNTIME=$(RUNTIME_BIN) --test_env=GVISOR_SIDECAR_BINARIES_DIR=$(RUNTIME_DIR)/gvisor-bin
 endif
 # Syscall tests run test binaries built with KCFI. Build only the test targets,
-# so that Bazel does not also build each test binary without KCFI.
+# so that Bazel does not also build each test binary without KCFI. Without
+# TARGETS, skip the race variants, unless OPTIONS sets --test_tag_filters.
 syscall-tests:
-	@$(call test,$(OPTIONS) $(syscall_runtime_flags) --test_env=HOST_KERNEL=$(HOST_KERNEL) --cxxopt=-Werror --build_tests_only $(PARTITIONS) $(if $(TARGETS),-- $(TARGETS),test/syscalls/... test/rtnetlink/...))
+	@$(call test,$(if $(TARGETS),,--test_tag_filters=-race) $(OPTIONS) $(syscall_runtime_flags) --test_env=HOST_KERNEL=$(HOST_KERNEL) --cxxopt=-Werror --build_tests_only $(PARTITIONS) $(if $(TARGETS),-- $(TARGETS),test/syscalls/... test/rtnetlink/...))
 .PHONY: syscall-tests
 
 # `make syscall-test-boot-log` prints the newest runsc boot log written by a

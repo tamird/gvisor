@@ -75,9 +75,9 @@ go_test(
     embed = [":slimvm"],
     # TODO: b/529809802 - Enable nogo.
     nogo = False,
+    race_detector = False,
     tags = [
         "manual",
-        "nogotsan",
         "noguitar",
         "notap",
         "requires-slimvm",

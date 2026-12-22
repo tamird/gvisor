@@ -109,3 +109,53 @@ func TestPrintCheckpointDir(t *testing.T) {
 		})
 	}
 }
+
+func TestScanRunscLogs(t *testing.T) {
+	dir := t.TempDir()
+	race := strings.Join([]string{
+		"==================",
+		"WARNING: DATA RACE",
+		"Read at 0x00c000123456 by goroutine 7:",
+		"  gvisor.dev/gvisor/pkg/sentry/kernel.(*FDTable).GetLastFd()",
+		"==================",
+	}, "\n")
+	logs := map[string]string{
+		"runsc.log.boot.txt": strings.Join([]string{
+			"I1221 12:00:00.000000       1 main.go:1] Starting",
+			// With -log-packets and -strace, a line can be longer than the
+			// default bufio.Scanner limit of 64 KiB.
+			"I1221 12:00:00.000000       1 main.go:1] " + strings.Repeat("x", 128<<10),
+			race,
+			"W1221 12:00:00.000000       1 main.go:1] Unexpected warning",
+			"W1221 12:00:00.000000       1 main.go:1] Pass-through networking enabled",
+		}, "\n"),
+		"runsc.log.gofer.txt": strings.Join([]string{
+			"I1221 12:00:00.000000       1 main.go:1] Starting",
+			"==================",
+			"WARNING: DATA RACE",
+			"Write at 0x00c000123456 by goroutine 8:",
+		}, "\n"),
+	}
+	for name, contents := range logs {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(contents+"\n"), 0644); err != nil {
+			t.Fatalf("WriteFile: %v", err)
+		}
+	}
+
+	warnings, races, err := scanRunscLogs(dir)
+	if err != nil {
+		t.Fatalf("scanRunscLogs: %v", err)
+	}
+	if len(warnings) != 1 || !strings.Contains(warnings[0], "Unexpected warning") {
+		t.Errorf("got warnings %q, want only the unexpected warning", warnings)
+	}
+	if len(races) != 2 {
+		t.Fatalf("got %d races, want 2: %q", len(races), races)
+	}
+	if want := filepath.Join(dir, "runsc.log.boot.txt") + ":\n" + race; races[0] != want {
+		t.Errorf("got race report %q, want %q", races[0], want)
+	}
+	if !strings.Contains(races[1], "Write at 0x00c000123456 by goroutine 8:") {
+		t.Errorf("got truncated race report %q, want the lines after the warning", races[1])
+	}
+}

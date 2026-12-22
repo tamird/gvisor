@@ -50,7 +50,7 @@ go_test(
     ],
     embed = [":net"],
     pure = True,
-    tags = ["nogotsan"],
+    race_detector = False,
     deps = [
         "//pkg/log",
         "//pkg/tcpip",

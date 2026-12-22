@@ -36,7 +36,7 @@ go_test(
     data = ["//:release"],
     # runsc creates namespaces and cgroups for its sandboxes.
     privileged = True,
-    tags = ["nogotsan"],
+    race_detector = False,
     deps = [
         ":sandbox",
         "//pkg/test/testutil",
@@ -56,9 +56,9 @@ go_test(
         "-test.v",
     ],
     data = ["//:release"],
+    race_detector = False,
     tags = [
         "manual",
-        "nogotsan",
         "notap",
     ],
     deps = [

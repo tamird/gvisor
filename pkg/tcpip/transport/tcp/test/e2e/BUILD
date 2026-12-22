@@ -212,9 +212,8 @@ go_test(
     name = "tcp_noracedetector_test",
     size = "small",
     srcs = ["tcp_noracedetector_test.go"],
-    # These tests can be extremely slow/flaky when run under gotsan,
-    # so exclude them from gotsan runs.
-    tags = ["nogotsan"],
+    # These tests can be extremely slow or flaky with the race detector.
+    race_detector = False,
     deps = [
         "//pkg/refs",
         "//pkg/tcpip",

@@ -75,8 +75,11 @@ excluded_targets=(
   -//test/syscalls:rseq_test_kcfi
   -//test/syscalls:rseq_test_native
   -//test/syscalls:rseq_test_runsc_ptrace
+  -//test/syscalls:rseq_test_runsc_ptrace_race
   -//test/syscalls:rseq_test_runsc_systrap_directfs
+  -//test/syscalls:rseq_test_runsc_systrap_directfs_race
   -//test/syscalls:rseq_test_runsc_systrap_shared
+  -//test/syscalls:rseq_test_runsc_systrap_shared_race
 
   # TODO(https://github.com/gvisor/gvisor/pull/16507): Build the
   # coverage binaries with rules_go. These archives currently pull
@@ -112,9 +115,13 @@ runtime_failures=(
   # and socket reported EMFILE.
   -//test/syscalls:pipe_test_native
   -//test/syscalls:pipe_test_runsc_ptrace
+  -//test/syscalls:pipe_test_runsc_ptrace_race
   -//test/syscalls:pipe_test_runsc_systrap_directfs
+  -//test/syscalls:pipe_test_runsc_systrap_directfs_race
   -//test/syscalls:pipe_test_runsc_systrap_overlay
+  -//test/syscalls:pipe_test_runsc_systrap_overlay_race
   -//test/syscalls:pipe_test_runsc_systrap_shared
+  -//test/syscalls:pipe_test_runsc_systrap_shared_race
   -//test/syscalls:socket_ipv4_udp_unbound_loopback_nogotsan_test_runsc_systrap_hostnet
 
   # TODO(https://github.com/gvisor/gvisor/pull/18820): Re-enable these after
@@ -125,14 +132,18 @@ runtime_failures=(
   # https://app.buildbuddy.io/invocation/89a5ed4c-9c50-49b4-a95d-3aa4a778bebb
   # https://gvisor.buildbuddy.io/invocation/fad6896c-b319-44ba-9677-10cf42945a07
   -//test/syscalls:socket_inet_loopback_test_runsc_ptrace
+  -//test/syscalls:socket_inet_loopback_test_runsc_ptrace_race
   -//test/syscalls:socket_inet_loopback_test_runsc_systrap_directfs
+  -//test/syscalls:socket_inet_loopback_test_runsc_systrap_directfs_race
   -//test/syscalls:socket_inet_loopback_test_runsc_systrap_shared
+  -//test/syscalls:socket_inet_loopback_test_runsc_systrap_shared_race
 
   # TODO(https://github.com/gvisor/gvisor/pull/18827): Re-enable this
   # after a blocking read on hostinet returns EOF once the socket is shut down
   # for reading. TCPUnblockWaitOnLocalRdHUp read EAGAIN on ARM64.
   # https://gvisor.buildbuddy.io/invocation/c75c9c30-c7d5-4fe7-9165-4db8fb027f54
   -//test/syscalls:socket_inet_loopback_test_runsc_systrap_hostnet
+  -//test/syscalls:socket_inet_loopback_test_runsc_systrap_hostnet_race
 
   # TODO(https://github.com/gvisor/gvisor/pull/18522): Re-enable these after
   # the VDSO clocks stay monotonic while the calibration is refined. Soon
@@ -141,7 +152,9 @@ runtime_failures=(
   # https://app.buildbuddy.io/invocation/a9ba5c7e-1502-456d-819d-954f3765c43d
   # https://app.buildbuddy.io/invocation/fe159a4b-dfa3-4776-8e4c-ba2e8eb10e09
   -//test/syscalls:vdso_clock_gettime_test_runsc_systrap_directfs
+  -//test/syscalls:vdso_clock_gettime_test_runsc_systrap_directfs_race
   -//test/syscalls:vdso_clock_gettime_test_runsc_systrap_shared
+  -//test/syscalls:vdso_clock_gettime_test_runsc_systrap_shared_race
 
   # TODO(https://github.com/gvisor/gvisor/pull/18795): Re-enable these
   # after the socket timeout tests allow for the executors' 100 and 250 Hz
@@ -229,7 +242,10 @@ if [[ $config == --config=remote_arm64 ]]; then
   # https://app.buildbuddy.io/invocation/a7a0b992-7d5b-4108-bc3c-5bd730ded9f6
   # https://app.buildbuddy.io/invocation/cc52d781-7d0e-4890-a6e5-e437e291e66c
   # https://app.buildbuddy.io/invocation/f3db5d92-1d96-4bbe-8728-bfed7a952c6a
-  runtime_failures+=(-//test/syscalls:pipe_external_test_runsc_ptrace)
+  runtime_failures+=(
+    -//test/syscalls:pipe_external_test_runsc_ptrace
+    -//test/syscalls:pipe_external_test_runsc_ptrace_race
+  )
 
   # TODO(https://github.com/gvisor/gvisor/pull/18820): Re-enable these after
   # the timer tests stop expecting timer expirations and CPU time limits to
@@ -240,8 +256,11 @@ if [[ $config == --config=remote_arm64 ]]; then
   # https://app.buildbuddy.io/invocation/e06ac4ec-d1b7-4627-b6cb-a0717cb41dc3
   runtime_failures+=(
     -//test/syscalls:timers_test_runsc_ptrace
+    -//test/syscalls:timers_test_runsc_ptrace_race
     -//test/syscalls:timers_test_runsc_systrap_directfs
+    -//test/syscalls:timers_test_runsc_systrap_directfs_race
     -//test/syscalls:timers_test_runsc_systrap_shared
+    -//test/syscalls:timers_test_runsc_systrap_shared_race
   )
 
   # TODO(https://github.com/gvisor/gvisor/pull/18820): Re-enable these
@@ -258,6 +277,7 @@ if [[ $config == --config=remote_arm64 ]]; then
     -//test/syscalls:socket_stream_blocking_local_test_native
     -//test/syscalls:socket_unix_stream_test_native
     -//test/syscalls:socket_unix_stream_test_runsc_systrap_directfs
+    -//test/syscalls:socket_unix_stream_test_runsc_systrap_directfs_race
   )
 
   # TODO(https://github.com/gvisor/gvisor/pull/18815): Re-enable this
@@ -265,6 +285,13 @@ if [[ $config == --config=remote_arm64 ]]; then
   # the socket buffer is full, and the test receives no point for syscalls
   # such as fcntl and signalfd.
   runtime_failures+=(-//test/trace:trace_test)
+
+  # TODO(https://github.com/gvisor/gvisor/pull/18843): Re-enable this
+  # after the SIGPROF fairness checks compare proportions of samples. Under
+  # the race detector, the main thread got 108 and 134 samples, more than
+  # the fixed limit of 80.
+  # https://app.buildbuddy.io/invocation/e50b94f7-99f8-4d52-8021-18ec182eb863
+  runtime_failures+=(-//test/syscalls:itimer_test_runsc_systrap_shared_race)
 fi
 
 tag_filters=$(IFS=,; echo "${excluded_tags[*]}")

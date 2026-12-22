@@ -53,7 +53,6 @@ syscall_test(
     size = "large",
     perf = True,
     shard_count = more_shards,
-    tags = ["nogotsan"],
     test = "//test/perf/linux:getdents_benchmark",
 )
 
@@ -66,7 +65,6 @@ syscall_test(
 syscall_test(
     size = "large",
     perf = True,
-    tags = ["nogotsan"],
     test = "//test/perf/linux:gettid_benchmark",
 )
 
@@ -157,7 +155,6 @@ syscall_test(
     size = "large",
     add_overlay = True,
     perf = True,
-    tags = ["nogotsan"],
     test = "//test/perf/linux:unlink_benchmark",
 )
 
