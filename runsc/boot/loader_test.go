@@ -21,6 +21,7 @@ import (
 	"math/rand"
 	"net/netip"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -2910,6 +2911,70 @@ func TestGoferMonitorSkipsExitedContainer(t *testing.T) {
 		}
 	case <-time.After(5 * time.Second):
 		t.Fatal("monitorGofer did not return after peer close")
+	}
+}
+
+// destroyedLoaderChildEnv is set in the environment of the child process that
+// runs TestGoferMonitorSkipsDestroyedLoader.
+const destroyedLoaderChildEnv = "GOFER_MONITOR_DESTROYED_LOADER_CHILD"
+
+// TestGoferMonitorSkipsDestroyedLoader checks that a gofer monitor that wakes
+// after Loader.Destroy does not signal tasks of the released kernel.
+//
+// The test destroys a Loader whose root container has a task that never
+// started, so the task keeps FDs of the test process open. Thus the test runs
+// in a child process.
+func TestGoferMonitorSkipsDestroyedLoader(t *testing.T) {
+	if os.Getenv(destroyedLoaderChildEnv) == "" {
+		cmd := exec.Command(os.Args[0], "-test.run=^TestGoferMonitorSkipsDestroyedLoader$", "-test.v")
+		cmd.Env = []string{destroyedLoaderChildEnv + "=1"}
+		for _, kv := range os.Environ() {
+			// Run the test in the child even if the test is sharded, and do
+			// not let the child write the test results of this process.
+			if !strings.HasPrefix(kv, "TEST_SHARD_INDEX=") &&
+				!strings.HasPrefix(kv, "TEST_TOTAL_SHARDS=") &&
+				!strings.HasPrefix(kv, "TEST_SHARD_STATUS_FILE=") &&
+				!strings.HasPrefix(kv, "XML_OUTPUT_FILE=") {
+				cmd.Env = append(cmd.Env, kv)
+			}
+		}
+		out, err := cmd.CombinedOutput()
+		if err != nil || !strings.Contains(string(out), "--- PASS: TestGoferMonitorSkipsDestroyedLoader") {
+			t.Fatalf("child process: %v, output:\n%s", err, out)
+		}
+		return
+	}
+
+	l, cleanup, err := createLoader(testConfig(), testSpec())
+	if err != nil {
+		t.Fatalf("createLoader: %v", err)
+	}
+	defer cleanup()
+
+	// Create the init task of the root container, but do not start the
+	// kernel, so that the task neither runs nor exits.
+	l.mu.Lock()
+	tg, _, err := l.createContainerProcess(&l.root)
+	if err == nil {
+		l.processes[execID{cid: l.sandboxID}].tg = tg
+	}
+	l.mu.Unlock()
+	if err != nil {
+		t.Fatalf("createContainerProcess: %v", err)
+	}
+
+	fds, err := unix.Socketpair(unix.AF_UNIX, unix.SOCK_STREAM|unix.SOCK_CLOEXEC, 0)
+	if err != nil {
+		t.Fatalf("Socketpair: %v", err)
+	}
+	defer unix.Close(fds[0])
+	if err := unix.Close(fds[1]); err != nil {
+		t.Fatalf("Close peer: %v", err)
+	}
+
+	l.Destroy()
+	if l.monitorGofer(l.sandboxID, fds[0]) {
+		t.Fatal("monitorGofer sent SIGKILL after Loader.Destroy")
 	}
 }
 
