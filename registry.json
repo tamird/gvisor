@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-23T12:49:41.690354+00:00",
+    "updatedAt": "2026-12-23T13:15:20.143830+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -40107,15 +40107,15 @@
       "title": "Keep TCP duplicate SACK history on each connection",
       "group": "runtime",
       "url": "https://github.com/google/gvisor/pull/16258",
-      "status": "Awaiting review",
-      "updatedAt": "2026-12-23T12:49:41.690354+00:00",
+      "status": "CI passed, awaiting review",
+      "updatedAt": "2026-12-23T13:15:20.143830+00:00",
       "summary": "Keep Eifel’s duplicate SACK history on each connection before #17022 uses the result to restore the congestion window. The TCP unit, RACK and SACK suites passed both alone and with #17022 at 23b26b2d2.",
       "followup": {
         "owner": "root",
         "sourceHead": "a8575877b07a74cd0ec61527ae7ad0e3c4c8e4d2",
-        "observedAt": "2026-12-23T12:49:39.896556+00:00",
+        "observedAt": "2026-12-23T13:15:18.236038+00:00",
         "disposition": "First Pass 1464 could not load the pipeline on the old source. Rebased on 46cdbf600 and adapted the test timer to 6b168cb54. Both regression cases failed on unpatched master. Both TCP NoGo targets passed from cache.",
-        "nextAction": "Follow current CI and pending reviews from milantracy and nybidari. Land before #17022.",
+        "nextAction": "Await reviews from milantracy and nybidari. Land before #17022.",
         "evidence": [
           "https://github.com/gvisor/gvisor/pull/16258",
           "https://github.com/gvisor/gvisor/pull/17022",
@@ -40126,9 +40126,11 @@
         ],
         "mergeable": "MERGEABLE",
         "recheckCondition": "CI failure, review feedback or merge.",
-        "frontierDiagnosis": "DCO passed on a8575877b. First Pass 7121 replaces the failed upload on 5e40fd8b2.",
+        "frontierDiagnosis": "GitHub reported 12 successful checks and 2 skipped on a8575877b. First Pass 7121 passed on the third cgroup-v2 unit attempt. TestStartFDParking observed zero sidecars instead of one at fdparking_test.go:224 in CPU_idle_state_cap and then link_files.",
         "frontierChecks": [
-          "https://buildkite.com/gvisor/first-pass/builds/7121"
+          "https://buildkite.com/gvisor/first-pass/builds/7121",
+          "https://buildkite.com/gvisor/first-pass/builds/7121#01a2a2f5-26f2-4f3e-b64b-36e138a8b09c",
+          "https://buildkite.com/gvisor/first-pass/builds/7121#01a2a2fd-b8e6-4f99-a966-08a445837122"
         ]
       },
       "dcoAmendment": {
