@@ -26,7 +26,7 @@ import (
 // TestFDsToHostFilesClosesRemainingFDs verifies that when a host FD can't be
 // imported, the FDs after it are closed rather than leaked.
 func TestFDsToHostFilesClosesRemainingFDs(t *testing.T) {
-	k, err := testutil.Boot()
+	k, err := testutil.Boot(t)
 	if err != nil {
 		t.Fatalf("Boot failed: %v", err)
 	}

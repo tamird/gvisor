@@ -31,7 +31,6 @@ import (
 	"gvisor.dev/gvisor/pkg/sentry/contexttest"
 	"gvisor.dev/gvisor/pkg/sentry/kernel/auth"
 	"gvisor.dev/gvisor/pkg/sentry/memmap"
-	"gvisor.dev/gvisor/pkg/sentry/pgalloc"
 	"gvisor.dev/gvisor/pkg/sentry/vfs"
 	"gvisor.dev/gvisor/pkg/usermem"
 )
@@ -74,7 +73,6 @@ func openTestFile(t *testing.T, image []byte) *regularFileFD {
 		t.Fatal(err)
 	}
 	ctx := contexttest.Context(t)
-	mf := pgalloc.MemoryFileFromContext(ctx)
 	vfsObj := &vfs.VirtualFilesystem{}
 	if err := vfsObj.Init(ctx); err != nil {
 		t.Fatal(err)
@@ -89,7 +87,7 @@ func openTestFile(t *testing.T, image []byte) *regularFileFD {
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { vfsfd.DecRef(ctx); rootVD.DecRef(ctx); mntns.DecRef(ctx); vfsObj.Release(ctx); mf.Destroy() })
+	t.Cleanup(func() { vfsfd.DecRef(ctx); rootVD.DecRef(ctx); mntns.DecRef(ctx); vfsObj.Release(ctx) })
 	return vfsfd.Impl().(*regularFileFD)
 }
 
@@ -306,9 +304,6 @@ func TestChunkReadAndMMap(t *testing.T) {
 
 func TestMountFailureClosesImageFD(t *testing.T) {
 	ctx := contexttest.Context(t)
-	mf := pgalloc.MemoryFileFromContext(ctx)
-	defer mf.Destroy()
-
 	vfsObj := &vfs.VirtualFilesystem{}
 	if err := vfsObj.Init(ctx); err != nil {
 		t.Fatal(err)

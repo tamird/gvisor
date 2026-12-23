@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"os"
 	"runtime"
+	"testing"
 
 	"gvisor.dev/gvisor/pkg/abi/linux"
 	"gvisor.dev/gvisor/pkg/context"
@@ -48,8 +49,9 @@ var (
 	platformDevicePathFlag = flag.String("platform_device_path", "", "path to a platform-specific device file (e.g. /dev/kvm for KVM platform). If unset, will use a sane platform-specific default.")
 )
 
-// Boot initializes a new bare bones kernel for test.
-func Boot() (*kernel.Kernel, error) {
+// Boot initializes a new bare bones kernel for test. The kernel's timekeeper
+// and memory file live until the cleanup phase of t.
+func Boot(t testing.TB) (*kernel.Kernel, error) {
 	cpuid.Initialize()
 
 	if err := usage.Init(); err != nil {
@@ -81,6 +83,7 @@ func Boot() (*kernel.Kernel, error) {
 	if err != nil {
 		return nil, err
 	}
+	t.Cleanup(mf.Destroy)
 	k.SetMemoryFile(mf)
 
 	// Pass k as the platform since it is savable, unlike the actual platform.
@@ -93,6 +96,9 @@ func Boot() (*kernel.Kernel, error) {
 	tk := kernel.NewTimekeeper()
 	params := kernel.NewVDSOParamPage(k.MemoryFile(), vdso.ParamsFileRange())
 	tk.SetClocks(time.NewCalibratedClocks(false), params)
+	// The timekeeper writes to the memory file until Destroy returns. Cleanups
+	// run in reverse order, so this one runs before mf.Destroy.
+	t.Cleanup(tk.Destroy)
 
 	creds := auth.NewRootCredentials(auth.NewRootUserNamespace())
 

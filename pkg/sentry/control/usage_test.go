@@ -24,11 +24,10 @@ import (
 )
 
 func TestUsageCollect(t *testing.T) {
-	k, err := testutil.Boot()
+	k, err := testutil.Boot(t)
 	if err != nil {
 		t.Fatalf("testutil.Boot() failed: %v", err)
 	}
-	defer k.Timekeeper().Destroy()
 	k.GlobalInit().Release(k.SupervisorContext())
 	k.TestOnlySetGlobalInit(nil)
 

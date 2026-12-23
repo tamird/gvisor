@@ -126,7 +126,7 @@ func setupWithData(t *testing.T, data *InternalData) *testutil.System {
 }
 
 func setupWithDataAndStack(t *testing.T, data *InternalData, netStack inet.Stack) *testutil.System {
-	k, err := testutil.Boot()
+	k, err := testutil.Boot(t)
 	if err != nil {
 		t.Fatalf("Error creating kernel: %v", err)
 	}
@@ -922,7 +922,7 @@ func TestSysFsAIO(t *testing.T) {
 // TestCPUInfo checks that /proc/cpuinfo is generated from the kernel state and
 // reports the CPU frequency recorded at mount.
 func TestCPUInfo(t *testing.T) {
-	k, err := testutil.Boot()
+	k, err := testutil.Boot(t)
 	if err != nil {
 		t.Fatalf("Error creating kernel: %v", err)
 	}

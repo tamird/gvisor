@@ -119,13 +119,18 @@ func makeTestInjectableEndpoint(t *testing.T) (*InjectableEndpoint, *os.File, ne
 	if err != nil {
 		t.Fatal("Failed to create socket pair:", err)
 	}
+	routeEnd := os.NewFile(uintptr(pair[0]), "test route end")
+	t.Cleanup(func() {
+		routeEnd.Close()
+		unix.Close(pair[1])
+	})
 	underlyingEndpoint, err := fdbased.NewInjectable(pair[1], 6500, stack.CapabilityNone)
 	if err != nil {
 		t.Fatalf("fdbased.NewInjectable(%d, 6500, stack.CapabilityNone) failed: %s", pair[1], err)
 	}
 	routes := map[netip.Addr]stack.InjectableLinkEndpoint{dstIP: underlyingEndpoint}
 	endpoint := NewInjectableEndpoint(routes)
-	return endpoint, os.NewFile(uintptr(pair[0]), "test route end"), dstIP
+	return endpoint, routeEnd, dstIP
 }
 
 func TestMain(m *testing.M) {

@@ -128,6 +128,8 @@ func (c *testContext) cleanup() {
 	}
 	<-c.done
 	<-c.done
+	c.ep.Attach(nil)
+	c.ep.Close()
 	for _, fd := range c.writeFDs {
 		unix.Close(fd)
 	}

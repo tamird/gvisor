@@ -25,7 +25,7 @@ import (
 )
 
 func setup(t *testing.T) *testutil.System {
-	k, err := testutil.Boot()
+	k, err := testutil.Boot(t)
 	if err != nil {
 		t.Fatalf("Error creating kernel: %v", err)
 	}

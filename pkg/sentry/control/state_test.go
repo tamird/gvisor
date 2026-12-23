@@ -53,11 +53,10 @@ func TestSaveGraphEngineOverride(t *testing.T) {
 			pkgstate.EnableGraphEngine(tc.processDefault)
 			defer pkgstate.EnableGraphEngine(prevEngine)
 
-			k, err := testutil.Boot()
+			k, err := testutil.Boot(t)
 			if err != nil {
 				t.Fatalf("testutil.Boot() failed: %v", err)
 			}
-			defer k.Timekeeper().Destroy()
 			k.GlobalInit().Release(k.SupervisorContext())
 			k.TestOnlySetGlobalInit(nil)
 			w := watchdog.New(k, watchdog.Opts{TaskTimeout: time.Minute})

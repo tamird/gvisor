@@ -811,6 +811,7 @@ func testMemoryManagerWithExhaustibleMemory(ctx context.Context, t *testing.T) (
 		memfile.Close()
 		t.Fatalf("NewMemoryFile got err %v want nil", err)
 	}
+	t.Cleanup(mf.Destroy)
 	mm := testMemoryManager(ctx, t)
 	mm.mf = mf // mm has no mappings yet.
 

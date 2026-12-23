@@ -45,7 +45,7 @@ const (
 )
 
 func tryNewTestSystem(t *testing.T, idata *sys.InternalData) (*testutil.System, error) {
-	k, err := testutil.Boot()
+	k, err := testutil.Boot(t)
 	if err != nil {
 		t.Fatalf("Failed to create test kernel: %v", err)
 	}

@@ -33,7 +33,7 @@ import (
 )
 
 // Context returns a Context that may be used in tests. Uses ptrace as the
-// platform.Platform.
+// platform.Platform. The cleanup phase of tb destroys the memory file.
 //
 // Note that some filesystems may require a minimal kernel for testing, which
 // this test context does not provide. For such tests, see kernel/contexttest.
@@ -51,6 +51,7 @@ func Context(tb testing.TB) context.Context {
 		memfile.Close()
 		tb.Fatalf("error creating pgalloc.MemoryFile: %v", err)
 	}
+	tb.Cleanup(mf.Destroy)
 	p, err := ptrace.New()
 	if err != nil {
 		tb.Fatal(err)
