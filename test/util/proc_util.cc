@@ -14,7 +14,6 @@
 
 #include "test/util/proc_util.h"
 
-#include <sched.h>
 #include <stdint.h>
 #include <sys/prctl.h>
 #include <sys/types.h>
