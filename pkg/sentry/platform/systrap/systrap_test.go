@@ -19,6 +19,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"sync/atomic"
@@ -126,6 +127,48 @@ func newSystrapTest(t *testing.T) (*Systrap, platform.AddressSpace, *platformCon
 	ac := arch.New(arch.Host)
 	ac.SetIP(uintptr(userCodeAddr))
 	return s, as, pctx, ac
+}
+
+// countMemoryFiles returns the number of open Systrap memory files.
+func countMemoryFiles(t *testing.T) int {
+	t.Helper()
+	const fdDir = "/proc/self/fd"
+	entries, err := os.ReadDir(fdDir)
+	if err != nil {
+		t.Fatalf("cannot list the open FDs: %v", err)
+	}
+	count := 0
+	for _, entry := range entries {
+		// The FD that ReadDir used is closed, so an error is expected.
+		if target, err := os.Readlink(filepath.Join(fdDir, entry.Name())); err == nil && strings.Contains(target, "systrap-memory") {
+			count++
+		}
+	}
+	return count
+}
+
+// TestInstancesShareMemoryFile verifies that a new Systrap instance does not
+// create another memory file, because no operation releases an instance.
+func TestInstancesShareMemoryFile(t *testing.T) {
+	newInstance := func() *Systrap {
+		t.Helper()
+		s, err := New(platform.Options{DisableSyscallPatching: true, DisableFastPath: true})
+		if err != nil {
+			t.Fatalf("cannot create the Systrap platform: %v", err)
+		}
+		return s
+	}
+	first := newInstance()
+	before := countMemoryFiles(t)
+	second := newInstance()
+	// MemoryFile.Destroy closes its file asynchronously, so the number can
+	// decrease.
+	if after := countMemoryFiles(t); after > before {
+		t.Errorf("got %d open memory files after a new instance, want at most %d", after, before)
+	}
+	if first.memoryFile != second.memoryFile {
+		t.Errorf("got different memory files %p and %p, want one file", first.memoryFile, second.memoryFile)
+	}
 }
 
 // TestSwitchThreadIDVisibility runs a real Systrap instance and verifies

@@ -113,6 +113,9 @@ var (
 	// stubInitialized controls one-time stub initialization.
 	stubInitialized sync.Once
 
+	// stubErr is the error from one-time stub initialization, if any.
+	stubErr error
+
 	// latencyMonitoring controls one-time initialization of the fastpath
 	// control goroutine.
 	latencyMonitoring sync.Once
@@ -282,8 +285,10 @@ type Systrap struct {
 	platform.NoCPUNumbers
 
 	// memoryFile is used to create a stub sysmsg stack which is shared with
-	// the Sentry. Since memoryFile is platform-private, it is never restored,
-	// so it is safe to call memoryFile.FD() rather than memoryFile.DataFD().
+	// the Sentry. All instances share the file of globalPool.source, because a
+	// subprocess in the pool keeps its allocations after its instance is gone.
+	// Since memoryFile is platform-private, it is never restored, so it is safe
+	// to call memoryFile.FD() rather than memoryFile.DataFD().
 	memoryFile *pgalloc.MemoryFile
 }
 
@@ -308,14 +313,14 @@ func New(opts platform.Options) (*Systrap, error) {
 		maxChildThreads = maxSysmsgThreads + 1
 	}
 
-	mf, err := createMemoryFile()
-	if err != nil {
-		return nil, err
-	}
-	opts.StartupTimer.Reached("systrap memory file created")
-
-	var stubErr error
 	stubInitialized.Do(func() {
+		mf, err := createMemoryFile()
+		if err != nil {
+			stubErr = err
+			return
+		}
+		opts.StartupTimer.Reached("systrap memory file created")
+
 		// Configure address space parameters for the current host's
 		// VA width. Must be called before any Context64 is created.
 		configureSystrapAddressSpace()
@@ -337,6 +342,7 @@ func New(opts platform.Options) (*Systrap, error) {
 		usesSeccompNotify := false
 		source, err := newSubprocess(createStub, mf, usesSeccompNotify, disableSyscallPatching)
 		if err != nil {
+			mf.Destroy()
 			stubErr = fmt.Errorf("initialize systrap: %w", err)
 			return
 		}
@@ -351,7 +357,6 @@ func New(opts platform.Options) (*Systrap, error) {
 		initSeccompNotify()
 	})
 	if stubErr != nil {
-		mf.Destroy()
 		return nil, stubErr
 	}
 
@@ -366,7 +371,7 @@ func New(opts platform.Options) (*Systrap, error) {
 	opts.StartupTimer.Reached("host membarrier probed")
 	return &Systrap{
 		UseHostGlobalMemoryBarrier: platform.UseHostGlobalMemoryBarrier{MemBarrier: memBarrier},
-		memoryFile:                 mf,
+		memoryFile:                 globalPool.source.memoryFile,
 	}, nil
 }
 
