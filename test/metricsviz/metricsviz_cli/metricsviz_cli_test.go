@@ -26,6 +26,7 @@ import (
 	"path"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -54,24 +55,30 @@ func TestTimestampOffset(t *testing.T) {
 	}
 }
 
+const testMetricName = "/metricsviz_cli_test/counter"
+
+var testVals = []*metric.FieldValue{{Value: "val1"}, {Value: "val2"}, {Value: "val3"}}
+
+// initTestMetric creates the test metric. A process can create metrics only
+// before it calls metric.Initialize, and can call that only once.
+var initTestMetric = sync.OnceValues(func() (*metric.Uint64Metric, error) {
+	testMetric := metric.MustCreateNewUint64Metric(testMetricName, metric.Uint64Metadata{
+		Cumulative:  true,
+		Sync:        true,
+		Description: "test counter",
+		Fields:      []metric.Field{metric.NewField("field1", testVals...)},
+	})
+	return testMetric, metric.Initialize()
+})
+
 func TestMetricsvizCLI(t *testing.T) {
 	ctx := context.Background()
 	cliPath, err := testutil.FindFile("test/metricsviz/metricsviz_cli/metricsviz_cli")
 	if err != nil {
 		t.Fatalf("Failed to find metricsviz_cli: %v", err)
 	}
-	const testMetricName = "/metricsviz_cli_test/counter"
-	testVal1 := &metric.FieldValue{Value: "val1"}
-	testVal2 := &metric.FieldValue{Value: "val2"}
-	testVal3 := &metric.FieldValue{Value: "val3"}
-	testVals := []*metric.FieldValue{testVal1, testVal2, testVal3}
-	testMetric := metric.MustCreateNewUint64Metric(testMetricName, metric.Uint64Metadata{
-		Cumulative:  true,
-		Sync:        true,
-		Description: fmt.Sprintf("test counter for %s", t.Name()),
-		Fields:      []metric.Field{metric.NewField("field1", testVals...)},
-	})
-	if err := metric.Initialize(); err != nil {
+	testMetric, err := initTestMetric()
+	if err != nil {
 		t.Fatalf("Failed to initialize metrics: %v", err)
 	}
 	tempDir := t.TempDir()

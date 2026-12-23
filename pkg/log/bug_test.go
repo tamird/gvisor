@@ -37,6 +37,10 @@ func TestWarnOn(t *testing.T) {
 		logMu.Lock()
 		log.Store(old)
 		logMu.Unlock()
+
+		warnedMu.Lock()
+		clear(warnedSet)
+		warnedMu.Unlock()
 	})
 
 	testCases := map[string]func(t *testing.T){

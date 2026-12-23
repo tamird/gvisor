@@ -1432,6 +1432,15 @@ func TestGraphDecodeStateReleaseClearsUsedEntries(t *testing.T) {
 	cbsBacking := ds.cbs[:2]
 	targetsBacking := ds.targets[:2]
 
+	// release puts ds in graphDecodeStatePool. Users of the pool expect that all
+	// entries are zero.
+	defer func() {
+		clear(typesBacking)
+		clear(typeNamesBacking)
+		clear(objsBacking)
+		clear(cbsBacking)
+		clear(targetsBacking)
+	}()
 	ds.release()
 
 	if typesBacking[0] != nil {

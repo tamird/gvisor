@@ -65,5 +65,8 @@ go_test(
     size = "small",
     srcs = ["lazy_init_test.go"],
     embed = [":seccheck"],
-    deps = ["//pkg/fd"],
+    deps = [
+        "//pkg/fd",
+        "//pkg/sync",
+    ],
 )

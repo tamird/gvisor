@@ -28,6 +28,7 @@ import (
 	"github.com/containerd/containerd/v2/pkg/shim"
 	"github.com/containerd/containerd/v2/pkg/shutdown"
 	"gvisor.dev/gvisor/pkg/shim/v1/extension"
+	"gvisor.dev/gvisor/pkg/shim/v1/runsccmd"
 )
 
 type mockPublisher struct{}
@@ -73,6 +74,12 @@ func TestShutdownSocketCleanup(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer os.Chdir(origCwd)
+
+	// NewShimRedirector selects a monitor that gets process exits from the
+	// SIGCHLD handler of the shim binary. Tests have no such handler, so a
+	// command that starts with this monitor never finishes.
+	oldMonitor := runsccmd.Monitor
+	defer func() { runsccmd.Monitor = oldMonitor }()
 
 	ctx, sd := shutdown.WithShutdown(context.Background())
 

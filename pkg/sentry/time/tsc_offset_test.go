@@ -18,8 +18,7 @@ import (
 	"testing"
 )
 
-// TestSetTSCOffset tests SetTSCOffset and the host-mode TSC domains. It must
-// run in a single test, since the aliased pages are allocated once per process.
+// TestSetTSCOffset tests SetTSCOffset and the host-mode TSC domains.
 func TestSetTSCOffset(t *testing.T) {
 	defer SetTSCOffset(0)
 
@@ -31,14 +30,18 @@ func TestSetTSCOffset(t *testing.T) {
 	}
 
 	const offset = 1_000_000_000
-	if err := SetTSCOffset(offset); err == nil {
-		t.Errorf("SetTSCOffset(%d) before EnableGuestAliasedOffset got nil err, want error", offset)
-	}
-	if modeOffset.Load() != nil {
-		t.Errorf("modeOffset is non-nil after a failed SetTSCOffset")
-	}
-	if got := TSCOffset(); got != 0 {
-		t.Errorf("TSCOffset() after a failed SetTSCOffset got %d, want 0", got)
+	// The aliased pages are allocated once per process, so only the first run of
+	// this test in a process starts without them.
+	if aliasedOffset.hostPage.Load() == nil {
+		if err := SetTSCOffset(offset); err == nil {
+			t.Errorf("SetTSCOffset(%d) before EnableGuestAliasedOffset got nil err, want error", offset)
+		}
+		if modeOffset.Load() != nil {
+			t.Errorf("modeOffset is non-nil after a failed SetTSCOffset")
+		}
+		if got := TSCOffset(); got != 0 {
+			t.Errorf("TSCOffset() after a failed SetTSCOffset got %d, want 0", got)
+		}
 	}
 
 	hostVA, guestVA, err := EnableGuestAliasedOffset()

@@ -18,6 +18,7 @@
 package pagetables
 
 import (
+	"os"
 	"testing"
 
 	"gvisor.dev/gvisor/pkg/cpuid"
@@ -44,8 +45,13 @@ func getLowerTopAligned() uintptr {
 	return lowerTopAligned
 }
 
-func InitTest() {
+// TestMain initializes the host feature set, which New reads.
+func TestMain(m *testing.M) {
 	cpuid.Initialize()
+	os.Exit(m.Run())
+}
+
+func InitTest() {
 	pt = New(NewRuntimeAllocator())
 	pt.InitArch(NewRuntimeAllocator())
 }
@@ -145,7 +151,6 @@ func mapChunked(p *PageTables, addr, length uintptr, opts MapOpts, physical uint
 // TestMapFillNew checks that Map produces the same mappings whether or not it
 // fills new PUD tables directly.
 func TestMapFillNew(t *testing.T) {
-	cpuid.Initialize()
 	type rng struct {
 		addr, length, physical uintptr
 		opts                   MapOpts

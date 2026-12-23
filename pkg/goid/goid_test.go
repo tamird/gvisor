@@ -21,16 +21,19 @@ import (
 	"time"
 )
 
-func TestUniquenessAndConsistency(t *testing.T) {
-	const (
-		numGoroutines = 5000
+// largestID is the largest goroutine ID that TestUniquenessAndConsistency saw in
+// this process.
+var largestID int64
 
-		// maxID is not an intrinsic property of goroutine IDs; it is only a
-		// property of how the Go runtime currently assigns them. Future
-		// changes to the Go runtime may require that maxID be raised, or that
-		// assertions regarding it be removed entirely.
-		maxID = numGoroutines + 1000
-	)
+func TestUniquenessAndConsistency(t *testing.T) {
+	const numGoroutines = 5000
+
+	// maxID is not an intrinsic property of goroutine IDs; it is only a
+	// property of how the Go runtime currently assigns them: approximately in
+	// increasing order, starting from 1. Future changes to the Go runtime may
+	// require that maxID be raised, or that assertions regarding it be removed
+	// entirely.
+	maxID := largestID + numGoroutines + 1000
 
 	var (
 		goidsMu   sync.Mutex
@@ -50,6 +53,7 @@ func TestUniquenessAndConsistency(t *testing.T) {
 				t.Errorf("observed duplicate goroutine ID %d", id)
 			}
 			goids[id] = struct{}{}
+			largestID = max(largestID, id)
 			goidsMu.Unlock()
 			checkedWG.Done()
 			for {

@@ -22,6 +22,7 @@ import (
 func TestSinkRegistration(t *testing.T) {
 	sink := SinkDesc{Name: "test"}
 	RegisterSink(sink)
+	defer delete(Sinks, "test")
 	if _, ok := Sinks["test"]; !ok {
 		t.Errorf("sink registration failed")
 	}
@@ -36,6 +37,7 @@ func TestSinkRegistration(t *testing.T) {
 func TestPointRegistration(t *testing.T) {
 	point := PointDesc{Name: "test"}
 	registerPoint(point)
+	defer delete(Points, "test")
 	if _, ok := Points["test"]; !ok {
 		t.Errorf("point registration failed")
 	}

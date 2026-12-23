@@ -18,6 +18,7 @@ import (
 	"testing"
 
 	"gvisor.dev/gvisor/pkg/fd"
+	"gvisor.dev/gvisor/pkg/sync"
 )
 
 // TestLazyInitialization checks that Points is filled only when a trace
@@ -27,6 +28,12 @@ func TestLazyInitialization(t *testing.T) {
 	if len(Points) != 0 {
 		t.Fatalf("Points filled before first use, with %d points", len(Points))
 	}
+
+	t.Cleanup(func() {
+		delete(Sinks, "lazy-test-sink")
+		clear(Points)
+		initOnce = sync.Once{}
+	})
 
 	// A session with sinks but without points does not need Points.
 	RegisterSink(SinkDesc{
