@@ -13,6 +13,7 @@ load("//tools/bazeldefs:go.bzl", _cov_available = "cov_available", _gazelle = "g
 load("//tools/bazeldefs:pkg.bzl", _pkg_deb = "pkg_deb", _pkg_tar = "pkg_tar", _tar = "tar")
 load("//tools/bazeldefs:platforms.bzl", _default_platform = "default_platform", _platform_capabilities = "platform_capabilities", _platforms = "platforms", _save_restore_platforms = "save_restore_platforms")
 load("//tools/bazeldefs:py.bzl", _py_test = "py_test")
+load("//tools/bazeldefs:repeat.bzl", _syscall_repeat_args = "syscall_repeat_args")
 load("//tools/bazeldefs:tags.bzl", _go_suffixes = "go_suffixes", _local_test_tags = "local_test_tags")
 load("//tools/go_hostlayout:defs.bzl", "go_host_layout_struct_test")
 load("//tools/go_marshal:defs.bzl", "go_marshal", "marshal_deps", "marshal_test_deps")
@@ -87,6 +88,9 @@ save_restore_platforms = _save_restore_platforms
 
 # Tags.
 local_test_tags = _local_test_tags
+
+# Repetition of tests in one process.
+syscall_repeat_args = _syscall_repeat_args
 
 # Execution requirements.
 test_requirements = _test_requirements

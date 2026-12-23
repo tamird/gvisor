@@ -58,6 +58,15 @@ build:plugin-tldk --@io_bazel_rules_go//go/config:pure=false --//external/tools/
 # by default for all tests.
 build --build_tag_filters=-nogo
 
+# Find tests that affect each other or fail in some runs. Each test binary runs
+# its tests twice in one process, in a random order, so double the default time
+# limits. The medium limit is larger, because some medium syscall tests take
+# more than 600 seconds on arm64 when all the tests run at the same time.
+# Results do not come from the cache, and Bazel does not retry a failed run.
+test:stress --//tools:enable_test_repeat
+test:stress --runs_per_test=10 --nocache_test_results --flaky_test_attempts=1
+test:stress --test_timeout=120,1800,1800,7200
+
 # Build the package targets and run their unit tests.
 test:unit-tests --test_tag_filters=-nogo,-requires-kvm --build_tag_filters=-nogo,-network_plugins
 test:unit-tests //:all //pkg/... //tools/... //runsc/...

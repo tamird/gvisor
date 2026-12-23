@@ -34,6 +34,20 @@ the script directly on your machine, its plain `bazel` command needs the
 these in a private Bazel rc or as command arguments. See
 [BuildBuddy RBE with GitHub Actions][gha] for an example.
 
+## Stress tests
+
+`--config=stress` finds tests that affect each other or fail in some runs. Each
+test binary runs its tests twice in one process, in a random order, and Bazel
+runs each test binary 10 times. The `stress` mode of `ci-bazel.sh` applies this
+configuration to the same targets as the `test` mode:
+
+```sh
+bash .github/scripts/ci-bazel.sh stress --config=remote_amd64 //pkg/log:log_test
+```
+
+The start of each test log shows the random seed. To run the tests in the same
+order again, see `//tools/bazeldefs:repeat.bzl`.
+
 [gha]: https://www.buildbuddy.io/docs/rbe-github-actions/
 [remote-runner]: https://www.buildbuddy.io/docs/remote-bazel/#configuring-the-remote-runner
 

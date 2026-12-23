@@ -19,6 +19,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"gvisor.dev/gvisor/pkg/test/testutil"
@@ -66,5 +67,34 @@ func TestDiscoveryDoesNotWriteResults(t *testing.T) {
 	}
 	if len(result.Cases) != 1 || result.Cases[0].Name != cases[0].Name || result.Cases[0].Status != "run" || result.Cases[0].Result != "completed" {
 		t.Fatalf("test report did not contain the completed case %q: %+v", cases[0].FullName(), result.Cases)
+	}
+}
+
+func TestRepeatFlags(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		repeat  int
+		shuffle string
+		want    []string
+		wantErr bool
+	}{
+		{name: "default", repeat: 1, shuffle: "off"},
+		{name: "repeat", repeat: 3, shuffle: "off", want: []string{"--gtest_repeat=3"}},
+		{name: "random seed", repeat: 2, shuffle: "on", want: []string{"--gtest_repeat=2", "--gtest_shuffle"}},
+		{name: "fixed seed", repeat: 1, shuffle: "99999", want: []string{"--gtest_shuffle", "--gtest_random_seed=99999"}},
+		{name: "no repetitions", repeat: 0, shuffle: "off", wantErr: true},
+		{name: "zero seed", repeat: 1, shuffle: "0", wantErr: true},
+		{name: "large seed", repeat: 1, shuffle: "100000", wantErr: true},
+		{name: "unknown shuffle", repeat: 1, shuffle: "true", wantErr: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := RepeatFlags(tc.repeat, tc.shuffle)
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("RepeatFlags(%d, %q) got error %v, want error: %t", tc.repeat, tc.shuffle, err, tc.wantErr)
+			}
+			if !slices.Equal(got, tc.want) {
+				t.Errorf("RepeatFlags(%d, %q) got %q, want %q", tc.repeat, tc.shuffle, got, tc.want)
+			}
+		})
 	}
 }

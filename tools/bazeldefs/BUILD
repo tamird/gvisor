@@ -33,6 +33,12 @@ bzl_library(
 )
 
 bzl_library(
+    name = "repeat_bzl",
+    srcs = ["repeat.bzl"],
+    visibility = ["//visibility:private"],
+)
+
+bzl_library(
     name = "tags_bzl",
     srcs = ["tags.bzl"],
     visibility = ["//visibility:private"],
@@ -52,7 +58,10 @@ bzl_library(
     name = "go_bzl",
     srcs = ["go.bzl"],
     visibility = ["//visibility:private"],
-    deps = [":defs_bzl"],
+    deps = [
+        ":defs_bzl",
+        ":repeat_bzl",
+    ],
 )
 
 # Keep Go's pure/cgo mode in its build settings, not the target platform:

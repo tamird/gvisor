@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"os/exec"
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -38,6 +39,34 @@ var (
 	// TestFlags is the flags that are set for all tests.
 	TestFlags = []string{}
 )
+
+// maxSeed is the largest seed that gtest accepts.
+const maxSeed = 99999
+
+// RepeatFlags returns the flags that make a gtest binary run its tests repeat
+// times in one process. The value of shuffle is "off" for the source order,
+// "on" for a random order with a random seed, or the seed of a random order.
+// The test binary logs the seed. Each repetition adds one to the seed.
+func RepeatFlags(repeat int, shuffle string) ([]string, error) {
+	var flags []string
+	if repeat < 1 {
+		return nil, fmt.Errorf("invalid number of repetitions %d", repeat)
+	}
+	if repeat > 1 {
+		flags = append(flags, fmt.Sprintf("--gtest_repeat=%d", repeat))
+	}
+	switch shuffle {
+	case "off":
+		return flags, nil
+	case "on":
+		return append(flags, "--gtest_shuffle"), nil
+	}
+	seed, err := strconv.Atoi(shuffle)
+	if err != nil || seed < 1 || seed > maxSeed {
+		return nil, fmt.Errorf("invalid shuffle %q: want off, on, or a seed from 1 to %d", shuffle, maxSeed)
+	}
+	return append(flags, "--gtest_shuffle", fmt.Sprintf("--gtest_random_seed=%d", seed)), nil
+}
 
 // TestCase is a single gtest test case.
 type TestCase struct {

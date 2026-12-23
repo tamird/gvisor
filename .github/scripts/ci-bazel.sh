@@ -16,9 +16,9 @@
 
 set -euo pipefail
 
-if [[ $# -lt 2 || ( $1 != test && $1 != nondeterminism ) ||
+if [[ $# -lt 2 || ( $1 != test && $1 != stress && $1 != nondeterminism ) ||
       ( $2 != --config=remote_amd64 && $2 != --config=remote_arm64 ) ]]; then
-  echo "Usage: bash .github/scripts/ci-bazel.sh {test|nondeterminism} --config=remote_{amd64|arm64} [target ...]" >&2
+  echo "Usage: bash .github/scripts/ci-bazel.sh {test|stress|nondeterminism} --config=remote_{amd64|arm64} [target ...]" >&2
   exit 2
 fi
 
@@ -281,6 +281,34 @@ if [[ $mode == nondeterminism ]]; then
   exec bb detect nondeterminism --bazel_command="$command"
 fi
 
-exec bazel "${startup_options[@]}" test --test_output=errors \
-  "${selection[@]}" "--test_tag_filters=$tag_filters" \
-  "$@" -- "${excluded_targets[@]}" "${runtime_failures[@]}"
+if [[ $mode == stress ]]; then
+  # One failure must not stop the other tests.
+  selection+=(--config=stress --keep_going)
+fi
+
+test_command=(bazel "${startup_options[@]}" test --test_output=errors
+  "${selection[@]}" "--test_tag_filters=$tag_filters"
+  "$@" -- "${excluded_targets[@]}" "${runtime_failures[@]}")
+
+if [[ $mode == stress ]]; then
+  "${test_command[@]}" || {
+    status=$?
+    # The build succeeded, but some tests failed.
+    if [[ $status -eq 3 ]]; then
+      cat >&2 <<EOF
+
+To run a failed target again with a new order for each run:
+  bazel test --config=stress $config TARGET
+To use the order of a failed run, add the argument that selects its seed. The
+start of each test log shows the seed:
+  Go: --test_arg=-test.shuffle=SEED
+  GoogleTest: --test_arg=--gtest_random_seed=SEED
+  //test/syscalls: --test_arg=--shuffle=SEED
+EOF
+    fi
+    exit "$status"
+  }
+  exit
+fi
+
+exec "${test_command[@]}"

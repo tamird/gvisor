@@ -1,7 +1,7 @@
 """Defines a rule for syscall test targets."""
 
 load("@bazel_skylib//rules:native_binary.bzl", "native_test")
-load("//tools:defs.bzl", "default_platform", "kcfi_executable", "platform_capabilities", "platforms", "save_restore_platforms", "with_test_requirements")
+load("//tools:defs.bzl", "default_platform", "kcfi_executable", "platform_capabilities", "platforms", "save_restore_platforms", "syscall_repeat_args", "with_test_requirements")
 
 # Maps platform names to a GVISOR_PLATFORM_SUPPORT environment variable consumed by platform_util.cc
 _platform_support_env_vars = {
@@ -142,6 +142,10 @@ def _syscall_test(
         "--nftables=" + str(nftables),
         "--kvm-use-cpu-nums=" + str(kvm_use_cpu_nums),
     ]
+
+    # Without one_sandbox, each test case runs in its own process.
+    if one_sandbox:
+        args = syscall_repeat_args() + args
 
     if in_sandbox_cgroup:
         runner_args.append("--in-sandbox-cgroup=" + in_sandbox_cgroup)

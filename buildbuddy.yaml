@@ -47,3 +47,28 @@ actions:
       - run: >-
           bash .github/scripts/ci-bazel.sh nondeterminism --config=remote_amd64
           --platforms=//tools/bazeldefs:rbe_linux_amd64 //...
+
+  # Find tests that affect each other or fail in some runs. The two
+  # architectures start two hours apart, because they share the executors.
+  - &stress_tests
+    name: Stress tests (AMD64 executors)
+    arch: amd64
+    triggers:
+      schedule:
+        crons:
+          - "0 6 * * *"
+    resource_requests:
+      memory: 16GB
+    env:
+      EXECUTOR_ARCH: amd64
+    steps:
+      - run: bash .github/scripts/ci-bazel.sh stress --config=remote_$EXECUTOR_ARCH
+
+  - <<: *stress_tests
+    name: Stress tests (ARM64 executors)
+    triggers:
+      schedule:
+        crons:
+          - "0 8 * * *"
+    env:
+      EXECUTOR_ARCH: arm64

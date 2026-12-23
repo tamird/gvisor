@@ -44,6 +44,22 @@ config_setting(
     ],
 )
 
+bool_flag(
+    name = "enable_test_repeat",
+    build_setting_default = False,
+    visibility = ["//:sandbox"],
+)
+
+# Each test binary runs its tests more than once in one process, in a random
+# order. See //tools/bazeldefs:repeat.bzl.
+config_setting(
+    name = "test_repeat",
+    flag_values = {":enable_test_repeat": "true"},
+    visibility = [
+        "//:sandbox",
+    ],
+)
+
 bzl_library(
     name = "arch_bzl",
     srcs = ["arch.bzl"],

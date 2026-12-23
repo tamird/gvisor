@@ -80,6 +80,8 @@ var (
 	saveResume       = flag.Bool("save-resume", false, "enables save resume")
 	nftables         = flag.Bool("nftables", false, "enables nftables")
 	kvmUseCPUNums    = flag.Bool("kvm-use-cpu-nums", false, "use cpu numbers in kvm platform")
+	repeat           = flag.Int("repeat", 1, "number of times that the test binary runs its tests in one process")
+	shuffle          = flag.String("shuffle", "off", "random order of the tests in one process: off, on (random seed), or the seed, from 1 to 99999")
 	inSandboxCgroup  = flag.String("in-sandbox-cgroup", "v1", "cgroup setup to use inside the sandbox (v1 or v2)")
 )
 
@@ -1223,6 +1225,12 @@ func main() {
 	if *debug {
 		log.SetLevel(log.Debug)
 	}
+
+	repeatFlags, err := gtest.RepeatFlags(*repeat, *shuffle)
+	if err != nil {
+		fatalf("%v", err)
+	}
+	gtest.TestFlags = append(gtest.TestFlags, repeatFlags...)
 
 	if *hostNofile != 0 {
 		// Raise the host allowance before creating user namespaces. Raising a

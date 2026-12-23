@@ -5,6 +5,7 @@ load("@com_google_protobuf//bazel:cc_proto_library.bzl", _cc_proto_library = "cc
 load("@llvm//toolchain/runtimes:cc_runtime_binary.bzl", "cc_runtime_stage0_binary", "cc_runtime_stage1_hosted_binary")
 load("@rules_cc//cc:defs.bzl", _cc_binary = "cc_binary", _cc_library = "cc_library", _cc_test = "cc_test")
 load(":defs.bzl", "transition_allowlist")
+load(":repeat.bzl", "gtest_repeat_args")
 
 def cc_library(**kwargs):
     """Wraps _cc_library and deduplicates deps.
@@ -22,8 +23,16 @@ def cc_library(**kwargs):
         kwargs["deps"] = deps
     _cc_library(**kwargs)
 
+def cc_test(**kwargs):
+    """Wraps _cc_test for GoogleTest binaries.
+
+    Args:
+      **kwargs: arguments passed to _cc_test.
+    """
+    kwargs["args"] = gtest_repeat_args() + kwargs.pop("args", [])
+    _cc_test(**kwargs)
+
 cc_proto_library = _cc_proto_library
-cc_test = _cc_test
 cc_toolchain = "@bazel_tools//tools/cpp:toolchain_type"
 cc_objcopy = "@llvm//tools:llvm-objcopy"
 cc_objdump = "@llvm//tools:llvm-objdump"

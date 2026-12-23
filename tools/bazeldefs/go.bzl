@@ -6,6 +6,7 @@ load("@io_bazel_rules_go//go:def.bzl", "GoArchive", "GoInfo", "GoLibrary", _go_b
 load("@io_bazel_rules_go//proto:def.bzl", _go_grpc_library = "go_grpc_library", _go_proto_library = "go_proto_library")
 load("@with_cfg.bzl//:with_cfg.bzl", "with_cfg")
 load("//tools/bazeldefs:defs.bzl", "MUSL_PLATFORM_BY_ARCH", "select_arch", "select_system")
+load("//tools/bazeldefs:repeat.bzl", "go_repeat_args")
 
 gazelle = _gazelle
 
@@ -231,6 +232,7 @@ def go_test(name, static = False, pure = False, library = None, **kwargs):
         library: the library to embed.
         **kwargs: rest of the arguments to pass to _go_test.
     """
+    kwargs["args"] = go_repeat_args() + kwargs.pop("args", [])
     if pure:
         kwargs["pure"] = "on"
     if static:
