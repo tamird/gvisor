@@ -5,7 +5,7 @@
   "owner": "tamird",
   "checkedAt": "2026-12-23T03:03:26.922260+00:00",
   "outreachPostingMode": "rotations",
-  "registryDate": "2026-12-23T01:28:04.892354+00:00",
+  "registryDate": "2026-12-23T03:51:59.495558+00:00",
   "repositories": {
     "google/gvisor": "none",
     "buildbuddy-io/buildbuddy": "none",
@@ -602123,11 +602123,11 @@
       "status": "open",
       "ref": "test/tick-processor-function-label-resubmit",
       "head": "5c875e135d4838ca6af0d397d43c066f049f78b6",
-      "base": "aa89bc173ef4935227f11271815aaf7962a6de70",
+      "base": "1083142e4894beb5806100513770aabcba93f52b",
       "branchHead": "5c875e135d4838ca6af0d397d43c066f049f78b6",
       "mergeable": "MERGEABLE",
       "mergeState": "BLOCKED",
-      "mergeabilityCheckedAt": "2026-12-23T03:03:02.538565+00:00",
+      "mergeabilityCheckedAt": "2026-12-23T03:52:52.289675+00:00",
       "headCommittedAt": "2026-10-20T04:46:40Z",
       "headHistoryComplete": true,
       "headRebasedFrom": null,
@@ -602135,7 +602135,7 @@
       "headOwner": "tamird",
       "headRepo": "tamird/node",
       "authorLogin": "tamird",
-      "updatedAt": "2026-12-23T01:59:26Z",
+      "updatedAt": "2026-12-23T03:52:03Z",
       "createdAt": "2026-12-22T20:51:22Z",
       "mergedAt": null,
       "closedAt": null,
@@ -602152,7 +602152,8 @@
       "reviewRequestsComplete": true,
       "labels": [
         "test",
-        "needs-ci"
+        "needs-ci",
+        "commit-queue"
       ],
       "labelsComplete": true,
       "labelHistory": {
@@ -602205,6 +602206,18 @@
             "label": {
               "name": "request-ci"
             }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "id": "LE_lADOAZ7xs88AAAABrPhAW88AAAAJZkOiPg",
+            "createdAt": "2026-12-23T03:50:14Z",
+            "actor": {
+              "login": "Trott",
+              "__typename": "User"
+            },
+            "label": {
+              "name": "commit-queue"
+            }
           }
         ]
       },
@@ -602220,9 +602233,9 @@
             "kind": "comment",
             "id": "IC_kwDOAZ7xs88AAAAB2wickQ",
             "url": "https://github.com/nodejs/node/pull/68534#issuecomment-7969741969",
-            "body": "## [Codecov](https://app.codecov.io/gh/nodejs/node/pull/68534?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nodejs) Report\n:white_check_mark: All modified and coverable lines are covered by tests.\n:white_check_mark: Project coverage is 91.00%. Comparing base ([`a61a308`](https://app.codecov.io/gh/nodejs/node/commit/a61a308ac27904c0ab851d6366f60eee72459488?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nodejs)) to head ([`5c875e1`](https://app.codecov.io/gh/nodejs/node/commit/5c875e135d4838ca6af0d397d43c066f049f78b6?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nodejs)).\n:warning: Report is 8 commits behind head on main.\n\n<details><summary>Additional details and impacted files</summary>\n\n\n\n```diff\n@@            Coverage Diff             @@\n##             main   #68534      +/-   ##\n==========================================\n- Coverage   91.02%   91.00%   -0.02%     \n==========================================\n  Files         810      810              \n  Lines      295739   295739              \n  Branches    58547    58557      +10     \n==========================================\n- Hits       269182   269140      -42     \n- Misses      17324    17358      +34     \n- Partials     9233     9241       +8     \n```\n[see 61 files with indirect coverage changes](https://app.codecov.io/gh/nodejs/node/pull/68534/indirect-changes?src=pr&el=tree-more&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nodejs)\n</details>\n<details><summary> :rocket: New features to boost your workflow: </summary>\n\n- :snowflake: [Test Analytics](https://docs.codecov.com/docs/test-analytics): Detect flaky tests, report on failures, and find test suite problems.\n- :package: [JS Bundle Analysis](https://docs.codecov.com/docs/javascript-bundle-analysis): Save yourself from yourself by tracking and limiting bundle sizes in JS merges.\n</details>",
+            "body": "## [Codecov](https://app.codecov.io/gh/nodejs/node/pull/68534?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nodejs) Report\n:white_check_mark: All modified and coverable lines are covered by tests.\n:white_check_mark: Project coverage is 91.00%. Comparing base ([`a61a308`](https://app.codecov.io/gh/nodejs/node/commit/a61a308ac27904c0ab851d6366f60eee72459488?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nodejs)) to head ([`5c875e1`](https://app.codecov.io/gh/nodejs/node/commit/5c875e135d4838ca6af0d397d43c066f049f78b6?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nodejs)).\n:warning: Report is 9 commits behind head on main.\n\n<details><summary>Additional details and impacted files</summary>\n\n\n\n```diff\n@@            Coverage Diff             @@\n##             main   #68534      +/-   ##\n==========================================\n- Coverage   91.02%   91.00%   -0.02%     \n==========================================\n  Files         810      810              \n  Lines      295739   295739              \n  Branches    58547    58557      +10     \n==========================================\n- Hits       269182   269140      -42     \n- Misses      17324    17358      +34     \n- Partials     9233     9241       +8     \n```\n[see 61 files with indirect coverage changes](https://app.codecov.io/gh/nodejs/node/pull/68534/indirect-changes?src=pr&el=tree-more&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nodejs)\n</details>\n<details><summary> :rocket: New features to boost your workflow: </summary>\n\n- :snowflake: [Test Analytics](https://docs.codecov.com/docs/test-analytics): Detect flaky tests, report on failures, and find test suite problems.\n- :package: [JS Bundle Analysis](https://docs.codecov.com/docs/javascript-bundle-analysis): Save yourself from yourself by tracking and limiting bundle sizes in JS merges.\n</details>",
             "createdAt": "2026-12-22T22:15:19Z",
-            "updatedAt": "2026-12-23T01:29:13Z",
+            "updatedAt": "2026-12-23T03:23:53Z",
             "author": {
               "login": "codecov",
               "__typename": "Bot"
@@ -602309,6 +602322,23 @@
             }
           },
           {
+            "kind": "review",
+            "id": "PRR_kwDOAZ7xs88AAAABgdC5vA",
+            "url": "https://github.com/nodejs/node/pull/68534#pullrequestreview-6472907196",
+            "body": "",
+            "state": "COMMENTED",
+            "submittedAt": "2026-12-23T03:52:03Z",
+            "updatedAt": "2026-12-23T03:52:03Z",
+            "authorAssociation": "MEMBER",
+            "author": {
+              "login": "Trott",
+              "__typename": "User"
+            },
+            "commit": {
+              "oid": "5c875e135d4838ca6af0d397d43c066f049f78b6"
+            }
+          },
+          {
             "kind": "inline",
             "threadId": "PRRT_kwDOAZ7xs87H4SZQ",
             "isResolved": false,
@@ -602341,13 +602371,30 @@
               "login": "tamird",
               "__typename": "User"
             }
+          },
+          {
+            "kind": "inline",
+            "threadId": "PRRT_kwDOAZ7xs87H4SZQ",
+            "isResolved": false,
+            "isOutdated": false,
+            "path": "test/tick-processor/test-tick-processor-unknown.js",
+            "line": 15,
+            "id": "PRRC_kwDOAZ7xs88AAAABK6iSiA",
+            "url": "https://github.com/nodejs/node/pull/68534#discussion_r5027435144",
+            "body": "Jenkins passed and there are now enough approvals to merge this after the required 48 hours, so I'll move this comment tweak to a separate PR.",
+            "createdAt": "2026-12-23T03:52:03Z",
+            "updatedAt": "2026-12-23T03:52:03Z",
+            "author": {
+              "login": "Trott",
+              "__typename": "User"
+            }
           }
         ]
       },
       "checks": {
-        "state": "PENDING",
+        "state": "SUCCESS",
         "total": 71,
-        "reportedTotal": 88,
+        "reportedTotal": 95,
         "supersededContexts": [
           {
             "id": "CR_kwDOAZ7xs88AAAAkyxcsjw",
@@ -602376,6 +602423,21 @@
             "workflow": "Comment on issues and PRs when labeled",
             "workflowId": "MDg6V29ya2Zsb3c4NjY4MTQ5",
             "runNumber": 120523,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOAZ7xs88AAAAk1SnSXw",
+            "name": "stale-comment",
+            "state": "SKIPPED",
+            "url": "https://github.com/nodejs/node/actions/runs/51216323016/job/158195110495",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Comment on issues and PRs when labeled",
+            "workflowId": "MDg6V29ya2Zsb3c4NjY4MTQ5",
+            "runNumber": 120567,
             "runAttempt": 1,
             "purpose": "validation"
           },
@@ -602410,6 +602472,21 @@
             "purpose": "validation"
           },
           {
+            "id": "CR_kwDOAZ7xs88AAAAk1SnOrA",
+            "name": "Resolve author status",
+            "state": "SKIPPED",
+            "url": "https://github.com/nodejs/node/actions/runs/51216322982/job/158195109548",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Large pull requests",
+            "workflowId": "W_kwDOAZ7xs84aUsvw",
+            "runNumber": 3085,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
             "id": "CR_kwDOAZ7xs88AAAAkyxczMw",
             "name": "Notify on Review Wanted",
             "state": "SKIPPED",
@@ -602436,6 +602513,21 @@
             "workflow": "Notify on Review Wanted",
             "workflowId": "W_kwDOAZ7xs84HIq8Q",
             "runNumber": 56543,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOAZ7xs88AAAAk1SnNOw",
+            "name": "Notify on Review Wanted",
+            "state": "SKIPPED",
+            "url": "https://github.com/nodejs/node/actions/runs/51216323022/job/158195109179",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Notify on Review Wanted",
+            "workflowId": "W_kwDOAZ7xs84HIq8Q",
+            "runNumber": 56587,
             "runAttempt": 1,
             "purpose": "validation"
           },
@@ -602485,6 +602577,21 @@
             "purpose": "validation"
           },
           {
+            "id": "CR_kwDOAZ7xs88AAAAk1SqWDw",
+            "name": "fast-track",
+            "state": "SKIPPED",
+            "url": "https://github.com/nodejs/node/actions/runs/51216323016/job/158195160591",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Comment on issues and PRs when labeled",
+            "workflowId": "MDg6V29ya2Zsb3c4NjY4MTQ5",
+            "runNumber": 120567,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
             "id": "CR_kwDOAZ7xs88AAAAkyxh4yQ",
             "name": "Identify large pull request",
             "state": "SKIPPED",
@@ -602511,6 +602618,21 @@
             "workflow": "Large pull requests",
             "workflowId": "W_kwDOAZ7xs84aUsvw",
             "runNumber": 3028,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOAZ7xs88AAAAk1SnUrg",
+            "name": "Identify large pull request",
+            "state": "SKIPPED",
+            "url": "https://github.com/nodejs/node/actions/runs/51216322982/job/158195111086",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Large pull requests",
+            "workflowId": "W_kwDOAZ7xs84aUsvw",
+            "runNumber": 3085,
             "runAttempt": 1,
             "purpose": "validation"
           },
@@ -602560,6 +602682,21 @@
             "purpose": "validation"
           },
           {
+            "id": "CR_kwDOAZ7xs88AAAAk1SrqMQ",
+            "name": "notable-change",
+            "state": "SKIPPED",
+            "url": "https://github.com/nodejs/node/actions/runs/51216323016/job/158195182129",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Comment on issues and PRs when labeled",
+            "workflowId": "MDg6V29ya2Zsb3c4NjY4MTQ5",
+            "runNumber": 120567,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
             "id": "CR_kwDOAZ7xs88AAAAkyxakDw",
             "name": "Notify non-collaborator",
             "state": "SKIPPED",
@@ -602603,30 +602740,12 @@
             "runNumber": 3028,
             "runAttempt": 1,
             "purpose": "validation"
-          }
-        ],
-        "complete": true,
-        "contexts": [
-          {
-            "id": "CR_kwDOAZ7xs88AAAAk1SnSXw",
-            "name": "stale-comment",
-            "state": "SKIPPED",
-            "url": "https://github.com/nodejs/node/actions/runs/51216323016/job/158195110495",
-            "kind": "check-run",
-            "app": "GitHub Actions",
-            "appSlug": "github-actions",
-            "appId": "MDM6QXBwMTUzNjg=",
-            "workflow": "Comment on issues and PRs when labeled",
-            "workflowId": "MDg6V29ya2Zsb3c4NjY4MTQ5",
-            "runNumber": 120567,
-            "runAttempt": 1,
-            "purpose": "validation"
           },
           {
-            "id": "CR_kwDOAZ7xs88AAAAk1SnOrA",
-            "name": "Resolve author status",
+            "id": "CR_kwDOAZ7xs88AAAAk1SnXkA",
+            "name": "Notify non-collaborator",
             "state": "SKIPPED",
-            "url": "https://github.com/nodejs/node/actions/runs/51216322982/job/158195109548",
+            "url": "https://github.com/nodejs/node/actions/runs/51216322982/job/158195111824",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
@@ -602636,19 +602755,52 @@
             "runNumber": 3085,
             "runAttempt": 1,
             "purpose": "validation"
+          }
+        ],
+        "complete": true,
+        "contexts": [
+          {
+            "id": "CR_kwDOAZ7xs88AAAAk2h2jSQ",
+            "name": "stale-comment",
+            "state": "SKIPPED",
+            "url": "https://github.com/nodejs/node/actions/runs/51241315728/job/158278198089",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Comment on issues and PRs when labeled",
+            "workflowId": "MDg6V29ya2Zsb3c4NjY4MTQ5",
+            "runNumber": 120572,
+            "runAttempt": 1,
+            "purpose": "validation"
           },
           {
-            "id": "CR_kwDOAZ7xs88AAAAk1SnNOw",
+            "id": "CR_kwDOAZ7xs88AAAAk2h2lvA",
+            "name": "Resolve author status",
+            "state": "SKIPPED",
+            "url": "https://github.com/nodejs/node/actions/runs/51241315597/job/158278198716",
+            "kind": "check-run",
+            "app": "GitHub Actions",
+            "appSlug": "github-actions",
+            "appId": "MDM6QXBwMTUzNjg=",
+            "workflow": "Large pull requests",
+            "workflowId": "W_kwDOAZ7xs84aUsvw",
+            "runNumber": 3092,
+            "runAttempt": 1,
+            "purpose": "validation"
+          },
+          {
+            "id": "CR_kwDOAZ7xs88AAAAk2h2k9w",
             "name": "Notify on Review Wanted",
             "state": "SKIPPED",
-            "url": "https://github.com/nodejs/node/actions/runs/51216323022/job/158195109179",
+            "url": "https://github.com/nodejs/node/actions/runs/51241315987/job/158278198519",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Notify on Review Wanted",
             "workflowId": "W_kwDOAZ7xs84HIq8Q",
-            "runNumber": 56587,
+            "runNumber": 56592,
             "runAttempt": 1,
             "purpose": "validation"
           },
@@ -602863,32 +603015,32 @@
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOAZ7xs88AAAAk1SqWDw",
+            "id": "CR_kwDOAZ7xs88AAAAk2h2hmQ",
             "name": "fast-track",
             "state": "SKIPPED",
-            "url": "https://github.com/nodejs/node/actions/runs/51216323016/job/158195160591",
+            "url": "https://github.com/nodejs/node/actions/runs/51241315728/job/158278197657",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Comment on issues and PRs when labeled",
             "workflowId": "MDg6V29ya2Zsb3c4NjY4MTQ5",
-            "runNumber": 120567,
+            "runNumber": 120572,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOAZ7xs88AAAAk1SnUrg",
+            "id": "CR_kwDOAZ7xs88AAAAk2h2ruQ",
             "name": "Identify large pull request",
             "state": "SKIPPED",
-            "url": "https://github.com/nodejs/node/actions/runs/51216322982/job/158195111086",
+            "url": "https://github.com/nodejs/node/actions/runs/51241315597/job/158278200249",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Large pull requests",
             "workflowId": "W_kwDOAZ7xs84aUsvw",
-            "runNumber": 3085,
+            "runNumber": 3092,
             "runAttempt": 1,
             "purpose": "validation"
           },
@@ -602983,32 +603135,32 @@
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOAZ7xs88AAAAk1SrqMQ",
+            "id": "CR_kwDOAZ7xs88AAAAk2h7jiw",
             "name": "notable-change",
             "state": "SKIPPED",
-            "url": "https://github.com/nodejs/node/actions/runs/51216323016/job/158195182129",
+            "url": "https://github.com/nodejs/node/actions/runs/51241315728/job/158278280075",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Comment on issues and PRs when labeled",
             "workflowId": "MDg6V29ya2Zsb3c4NjY4MTQ5",
-            "runNumber": 120567,
+            "runNumber": 120572,
             "runAttempt": 1,
             "purpose": "validation"
           },
           {
-            "id": "CR_kwDOAZ7xs88AAAAk1SnXkA",
+            "id": "CR_kwDOAZ7xs88AAAAk2h2sZw",
             "name": "Notify non-collaborator",
             "state": "SKIPPED",
-            "url": "https://github.com/nodejs/node/actions/runs/51216322982/job/158195111824",
+            "url": "https://github.com/nodejs/node/actions/runs/51241315597/job/158278200423",
             "kind": "check-run",
             "app": "GitHub Actions",
             "appSlug": "github-actions",
             "appId": "MDM6QXBwMTUzNjg=",
             "workflow": "Large pull requests",
             "workflowId": "W_kwDOAZ7xs84aUsvw",
-            "runNumber": 3085,
+            "runNumber": 3092,
             "runAttempt": 1,
             "purpose": "validation"
           },
@@ -603238,56 +603390,6 @@
             "purpose": "validation"
           },
           {
-            "id": "SC_kwDOAZ7xs88AAAAOg_PCeg",
-            "name": "node-test-commit",
-            "state": "PENDING",
-            "url": "https://ci.nodejs.org/job/node-test-commit/95460/",
-            "description": "running tests",
-            "app": null,
-            "kind": "status",
-            "purpose": "validation"
-          },
-          {
-            "id": "SC_kwDOAZ7xs88AAAAOhEFujQ",
-            "name": "node-test-commit-aix",
-            "state": "PENDING",
-            "url": "https://ci.nodejs.org/job/node-test-commit-aix/nodes=aix72-power9/67762/",
-            "description": "running tests",
-            "app": null,
-            "kind": "status",
-            "purpose": "validation"
-          },
-          {
-            "id": "SC_kwDOAZ7xs88AAAAOg_Xa4g",
-            "name": "node-test-commit-windows-fanned",
-            "state": "PENDING",
-            "url": "https://ci.nodejs.org/job/node-test-commit-windows-fanned/82998/",
-            "description": "running tests",
-            "app": null,
-            "kind": "status",
-            "purpose": "validation"
-          },
-          {
-            "id": "SC_kwDOAZ7xs88AAAAOhDN6bQ",
-            "name": "node-test-linux-debian12-x64",
-            "state": "PENDING",
-            "url": "https://ci.nodejs.org/job/node-test-commit-linux/nodes=debian12-x64/75596/",
-            "description": "running tests",
-            "app": null,
-            "kind": "status",
-            "purpose": "validation"
-          },
-          {
-            "id": "SC_kwDOAZ7xs88AAAAOg_N9hw",
-            "name": "node-test-pull-request",
-            "state": "PENDING",
-            "url": "https://ci.nodejs.org/job/node-test-pull-request/80226/",
-            "description": "running tests",
-            "app": null,
-            "kind": "status",
-            "purpose": "validation"
-          },
-          {
             "id": "CR_kwDOAZ7xs88AAAAkyxRBiQ",
             "name": "Socket Security: Project Report",
             "state": "SUCCESS",
@@ -603315,6 +603417,26 @@
             "workflowId": null,
             "runNumber": null,
             "runAttempt": null,
+            "purpose": "validation"
+          },
+          {
+            "id": "SC_kwDOAZ7xs88AAAAOhG0T5w",
+            "name": "node-test-commit",
+            "state": "SUCCESS",
+            "url": "https://ci.nodejs.org/job/node-test-commit/95460/",
+            "description": "tests passed",
+            "app": null,
+            "kind": "status",
+            "purpose": "validation"
+          },
+          {
+            "id": "SC_kwDOAZ7xs88AAAAOhG0PHA",
+            "name": "node-test-commit-aix",
+            "state": "SUCCESS",
+            "url": "https://ci.nodejs.org/job/node-test-commit-aix/nodes=aix72-power9/67762/",
+            "description": "tests passed",
+            "app": null,
+            "kind": "status",
             "purpose": "validation"
           },
           {
@@ -603388,6 +603510,16 @@
             "purpose": "validation"
           },
           {
+            "id": "SC_kwDOAZ7xs88AAAAOhF5f5Q",
+            "name": "node-test-commit-windows-fanned",
+            "state": "SUCCESS",
+            "url": "https://ci.nodejs.org/job/node-test-commit-windows-fanned/82998/",
+            "description": "tests passed",
+            "app": null,
+            "kind": "status",
+            "purpose": "validation"
+          },
+          {
             "id": "SC_kwDOAZ7xs88AAAAOhAC-sQ",
             "name": "node-test-linter",
             "state": "SUCCESS",
@@ -603412,6 +603544,16 @@
             "name": "node-test-linux-alpine-latest-x64",
             "state": "SUCCESS",
             "url": "https://ci.nodejs.org/job/node-test-commit-linux/nodes=alpine-latest-x64/75596/",
+            "description": "tests passed",
+            "app": null,
+            "kind": "status",
+            "purpose": "validation"
+          },
+          {
+            "id": "SC_kwDOAZ7xs88AAAAOhFjS3Q",
+            "name": "node-test-linux-debian12-x64",
+            "state": "SUCCESS",
+            "url": "https://ci.nodejs.org/job/node-test-commit-linux/nodes=debian12-x64/75596/",
             "description": "tests passed",
             "app": null,
             "kind": "status",
@@ -603536,6 +603678,16 @@
             "app": null,
             "kind": "status",
             "purpose": "validation"
+          },
+          {
+            "id": "SC_kwDOAZ7xs88AAAAOhG0WlA",
+            "name": "node-test-pull-request",
+            "state": "SUCCESS",
+            "url": "https://ci.nodejs.org/job/node-test-pull-request/80226/",
+            "description": "tests passed",
+            "app": null,
+            "kind": "status",
+            "purpose": "validation"
           }
         ]
       },
@@ -603577,12 +603729,12 @@
       "reviewDecision": "APPROVED",
       "approvedHead": "5c875e135d4838ca6af0d397d43c066f049f78b6",
       "approvedAt": "2026-12-23T01:59:26Z",
-      "checkedAt": "2026-12-23T03:03:02.539301+00:00",
+      "checkedAt": "2026-12-23T03:52:52.290703+00:00",
       "mergeabilityObservation": {
         "state": "MERGEABLE",
         "head": "5c875e135d4838ca6af0d397d43c066f049f78b6",
-        "base": "aa89bc173ef4935227f11271815aaf7962a6de70",
-        "checkedAt": "2026-12-23T03:03:02.538565+00:00"
+        "base": "1083142e4894beb5806100513770aabcba93f52b",
+        "checkedAt": "2026-12-23T03:52:52.289675+00:00"
       },
       "importsComplete": true,
       "importPolicy": "none",
@@ -603594,6 +603746,7 @@
           "currentApproval": true,
           "complete": true,
           "labels": [
+            "commit-queue",
             "needs-ci",
             "test"
           ],
@@ -603648,6 +603801,18 @@
                 "label": {
                   "name": "request-ci"
                 }
+              },
+              {
+                "__typename": "LabeledEvent",
+                "id": "LE_lADOAZ7xs88AAAABrPhAW88AAAAJZkOiPg",
+                "createdAt": "2026-12-23T03:50:14Z",
+                "actor": {
+                  "login": "Trott",
+                  "__typename": "User"
+                },
+                "label": {
+                  "name": "commit-queue"
+                }
               }
             ]
           },
@@ -603662,6 +603827,22 @@
           "state": "unknown"
         },
         "description": "Native PR merges do not require an export lookup. Retained export observations are historical."
+      },
+      "files": [
+        "test/tick-processor/test-tick-processor-unknown.js"
+      ],
+      "filesComplete": true,
+      "fileChanges": {
+        "head": "5c875e135d4838ca6af0d397d43c066f049f78b6",
+        "complete": true,
+        "items": [
+          {
+            "path": "test/tick-processor/test-tick-processor-unknown.js",
+            "additions": 1,
+            "deletions": 1,
+            "changeType": "MODIFIED"
+          }
+        ]
       }
     },
     {
@@ -651144,12 +651325,12 @@
       }
     },
     "pr:nodejs/node:68534": {
-      "checks-pending": {
-        "scope": "68534:5c875e135d4838ca6af0d397d43c066f049f78b6",
-        "since": "2026-12-23T03:03:02.539301+00:00",
+      "waiting-merge": {
+        "scope": "5c875e135d4838ca6af0d397d43c066f049f78b6",
+        "since": "2026-12-23T03:52:52.290703+00:00",
         "basis": "observed",
         "qualifier": null,
-        "observedAt": "2026-12-23T03:03:02.539301+00:00"
+        "observedAt": "2026-12-23T03:52:52.290703+00:00"
       }
     },
     "pr:bazelbuild/bazel-central-registry:11314": {
