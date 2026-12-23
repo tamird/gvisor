@@ -18,6 +18,10 @@ build --jobs=HOST_CPUS*4
 # Ensure a strong hash function.
 startup --host_jvm_args=-Dbazel.DigestFunction=SHA256
 
+# With a remote cache, get reproducible external repositories from it, and put
+# on disk only the files that Bazel or a local action reads.
+startup --experimental_remote_repo_contents_cache
+
 # With a private registry, pass --module_mirrors= to skip this public mirror.
 common --module_mirrors=https://bcr.cloudflaremirrors.com
 

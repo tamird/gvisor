@@ -14,7 +14,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Generates compile_commands.json from Bazel aquery output."""
+"""Generates compile_commands.json from Bazel aquery output.
+
+The database refers to files in an output base that only this script uses. For
+the default targets, that output base takes about 5 GB of disk space.
+"""
 
 import argparse
 import json
@@ -37,7 +41,7 @@ def _bazel(bazel, options, command, *args):
 
 
 def _compile_actions(bazel, options, targets):
-  """Yields the C++ compile actions for the targets' dependencies."""
+  """Returns the C++ compile actions for the targets' dependencies."""
 
   query = 'mnemonic("CppCompile", deps({}))'.format(" union ".join(targets))
   return json.loads(
@@ -89,24 +93,42 @@ def main():
   workspace = pathlib.Path(__file__).parent.parent.resolve()
   os.chdir(workspace)
 
-  _bazel(
-      bazel,
-      options,
-      "build",
-      "--aspects=//tools:cc_compile_inputs.bzl%cc_compile_inputs",
-      "--output_groups=cc_compile_inputs",
-      # Ignore clang-tidy findings. A header that clang-tidy cannot check is
-      # still an analysis error: see tools/clang_tidy/clang_tidy.bzl.
-      "--norun_validations",
-      *targets,
-  )
-  execroot = pathlib.Path(
-      _bazel(bazel, options, "info", "execution_root").strip()
-  )
+  # clangd reads external repositories from disk, through the execution root. A
+  # build removes the repositories that it does not use from the execution root
+  # of its output base, so use an output base that has no other builds. It is in
+  # the usual output base, so that `bazel clean --expunge` deletes it.
+  output_base = _bazel(bazel, options, "info", "output_base").strip()
+  bazel += [
+      f"--output_base={output_base}/compile_commands",
+      # This cache does not put the files of external repositories on disk.
+      "--noexperimental_remote_repo_contents_cache",
+  ]
+  # Bazel deletes unused entries of this cache, which the output base links to.
+  options += ["--repo_contents_cache="]
+  try:
+    _bazel(
+        bazel,
+        options,
+        "build",
+        "--aspects=//tools:cc_compile_inputs.bzl%cc_compile_inputs",
+        "--output_groups=cc_compile_inputs",
+        # Ignore clang-tidy findings. A header that clang-tidy cannot check is
+        # still an analysis error: see tools/clang_tidy/clang_tidy.bzl.
+        "--norun_validations",
+        # Keep bazel-bin and bazel-out on the usual output base.
+        "--experimental_convenience_symlinks=ignore",
+        *targets,
+    )
+    execroot = pathlib.Path(
+        _bazel(bazel, options, "info", "execution_root").strip()
+    )
+    actions = _compile_actions(bazel, options, targets)
+  finally:
+    _bazel(bazel, [], "shutdown")
 
   database = []
   seen = set()
-  for action in _compile_actions(bazel, options, targets):
+  for action in actions:
     arguments = action["arguments"]
     if "-c" not in arguments:
       continue

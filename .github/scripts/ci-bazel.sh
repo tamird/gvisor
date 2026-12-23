@@ -268,18 +268,12 @@ tag_filters=$(IFS=,; echo "${excluded_tags[*]}")
 # executors' system.
 selection=("$config" "--spawn_strategy=remote" "--build_tag_filters=$tag_filters")
 
-# With a remote cache, the remote repository contents cache does not put cached
-# external repositories on disk. This option is not in .bazelrc because clangd
-# reads external headers from disk, through the compilation database that
-# tools/gen_compile_commands.py makes.
-startup_options=(--experimental_remote_repo_contents_cache)
-
 if [[ $mode == nondeterminism ]]; then
-  printf -v command '%q ' "${startup_options[@]}" build "${selection[@]}" "$@" \
+  printf -v command '%q ' build "${selection[@]}" "$@" \
     -- "${excluded_targets[@]}"
   exec bb detect nondeterminism --bazel_command="$command"
 fi
 
-exec bazel "${startup_options[@]}" test --test_output=errors \
+exec bazel test --test_output=errors \
   "${selection[@]}" "--test_tag_filters=$tag_filters" \
   "$@" -- "${excluded_targets[@]}" "${runtime_failures[@]}"
