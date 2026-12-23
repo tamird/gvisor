@@ -311,6 +311,21 @@ func (t *SampledTimer) runGoroutine() {
 	}
 }
 
+// Update records the expirations of t that are due and that t's goroutine has
+// not recorded yet. When Update returns, t's Listener has been notified of
+// them, unless t is paused, destroyed, or was restored but never resumed.
+//
+// +checklocksexclude:t.mu
+func (t *SampledTimer) Update() {
+	t.mu.Lock()
+	// t.kicker may be nil if we were restored but never resumed.
+	due := t.pauseState == timerUnpaused && t.kicker != nil && t.setting.Enabled && !t.clock.Now().Before(t.setting.Next)
+	t.mu.Unlock()
+	if due {
+		t.tick()
+	}
+}
+
 // tick requests that the SampledTimer immediately check for expirations and
 // re-evaluate when it should next check for expirations.
 //
