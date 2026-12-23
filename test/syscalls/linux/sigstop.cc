@@ -273,6 +273,28 @@ TEST(SigstopTest, RestartSyscall) {
   ASSERT_EQ(WEXITSTATUS(status), kChildMainThreadExitCode);
 }
 
+// SIGKILL discards a continue that wait(2) has not reported.
+TEST(SigstopTest, KillDiscardsUnreportedContinue) {
+  pid_t const child = fork();
+  if (child == 0) {
+    TEST_PCHECK(raise(SIGSTOP) == 0);
+    while (true) {
+      pause();
+    }
+  }
+  ASSERT_THAT(child, SyscallSucceeds());
+  int status;
+  ASSERT_THAT(RetryEINTR(waitpid)(child, &status, WUNTRACED),
+              SyscallSucceedsWithValue(child));
+  ASSERT_TRUE(WIFSTOPPED(status)) << "status " << status;
+  ASSERT_THAT(kill(child, SIGCONT), SyscallSucceeds());
+  ASSERT_THAT(kill(child, SIGKILL), SyscallSucceeds());
+  ASSERT_THAT(RetryEINTR(waitpid)(child, &status, WCONTINUED),
+              SyscallSucceedsWithValue(child));
+  EXPECT_TRUE(WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL)
+      << "status " << status;
+}
+
 void RunChild() {
   // Start another thread that attempts to call exit_group with a different
   // error code, in order to verify that SIGSTOP stops this thread as well.
