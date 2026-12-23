@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-23T03:51:59.495558+00:00",
+    "updatedAt": "2026-12-23T12:49:41.690354+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -40103,34 +40103,32 @@
       "repo": "google/gvisor",
       "number": 16258,
       "ref": "tcp-eifel-per-connection-dsack",
-      "head": "5e40fd8b200774c0db4f52d9421ce36d7d6167dd",
+      "head": "a8575877b07a74cd0ec61527ae7ad0e3c4c8e4d2",
       "title": "Keep TCP duplicate SACK history on each connection",
       "group": "runtime",
       "url": "https://github.com/google/gvisor/pull/16258",
-      "status": "open",
-      "updatedAt": "2026-12-17T19:19:35.887835+00:00",
-      "summary": "Contributor-approved final457773 is delivered as PR#16258. The final timestamp-negotiated fixture reproduces both same-connection SACK and cross-connection RACK history defects before the correction and passes afterward, with its owning analyzer. Earlier identical production snd.go passed full unit/SACK/race/analyzer checks with104 positive XML cases; that broader evidence is retained separately from the final fixture-only rerun. This is not a throughput or congestion-window-undo claim.",
+      "status": "Awaiting review",
+      "updatedAt": "2026-12-23T12:49:41.690354+00:00",
+      "summary": "Keep Eifel’s duplicate SACK history on each connection before #17022 uses the result to restore the congestion window. The TCP unit, RACK and SACK suites passed both alone and with #17022 at 23b26b2d2.",
       "followup": {
         "owner": "root",
-        "sourceHead": "5e40fd8b200774c0db4f52d9421ce36d7d6167dd",
-        "observedAt": "2026-11-17T19:29:29.454062+00:00",
-        "disposition": "Reconciled stale historical followup against actual topic changes and the complete live conversation; old approval/qualification scopes remain historical.",
-        "nextAction": "Follow exact current-head CI and the existing reviewer requests to Alexander and Parth. Inspection found the same ordered topic additions/removals as the legacy head in snd.go and rack_test.go, plus no new human review request. Keep negotiated-timestamp proposal #14458 separate, and preserve historical qualification and approvals on their original revisions. DCO metadata follow-up: DCO is successful on the identical-tree replacement; preserve exact historical approvals and qualification. Inspect retained failures on the new head: buildkite/first-pass/pr.\n\nRequired first-pass CI (source 5e40fd8b200774c0db4f52d9421ce36d7d6167dd; observed 2026-11-17T19:29:29.454062+00:00): build 1464 has buildkite/first-pass/pr FAILURE. Pipeline upload exits 1 because .buildkite/first-pass.yaml is absent. CI owner: root; external dependency: upstream Buildkite CI/provider owner (specific human not verified). CI next action: Coordinate a supported source/pipeline bootstrap update with the upstream CI owner, preserving the topic and dependency requirements; validate remotely once provider capacity permits. Recheck: Exact source head gains a supported pipeline entry point and provider quota permits validation, or upstream CI changes pipeline selection.",
+        "sourceHead": "a8575877b07a74cd0ec61527ae7ad0e3c4c8e4d2",
+        "observedAt": "2026-12-23T12:49:39.896556+00:00",
+        "disposition": "First Pass 1464 could not load the pipeline on the old source. Rebased on 46cdbf600 and adapted the test timer to 6b168cb54. Both regression cases failed on unpatched master. Both TCP NoGo targets passed from cache.",
+        "nextAction": "Follow current CI and pending reviews from milantracy and nybidari. Land before #17022.",
         "evidence": [
-          "https://github.com/google/gvisor/pull/16258",
-          "https://github.com/tamird/gvisor/commit/457773a0d741fdbed4aaeeed31d3e798f4d6bdc0",
-          "https://github.com/google/gvisor/pull/14458",
           "https://github.com/gvisor/gvisor/pull/16258",
-          "https://github.com/tamird/gvisor/commit/e6129b094c6835ad8f3fc7e788ae78f64d18a599",
-          "https://github.com/tamird/gvisor/commit/5e40fd8b200774c0db4f52d9421ce36d7d6167dd",
-          "https://buildkite.com/gvisor/first-pass/builds/1464",
-          "https://buildkite.com/gvisor/first-pass/builds/1464#01a1ead8-8caa-4cdd-a908-465fe4fed481"
+          "https://github.com/gvisor/gvisor/pull/17022",
+          "https://app.buildbuddy.io/invocation/56a26254-eb34-4b00-aed2-0e6ed3774259",
+          "https://app.buildbuddy.io/invocation/751f6a24-7f6f-4920-beaa-0a356bcd101e",
+          "https://app.buildbuddy.io/invocation/a3483799-c48b-4f4b-b6fc-f30ea1629ef7",
+          "https://app.buildbuddy.io/invocation/d58b6f91-52b2-4579-9439-c0f3378c5e0b"
         ],
         "mergeable": "MERGEABLE",
-        "recheckCondition": "New published-head CI result, substantive reviewer feedback, import status change, or prerequisite landing. Recheck on a DCO/CI status change or a source/import head change.\n\nExact source head gains a supported pipeline entry point and provider quota permits validation, or upstream CI changes pipeline selection.",
-        "frontierDiagnosis": "fatal: Not a valid object name origin/tamird:tcp-eifel-per-connection-dsack",
+        "recheckCondition": "CI failure, review feedback or merge.",
+        "frontierDiagnosis": "DCO passed on a8575877b. First Pass 7121 replaces the failed upload on 5e40fd8b2.",
         "frontierChecks": [
-          "https://buildkite.com/gvisor/first-pass/builds/1464"
+          "https://buildkite.com/gvisor/first-pass/builds/7121"
         ]
       },
       "dcoAmendment": {
