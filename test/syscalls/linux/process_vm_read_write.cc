@@ -137,6 +137,14 @@ struct ProcessVMTestCase {
 
 using ProcessVMTest = ::testing::TestWithParam<ProcessVMTestCase>;
 
+// KillAndWait kills the child process and waits until it is gone. Until then,
+// it keeps its copy of the buffers.
+void KillAndWait(pid_t pid) {
+  EXPECT_THAT(kill(pid, SIGKILL), SyscallSucceeds());
+  EXPECT_THAT(RetryEINTR(waitpid)(pid, nullptr, 0),
+              SyscallSucceedsWithValue(pid));
+}
+
 INSTANTIATE_TEST_SUITE_P(
     ProcessVMTests, ProcessVMTest,
     ::testing::ValuesIn<ProcessVMTestCase>(
@@ -235,7 +243,7 @@ TEST_P(ProcessVMTest, TestReadvSubProcess) {
     _exit(0);
   }
 
-  auto cleanup = absl::MakeCleanup([&] { kill(pid, SIGKILL); });
+  auto cleanup = absl::MakeCleanup([&] { KillAndWait(pid); });
 
   // Erase the string data in parent's copy of remote, to make sure we are
   // reading data from the child.
@@ -383,7 +391,7 @@ TEST(ProcessVMInvalidTest, NULLRemoteIovec) {
     sleep(10);  // NOLINT - SleepFor is not async-signal-safe.
     _exit(0);
   }
-  auto cleanup = absl::MakeCleanup([&] { kill(pid, SIGKILL); });
+  auto cleanup = absl::MakeCleanup([&] { KillAndWait(pid); });
 
   EXPECT_THAT(process_vm_readv(pid, &iov, contents.length(), nullptr, 1, 0),
               SyscallFailsWithErrno(::testing::AnyOf(EFAULT, EINVAL)));
@@ -415,7 +423,7 @@ TEST(ProcessVMInvalidTest, GreaterThanIOV_MAX) {
     sleep(10);  // NOLINT - SleepFor is not async-signal-safe.
     _exit(0);
   }
-  auto cleanup = absl::MakeCleanup([&] { kill(pid, SIGKILL); });
+  auto cleanup = absl::MakeCleanup([&] { KillAndWait(pid); });
 
   EXPECT_THAT(process_vm_readv(pid, &iov, 1, &iov, IOV_MAX + 1, 0),
               SyscallFailsWithErrno(EINVAL));

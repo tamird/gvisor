@@ -23,6 +23,8 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 #include "absl/strings/numbers.h"
+#include "absl/strings/str_cat.h"
+#include "test/util/cleanup.h"
 #include "test/util/file_descriptor.h"
 #include "test/util/fs_util.h"
 #include "test/util/posix_error.h"
@@ -45,6 +47,14 @@ PosixErrorOr<int> ReadProcNumber(std::string path) {
   return num;
 }
 
+// Returns a cleanup that restores the current value of oom_score_adj.
+PosixErrorOr<Cleanup> OomScoreAdjCleanup() {
+  ASSIGN_OR_RETURN_ERRNO(int old, ReadProcNumber("/proc/self/oom_score_adj"));
+  return Cleanup([old] {
+    EXPECT_NO_ERRNO(SetContents("/proc/self/oom_score_adj", absl::StrCat(old)));
+  });
+}
+
 TEST(ProcPidOomscoreTest, BasicRead) {
   auto const oom_score =
       ASSERT_NO_ERRNO_AND_VALUE(ReadProcNumber("/proc/self/oom_score"));
@@ -61,6 +71,7 @@ TEST(ProcPidOomscoreAdjTest, BasicRead) {
 }
 
 TEST(ProcPidOomscoreAdjTest, BasicWrite) {
+  auto const cleanup = ASSERT_NO_ERRNO_AND_VALUE(OomScoreAdjCleanup());
   constexpr int test_value = 7;
   FileDescriptor fd =
       ASSERT_NO_ERRNO_AND_VALUE(Open("/proc/self/oom_score_adj", O_WRONLY));
@@ -74,6 +85,7 @@ TEST(ProcPidOomscoreAdjTest, BasicWrite) {
 }
 
 TEST(ProcPidOomscoreAdjTest, WriteNullTerminatedString) {
+  auto const cleanup = ASSERT_NO_ERRNO_AND_VALUE(OomScoreAdjCleanup());
   constexpr int test_value = 7;
   FileDescriptor fd =
       ASSERT_NO_ERRNO_AND_VALUE(Open("/proc/self/oom_score_adj", O_WRONLY));

@@ -17,6 +17,7 @@
 #include <cerrno>
 #include <cstdint>
 #include <cstring>
+#include <iostream>
 #include <map>
 #include <string>
 #include <vector>
@@ -26,7 +27,10 @@
 #include "absl/strings/match.h"
 #include "absl/strings/numbers.h"
 #include "absl/strings/str_split.h"
+#include "absl/time/clock.h"
+#include "absl/time/time.h"
 #include "test/util/fs_util.h"
+#include "test/util/memory_util.h"
 #include "test/util/posix_error.h"
 #include "test/util/save_util.h"
 #include "test/util/test_util.h"
@@ -69,15 +73,14 @@ TEST(MemoryAccounting, AnonAccountingPreservedOnSaveRestore) {
   // the test.
   SKIP_IF(GvisorPlatform() == Platform::kNative);
 
+  constexpr double kTolerance = 0.04;
   uint64_t anon_initial = ASSERT_NO_ERRNO_AND_VALUE(AnonUsageFromMeminfo());
 
   // Cause some anonymous memory usage.
   uint64_t map_bytes = Megabytes(512);
-  char* mem =
-      static_cast<char*>(mmap(nullptr, map_bytes, PROT_READ | PROT_WRITE,
-                              MAP_POPULATE | MAP_ANON | MAP_PRIVATE, -1, 0));
-  ASSERT_NE(mem, MAP_FAILED)
-      << "Map failed, errno: " << errno << " (" << strerror(errno) << ").";
+  Mapping const mapping = ASSERT_NO_ERRNO_AND_VALUE(
+      MmapAnon(map_bytes, PROT_READ | PROT_WRITE, MAP_POPULATE | MAP_PRIVATE));
+  char* const mem = static_cast<char*>(mapping.ptr());
 
   // Write something to each page to prevent them from being decommited on
   // S/R. Zero pages are dropped on save.
@@ -85,9 +88,18 @@ TEST(MemoryAccounting, AnonAccountingPreservedOnSaveRestore) {
     mem[i] = 'a';
   }
 
+  // gVisor limits how often it scans for committed pages, so the reported usage
+  // can lag. Wait until it includes the mapping.
   uint64_t anon_after_alloc = ASSERT_NO_ERRNO_AND_VALUE(AnonUsageFromMeminfo());
+  std::cerr << "Waiting for the anonymous memory usage to reach about "
+            << anon_initial + map_bytes << " bytes, now " << anon_after_alloc
+            << std::endl;
+  while (anon_after_alloc < (1 - kTolerance) * (anon_initial + map_bytes)) {
+    absl::SleepFor(absl::Milliseconds(10));
+    anon_after_alloc = ASSERT_NO_ERRNO_AND_VALUE(AnonUsageFromMeminfo());
+  }
   EXPECT_THAT(anon_after_alloc,
-              EquivalentWithin(anon_initial + map_bytes, 0.04));
+              EquivalentWithin(anon_initial + map_bytes, kTolerance));
 
   // We have many implicit S/R cycles from scraping /proc/meminfo throughout the
   // test, but throw an explicit S/R in here as well.
@@ -95,7 +107,7 @@ TEST(MemoryAccounting, AnonAccountingPreservedOnSaveRestore) {
 
   // Usage should remain the same across S/R.
   uint64_t anon_after_sr = ASSERT_NO_ERRNO_AND_VALUE(AnonUsageFromMeminfo());
-  EXPECT_THAT(anon_after_sr, EquivalentWithin(anon_after_alloc, 0.04));
+  EXPECT_THAT(anon_after_sr, EquivalentWithin(anon_after_alloc, kTolerance));
 }
 
 }  // namespace

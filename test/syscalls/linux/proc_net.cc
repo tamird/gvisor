@@ -241,12 +241,19 @@ TEST(ProcSysNetIpv6, FilesExist) {
   };
 
   for (const char* file : files) {
-    EXPECT_THAT(open(file, O_RDONLY), SyscallSucceeds()) << file;
+    auto fd = ASSERT_NO_ERRNO_AND_VALUE(Open(file, O_RDONLY));
   }
 }
 
+// Returns a cleanup that restores the current value of the sysctl at path.
+PosixErrorOr<Cleanup> SysctlCleanup(const std::string& path) {
+  ASSIGN_OR_RETURN_ERRNO(std::string old, GetContents(path));
+  return Cleanup([path, old] { EXPECT_NO_ERRNO(SetContents(path, old)); });
+}
+
 TEST(ProcSysNetIpv4Sack, Exists) {
-  EXPECT_THAT(open("/proc/sys/net/ipv4/tcp_sack", O_RDONLY), SyscallSucceeds());
+  auto fd =
+      ASSERT_NO_ERRNO_AND_VALUE(Open("/proc/sys/net/ipv4/tcp_sack", O_RDONLY));
 }
 
 TEST(ProcSysNetIpv4Sack, CanReadAndWrite) {
@@ -255,6 +262,8 @@ TEST(ProcSysNetIpv4Sack, CanReadAndWrite) {
 
   auto const fd =
       ASSERT_NO_ERRNO_AND_VALUE(Open("/proc/sys/net/ipv4/tcp_sack", O_RDWR));
+  auto const cleanup =
+      ASSERT_NO_ERRNO_AND_VALUE(SysctlCleanup("/proc/sys/net/ipv4/tcp_sack"));
 
   char buf;
   EXPECT_THAT(PreadFd(fd.get(), &buf, sizeof(buf), 0),
@@ -782,8 +791,8 @@ TEST(ProcNetSnmp, CheckSnmp) {
 }
 
 TEST(ProcSysNetIpv4Recovery, Exists) {
-  EXPECT_THAT(open("/proc/sys/net/ipv4/tcp_recovery", O_RDONLY),
-              SyscallSucceeds());
+  auto fd = ASSERT_NO_ERRNO_AND_VALUE(
+      Open("/proc/sys/net/ipv4/tcp_recovery", O_RDONLY));
 }
 
 TEST(ProcSysNetIpv4Recovery, CanReadAndWrite) {
@@ -796,6 +805,9 @@ TEST(ProcSysNetIpv4Recovery, CanReadAndWrite) {
 
   auto const fd = ASSERT_NO_ERRNO_AND_VALUE(
       Open("/proc/sys/net/ipv4/tcp_recovery", O_RDWR));
+
+  auto const cleanup = ASSERT_NO_ERRNO_AND_VALUE(
+      SysctlCleanup("/proc/sys/net/ipv4/tcp_recovery"));
 
   char buf[10] = {'\0'};
   char to_write = '2';
@@ -834,6 +846,8 @@ TEST(ProcSysNetIpv6KeepAddrOnDown, CanReadAndWrite) {
           IsRunningWithHostinet());
 
   auto const fd = ASSERT_NO_ERRNO_AND_VALUE(Open(kIPv6KeepAddrOnDown, O_RDWR));
+  auto const cleanup =
+      ASSERT_NO_ERRNO_AND_VALUE(SysctlCleanup(kIPv6KeepAddrOnDown));
 
   char buf;
   EXPECT_THAT(PreadFd(fd.get(), &buf, sizeof(buf), 0),
@@ -870,6 +884,7 @@ TEST(ProcSysNetIpv4IpForward, CanReadAndWrite) {
           IsRunningWithHostinet());
 
   auto const fd = ASSERT_NO_ERRNO_AND_VALUE(Open(kIpForward, O_RDWR));
+  auto const cleanup = ASSERT_NO_ERRNO_AND_VALUE(SysctlCleanup(kIpForward));
 
   char buf;
   EXPECT_THAT(PreadFd(fd.get(), &buf, sizeof(buf), 0),
@@ -908,6 +923,7 @@ TEST(ProcSysNetPortRange, CanReadAndWrite) {
     return;
   }
 
+  auto const cleanup = ASSERT_NO_ERRNO_AND_VALUE(SysctlCleanup(kRangeFile));
   constexpr int kSize = 77;
   FileDescriptor fd =
       ASSERT_NO_ERRNO_AND_VALUE(Open(kRangeFile, O_WRONLY | O_TRUNC, 0));

@@ -53,6 +53,12 @@ class AffinityTest : public ::testing::Test {
     EXPECT_GT(CPU_COUNT(&mask_), 1);
     EXPECT_GT(cpuset_size_, 0);
     EXPECT_LE(cpuset_size_, sizeof(cpu_set_t));
+    initial_mask_ = mask_;
+  }
+
+  void TearDown() override {
+    EXPECT_THAT(sched_setaffinity(/*pid=*/0, sizeof(cpu_set_t), &initial_mask_),
+                SyscallSucceeds());
   }
 
   static PosixError ClearLowestBit(cpu_set_t* mask, size_t cpus) {
@@ -68,8 +74,10 @@ class AffinityTest : public ::testing::Test {
 
   PosixError ClearLowestBit() { return ClearLowestBit(&mask_, CPU_SETSIZE); }
 
-  // Stores the initial cpu mask for this process.
+  // Stores the initial cpu mask for this process. Tests can change it.
   cpu_set_t mask_ = {};
+  // The mask that TearDown restores.
+  cpu_set_t initial_mask_ = {};
   int cpuset_size_ = 0;
 };
 

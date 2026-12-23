@@ -30,6 +30,7 @@
 #include "test/util/cleanup.h"
 #include "test/util/posix_error.h"
 #include "test/util/test_util.h"
+#include "test/util/thread_util.h"
 
 namespace gvisor {
 namespace testing {
@@ -74,16 +75,6 @@ int sched_getattr(pid_t pid, struct sched_attr* attr, unsigned int size,
   return syscall(SYS_sched_getattr, pid, attr, size, flags);
 }
 
-PosixErrorOr<Cleanup> schedulerCleanup() {
-  struct sched_attr old = {};
-  int ret = sched_getattr(0, &old, sizeof(old), 0);
-  if (ret < 0) {
-    return PosixError(errno, "ioprio_get() failed");
-  }
-
-  return Cleanup([old]() mutable { sched_setattr(0, &old, 0); });
-}
-
 TEST(SchedGetparamTest, ReturnsZero) {
   struct sched_param param;
   EXPECT_THAT(sched_getparam(getpid(), &param), SyscallSucceeds());
@@ -124,14 +115,16 @@ TEST(SchedGetschedulerTest, ReturnsESRCH) {
 }
 
 TEST(SchedSetschedulerTest, BasicSetGet) {
-  auto cleanup = ASSERT_NO_ERRNO_AND_VALUE(schedulerCleanup());
+  // Make this change in a thread that exits, so that later tests keep the
+  // default policy.
+  ScopedThread([] {
+    struct sched_param param = {};
+    EXPECT_THAT(sched_setscheduler(0, SCHED_BATCH, &param), SyscallSucceeds());
 
-  struct sched_param param = {};
-  EXPECT_THAT(sched_setscheduler(0, SCHED_BATCH, &param), SyscallSucceeds());
-
-  int policy = sched_getscheduler(0);
-  EXPECT_THAT(policy, SyscallSucceeds());
-  EXPECT_EQ(policy, SCHED_BATCH);
+    int policy = sched_getscheduler(0);
+    EXPECT_THAT(policy, SyscallSucceeds());
+    EXPECT_EQ(policy, SCHED_BATCH);
+  });
 }
 
 TEST(SchedAttrTest, InvalidPIDReturnsEINVAL) {
@@ -146,26 +139,29 @@ TEST(SchedAttrTest, ImpossiblePIDReturnsESRCH) {
 }
 
 TEST(SchedAttrTest, BasicSetGet) {
-  auto cleanup = ASSERT_NO_ERRNO_AND_VALUE(schedulerCleanup());
+  // Make this change in a thread that exits, so that later tests keep the
+  // default policy.
+  ScopedThread([] {
+    struct sched_attr attr = {};
 
-  struct sched_attr attr = {};
+    EXPECT_THAT(sched_getattr(0, &attr, sizeof(attr), 0), SyscallSucceeds());
+    EXPECT_EQ(attr.sched_policy, SCHED_OTHER);
+    EXPECT_EQ(attr.sched_nice, 0);
 
-  EXPECT_THAT(sched_getattr(0, &attr, sizeof(attr), 0), SyscallSucceeds());
-  EXPECT_EQ(attr.sched_policy, SCHED_OTHER);
-  EXPECT_EQ(attr.sched_nice, 0);
+    attr = {
+        .size = sizeof(attr),
+        .sched_policy = SCHED_BATCH,
+        .sched_nice = 5,
+    };
 
-  attr = {
-      .size = sizeof(attr),
-      .sched_policy = SCHED_BATCH,
-      .sched_nice = 5,
-  };
+    EXPECT_THAT(sched_setattr(0, &attr, 0), SyscallSucceeds());
 
-  EXPECT_THAT(sched_setattr(0, &attr, 0), SyscallSucceeds());
-
-  struct sched_attr gotten = {};
-  EXPECT_THAT(sched_getattr(0, &gotten, sizeof(gotten), 0), SyscallSucceeds());
-  EXPECT_EQ(gotten.sched_policy, SCHED_BATCH);
-  EXPECT_EQ(gotten.sched_nice, 5);
+    struct sched_attr gotten = {};
+    EXPECT_THAT(sched_getattr(0, &gotten, sizeof(gotten), 0),
+                SyscallSucceeds());
+    EXPECT_EQ(gotten.sched_policy, SCHED_BATCH);
+    EXPECT_EQ(gotten.sched_nice, 5);
+  });
 }
 
 TEST(SchedAttrTest, ChildPID) {

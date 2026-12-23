@@ -58,12 +58,12 @@ PosixErrorOr<Cleanup> ForkAndExecHelper(const std::function<void()>& exec_fn,
   FileDescriptor rfd(pfds[0]);
   FileDescriptor wfd(pfds[1]);
 
-  int parent_stdout = dup(STDOUT_FILENO);
-  if (parent_stdout < 0) {
+  FileDescriptor parent_stdout(dup(STDOUT_FILENO));
+  if (parent_stdout.get() < 0) {
     return PosixError(errno, "dup stdout");
   }
-  int parent_stderr = dup(STDERR_FILENO);
-  if (parent_stdout < 0) {
+  FileDescriptor parent_stderr(dup(STDERR_FILENO));
+  if (parent_stderr.get() < 0) {
     return PosixError(errno, "dup stderr");
   }
 
@@ -73,14 +73,14 @@ PosixErrorOr<Cleanup> ForkAndExecHelper(const std::function<void()>& exec_fn,
   } else if (pid == 0) {
     // Child.
     rfd.reset();
-    if (dup2(parent_stdout, STDOUT_FILENO) < 0) {
+    if (dup2(parent_stdout.get(), STDOUT_FILENO) < 0) {
       _exit(3);
     }
-    if (dup2(parent_stderr, STDERR_FILENO) < 0) {
+    if (dup2(parent_stderr.get(), STDERR_FILENO) < 0) {
       _exit(4);
     }
-    close(parent_stdout);
-    close(parent_stderr);
+    parent_stdout.reset();
+    parent_stderr.reset();
 
     // Clean ourself up in case the parent doesn't.
 #ifdef __linux__

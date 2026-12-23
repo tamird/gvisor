@@ -31,6 +31,7 @@
 #include "test/util/fs_util.h"
 #include "test/util/linux_capability_util.h"
 #include "test/util/posix_error.h"
+#include "test/util/rlimit_util.h"
 #include "test/util/temp_path.h"
 #include "test/util/test_util.h"
 
@@ -112,18 +113,13 @@ TEST(DupTest, Rlimit) {
   auto f = ASSERT_NO_ERRNO_AND_VALUE(TempPath::CreateFile());
   FileDescriptor fd = ASSERT_NO_ERRNO_AND_VALUE(Open(f.path(), O_RDONLY));
 
-  struct rlimit rl = {};
-  EXPECT_THAT(getrlimit(RLIMIT_NOFILE, &rl), SyscallSucceeds());
-
-  ASSERT_THAT(setrlimit(RLIMIT_NOFILE, &rl), SyscallSucceeds());
-
   constexpr int kFDLimit = 101;
   // Create a file descriptor that will be above the limit.
   FileDescriptor aboveLimitFD =
       ASSERT_NO_ERRNO_AND_VALUE(Dup2(fd, kFDLimit * 2 - 1));
 
-  rl.rlim_cur = kFDLimit;
-  ASSERT_THAT(setrlimit(RLIMIT_NOFILE, &rl), SyscallSucceeds());
+  auto const restore_rlimit =
+      ASSERT_NO_ERRNO_AND_VALUE(ScopedSetSoftRlimit(RLIMIT_NOFILE, kFDLimit));
   ASSERT_THAT(dup3(fd.get(), kFDLimit, 0), SyscallFails());
 
   std::vector<std::unique_ptr<FileDescriptor>> fds;

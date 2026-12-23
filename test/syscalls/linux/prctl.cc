@@ -227,7 +227,18 @@ TEST(PrctlTest, RootDumpability) {
               SyscallFailsWithErrno(EINVAL));
 }
 
+// Returns a cleanup that restores the child subreaper bit.
+PosixErrorOr<Cleanup> ChildSubreaperCleanup() {
+  int before = 0;
+  RETURN_ERROR_IF_SYSCALL_FAIL(prctl(PR_GET_CHILD_SUBREAPER, &before));
+  return Cleanup([before] {
+    EXPECT_THAT(prctl(PR_SET_CHILD_SUBREAPER, before), SyscallSucceeds());
+  });
+}
+
 TEST(PrctlTest, SimpleSetGetChildSubreaper) {
+  auto const cleanup = ASSERT_NO_ERRNO_AND_VALUE(ChildSubreaperCleanup());
+
   // Tasks start off not subreaper.
   int is_subreaper = 0;
   EXPECT_THAT(prctl(PR_GET_CHILD_SUBREAPER, &is_subreaper), SyscallSucceeds());
@@ -252,6 +263,7 @@ TEST(PrctlTest, SimpleSetGetChildSubreaper) {
 }
 
 TEST(PrctlTest, ThreadsInheritChildSubreaperBit) {
+  auto const cleanup = ASSERT_NO_ERRNO_AND_VALUE(ChildSubreaperCleanup());
   // Set child subreaper bit.
   ASSERT_THAT(prctl(PR_SET_CHILD_SUBREAPER, 1), SyscallSucceeds());
   ScopedThread thread([&] {
@@ -263,6 +275,7 @@ TEST(PrctlTest, ThreadsInheritChildSubreaperBit) {
 }
 
 TEST(PrctlTest, ProcessesDoNotInheritChildSubreaperBit) {
+  auto const cleanup = ASSERT_NO_ERRNO_AND_VALUE(ChildSubreaperCleanup());
   // Set child subreaper bit.
   ASSERT_THAT(prctl(PR_SET_CHILD_SUBREAPER, 1), SyscallSucceeds());
 
@@ -282,10 +295,12 @@ void sigchild_handler(int sig, siginfo_t* siginfo, void* arg) {
 }
 
 TEST(PrctlTest, OrphansReparentedToSubreaper) {
+  auto const cleanup = ASSERT_NO_ERRNO_AND_VALUE(ChildSubreaperCleanup());
   // Set the subreaper bit.
   ASSERT_THAT(prctl(PR_SET_CHILD_SUBREAPER, 1), SyscallSucceeds());
 
   // Set up a signal handler to listen for reparented children.
+  got_sigchild = false;
   struct sigaction sa = {};
   sa.sa_sigaction = sigchild_handler;
   sigfillset(&sa.sa_mask);

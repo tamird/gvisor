@@ -58,6 +58,9 @@ void sigvtalrm(int sig, siginfo_t* siginfo, void* _uc) {
 }
 
 TEST(SigIretTest, CheckRcxR11) {
+  ready = 0;
+  gotvtalrm = 0;
+
   // Setup signal handler for SIGVTALRM.
   struct sigaction sa = {};
   sigfillset(&sa.sa_mask);

@@ -103,6 +103,13 @@ static inline PosixErrorOr<int64_t> keyctl(int operation, uint64_t arg2,
   return keyctl(operation, arg2, arg3, 0, 0);
 }
 
+// Returns a keyring name that no other test uses. A named keyring, and the
+// permissions that a test sets on it, can outlive the test.
+std::string UniqueKeyringName() {
+  static int next = 0;
+  return absl::StrFormat("keyring_%d_%d", getpid(), next++);
+}
+
 // DescribedKey is the description of a key.
 struct DescribedKey {
   int64_t key_id;
@@ -362,17 +369,17 @@ TEST(KeysTest, ChildThreadInheritsSessionKeyringCreatedAfterChildIsBorn) {
 }
 
 TEST(KeysTest, JoinNewNamedSessionKeyring) {
-  constexpr absl::string_view kKeyringName = "my_little_keyring";
+  const std::string keyring_name = UniqueKeyringName();
   DescribedKey child_key;
   ScopedThread([&] {
     ASSERT_NO_ERRNO(
-        keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(kKeyringName.data())));
+        keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(keyring_name.data())));
     child_key =
         ASSERT_NO_ERRNO_AND_VALUE(DescribeKey(KEY_SPEC_SESSION_KEYRING));
     std::cerr << "Child session keyring after joining new session keyring: "
               << DescribedKeyString(child_key) << std::endl;
   }).Join();
-  EXPECT_EQ(child_key.description, kKeyringName);
+  EXPECT_EQ(child_key.description, keyring_name);
 }
 
 TEST(KeysTest, ChildJoinsNewSessionKeyring) {
@@ -407,7 +414,7 @@ TEST(KeysTest, ChildJoinsNewSessionKeyring) {
 }
 
 TEST(KeysTest, ExistingNamedSessionKeyringIsNew) {
-  constexpr absl::string_view kKeyringName = "my_little_keyring";
+  const std::string keyring_name = UniqueKeyringName();
   DescribedKey parent_key;
   DescribedKey first_child_key;
   DescribedKey second_child_initial_key;
@@ -421,7 +428,7 @@ TEST(KeysTest, ExistingNamedSessionKeyringIsNew) {
     ScopedThread first_child([&] {
       absl::MutexLock ml(mu);
       ASSERT_NO_ERRNO(
-          keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(kKeyringName.data())));
+          keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(keyring_name.data())));
       first_child_key =
           ASSERT_NO_ERRNO_AND_VALUE(DescribeKey(KEY_SPEC_SESSION_KEYRING));
       std::cerr << "First child's session keyring: "
@@ -436,7 +443,7 @@ TEST(KeysTest, ExistingNamedSessionKeyringIsNew) {
                 << DescribedKeyString(second_child_initial_key) << std::endl;
       mu.Await(absl::Condition(&first_child_created_keyring));
       ASSERT_NO_ERRNO(
-          keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(kKeyringName.data())));
+          keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(keyring_name.data())));
       second_child_existing_key =
           ASSERT_NO_ERRNO_AND_VALUE(DescribeKey(KEY_SPEC_SESSION_KEYRING));
       std::cerr << "Session child's second session keyring: "
@@ -445,7 +452,7 @@ TEST(KeysTest, ExistingNamedSessionKeyringIsNew) {
     first_child.Join();
   }).Join();
   EXPECT_EQ(parent_key, second_child_initial_key);
-  EXPECT_EQ(first_child_key.description, kKeyringName);
+  EXPECT_EQ(first_child_key.description, keyring_name);
   EXPECT_NE(parent_key, first_child_key);
   EXPECT_NE(first_child_key, second_child_existing_key);
   EXPECT_EQ(first_child_key.description, second_child_existing_key.description);
@@ -488,14 +495,14 @@ TEST(KeysTest, SetAndRetrieveKeyPermissions) {
 }
 
 TEST(KeysTest, JoinExistingNamedKeyringFromParent) {
-  constexpr absl::string_view kKeyringName = "my_little_keyring";
-  constexpr absl::string_view kOtherKeyringName = "my_other_keyring";
+  const std::string keyring_name = UniqueKeyringName();
+  const std::string other_keyring_name = UniqueKeyringName();
   DescribedKey first_level_key;
   DescribedKey second_level_key;
   DescribedKey third_level_key;
   ScopedThread([&] {
     ASSERT_NO_ERRNO(
-        keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(kKeyringName.data())));
+        keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(keyring_name.data())));
     DescribedKey before_perms_key =
         ASSERT_NO_ERRNO_AND_VALUE(DescribeKey(KEY_SPEC_SESSION_KEYRING));
     uint64_t perms = (before_perms_key.perm | 0x80008) & 0xffffffff;
@@ -506,14 +513,14 @@ TEST(KeysTest, JoinExistingNamedKeyringFromParent) {
               << DescribedKeyString(first_level_key) << std::endl;
     ScopedThread([&] {
       ASSERT_NO_ERRNO(keyctl(KEYCTL_JOIN_SESSION_KEYRING,
-                             (uint64_t)(kOtherKeyringName.data())));
+                             (uint64_t)(other_keyring_name.data())));
       second_level_key =
           ASSERT_NO_ERRNO_AND_VALUE(DescribeKey(KEY_SPEC_SESSION_KEYRING));
       std::cerr << "Second-level child keyring: "
                 << DescribedKeyString(second_level_key) << std::endl;
       ScopedThread([&] {
         ASSERT_NO_ERRNO(keyctl(KEYCTL_JOIN_SESSION_KEYRING,
-                               (uint64_t)(kKeyringName.data())));
+                               (uint64_t)(keyring_name.data())));
         third_level_key =
             ASSERT_NO_ERRNO_AND_VALUE(DescribeKey(KEY_SPEC_SESSION_KEYRING));
         std::cerr << "Third-level child keyring: "
@@ -582,9 +589,9 @@ TEST(KeysTest, DefaultKeyPermissions) {
 
 TEST(KeysTest, EnforceKeyPermissions) {
   ScopedThread([&] {
-    constexpr absl::string_view kKeyringName = "my_little_keyring";
+    const std::string keyring_name = UniqueKeyringName();
     ASSERT_NO_ERRNO(
-        keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(kKeyringName.data())));
+        keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(keyring_name.data())));
     DescribedKey key =
         ASSERT_NO_ERRNO_AND_VALUE(DescribeKey(KEY_SPEC_SESSION_KEYRING));
     ASSERT_NO_ERRNO(keyctl(KEYCTL_SETPERM, key.key_id, 0 /* No permissions */));
@@ -733,12 +740,12 @@ INSTANTIATE_TEST_SUITE_P(
 // JoiningNonSearchableNamedKeyring verifies what happens when joining an
 // existing named keyring without the search permission.
 TEST(KeysTest, JoiningNonSearchableNamedKeyring) {
-  constexpr absl::string_view kKeyringName = "my_little_keyring";
+  const std::string keyring_name = UniqueKeyringName();
   DescribedKey first_key;
   DescribedKey second_key;
   ScopedThread([&] {
     ASSERT_NO_ERRNO(
-        keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(kKeyringName.data())));
+        keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(keyring_name.data())));
     first_key =
         ASSERT_NO_ERRNO_AND_VALUE(DescribeKey(KEY_SPEC_SESSION_KEYRING));
     std::cerr << "First child keyring: " << DescribedKeyString(first_key)
@@ -752,7 +759,7 @@ TEST(KeysTest, JoiningNonSearchableNamedKeyring) {
       // The man page says this should fail with EACCES, but Linux actually
       // creates a new keyring with the same name instead.
       ASSERT_NO_ERRNO(
-          keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(kKeyringName.data())));
+          keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(keyring_name.data())));
       second_key =
           ASSERT_NO_ERRNO_AND_VALUE(DescribeKey(KEY_SPEC_SESSION_KEYRING));
       std::cerr << "Second child keyring: " << DescribedKeyString(first_key)
@@ -765,12 +772,12 @@ TEST(KeysTest, JoiningNonSearchableNamedKeyring) {
 // JoiningSearchableNamedKeyring verifies what happens when joining an
 // existing named keyring with the search permission.
 TEST(KeysTest, JoiningSearchableNamedKeyring) {
-  constexpr absl::string_view kKeyringName = "my_little_keyring";
+  const std::string keyring_name = UniqueKeyringName();
   DescribedKey searchable_key;
   DescribedKey second_key;
   ScopedThread([&] {
     ASSERT_NO_ERRNO(
-        keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(kKeyringName.data())));
+        keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(keyring_name.data())));
     DescribedKey initial_key =
         ASSERT_NO_ERRNO_AND_VALUE(DescribeKey(KEY_SPEC_SESSION_KEYRING));
     std::cerr << "Initial session keyring: " << DescribedKeyString(initial_key)
@@ -784,7 +791,7 @@ TEST(KeysTest, JoiningSearchableNamedKeyring) {
               << DescribedKeyString(searchable_key) << std::endl;
     ScopedThread([&] {
       ASSERT_NO_ERRNO(
-          keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(kKeyringName.data())));
+          keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(keyring_name.data())));
       second_key =
           ASSERT_NO_ERRNO_AND_VALUE(DescribeKey(KEY_SPEC_SESSION_KEYRING));
       std::cerr << "Second keyring: " << DescribedKeyString(second_key)
@@ -795,7 +802,7 @@ TEST(KeysTest, JoiningSearchableNamedKeyring) {
 }
 
 TEST(KeysTest, SearchableKeyringIsSharedAcrossThreads) {
-  constexpr absl::string_view kKeyringName = "my_little_keyring";
+  const std::string keyring_name = UniqueKeyringName();
   DescribedKey parent_key;
   DescribedKey first_child_final_key;
   DescribedKey second_child_final_key;
@@ -839,7 +846,7 @@ TEST(KeysTest, SearchableKeyringIsSharedAcrossThreads) {
       first_child_ready = true;
       mu.Await(absl::Condition(&second_child_ready));
       ASSERT_NO_ERRNO(
-          keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(kKeyringName.data())));
+          keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(keyring_name.data())));
       DescribedKey initial_key =
           ASSERT_NO_ERRNO_AND_VALUE(DescribeKey(KEY_SPEC_SESSION_KEYRING));
       std::cerr << "First child: initial session keyring: "
@@ -873,7 +880,7 @@ TEST(KeysTest, SearchableKeyringIsSharedAcrossThreads) {
       mu.Await(absl::Condition(&first_child_ready));
       mu.Await(absl::Condition(&first_child_created_keyring));
       ASSERT_NO_ERRNO(
-          keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(kKeyringName.data())));
+          keyctl(KEYCTL_JOIN_SESSION_KEYRING, (uint64_t)(keyring_name.data())));
       DescribedKey initial_key =
           ASSERT_NO_ERRNO_AND_VALUE(DescribeKey(KEY_SPEC_SESSION_KEYRING));
       std::cerr << "Second child: initial session keyring: "

@@ -887,96 +887,95 @@ TEST(SeccompTest, NoNewPrivsAndNoAdminCapabilityIsRejected) {
 // by creating a sibling thread that sets NO_NEW_PRIVS, adds a seccomp filter
 // with TSYNC, and then dies.
 TEST(SeccompTest, SiblingThreadTsyncForcesNoNewPrivs) {
-  struct sock_filter filter[1];
-  filter[0] = BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW);
-  struct sock_fprog prog;
-  prog.len = 1;
-  prog.filter = filter;
-
   AutoCapability cap_admin(CAP_SYS_ADMIN, false);
-  ASSERT_THAT(prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0),
-              SyscallSucceedsWithValue(0));
-  ASSERT_THAT(prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &prog, 0, 0),
-              SyscallFailsWithErrno(EACCES));
+  // A process can clear neither NO_NEW_PRIVS nor a seccomp filter.
+  auto const child = [] {
+    struct sock_filter filter[1];
+    filter[0] = BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW);
+    struct sock_fprog prog;
+    prog.len = 1;
+    prog.filter = filter;
 
-  // This sibling's TSYNC should force the parent to change to NO_NEW_PRIVS=1.
-  ScopedThread t([&] {
-    ASSERT_THAT(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0), SyscallSucceeds());
-    ASSERT_THAT(syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER,
-                        SECCOMP_FILTER_FLAG_TSYNC, &prog),
-                SyscallSucceeds());
-  });
-  t.Join();
+    TEST_PCHECK(prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0) == 0);
+    TEST_CHECK_ERRNO(prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &prog, 0, 0),
+                     EACCES);
 
-  ASSERT_THAT(prctl(PR_GET_SECCOMP, 0, 0, 0, 0),
-              SyscallSucceedsWithValue(SECCOMP_MODE_FILTER));
-  EXPECT_THAT(prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0),
-              SyscallSucceedsWithValue(1));
+    // This sibling's TSYNC should force the parent to change to
+    // NO_NEW_PRIVS=1.
+    ScopedThread t([&] {
+      TEST_PCHECK(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == 0);
+      TEST_PCHECK(syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER,
+                          SECCOMP_FILTER_FLAG_TSYNC, &prog) == 0);
+    });
+    t.Join();
+
+    TEST_PCHECK(prctl(PR_GET_SECCOMP, 0, 0, 0, 0) == SECCOMP_MODE_FILTER);
+    TEST_PCHECK(prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0) == 1);
+  };
+  EXPECT_THAT(InForkedProcess(child), IsPosixErrorOkAndHolds(0));
 }
 
 TEST(SeccompTest, ProgramTooLargeIsRejected) {
-  constexpr int kTooLargeFilterSize = 4097;  // BPF_MAXINSNS + 1
-  TEST_PCHECK(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == 0);
-  MaybeSave();
-  struct sock_filter filter[kTooLargeFilterSize];
-  for (int i = 0; i < kTooLargeFilterSize; ++i) {
-    filter[i] = BPF_STMT(BPF_LD | BPF_ABS | BPF_W, 0);  // A = seccomp_data.nr
-  }
-  filter[kTooLargeFilterSize - 1] =
-      BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW);  // Return allow
-  struct sock_fprog prog;
-  prog.len = std::size(filter);
-  prog.filter = filter;
-  ASSERT_THAT(syscall(__NR_seccomp, SECCOMP_MODE_FILTER, &prog),
-              SyscallFailsWithErrno(EINVAL));
-  MaybeSave();
-  ASSERT_THAT(prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &prog, 0, 0),
-              SyscallFailsWithErrno(EINVAL));
+  // A process cannot clear NO_NEW_PRIVS.
+  auto const child = [] {
+    constexpr int kTooLargeFilterSize = 4097;  // BPF_MAXINSNS + 1
+    TEST_PCHECK(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == 0);
+    MaybeSave();
+    struct sock_filter filter[kTooLargeFilterSize];
+    for (int i = 0; i < kTooLargeFilterSize; ++i) {
+      // A = seccomp_data.nr
+      filter[i] = BPF_STMT(BPF_LD | BPF_ABS | BPF_W, 0);
+    }
+    filter[kTooLargeFilterSize - 1] =
+        BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW);  // Return allow
+    struct sock_fprog prog;
+    prog.len = std::size(filter);
+    prog.filter = filter;
+    TEST_CHECK_ERRNO(syscall(__NR_seccomp, SECCOMP_MODE_FILTER, &prog), EINVAL);
+    MaybeSave();
+    TEST_CHECK_ERRNO(prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &prog, 0, 0),
+                     EINVAL);
+  };
+  EXPECT_THAT(InForkedProcess(child), IsPosixErrorOkAndHolds(0));
 }
 
 TEST(SeccompTest, SeccompValidatesAllFilterFlags) {
   // LINT.IfChange
   SKIP_IF(!IsRunningOnGvisor());
-  TEST_PCHECK(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == 0);
-  struct sock_filter filter[] = {
-      BPF_STMT(BPF_LD | BPF_ABS | BPF_W, 0),
-      BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_getppid, 0, 1),
-      BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_USER_NOTIF),
-      BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),
+  // A process can clear neither NO_NEW_PRIVS nor a seccomp filter.
+  auto const child = [] {
+    TEST_PCHECK(prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) == 0);
+    struct sock_filter filter[] = {
+        BPF_STMT(BPF_LD | BPF_ABS | BPF_W, 0),
+        BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_getppid, 0, 1),
+        BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_USER_NOTIF),
+        BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),
+    };
+    struct sock_fprog prog;
+    prog.len = std::size(filter);
+    prog.filter = filter;
+
+    // 1. TSYNC should SUCCEED (supported)
+    TEST_PCHECK(syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER,
+                        SECCOMP_FILTER_FLAG_TSYNC, &prog) == 0);
+
+    // 2. Non-supported flags should FAIL with EINVAL
+    TEST_CHECK_ERRNO(syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER,
+                             SECCOMP_FILTER_FLAG_LOG, &prog),
+                     EINVAL);
+    TEST_CHECK_ERRNO(syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER,
+                             SECCOMP_FILTER_FLAG_SPEC_ALLOW, &prog),
+                     EINVAL);
+    TEST_CHECK_ERRNO(syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER,
+                             SECCOMP_FILTER_FLAG_NEW_LISTENER, &prog),
+                     EINVAL);
+    TEST_CHECK_ERRNO(syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER,
+                             SECCOMP_FILTER_FLAG_TSYNC_ESRCH |
+                                 SECCOMP_FILTER_FLAG_NEW_LISTENER,
+                             &prog),
+                     EINVAL);
   };
-  struct sock_fprog prog;
-  prog.len = std::size(filter);
-  prog.filter = filter;
-
-  // 1. TSYNC should SUCCEED (supported)
-  EXPECT_THAT(syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER,
-                      SECCOMP_FILTER_FLAG_TSYNC, &prog),
-              SyscallSucceeds());
-
-  // 2. Non-supported flags should FAIL with EINVAL
-  EXPECT_THAT(syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER,
-                      SECCOMP_FILTER_FLAG_LOG, &prog),
-              SyscallFailsWithErrno(EINVAL));
-
-  EXPECT_THAT(syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER,
-                      SECCOMP_FILTER_FLAG_SPEC_ALLOW, &prog),
-              SyscallFailsWithErrno(EINVAL));
-
-  int64_t ret = syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER,
-                        SECCOMP_FILTER_FLAG_NEW_LISTENER, &prog);
-  EXPECT_THAT(ret, SyscallFailsWithErrno(EINVAL));
-  if (ret > 0) {
-    close(ret);
-  }
-
-  ret = syscall(
-      __NR_seccomp, SECCOMP_SET_MODE_FILTER,
-      SECCOMP_FILTER_FLAG_TSYNC_ESRCH | SECCOMP_FILTER_FLAG_NEW_LISTENER,
-      &prog);
-  EXPECT_THAT(ret, SyscallFailsWithErrno(EINVAL));
-  if (ret > 0) {
-    close(ret);
-  }
+  EXPECT_THAT(InForkedProcess(child), IsPosixErrorOkAndHolds(0));
   // LINT.ThenChange(../../../runsc/specutils/seccomp.go)
 }
 

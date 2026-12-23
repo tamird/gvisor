@@ -1479,6 +1479,9 @@ syscall_test(
 )
 
 syscall_test(
+    # The test holds up to three 32 MiB buffers. The default VM has less than
+    # 160 MiB available, which is not always enough.
+    requirements = test_requirements(memory_mib = 512),
     test = "//test/syscalls/linux:process_vm_read_write_test",
 )
 

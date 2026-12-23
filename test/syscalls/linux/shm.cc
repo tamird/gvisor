@@ -248,15 +248,14 @@ TEST(ShmTest, IpcStat) {
 }
 
 TEST(ShmTest, ShmStat) {
-  // This test relies on the segment we create to be the first one on the
-  // system, causing it to occupy slot 1. We can't reasonably expect this on a
-  // general Linux host.
+  // SHM_STAT takes a kernel-internal index. On gVisor, the index of a segment
+  // is its ID. On Linux, the test cannot know the index.
   SKIP_IF(GvisorPlatform() == Platform::kNative);
 
   const ShmSegment shm = ASSERT_NO_ERRNO_AND_VALUE(
       Shmget(IPC_PRIVATE, kAllocSize, IPC_CREAT | 0777));
   struct shmid_ds attr;
-  ASSERT_NO_ERRNO(Shmctl(1, SHM_STAT, &attr));
+  ASSERT_NO_ERRNO(Shmctl(shm.id(), SHM_STAT, &attr));
   // This does the same thing as IPC_STAT, so only test that the syscall
   // succeeds here.
 }
