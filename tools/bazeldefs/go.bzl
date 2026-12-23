@@ -237,6 +237,15 @@ def go_test(name, static = False, pure = False, library = None, **kwargs):
         kwargs["static"] = "on"
     if library:
         kwargs["embed"] = [library]
+
+    # The ptrace and systrap platforms fork stub processes that unmap the
+    # glibc rseq area which they inherit, and the host kernel then fails to
+    # update it. As runsc does for a cgo Sentry, disable glibc rseq
+    # registration, which glibc reads only at process startup. This applies
+    # to the glibc of the test binary and of the processes that it starts,
+    # which inherit the environment. Test binaries without cgo do not load
+    # glibc.
+    kwargs["env"] = kwargs.get("env", {}) | {"GLIBC_TUNABLES": "glibc.pthread.rseq=0"}
     base_gotags = kwargs.pop("gotags", [])
     kwargs["gotags"] = select({
         "//tools:debug": base_gotags + ["debug"],
