@@ -64,6 +64,7 @@ import (
 	pkgcontext "gvisor.dev/gvisor/pkg/context"
 	"gvisor.dev/gvisor/pkg/gomaxprocs"
 	"gvisor.dev/gvisor/pkg/hostarch"
+	"gvisor.dev/gvisor/pkg/log"
 	"gvisor.dev/gvisor/pkg/memutil"
 	"gvisor.dev/gvisor/pkg/sentry/arch"
 	"gvisor.dev/gvisor/pkg/sentry/hostmm"
@@ -406,7 +407,14 @@ func (*Systrap) MaxUserAddress() hostarch.Addr {
 // process/thread inherits an accurate value with a completely patchable
 // address space.
 func (p *Systrap) NewAddressSpace(opts platform.AddressSpaceOptions) (platform.AddressSpace, error) {
-	return newSubprocess(globalPool.source.createStub, p.memoryFile, true /* usesSeccomNotify */, opts.DisableSyscallPatching)
+	s, err := newSubprocess(globalPool.source.createStub, p.memoryFile, true /* usesSeccomNotify */, opts.DisableSyscallPatching)
+	if err != nil {
+		// System calls such as fork return this error without logging
+		// it, so log it and give it an errno.
+		log.Warningf("Cannot create an address space: %v", err)
+		return nil, &platform.ContextError{Err: err, Errno: unix.ENOMEM}
+	}
+	return s, nil
 }
 
 // NewContext returns an interruptible platformContext.

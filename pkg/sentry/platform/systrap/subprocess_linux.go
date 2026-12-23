@@ -53,6 +53,7 @@ func createStub() (*thread, error) {
 	//
 	// TODO(gvisor.dev/issue/13542): Preserve PAC keys across checkpoint/restore.
 	if err := t.disablePointerAuth(); err != nil {
+		t.killAndReap()
 		return nil, err
 	}
 	return t, nil
@@ -109,20 +110,15 @@ func forkStub(flags uintptr, instrs []bpf.Instruction) (*thread, error) {
 			tgid: int32(pid),
 			tid:  int32(pid),
 		}
-		if sig, err := t.wait(stopped); err != nil {
+		// The wait fails only if the stub process is gone.
+		sig, err := t.wait(stopped)
+		if err != nil {
 			return nil, fmt.Errorf("wait failed: %w", err)
-		} else if sig != unix.SIGSTOP {
-			return nil, fmt.Errorf("wait failed: expected SIGSTOP, got %v", sig)
 		}
-		if err := t.attach(); err != nil {
-			return nil, err
-		}
-		// This runs only before the Sentry installs its seccomp
-		// filters, so they need not allow
-		// PTRACE_GET_RSEQ_CONFIGURATION.
-		registered, err := t.rseqRegistered()
-		if err == nil && registered {
-			err = errRseqRegistered
+		if sig != unix.SIGSTOP {
+			err = fmt.Errorf("wait failed: expected SIGSTOP, got %v", sig)
+		} else {
+			err = t.initForkedStub()
 		}
 		if err != nil {
 			// createStub sets the exit signal to SIGCHLD, so
@@ -130,14 +126,6 @@ func forkStub(flags uintptr, instrs []bpf.Instruction) (*thread, error) {
 			t.killAndReap()
 			return nil, err
 		}
-		t.grabInitRegs()
-		_, err = t.syscallIgnoreInterrupt(&t.initRegs, unix.SYS_MUNMAP,
-			arch.SyscallArgument{Value: stubROMapEnd},
-			arch.SyscallArgument{Value: maximumUserAddress - stubROMapEnd})
-		if err != nil {
-			return nil, err
-		}
-
 		return t, nil
 	}
 
@@ -183,6 +171,30 @@ func forkStub(flags uintptr, instrs []bpf.Instruction) (*thread, error) {
 	// Call the stub; should not return.
 	stubCall(stubInitProcess, ppid)
 	panic("unreachable")
+}
+
+// initForkedStub attaches to the new stub process t, which is in its first
+// stop, and unmaps the memory above the stub code.
+//
+// Precondition: the runtime OS thread must be locked.
+func (t *thread) initForkedStub() error {
+	if err := t.attach(); err != nil {
+		return err
+	}
+	// This runs only before the Sentry installs its seccomp filters, so they
+	// need not allow PTRACE_GET_RSEQ_CONFIGURATION.
+	registered, err := t.rseqRegistered()
+	if err != nil {
+		return err
+	}
+	if registered {
+		return errRseqRegistered
+	}
+	t.grabInitRegs()
+	_, err = t.syscallIgnoreInterrupt(&t.initRegs, unix.SYS_MUNMAP,
+		arch.SyscallArgument{Value: stubROMapEnd},
+		arch.SyscallArgument{Value: maximumUserAddress - stubROMapEnd})
+	return err
 }
 
 // detachForked waits for the first stop of a process that a traced thread
@@ -267,6 +279,7 @@ func (s *subprocess) createStub() (*thread, error) {
 		return nil, fmt.Errorf("createStub: failed to get clone")
 	}
 	if err := childT.attach(); err != nil {
+		childT.killAndReap()
 		return nil, err
 	}
 	childT.grabInitRegs()

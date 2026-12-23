@@ -15,12 +15,14 @@
 package systrap
 
 import (
+	"fmt"
 	"os"
 	"testing"
 
 	"golang.org/x/sys/unix"
 	"gvisor.dev/gvisor/pkg/atomicbitops"
 	"gvisor.dev/gvisor/pkg/sentry/pgalloc"
+	"gvisor.dev/gvisor/pkg/sentry/platform"
 	"gvisor.dev/gvisor/pkg/sentry/usage"
 )
 
@@ -199,5 +201,34 @@ func TestSeccompListenerSingleOwner(t *testing.T) {
 	second.destroy()
 	if _, err := unix.FcntlInt(uintptr(dup), unix.F_GETFD, 0); err != unix.EBADF {
 		t.Errorf("FD %d after destroy of the second owner: got error %v, want %v", dup, err, unix.EBADF)
+	}
+}
+
+// BenchmarkSeccompNotifySyscall measures system calls in a stub process that
+// uses seccomp notifications, with and without the poll that hosts older than
+// Linux 6.11 need.
+func BenchmarkSeccompNotifySyscall(b *testing.B) {
+	s, err := New(platform.Options{DisableSyscallPatching: true, DisableFastPath: true})
+	if err != nil {
+		b.Fatalf("failed to create Systrap platform: %v", err)
+	}
+	if !seccompNotifyIsSupported {
+		b.Skip("seccomp user notification is not supported")
+	}
+	for _, poll := range []bool{false, true} {
+		b.Run(fmt.Sprintf("poll=%t", poll), func(b *testing.B) {
+			old := seccompNotifyRecvNeedsPoll.Swap(poll)
+			defer seccompNotifyRecvNeedsPoll.Store(old)
+			sp, err := newUnpooledSubprocess(globalPool.source.createStub, s.memoryFile, true /* seccompNotify */)
+			if err != nil {
+				b.Fatalf("cannot create subprocess: %v", err)
+			}
+			defer sp.destroyAfterInitFailure()
+			for b.Loop() {
+				if _, err := sp.syscall(unix.SYS_GETPID); err != nil {
+					b.Fatalf("getpid: %v", err)
+				}
+			}
+		})
 	}
 }

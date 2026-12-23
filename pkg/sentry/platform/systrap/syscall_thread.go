@@ -15,7 +15,9 @@
 package systrap
 
 import (
+	"errors"
 	"fmt"
+	"runtime"
 	"sync/atomic"
 	"time"
 
@@ -128,6 +130,9 @@ type syscallThread struct {
 	seccompNotifyResp linux.SeccompNotifResp
 }
 
+// init allocates the syscall thread message and maps it in the stub process
+// and the Sentry. If init fails after it allocates t.stackRange, the caller
+// must call destroy after the stub process is dead.
 func (t *syscallThread) init(seccompNotify bool) error {
 	// Allocate a new shared memory message.
 	opts := pgalloc.AllocOpts{
@@ -144,13 +149,11 @@ func (t *syscallThread) init(seccompNotify bool) error {
 	t.stubAddr = stubSysmsgStack + sysmsg.PerThreadMemSize*uintptr(t.thread.sysmsgStackID)
 	err = t.mapMessageIntoStub()
 	if err != nil {
-		t.destroy()
 		return err
 	}
 
 	if seccompNotify && seccompNotifyIsSupported {
 		if err = t.installSeccompNotify(); err != nil {
-			t.destroy()
 			return fmt.Errorf("failed to install seccomp notify rules: %w", err)
 		}
 	}
@@ -164,7 +167,6 @@ func (t *syscallThread) init(seccompNotify bool) error {
 		unix.MAP_SHARED|unix.MAP_FILE,
 		uintptr(t.subproc.memoryFile.FD()), uintptr(fr.Start))
 	if errno != 0 {
-		t.destroy()
 		return fmt.Errorf("mmap failed: %v", errno)
 	}
 	t.sentryAddr = sentryAddr
@@ -246,6 +248,51 @@ func (t *syscallThread) mapMessageIntoStub() error {
 	return err
 }
 
+// detach makes the syscall thread run the stub loop without ptrace. It
+// returns errDeadSubprocess if the stub process died.
+func (t *syscallThread) detach() error {
+	err := t.detachAttached()
+	// The thread was in a ptrace stop, and only SIGKILL takes it out of
+	// that stop before PTRACE_DETACH. Reap the stub process before this
+	// OS thread stops being its tracer, because only the tracer can resume
+	// it from the PTRACE_EVENT_EXIT stop.
+	if errors.Is(err, unix.ESRCH) {
+		t.thread.killAndReap()
+		t.subproc.reaped.Store(true)
+		t.subproc.dead.Store(true)
+		err = errDeadSubprocess
+	}
+	runtime.UnlockOSThread()
+	if err == nil && t.seccompNotify.Load() >= 0 {
+		err = t.waitForSeccompNotify()
+	}
+	if err != nil && !errors.Is(err, errDeadSubprocess) {
+		panic(err.Error())
+	}
+	return err
+}
+
+func (t *syscallThread) detachAttached() error {
+	p := t.thread
+	// The syscall thread can't handle any signals and doesn't expect to
+	// receive anything.
+	if err := t.maskAllSignalsAttached(); err != nil {
+		return err
+	}
+	regs := p.initRegs
+	t.setStubLoopRegs(&regs)
+	if err := p.setRegs(&regs); err != nil {
+		return fmt.Errorf("ptrace set regs failed: %w", err)
+	}
+	if errno := hostsyscall.RawSyscallErrno6(unix.SYS_PTRACE, unix.PTRACE_DETACH, uintptr(p.tid), 0, uintptr(unix.SIGSTOP), 0, 0); errno != 0 {
+		return fmt.Errorf("can't detach new clone: %w", errno)
+	}
+	if errno := hostsyscall.RawSyscallErrno(unix.SYS_TGKILL, uintptr(p.tgid), uintptr(p.tid), uintptr(unix.SIGCONT)); errno != 0 {
+		return fmt.Errorf("tkill failed: %w", errno)
+	}
+	return nil
+}
+
 // attach attaches to the stub thread with ptrace and unlock signals.
 func (t *syscallThread) attach() error {
 	if err := t.thread.attach(); err != nil {
@@ -286,14 +333,30 @@ func (t *syscallThread) syscall(sysno uintptr, args ...arch.SyscallArgument) (ui
 		}
 	} else {
 		// Notify the syscall thread about a new syscall request.
-		atomic.AddUint32(&sentryMsg.state, 1)
+		state := atomic.AddUint32(&sentryMsg.state, 1)
 		futexWakeUint32(&sentryMsg.state)
 
 		// Wait for reply.
 		//
-		// futex waits for sentryMsg.state that isn't changed, so it will
-		// returns only only when the other side will call FUTEX_WAKE.
-		futexWaitWake(&sentryMsg.state, atomic.LoadUint32(&sentryMsg.state))
+		// The syscall thread does not change sentryMsg.state, so the
+		// wait ends only when the syscall thread calls FUTEX_WAKE, when
+		// the timeout expires, or when a signal interrupts it. If the
+		// stub process dies, for example because the syscall thread
+		// faults, nothing calls FUTEX_WAKE: check for this each time
+		// that the wait ends without a wakeup.
+		timeout := unix.NsecToTimespec(contextCheckupTimeout.Nanoseconds())
+		for {
+			woken, err := futexWaitWake(&sentryMsg.state, state, &timeout)
+			if err != nil {
+				panic(fmt.Sprintf("cannot wait for the syscall thread: %v", err))
+			}
+			if woken {
+				break
+			}
+			if !t.subproc.alive() {
+				return 0, errDeadSubprocess
+			}
+		}
 	}
 
 	errno := -uintptr(stubMsg.ret)

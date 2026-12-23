@@ -430,13 +430,16 @@ func TestCreateSysmsgThreadDeadClone(t *testing.T) {
 	if err := s.createSysmsgThread(); err == nil {
 		t.Fatalf("createSysmsgThread succeeded, want error")
 	}
-	if _, ok := s.sysmsgStackPool.Get(); !ok {
-		t.Fatalf("expected sysmsgStackID to be returned to pool on failure")
+	// createSysmsgThread cannot tell a dead clone from a stopped one, so the
+	// stack ID stays out of use. The exit signal of a dead clone kills the
+	// stub process.
+	if _, ok := s.sysmsgStackPool.Get(); ok {
+		t.Errorf("the stack ID of the failed sysmsg thread was returned to the pool")
 	}
 	s.kickSysmsgMu.Lock()
 	defer s.kickSysmsgMu.Unlock()
-	if s.numSysmsgStacksOutOfUse != 0 {
-		t.Errorf("numSysmsgStacksOutOfUse: got %d, want 0", s.numSysmsgStacksOutOfUse)
+	if s.numSysmsgStacksOutOfUse != 1 {
+		t.Errorf("numSysmsgStacksOutOfUse: got %d, want 1", s.numSysmsgStacksOutOfUse)
 	}
 }
 

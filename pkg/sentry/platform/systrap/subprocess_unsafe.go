@@ -60,7 +60,7 @@ func (s *subprocess) getThreadContextFromID(cid uint64) *sysmsg.ThreadContext {
 	return (*sysmsg.ThreadContext)(unsafe.Pointer(tcSlot))
 }
 
-func mmapContextQueueForSentry(memoryFile *pgalloc.MemoryFile, opts pgalloc.AllocOpts) (memmap.FileRange, *contextQueue) {
+func mmapContextQueueForSentry(memoryFile *pgalloc.MemoryFile, opts pgalloc.AllocOpts) (memmap.FileRange, *contextQueue, uintptr) {
 	fr, err := memoryFile.Allocate(uint64(stubContextQueueRegionLen), opts)
 	if err != nil {
 		panic("failed to allocate a new subprocess context memory region")
@@ -76,7 +76,7 @@ func mmapContextQueueForSentry(memoryFile *pgalloc.MemoryFile, opts pgalloc.Allo
 		panic(fmt.Sprintf("mmap failed for subprocess context memory region: %v", errno))
 	}
 
-	return fr, (*contextQueue)(unsafe.Pointer(addr))
+	return fr, (*contextQueue)(unsafe.Pointer(addr)), addr
 }
 
 func saveFPState(ctx *sharedContext, ac *arch.Context64) {
@@ -120,7 +120,7 @@ func (s *subprocess) alive() bool {
 	if errno == 0 && siginfo.PID() == 0 {
 		return true
 	}
-	if errno == 0 && siginfo.Code != linux.CLD_EXITED && siginfo.Code != linux.CLD_KILLED {
+	if errno == 0 && !childExited(siginfo.Code) {
 		return true
 	}
 
@@ -128,8 +128,22 @@ func (s *subprocess) alive() bool {
 	wstatus := unix.WaitStatus(0)
 	pid, err := unix.Wait4(int(s.syscallThread.thread.tid), &wstatus, unix.WNOHANG, nil)
 	log.Warningf("the subprocess %d exited (status: %d, err %s)", pid, wstatus, err)
+	if pid > 0 {
+		s.reaped.Store(true)
+	}
 	s.dead.Store(true)
 	return false
+}
+
+// childExited returns true if a SIGCHLD si_code reports that the child
+// exited.
+func childExited(code int32) bool {
+	switch code {
+	case linux.CLD_EXITED, linux.CLD_KILLED, linux.CLD_DUMPED:
+		return true
+	default:
+		return false
+	}
 }
 
 // wakeAllContexts transitions all active context slots in ContextStateNone to

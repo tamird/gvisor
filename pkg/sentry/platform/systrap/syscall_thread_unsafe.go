@@ -36,13 +36,14 @@ func (t *syscallThread) initRequestReplyAddresses(sentryStackAddr uintptr) {
 }
 
 // maskAllSignals blocks all signals.
-func (t *syscallThread) maskAllSignalsAttached() {
+func (t *syscallThread) maskAllSignalsAttached() error {
 	p := t.thread
 
 	mask := ^uint64(0)
 	if errno := hostsyscall.RawSyscallErrno6(unix.SYS_PTRACE, linux.PTRACE_SETSIGMASK, uintptr(p.tid), 8, uintptr(unsafe.Pointer(&mask)), 0, 0); errno != 0 {
-		panic(fmt.Sprintf("unable to setmask: %v", errno))
+		return fmt.Errorf("unable to setmask: %w", errno)
 	}
+	return nil
 }
 
 // unmaskAllSignals unblocks all signals.
@@ -77,20 +78,23 @@ func futexWaitForUint32(addr *uint32, targetValue uint32) error {
 	return nil
 }
 
-// futexWaitWake waits when other side will call FUTEX_WAKE. A value of the
-// futex word has to be equal to futexValue and it must not be changed.
-func futexWaitWake(futexAddr *uint32, futexValue uint32) error {
+// futexWaitWake waits until the other side calls FUTEX_WAKE, until the timeout
+// expires, or until a signal interrupts the wait. The futex word must be equal
+// to futexValue, and must not change. It returns false if nothing called
+// FUTEX_WAKE.
+func futexWaitWake(futexAddr *uint32, futexValue uint32, timeout *unix.Timespec) (bool, error) {
 	for {
-		_, _, e := unix.Syscall6(unix.SYS_FUTEX, uintptr(unsafe.Pointer(futexAddr)), linux.FUTEX_WAIT, uintptr(futexValue), 0, 0, 0)
-		if e == 0 {
-			break
-		}
-		if e != unix.EAGAIN && e != unix.EINTR {
-			return fmt.Errorf("failed to FUTEX_WAIT: %v", e)
+		_, _, e := unix.Syscall6(unix.SYS_FUTEX, uintptr(unsafe.Pointer(futexAddr)), linux.FUTEX_WAIT, uintptr(futexValue), uintptr(unsafe.Pointer(timeout)), 0, 0)
+		switch e {
+		case 0:
+			return true, nil
+		case unix.ETIMEDOUT, unix.EINTR:
+			return false, nil
+		case unix.EAGAIN:
+		default:
+			return false, fmt.Errorf("failed to FUTEX_WAIT: %v", e)
 		}
 	}
-
-	return nil
 }
 
 func (t *syscallThread) kickSeccompNotify() unix.Errno {
@@ -118,8 +122,33 @@ func verifySeccompNotifyFD(fd uintptr) error {
 	return nil
 }
 
+// seccompNotifyReady waits until the seccomp notify FD has a notification, or
+// until contextCheckupTimeout expires. It returns false if the FD has no
+// notification, for example because the stub process exited.
+func (t *syscallThread) seccompNotifyReady() bool {
+	pfd := unix.PollFd{Fd: t.seccompNotify.Load(), Events: unix.POLLIN}
+	timeout := unix.NsecToTimespec(contextCheckupTimeout.Nanoseconds())
+	_, errno := hostsyscall.RawSyscall6(unix.SYS_PPOLL, uintptr(unsafe.Pointer(&pfd)), 1,
+		uintptr(unsafe.Pointer(&timeout)), 0, 0, 0)
+	switch errno {
+	case 0:
+		return pfd.Revents&unix.POLLIN != 0
+	case unix.EINTR:
+		return false
+	default:
+		// SECCOMP_IOCTL_NOTIF_RECV reports the error.
+		return true
+	}
+}
+
 func (t *syscallThread) waitForSeccompNotify() error {
 	for {
+		if seccompNotifyRecvNeedsPoll.Load() && !t.seccompNotifyReady() {
+			if t.subproc.alive() {
+				continue
+			}
+			return errDeadSubprocess
+		}
 		req := linux.SeccompNotif{}
 		errno := hostsyscall.RawSyscallErrno(unix.SYS_IOCTL, uintptr(t.seccompNotify.Load()),
 			uintptr(linux.SECCOMP_IOCTL_NOTIF_RECV),
@@ -133,8 +162,11 @@ func (t *syscallThread) waitForSeccompNotify() error {
 		// every task out of its waits). The syscall restarts and the kernel
 		// issues a new notification for it, as notifySeccompThread already
 		// expects for SEND: wait for that one.
-		if (errno == unix.EINTR || errno == unix.ENOENT) && t.subproc.alive() {
-			continue
+		if errno == unix.EINTR || errno == unix.ENOENT {
+			if t.subproc.alive() {
+				continue
+			}
+			return errDeadSubprocess
 		}
 		t.kill()
 		return fmt.Errorf("failed getting response from syscall thread : %w", errno)

@@ -90,6 +90,7 @@ go_library(
         "//pkg/cpuid",
         "//pkg/gomaxprocs",
         "//pkg/hostarch",
+        "//pkg/hostos",
         "//pkg/hostsyscall",
         "//pkg/log",
         "//pkg/memutil",
