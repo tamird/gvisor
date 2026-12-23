@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "gVisor and BuildBuddy contribution map",
-    "updatedAt": "2026-12-22T22:39:08.828260+00:00",
+    "updatedAt": "2026-12-23T01:28:04.892354+00:00",
     "repo": "google/gvisor",
     "owner": "tamird",
     "scope": "All open google/gvisor and buildbuddy-io/buildbuddy PRs by tamird, related golang/tools contributions, selected external prerequisite PRs, working branches, branchless investigations, and external capacity blockers.",
@@ -159274,6 +159274,38 @@
         "recheckCondition": "BuildBuddy completes or a reviewer replies."
       },
       "updatedAt": "2026-12-22T02:05:17.000349+00:00"
+    },
+    {
+      "id": "pr:nodejs/node:68534",
+      "type": "pr",
+      "repo": "nodejs/node",
+      "number": 68534,
+      "url": "https://github.com/nodejs/node/pull/68534",
+      "group": "runtime",
+      "status": "Approved; Jenkins running",
+      "head": "5c875e135d4838ca6af0d397d43c066f049f78b6",
+      "ref": "test/tick-processor-function-label-resubmit",
+      "title": "test: update tick processor's function label",
+      "summary": "Tamir opened this replacement for #66874. GitHub Actions passed the Linux x64, Linux ARM64 and macOS tests. Jenkins 80226 is running.",
+      "evidence": [
+        {
+          "label": "Jenkins",
+          "url": "https://ci.nodejs.org/job/node-test-pull-request/80226/"
+        },
+        {
+          "label": "Tamir’s reply to Trott",
+          "url": "https://github.com/nodejs/node/pull/68534#discussion_r5026365177"
+        }
+      ],
+      "followup": {
+        "owner": "root",
+        "sourceHead": "5c875e135d4838ca6af0d397d43c066f049f78b6",
+        "observedAt": "2026-12-23T01:28:04.892354+00:00",
+        "disposition": "Tamir is leaving the optional comment edit for a rebase only if CI fails.",
+        "nextAction": "Follow Jenkins 80226. If it fails, diagnose the exact failure before preparing any rebase.",
+        "recheckCondition": "Jenkins 80226 reaches a terminal state."
+      },
+      "updatedAt": "2026-12-23T01:28:04.892354+00:00"
     }
   ],
   "edges": [
