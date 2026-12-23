@@ -173,7 +173,8 @@ func WithNetwork(mode NetworkMode) Option {
 }
 
 // WithMount adds custom filesystem mounts to the sandbox. Mounts are applied
-// in the order provided, after any default mounts.
+// in the order provided, after any default mounts. A mount at or under
+// /.sandboxexec, which holds the init program of the sandbox, is an error.
 func WithMount(mounts ...Mount) Option {
 	return func(o *Options) {
 		o.mounts = append(o.mounts, mounts...)

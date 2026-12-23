@@ -24,11 +24,30 @@ import (
 	"time"
 
 	"gvisor.dev/gvisor/pkg/test/testutil"
+	"gvisor.dev/gvisor/sandboxexec/sandbox"
+	"gvisor.dev/gvisor/test/busybox"
 )
 
 func TestMain(m *testing.M) {
 	if path, err := testutil.FindRunsc(); err == nil {
 		os.Setenv("RUNSC_PATH", path)
+	}
+	// Give the sandboxes BusyBox programs at /bin in place of the host's
+	// binary and library directories, so that the commands do not come from
+	// the machine that runs the test.
+	bin, err := busybox.Dir()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "failed to find BusyBox programs: %v\n", err)
+		os.Exit(1)
+	}
+	extraOptions = []sandbox.Option{
+		sandbox.WithoutHostBinaryMounts(),
+		sandbox.WithMount(sandbox.Mount{
+			Type:        sandbox.MountTypeBind,
+			Source:      bin,
+			Destination: "/bin",
+			ReadOnly:    true,
+		}),
 	}
 	os.Exit(m.Run())
 }
@@ -106,12 +125,23 @@ func TestProcessDocuments_NetworkModes(t *testing.T) {
 			t.Error(err)
 		}
 	})
+	// Close each connection, so that the probe sees the end of the stream and
+	// exits.
+	go func() {
+		for {
+			conn, err := listener.Accept()
+			if err != nil {
+				return
+			}
+			conn.Close()
+		}
+	}()
 
 	// The host case verifies that the command can reach the listener. The
 	// same host loopback endpoint must be unreachable with network=none.
 	const deniedExitCode = 42
 	command := fmt.Sprintf(
-		"bash -c 'if : 3<>/dev/tcp/127.0.0.1/%d; then exit 0; else exit %d; fi'",
+		"if nc 127.0.0.1 %d </dev/null; then exit 0; else exit %d; fi",
 		listener.Addr().(*net.TCPAddr).Port, deniedExitCode,
 	)
 	for _, tc := range []struct {

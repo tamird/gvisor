@@ -70,12 +70,19 @@ func TestSandboxOptions(t *testing.T) {
 		{Type: "cgroupfs", Destination: "/sys/fs/cgroup"},
 		{Type: "tmpfs", Destination: "/tmp"},
 	}
+	// appendMounts also appends the mount of the init program, which the
+	// sandbox bindings add after all other mounts.
 	appendMounts := func(mounts ...[]specs.Mount) []specs.Mount {
 		var result []specs.Mount
 		for _, m := range mounts {
 			result = append(result, m...)
 		}
-		return result
+		return append(result, specs.Mount{
+			Destination: "/.sandboxexec",
+			Type:        "bind",
+			Source:      "init",
+			Options:     []string{"ro", "nosuid", "nodev"},
+		})
 	}
 
 	cwd, err := os.Getwd()

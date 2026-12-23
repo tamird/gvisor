@@ -22,9 +22,11 @@ import dataclasses
 import enum
 import json
 import os
+import platform
 import posixpath
 import random
 import shutil
+import struct
 import subprocess
 import tempfile
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
@@ -98,6 +100,136 @@ class Mount:
         type=MountType.PROC,
         readonly=False,
     )
+
+
+# The init process of the sandbox keeps the sandbox alive for exec calls. It is
+# a program that Sandbox writes to _INIT_HOST_DIR in the bundle directory, and
+# that the sandbox mounts read-only at _INIT_DIR. Thus it does not depend on
+# the programs in the sandbox.
+_INIT_HOST_DIR = "init"
+_INIT_DIR = "/.sandboxexec"
+_INIT_NAME = "init"
+
+# For each machine, the ELF machine number and the machine code of a loop that
+# calls ppoll(NULL, 0, NULL, NULL). Without file descriptors and without a
+# timeout, ppoll returns only when a signal handler runs, and the program has
+# no signal handlers.
+_INIT_CODE = {
+    "x86_64": (
+        62,  # EM_X86_64
+        bytes([
+            0x31, 0xFF,  # xor %edi, %edi
+            0x31, 0xF6,  # xor %esi, %esi
+            0x31, 0xD2,  # xor %edx, %edx
+            0x45, 0x31, 0xD2,  # xor %r10d, %r10d
+            0xB8, 0x0F, 0x01, 0x00, 0x00,  # mov $271 (SYS_ppoll), %eax
+            0x0F, 0x05,  # syscall
+            0xEB, 0xEE,  # jmp to the first instruction
+        ]),
+    ),
+    "aarch64": (
+        183,  # EM_AARCH64
+        bytes([
+            0x00, 0x00, 0x80, 0xD2,  # mov x0, #0
+            0x01, 0x00, 0x80, 0xD2,  # mov x1, #0
+            0x02, 0x00, 0x80, 0xD2,  # mov x2, #0
+            0x03, 0x00, 0x80, 0xD2,  # mov x3, #0
+            0x28, 0x09, 0x80, 0xD2,  # mov x8, #73 (SYS_ppoll)
+            0x01, 0x00, 0x00, 0xD4,  # svc #0
+            0xFA, 0xFF, 0xFF, 0x17,  # b to the first instruction
+        ]),
+    ),
+}
+
+
+def _init_program(machine: str) -> bytes:
+  """Returns the init program for machine, as platform.machine() names it.
+
+  The program is a static ELF executable: an ELF header, two program headers
+  and the code of _INIT_CODE, which is loaded with the headers at vaddr. The
+  PT_GNU_STACK header makes the stack not executable.
+
+  Raises:
+    Error: If there is no init program for machine.
+  """
+  if machine not in _INIT_CODE:
+    raise Error(f"no init program for machine {machine!r}")
+  elf_machine, code = _INIT_CODE[machine]
+  vaddr = 0x400000
+  header_size = 64
+  prog_size = 56
+  prog_num = 2
+  size = header_size + prog_num * prog_size + len(code)
+  header = struct.pack(
+      "<16sHHIQQQIHHHHHH",
+      b"\x7fELF\x02\x01\x01",  # ELFCLASS64, ELFDATA2LSB, EV_CURRENT.
+      2,  # ET_EXEC
+      elf_machine,
+      1,  # EV_CURRENT
+      vaddr + header_size + prog_num * prog_size,  # Entry.
+      header_size,  # Program header offset.
+      0,  # Section header offset.
+      0,  # Flags.
+      header_size,
+      prog_size,
+      prog_num,  # Number of program headers.
+      0,  # Section header size.
+      0,  # Number of section headers.
+      0,  # Section name string table index.
+  )
+  prog = struct.pack(
+      "<IIQQQQQQ",
+      1,  # PT_LOAD
+      5,  # PF_R | PF_X
+      0,  # Offset.
+      vaddr,
+      vaddr,
+      size,  # File size.
+      size,  # Memory size.
+      0x1000,  # Alignment.
+  )
+  stack = struct.pack(
+      "<IIQQQQQQ",
+      0x6474E551,  # PT_GNU_STACK
+      6,  # PF_R | PF_W
+      0,  # Offset.
+      0,  # Virtual address.
+      0,  # Physical address.
+      0,  # File size.
+      0,  # Memory size.
+      0x10,  # Alignment.
+  )
+  return header + prog + stack + code
+
+
+def _write_init(init_dir: str) -> None:
+  """Writes the init program to a new directory init_dir.
+
+  Any user of the sandbox can run it: os.mkdir and os.open apply the umask, so
+  _write_init sets the modes explicitly.
+
+  Raises:
+    OSError: If init_dir exists, even as a symlink, or a write fails.
+    Error: If there is no init program for this machine.
+  """
+  prog = _init_program(platform.machine())
+  os.mkdir(init_dir, 0o755)
+  dir_fd = os.open(
+      init_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+  )
+  try:
+    os.fchmod(dir_fd, 0o755)
+    fd = os.open(
+        _INIT_NAME,
+        os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+        0o555,
+        dir_fd=dir_fd,
+    )
+    with os.fdopen(fd, "wb") as f:
+      os.fchmod(f.fileno(), 0o555)
+      f.write(prog)
+  finally:
+    os.close(dir_fd)
 
 
 def _runsc_env() -> Dict[str, str]:
@@ -195,7 +327,8 @@ def _normalize_mounts(
     TypeError: If mounts is not a sequence, or an item is neither a Mount nor
       a dict.
     ValueError: If a mount dictionary contains unrecognized keys, destination
-      is missing or empty, bind mount source is empty, or mount type is invalid.
+      is missing or empty or at or under the init program's directory, bind
+      mount source is empty, or mount type is invalid.
   """
   if not mounts:
     return []
@@ -235,6 +368,13 @@ def _normalize_mounts(
       raise ValueError(f"Mount destination cannot be empty: {m_dest!r}")
 
     clean_dest = posixpath.normpath(posixpath.join("/", m_dest))
+    # runsc mounts shorter destinations first, so only a mount at or under
+    # _INIT_DIR can hide the init program.
+    if clean_dest == _INIT_DIR or clean_dest.startswith(_INIT_DIR + "/"):
+      raise ValueError(
+          f"Mount destination {m_dest!r} hides the init program at"
+          f" {_INIT_DIR!r}"
+      )
 
     if isinstance(m_type, MountType):
       type_str = m_type.value
@@ -300,6 +440,7 @@ class Sandbox:
       mounts: Optional[Sequence[Union[Mount, Dict[str, Any]]]] = None,
       working_dir: str = "/",
       shared_root: Optional[str] = None,
+      host_binary_mounts: bool = True,
   ):
     """Initializes and starts a new sandbox.
 
@@ -319,12 +460,16 @@ class Sandbox:
         caller's working directory. After all users finish, the caller must
         unmount every bind mount on null-netns before removing the directory.
         Concurrent starts can stack multiple mounts on that file.
+      host_binary_mounts: Whether to bind the host's binary and library
+        directories (/bin, /usr, /lib, /lib64 and /etc/alternatives) read-only
+        into the sandbox. Defaults to True.
 
     Raises:
       Error: If sandbox creation fails.
       ValueError: If shared_root is empty or an invalid network mode,
         working_dir, mount, or environment variable format is provided.
-      TypeError: If env, mounts, or network has an invalid type.
+      TypeError: If env, mounts, network, or host_binary_mounts has an invalid
+        type.
     """
     if shared_root is not None and not shared_root:
       raise ValueError("shared_root must not be empty")
@@ -350,6 +495,12 @@ class Sandbox:
     self._env = env
     self._working_dir = _normalize_working_dir(working_dir)
     self._mounts = _normalize_mounts(mounts)
+    if not isinstance(host_binary_mounts, bool):
+      raise TypeError(
+          "host_binary_mounts must be a bool, got"
+          f" {type(host_binary_mounts)}"
+      )
+    self._host_binary_mounts = host_binary_mounts
     self._runtime_dir = ""
     self._owns_runtime_dir = False
     self._id = ""
@@ -479,10 +630,18 @@ class Sandbox:
     """
     bundle_dir = os.path.join(self._runtime_dir, self._id)
     rootfs_dir = os.path.join(bundle_dir, "rootfs")
+    init_dir = os.path.join(bundle_dir, _INIT_HOST_DIR)
     try:
       os.makedirs(rootfs_dir, mode=0o755, exist_ok=True)
+      # os.makedirs applies the umask, and any user of the sandbox must be
+      # able to reach the root.
+      os.chmod(rootfs_dir, 0o755)
     except OSError as e:
       raise Error(f"failed to create bundle directories: {e}") from e
+    try:
+      _write_init(init_dir)
+    except OSError as e:
+      raise Error(f"failed to write init program: {e}") from e
 
     namespaces = [
         {"type": "pid"},
@@ -500,17 +659,18 @@ class Sandbox:
         {"destination": "/dev", "type": "tmpfs", "source": "tmpfs"},
     ]
 
-    for p in ["/bin", "/usr", "/lib", "/lib64", "/etc/alternatives"]:
-      if os.path.exists(p):
-        opts = ["rbind", "ro", "nosuid", "nodev"]
-        if p == "/etc/alternatives":
-          opts = ["rbind", "ro"]
-        mounts.append({
-            "destination": p,
-            "type": "bind",
-            "source": p,
-            "options": opts,
-        })
+    if self._host_binary_mounts:
+      for p in ["/bin", "/usr", "/lib", "/lib64", "/etc/alternatives"]:
+        if os.path.exists(p):
+          opts = ["rbind", "ro", "nosuid", "nodev"]
+          if p == "/etc/alternatives":
+            opts = ["rbind", "ro"]
+          mounts.append({
+              "destination": p,
+              "type": "bind",
+              "source": p,
+              "options": opts,
+          })
 
     for m in self._mounts:
       if m.type == MountType.BIND:
@@ -533,6 +693,13 @@ class Sandbox:
             "type": "proc",
             "source": "proc",
         })
+
+    mounts.append({
+        "destination": _INIT_DIR,
+        "type": "bind",
+        "source": _INIT_HOST_DIR,
+        "options": ["ro", "nosuid", "nodev"],
+    })
 
     linux = {
         "namespaces": namespaces,
@@ -557,7 +724,7 @@ class Sandbox:
         "process": {
             "terminal": False,
             "user": {"uid": 0, "gid": 0},
-            "args": ["sleep", "infinity"],
+            "args": [posixpath.join(_INIT_DIR, _INIT_NAME)],
             "cwd": self._working_dir,
             "env": process_env,
         },

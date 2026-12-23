@@ -21,13 +21,10 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 
 	specs "github.com/opencontainers/runtime-spec/specs-go"
 )
-
-// defaultInitArgs is the placeholder init that keeps the sandbox alive for
-// Exec calls.
-var defaultInitArgs = []string{"/bin/sleep", "infinity"}
 
 // baseEnv is prepended to the process environment unless SkipBaseEnv is set.
 var baseEnv = []string{"PATH=/bin:/usr/bin:/usr/local/bin"}
@@ -289,7 +286,7 @@ func newSpec(cfg bundleConfig) (*specs.Spec, error) {
 		},
 		Process: &specs.Process{
 			User:         user,
-			Args:         defaultInitArgs,
+			Args:         initArgs,
 			Cwd:          cfg.WorkingDir,
 			Capabilities: cfg.Capabilities,
 		},
@@ -341,8 +338,20 @@ func newSpec(cfg bundleConfig) (*specs.Spec, error) {
 		if err != nil {
 			return nil, err
 		}
+		// runsc mounts shorter destinations first, so only a mount at or
+		// under initDir can hide the init program.
+		if dst := filepath.Join("/", om.Destination); dst == initDir || strings.HasPrefix(dst, initDir+"/") {
+			return nil, fmt.Errorf("mount destination %q hides the init program at %q", m.Destination, initDir)
+		}
 		spec.Mounts = append(spec.Mounts, om)
 	}
+
+	spec.Mounts = append(spec.Mounts, specs.Mount{
+		Destination: initDir,
+		Type:        "bind",
+		Source:      initHostDir,
+		Options:     []string{"ro", "nosuid", "nodev"},
+	})
 
 	return spec, nil
 }
@@ -381,8 +390,20 @@ func newBundle(cfg bundleConfig) (string, error) {
 		os.Remove(configPath)
 		return "", fmt.Errorf("failed to write config.json: %w", err)
 	}
+	if err := writeInit(bundleDir); err != nil {
+		os.Remove(configPath)
+		return "", fmt.Errorf("failed to write init program: %w", err)
+	}
 	if cfg.RootPath == "" {
-		if err := os.MkdirAll(filepath.Join(bundleDir, defaultRootfsDir), 0755); err != nil {
+		rootfs := filepath.Join(bundleDir, defaultRootfsDir)
+		err := os.MkdirAll(rootfs, 0755)
+		if err == nil {
+			// Let any user of the sandbox look up paths in the root,
+			// whatever the umask.
+			err = os.Chmod(rootfs, 0755)
+		}
+		if err != nil {
+			os.RemoveAll(filepath.Join(bundleDir, initHostDir))
 			os.Remove(configPath)
 			return "", fmt.Errorf("failed to create bundle directories: %w", err)
 		}
