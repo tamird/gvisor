@@ -1118,7 +1118,7 @@ func (s *sender) postXmit(dataSent bool, shouldScheduleProbe bool) {
 			// Schedule PTO after transmitting new data that wasn't itself a TLP probe.
 			// With nothing sent, as when sendData runs after an ACK, keep the PTO
 			// already scheduled, as Linux does.
-			if dataSent || !s.probeTimer.enabled() {
+			if dataSent || !s.probeTimer.enabled() && !s.resendTimer.enabled() {
 				s.schedulePTO(false /* advancingRTO */)
 			}
 		} else if !s.resendTimer.enabled() {
@@ -1126,7 +1126,11 @@ func (s *sender) postXmit(dataSent bool, shouldScheduleProbe bool) {
 			if s.Outstanding > 0 {
 				// Enable the resend timer if it's not enabled yet and there is
 				// outstanding data.
-				s.resendTimer.enable(s.RTO)
+				rto := s.RTO
+				if front := s.writeList.Front(); !shouldScheduleProbe && front != nil && front.xmitCount > 0 {
+					rto = max(front.xmitTime.Add(rto).Sub(s.ep.stack.Clock().NowMonotonic()), time.Millisecond)
+				}
+				s.resendTimer.enable(rto)
 			}
 		}
 	}

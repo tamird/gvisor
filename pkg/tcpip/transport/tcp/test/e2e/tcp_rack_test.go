@@ -856,6 +856,69 @@ func TestRACKTLPNotLaterThanRTO(t *testing.T) {
 	ic.c.ReceiveAndCheckPacketWithOptions(ic.data, maxPayload, maxPayload, e2e.TSOptionSize)
 }
 
+// TestRTOAfterLostProbe tests that writes and received segments do not
+// postpone the RTO that a tail loss probe armed.
+func TestRTOAfterLostProbe(t *testing.T) {
+	write := func(ic *idleRACKConn, _ int) {
+		var r bytes.Reader
+		r.Reset([]byte{1})
+		if _, err := ic.c.EP.Write(&r, tcpip.WriteOptions{}); err != nil {
+			t.Fatalf("Write failed: %s", err)
+		}
+	}
+	for _, tc := range []struct {
+		name  string
+		delay bool
+		event func(ic *idleRACKConn, i int)
+	}{
+		{"none", false, func(*idleRACKConn, int) {}},
+		{"held write", true, write},
+		{"sent write", false, write},
+		{"received data", false, func(ic *idleRACKConn, i int) {
+			ic.c.SendPacket([]byte{1}, &context.Headers{
+				SrcPort: context.TestPort,
+				DstPort: ic.c.Port,
+				Flags:   header.TCPFlagAck,
+				SeqNum:  seqnum.Value(context.TestInitialSequenceNumber).Add(seqnum.Size(1 + i)),
+				AckNum:  ic.c.IRS.Add(1 + maxPayload),
+				RcvWnd:  30000,
+			})
+		}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ic := newIdleRACKConn(t)
+			ic.c.EP.SocketOptions().SetDelayOption(tc.delay)
+			ic.send(t, 1)
+			if tc.delay {
+				// Nagle's algorithm holds a small write only while an earlier
+				// small segment is unacknowledged.
+				write(ic, 0)
+				ic.c.GetPacket().Release()
+			}
+			// All segments and the probe are lost.
+			ic.clock.Advance(ic.rto)
+			ic.c.GetPacket().Release()
+			timeouts := ic.c.Stack().Stats().TCP.Timeouts
+			for i := 0; i < 40; i++ {
+				ic.clock.Advance(ic.rto / 2)
+				ic.c.Stack().Pause()
+				ic.c.Stack().Resume()
+				if timeouts.Value() != 0 {
+					t.Logf("RTO fired %s after the probe (RTO %s)", time.Duration(i+1)*ic.rto/2, ic.rto)
+					if i > 1 {
+						t.Errorf("RTO postponed")
+					}
+					return
+				}
+				tc.event(ic, i)
+				ic.c.Stack().Pause()
+				ic.c.Stack().Resume()
+			}
+			t.Errorf("no RTO %s after the probe (RTO %s)", 20*ic.rto, ic.rto)
+		})
+	}
+}
+
 // TestRACKTLPNotLaterThanOldestRTO tests that sending more data does not push
 // the probe timeout past one RTO from the transmission of the oldest
 // outstanding segment, when the RTO would fire.
