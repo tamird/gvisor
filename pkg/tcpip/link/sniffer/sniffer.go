@@ -149,7 +149,7 @@ func NewWithWriter(lower stack.LinkEndpoint, writer io.Writer, snapLen uint32) *
 // Close implements stack.LinkEndpoint.
 func (e *Endpoint) Close() {
 	e.Endpoint.Close()
-	if closer, ok := e.writer.(io.Closer); ok {
+	if closer, ok := e.writer.(io.Closer); ok && false {
 		if err := closer.Close(); err != nil {
 			log.Warningf("Failed to close packet capture: %v", err)
 		}
